@@ -32,7 +32,7 @@ function renderCatalog() {
   empty.hidden = hits.length !== 0;
   list.replaceChildren(...hits.map(record => {
     const item = element('li');
-    const link = element('a', '', 'cocktail-link');
+    const link = element('a', '', 'cocktails__link');
     link.href = '#' + record.id;
     link.append(element('strong', record.russian), element('span', record.name));
     item.append(link);
@@ -41,18 +41,18 @@ function renderCatalog() {
 }
 
 function detail(label, value) {
-  const section = element('section', '', 'recipe-detail');
+  const section = element('section', '', 'recipe__detail');
   section.append(element('h3', label), element('p', value));
   return section;
 }
 
 function renderRecipe(record) {
-  const title = element('h2', record.russian, 'recipe-title');
+  const title = element('h2', record.russian, 'recipe__title');
   title.id = 'recipe-title';
   title.tabIndex = -1;
-  const subtitle = element('p', record.name, 'recipe-subtitle');
+  const subtitle = element('p', record.name, 'recipe__subtitle');
   if (record.abv) subtitle.append(element('span', ' · ' + record.abv + ' об.'));
-  const ingredients = element('section', '', 'ingredients');
+  const ingredients = element('section', '', 'recipe__ingredients');
   const rows = element('dl');
   for (const part of record.ingredients) {
     const row = element('div');
@@ -60,12 +60,12 @@ function renderRecipe(record) {
     rows.append(row);
   }
   ingredients.append(element('h3', 'Состав на одну порцию'), rows);
-  const service = element('div', '', 'recipe-service');
+  const service = element('div', '', 'recipe__service');
   service.append(detail('Приготовление', record.method), detail('Посуда и подача', record.glass),
     detail('Украшение', record.garnish));
-  const grid = element('div', '', 'recipe-grid');
+  const grid = element('div', '', 'recipe__grid');
   grid.append(ingredients, service);
-  const attribution = element('p', '', 'recipe-source');
+  const attribution = element('p', '', 'recipe__source');
   attribution.append(element('span', 'Рецептура: ' + record.source + '. '));
   if (record.sourceUrl) {
     const link = element('a', 'Карточка IBA');
@@ -73,16 +73,16 @@ function renderRecipe(record) {
     attribution.append(link);
   }
   recipe.replaceChildren(title, subtitle, grid);
-  if (record.note) recipe.append(element('p', record.note, 'recipe-note'));
+  if (record.note) recipe.append(element('p', record.note, 'recipe__note'));
   if (record.story) {
     const story = detail('История для гостя', record.story);
-    story.classList.add('recipe-story');
+    story.classList.add('recipe__story');
     recipe.append(story);
   }
   if (record.description) {
     const taste = detail('Вкус и описание для гостя', record.description);
-    taste.classList.add('recipe-story');
-    if (record.profile) taste.lastElementChild.before(element('p', record.profile, 'recipe-profile'));
+    taste.classList.add('recipe__story');
+    if (record.profile) taste.lastElementChild.before(element('p', record.profile, 'recipe__profile'));
     recipe.append(taste);
   }
   recipe.append(attribution);

@@ -1,0 +1,94 @@
+.premixes {
+  max-width: 46rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.premixes fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.premixes__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.premixes__fields label {
+  min-width: 0;
+  font-weight: 700;
+}
+
+.premixes__fields input, .premixes__fields select {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: .35rem;
+  padding: .5rem .65rem;
+  font: inherit;
+  background: var(--paper);
+  color: var(--text);
+  border: 1px solid var(--control-line);
+  border-radius: .3rem;
+}
+
+.premixes__fields :is(input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.premixes__status {
+  color: var(--error);
+  margin: .7rem 0 0;
+}
+
+.premixes__status:empty {
+  display: none;
+}
+
+.premixes__result {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.premixes__result h2 {
+  font: 400 clamp(1.45rem, 4vw, 2rem)/1.2 var(--heading);
+  margin: 0 0 .4rem;
+}
+
+.premixes__ingredients {
+  margin: 0;
+}
+
+.premixes__ingredients div {
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.premixes__ingredients dd {
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.premixes__rounding {
+  margin: .75rem 0 0;
+  font-size: .9rem;
+  color: var(--sub);
+}
+
+@media (max-width: 34rem) {
+  .premixes__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

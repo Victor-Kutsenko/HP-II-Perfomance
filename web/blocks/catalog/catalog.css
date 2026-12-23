@@ -1,0 +1,13 @@
+.catalog {
+  padding-block: 2.1rem 4rem;
+}
+
+@media (max-width: 620px) {
+  .catalog {
+    padding-top: 1.4rem;
+  }
+}
+
+.catalog_narrow {
+  max-width: 62rem;
+}

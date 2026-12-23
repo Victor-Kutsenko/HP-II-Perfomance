@@ -38,3 +38,28 @@ class StaticSite(unittest.TestCase):
                 self.assertTrue(target.is_file(), (page, link))
                 if url.fragment:
                     self.assertIn(f'id="{url.fragment}"', target.read_text(encoding="utf-8"))
+
+    def test_complete_recipe_data_and_unique_ids(self):
+        for name, count in (("cocktails", 102), ("signature-cocktails", 10),
+                            ("premix-recipes", 10), ("preparation-recipes", 37)):
+            source = WEB / "data" / f"{name}.json"
+            self.assertTrue(source.is_file(), name)
+            self.assertEqual(source.read_bytes(), (SITE / source.name).read_bytes())
+            recipes = json.loads(source.read_text(encoding="utf-8"))
+            self.assertEqual(len(recipes), count)
+            field = "name" if name == "premix-recipes" else "id"
+            self.assertEqual(len({record[field] for record in recipes}), count)
+            for record in recipes:
+                self.assertTrue(record["ingredients"])
+                if name == "premix-recipes":
+                    self.assertEqual(len(record["ingredients"]), 2)
+                    self.assertTrue(all(i["ml"] > 0 for i in record["ingredients"]))
+
+    def test_block_scripts_and_styles_reach_the_browser(self):
+        for name in ("library", "outline", "cocktails", "premixes", "preparations"):
+            script = WEB / "blocks" / name / f"{name}.js"
+            self.assertTrue(script.is_file(), name)
+            self.assertEqual(script.read_bytes(), (SITE / script.name).read_bytes())
+        css = (SITE / "style.css").read_text(encoding="utf-8")
+        for selector in (".recipe__title", ".premixes__result", ".preparations__card"):
+            self.assertTrue(selector in css, selector)

@@ -46,38 +46,38 @@ function makeCard(recipe) {
   card.id = recipe.id;
   const find = selector => card.querySelector(selector);
   find('summary').textContent = recipe.name;
-  find('.prep-source').textContent = recipe.yieldQty
+  find('.preparations__source').textContent = recipe.yieldQty
     ? `Выход по ТТК: ${formatAmount(recipe.yieldQty)} ${recipe.unit}`
     : 'В ТТК не указан выход готовой заготовки.';
-  find('.prep-method').textContent = recipe.method;
-  const storage = find('.prep-storage');
+  find('.preparations__method').textContent = recipe.method;
+  const storage = find('.preparations__storage');
   if (recipe.storage) {
     storage.textContent = `Хранение по ТТК: ${recipe.storage}${recipe.life ? `. Срок по ТТК: ${recipe.life}` : ''}.`;
   }
   if (recipe.note) {
-    const note = find('.prep-note');
+    const note = find('.preparations__note');
     note.textContent = recipe.note;
     note.hidden = false;
   }
-  renderIngredients(find('.prep-ingredients'), recipe.ingredients);
+  renderIngredients(find('.preparations__ingredients'), recipe.ingredients);
 
-  const form = find('.prep-form');
-  const raw = find('.prep-raw');
-  const measured = find('.prep-measure');
-  const target = find('.prep-target');
-  const unit = find('.prep-unit');
-  const feedback = find('.prep-feedback');
-  const result = find('.prep-result');
-  const doseNote = find('.prep-dose-note');
+  const form = find('.preparations__form');
+  const raw = find('.preparations__raw');
+  const measured = find('.preparations__measure');
+  const target = find('.preparations__target');
+  const unit = find('.preparations__unit');
+  const feedback = find('.preparations__feedback');
+  const result = find('.preparations__result');
+  const doseNote = find('.preparations__dose-note');
   unit.append(new Option(recipe.unit, '1'), new Option(recipe.unit === 'мл' ? 'л' : 'кг', '1000'));
   if (recipe.measure) {
-    const field = find('.prep-measure-field');
+    const field = find('.preparations__measure-field');
     field.querySelector('span').textContent = recipe.fresh
       ? 'Выход сока при пробном отжиме, мл'
       : `Фактический выход исходной партии, ${recipe.unit}`;
     field.hidden = false;
   }
-  find('.prep-raw-field').hidden = !recipe.fresh;
+  find('.preparations__raw-field').hidden = !recipe.fresh;
 
   function update() {
     result.hidden = true;
@@ -125,7 +125,7 @@ async function loadCatalog() {
     for (const recipe of recipes) {
       if (!groups.has(recipe.group)) {
         const section = document.createElement('section');
-        section.className = 'prep-group';
+        section.className = 'preparations__group';
         const title = document.createElement('h2');
         title.textContent = recipe.group;
         section.append(title);

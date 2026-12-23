@@ -1,2 +1,10 @@
-.wrap { width:min(100% - 3.5rem,72rem); margin-inline:auto }
-@media(max-width:680px) { .wrap { width:calc(100% - 2rem) } }
+.wrap {
+  width: min(100% - 3.5rem,72rem);
+  margin-inline: auto;
+}
+
+@media (max-width: 680px) {
+  .wrap {
+    width: calc(100% - 2rem);
+  }
+}

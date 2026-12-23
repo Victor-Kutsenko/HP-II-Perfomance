@@ -106,7 +106,7 @@ def pages():
             panel = block(name, source=route.rstrip("/"), placeholder="Например, " + example)
         else:
             panel = block(name)
-        layout = "cocktail-layout" + (" prep-layout" if name == "preparations" else "")
+        layout = "catalog" + (" catalog_narrow" if name == "preparations" else "")
         content = (banner(title, intro) + f'<section class="wrap {layout}" aria-label="{title}">\n'
                    f'{tabs}\n{panel}\n</section>')
         yield route, page(route, title, intro or title, name, content)
@@ -121,15 +121,14 @@ def build():
             target.write_text(html, encoding="utf-8")
         styles = [BLOCKS / "page/page.css"]
         styles.extend(p for p in sorted(BLOCKS.glob("*/*.css")) if p.stem != "page")
-        styles.extend([WEB / "cocktails.css", WEB / "preparations.css"])
         css = "\n".join(path.read_text(encoding="utf-8") for path in styles)
         (output / "style.css").write_text(css, encoding="utf-8")
         for script in BLOCKS.glob("*/*.js"):
             shutil.copyfile(script, output / script.name)
-        for name in ("cocktails.js", "premixes.js", "preparations.js", "mark.svg", "hero.webp"):
+        for name in ("mark.svg", "hero.webp"):
             shutil.copyfile(WEB / name, output / name)
         for name in RECIPES:
-            source = WEB / f"{name}.json"
+            source = WEB / "data" / f"{name}.json"
             json.loads(source.read_text(encoding="utf-8"))
             shutil.copyfile(source, output / source.name)
         shutil.copytree(WEB / "fonts", output / "fonts", ignore=shutil.ignore_patterns(".*"))
