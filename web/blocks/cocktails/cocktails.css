@@ -1,13 +1,31 @@
 .cocktails__controls {
-  display: grid;
-  grid-template-columns: minmax(0,32rem) auto 1fr;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   column-gap: 1rem;
   margin-bottom: .85rem;
 }
 
 .cocktails__controls .search {
-  width: min(100%,32rem);
+  flex: 1 1 16rem;
+  max-width: 32rem;
+}
+
+.cocktails__favorites {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  font-size: .95rem;
+  cursor: pointer;
+}
+
+.cocktails__favorites input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
 .cocktails__count {
@@ -18,7 +36,6 @@
 }
 
 .cocktails__reset {
-  justify-self: start;
   min-height: 2.75rem;
   padding: 0;
   border: none;
@@ -113,6 +130,16 @@
   margin: 0;
 }
 
+.cocktails__grid li {
+  position: relative;
+}
+
+.cocktails__grid .favorite {
+  position: absolute;
+  top: .25rem;
+  right: .25rem;
+}
+
 .cocktails__link {
   height: 100%;
   min-height: 7.6rem;
@@ -131,6 +158,28 @@
 .cocktails__link:hover {
   background: var(--warm);
   border-color: var(--accent-border);
+}
+
+.cocktails__link[data-base="Джин"] { border-left-color: #6ea78b; }
+.cocktails__link[data-base="Виски"] { border-left-color: #d99747; }
+.cocktails__link[data-base="Ром"] { border-left-color: #bf7654; }
+.cocktails__link[data-base="Водка"] { border-left-color: #9fbacc; }
+.cocktails__link[data-base="Текила"] { border-left-color: #c9ad84; }
+.cocktails__link[data-base="Игристое вино"] { border-left-color: #dcc369; }
+.cocktails__link[data-base="Вино"] { border-left-color: #ba6884; }
+.cocktails__link[data-base="Вермут"] { border-left-color: #a58964; }
+.cocktails__link[data-base="Бренди"] { border-left-color: #aa755e; }
+.cocktails__link[data-base="Биттер"] { border-left-color: #cf6961; }
+.cocktails__link[data-base="Ликёр"] { border-left-color: #ac87c4; }
+.cocktails__link[data-base="Мескаль"] { border-left-color: #879980; }
+.cocktails__link[data-base="Писко"] { border-left-color: #80aeae; }
+.cocktails__link[data-base="Кашаса"] { border-left-color: #a0b76e; }
+.cocktails__link[data-base="Агуардьенте"] { border-left-color: #b6a677; }
+.cocktails__link[data-base="Граппа"] { border-left-color: #ada4bd; }
+
+.cocktails__link strong,
+.cocktails__link .cocktails__subtitle {
+  padding-right: 1.95rem;
 }
 
 .cocktails__link strong {
@@ -163,6 +212,18 @@
   font-weight: 600;
 }
 
+.cocktails__title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+  overflow-wrap: anywhere;
+}
+
+.cocktails .recipe__detail a {
+  color: var(--accent);
+}
+
 @media (max-width: 850px) {
   .cocktails__grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
@@ -175,18 +236,12 @@
   }
 
   .cocktails__controls {
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto minmax(2.75rem,auto);
-    column-gap: .35rem;
+    column-gap: .75rem;
     margin-bottom: .25rem;
   }
 
   .cocktails__controls .search {
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-
-  .cocktails__count {
-    white-space: normal;
+    flex-basis: 100%;
+    max-width: none;
   }
 }

@@ -68,5 +68,26 @@ const calculator = (() => {
     return value;
   }
 
-  return { parse, read, format, scale, sum };
+  function bindUnit(input, unit) {
+    let previous = unit.value;
+    function convert() {
+      if (previous === unit.value) return;
+      const value = parse(input.value);
+      if (value) {
+        const { digits, scale } = decimal(value);
+        const converted = decimalText(digits * BigInt(previous), scale * BigInt(unit.value));
+        // Keep the original value and unit if conversion would exceed the input limits.
+        if (!parse(converted)) {
+          unit.value = previous;
+          return;
+        }
+        input.value = converted.replace('.', ',');
+      }
+      previous = unit.value;
+    }
+    unit.addEventListener('input', convert);
+    unit.addEventListener('change', convert);
+  }
+
+  return { parse, read, format, scale, sum, bindUnit };
 })();

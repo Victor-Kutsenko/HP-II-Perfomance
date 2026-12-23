@@ -9,7 +9,12 @@
   <div class="library__filters" aria-label="Категории материалов">
     <button class="library__filter" type="button" aria-pressed="true" data-filter="all">Все темы</button>
     $filters
+    <button class="library__filter" type="button" aria-pressed="false" data-filter="favorites" hidden>Избранное</button>
   </div>
+  <details class="library__recent" hidden>
+    <summary>Недавно открывали</summary>
+    <ul></ul>
+  </details>
   <p class="page__sr" id="result-count" aria-live="polite"></p>
   <p id="no-results" hidden>По этому запросу ничего не найдено.</p>
   $groups

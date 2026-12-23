@@ -1,0 +1,110 @@
+// Shared by the static catalogs. Keep storage separate from other Pages projects.
+const Bar = (() => {
+  const prefix = 'hp-perfomance-bar:';
+  const fallback = new Map();
+  function read(key, initial, storage = 'sessionStorage') {
+    const id = prefix + key;
+    if (fallback.has(id)) return fallback.get(id);
+    try {
+      return JSON.parse(globalThis[storage].getItem(id)) ?? initial;
+    } catch {
+      return initial;
+    }
+  }
+
+  function save(key, value, storage = 'sessionStorage') {
+    const id = prefix + key;
+    try {
+      globalThis[storage].setItem(id, JSON.stringify(value));
+      fallback.delete(id);
+    } catch {
+      // Private browsing or a full quota should not break a recipe.
+      fallback.set(id, value);
+    }
+  }
+
+  const synonyms = new Map();
+  for (const group of [
+    'джин gin', 'ром rum rhum', 'водка vodka', 'виски whiskey whisky',
+    'текила tequila', 'мескаль mezcal', 'бренди brandy', 'коньяк cognac',
+    'вермут vermouth', 'ликер liqueur', 'биттер bitter', 'вино wine',
+    'писко pisco', 'кашаса cachaca', 'граппа grappa', 'агуардьенте aguardiente',
+    'просекко prosecco', 'шампанское champagne', 'кампари campari', 'бурбон bourbon',
+    'сироп syrup', 'сок фреш juice', 'лимон лимона лимонный lemon',
+    'лайм лайма лаймовый lime', 'апельсин апельсина апельсиновый orange',
+    'ананас ананаса ананасовый pineapple', 'грейпфрут грейпфрута грейпфрутовый grapefruit',
+    'груша груши грушевый pear', 'яблоко яблока яблочный apple',
+    'сахар сахара сахарный sugar', 'сливки cream', 'мята мяты mint',
+    'кофе кофейный coffee', 'вишня вишни вишневый cherry', 'тархун эстрагон tarragon'
+  ]) {
+    const options = group.split(' ');
+    for (const word of options) synonyms.set(word, options);
+  }
+  const exact = new Set('джин gin ром rum rhum водка vodka виски текила мескаль бренди вермут ликер биттер вино писко кашаса агуардьенте граппа'.split(' '));
+
+  function tokens(text) {
+    return text.toLowerCase().replaceAll('ё', 'е').normalize('NFD').replaceAll('и\u0306', 'й')
+      .replace(/\p{Diacritic}/gu, '').match(/[\p{L}\p{N}]+/gu) || [];
+  }
+
+  function searchIndex(fields) {
+    const words = tokens(fields.join(' '));
+    const indexed = new Set(words);
+    for (const word of words) {
+      for (const alias of synonyms.get(word) || []) indexed.add(alias);
+    }
+    return ' ' + [...indexed].join(' ') + ' ';
+  }
+
+  function matches(index, query) {
+    return tokens(query).every(word => index.includes(exact.has(word) ? ' ' + word + ' ' : word));
+  }
+
+  async function load(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Ошибка загрузки каталога');
+    const data = await response.json();
+    if (!Array.isArray(data) || !data.length) throw new Error('Пустой каталог');
+    return data;
+  }
+
+  function isFavorite(key) {
+    return read('favorite:' + key, false, 'localStorage') === true;
+  }
+
+  function favoriteButton(key, label, onChange) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'favorite';
+    button.setAttribute('aria-label', 'Избранное — ' + label);
+    function render() {
+      const selected = isFavorite(key);
+      button.setAttribute('aria-pressed', String(selected));
+      button.title = selected ? 'Убрать из избранного' : 'Добавить в избранное';
+      button.textContent = selected ? '★' : '☆';
+    }
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const selected = !isFavorite(key);
+      save('favorite:' + key, selected, 'localStorage');
+      render();
+      if (onChange) onChange(selected);
+    });
+    render();
+    return button;
+  }
+
+  function recent() {
+    const values = read('recent', [], 'localStorage');
+    return Array.isArray(values) ? values.filter(item => item && typeof item.label === 'string'
+      && /^(classic|signature|prep|topic):[a-z0-9-]+$/.test(item.key)).slice(0, 6) : [];
+  }
+
+  function visit(key, label) {
+    const others = recent().filter(item => item.key !== key);
+    save('recent', [{key, label}, ...others].slice(0, 6), 'localStorage');
+  }
+
+  return {read, save, searchIndex, matches, load, isFavorite, favoriteButton, recent, visit};
+})();

@@ -43,7 +43,10 @@ def page(assets, route, title, description, script, content):
     footer = block("footer", home=home,
                    mark='<span class="brand__mark" aria-hidden="true"></span>' if learning else "",
                    label="К материалам" if learning else "К обучению")
-    scripts = ["header", "calculator", script] if is_tool else ["header", script]
+    scripts = ["header", "bar"]
+    if is_tool:
+        scripts.append("calculator")
+    scripts.append(script)
     tags = [f'<script src="/{assets[name + ".js"]}" defer></script>' for name in scripts]
     html = block("page", header=header, footer=footer, content=content,
                  csp=CSP, referrer=HEADERS["Referrer-Policy"],
@@ -109,8 +112,8 @@ def pages(assets):
     sections = [
         ("cocktails/", "Классические коктейли", "Рецептуры из учебника и официального списка IBA.", "cocktails"),
         ("signature-cocktails/", "Авторские коктейли", "Актуальное меню Hookah Place Perfomance.", "cocktails"),
-        ("signature-cocktails/premixes/", "Калькулятор премиксов", "", "premixes"),
-        ("signature-cocktails/preparations/", "Рецепты заготовок", "", "preparations"),
+        ("tools/premixes/", "Калькулятор премиксов", "", "premixes"),
+        ("tools/preparations/", "Рецепты заготовок", "", "preparations"),
     ]
     for route, title, intro, name in sections:
         tabs = ""
@@ -126,7 +129,11 @@ def pages(assets):
         layout = "catalog" + (" catalog_narrow" if name == "preparations" else "")
         content = (banner(title, intro) + f'<section class="wrap {layout}" aria-label="{title}">\n'
                    f'{tabs}\n{panel}\n</section>')
-        yield route, page(assets, route, title, intro or title, name, content)
+        html = page(assets, route, title, intro or title, name, content)
+        yield route, html
+        if route.startswith("tools/"):
+            # Old bookmarks still render without a network redirect, including fragments.
+            yield f"signature-cocktails/{name}/", html
 
 
 def build_assets(output):

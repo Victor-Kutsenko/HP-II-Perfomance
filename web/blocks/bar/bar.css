@@ -1,0 +1,22 @@
+.favorite {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: .35rem;
+  color: var(--sub);
+  font: 1.4rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.favorite[aria-pressed="true"], .favorite:hover {
+  color: #ffca88;
+}
+
+.favorite:hover {
+  background: var(--warm);
+}

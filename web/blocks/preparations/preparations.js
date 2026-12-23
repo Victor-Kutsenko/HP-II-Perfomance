@@ -1,5 +1,6 @@
 const catalog = document.querySelector('#prep-catalog');
 const search = document.querySelector('#prep-search');
+const favorites = document.querySelector('#prep-favorites');
 const status = document.querySelector('#prep-status');
 const template = document.querySelector('#prep-card');
 const proportionalUnits = new Set(['г', 'мл']);
@@ -31,19 +32,40 @@ function renderIngredients(container, ingredients, amounts) {
   container.replaceChildren(...lines);
 }
 
+async function copyRecipe(card) {
+  const url = new URL(location.href);
+  url.hash = card.id;
+  const button = card.querySelector('.preparations__copy');
+  const manual = card.querySelector('.preparations__link');
+  try {
+    await navigator.clipboard.writeText(url.href);
+    manual.hidden = true;
+    button.textContent = 'Ссылка скопирована';
+    setTimeout(() => { button.textContent = 'Скопировать ссылку'; }, 2000);
+  } catch {
+    manual.value = url.href;
+    manual.hidden = false;
+    manual.select();
+  }
+}
+
 function makeCard(recipe) {
   const card = template.content.firstElementChild.cloneNode(true);
   card.id = recipe.id;
   const find = selector => card.querySelector(selector);
   find('summary').textContent = recipe.name;
+  find('.preparations__copy').addEventListener('click', () => copyRecipe(card));
   find('.preparations__source').textContent = recipe.yieldQty
     ? `Выход по ТТК: ${calculator.format(recipe.yieldQty)} ${recipe.unit}`
     : 'В ТТК не указан выход готовой заготовки.';
   find('.preparations__method').textContent = recipe.method;
-  const storage = find('.preparations__storage');
-  if (recipe.storage) {
-    storage.textContent = `Хранение по ТТК: ${recipe.storage}${recipe.life ? `. Срок по ТТК: ${recipe.life}` : ''}.`;
-  }
+  const storage = recipe.storage ? `Хранение по ТТК: ${recipe.storage}. ` : '';
+  find('.preparations__storage').textContent = storage + (recipe.life
+    ? `Срок хранения по ТТК: ${recipe.life}.`
+    : 'Срок хранения в ТТК не указан.');
+  const form = find('.preparations__form');
+  const result = find('.preparations__result');
+  const blocked = recipe.blockCalculation === true;
   if (recipe.note) {
     const note = find('.preparations__note');
     const heading = document.createElement('strong');
@@ -52,18 +74,25 @@ function makeCard(recipe) {
       ? `До смешивания по составу — ${calculator.format(recipe.inputVolumeMl)} мл. ` : '';
     note.append(heading, volumes + recipe.note);
     note.hidden = false;
+    const headingSelector = blocked ? '.preparations__form h3' : '.preparations__result h4';
+    find(headingSelector).after(note.cloneNode(true));
   }
   renderIngredients(find('.preparations__ingredients'), recipe.ingredients);
+  if (blocked) {
+    find('.preparations__fields').remove();
+    result.remove();
+    find('.preparations__feedback').textContent = 'Расчёт недоступен до уточнения ТТК.';
+    return card;
+  }
 
-  const form = find('.preparations__form');
   const raw = find('.preparations__raw');
   const measured = find('.preparations__measure');
   const target = find('.preparations__target');
   const unit = find('.preparations__unit');
   const feedback = find('.preparations__feedback');
-  const result = find('.preparations__result');
   const doseNote = find('[data-fractional]');
   unit.append(new Option(recipe.unit, '1'), new Option(recipe.unit === 'мл' ? 'л' : 'кг', '1000'));
+  calculator.bindUnit(target, unit);
   if (recipe.measure) {
     const field = find('.preparations__measure-field');
     field.querySelector('span').textContent = recipe.fresh
@@ -104,17 +133,59 @@ function makeCard(recipe) {
   return card;
 }
 
-function normalize(text) {
-  return text.toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-}
+const stateKey = 'catalog:prep';
+const previous = Bar.read(stateKey, {});
+const returning = ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
+// A new deep link takes precedence over search filters left in this tab.
+const saved = !location.hash || (returning && previous.hash === location.hash) ? previous : null;
+history.scrollRestoration = 'manual';
+search.value = saved?.query || '';
+favorites.checked = saved?.favorites === true;
 
 async function loadCatalog() {
   try {
-    const response = await fetch(catalog.dataset.source);
-    if (!response.ok) throw new Error('Recipe data unavailable');
-    const recipes = await response.json();
-    if (!recipes.length) throw new Error('Recipe list empty');
+    const recipes = await Bar.load(catalog.dataset.source);
     const groups = new Map();
+    const entries = new Map();
+    const opened = new Set();
+
+    function remember(hash = location.hash) {
+      const state = {
+        hash, query: search.value, favorites: favorites.checked, scroll: window.scrollY, open: [...opened]
+      };
+      Bar.save(stateKey, state);
+      return state;
+    }
+
+    function setFragment(id) {
+      const url = new URL(location.href);
+      url.hash = id;
+      history.replaceState({...history.state, preparations: remember(url.hash)}, '', url);
+    }
+
+    function current() {
+      return entries.get(location.hash.slice(1));
+    }
+
+    function filterCatalog() {
+      let visible = false;
+      for (const { section, cards } of groups.values()) {
+        for (const { wrapper, key, index } of cards) {
+          wrapper.hidden = (favorites.checked && !Bar.isFavorite(key)) || !Bar.matches(index, search.value);
+        }
+        section.hidden = cards.every(({wrapper}) => wrapper.hidden);
+        visible ||= !section.hidden;
+      }
+      status.textContent = visible ? '' : favorites.checked
+        ? 'В избранном нет подходящих заготовок.' : 'Подходящих заготовок не найдено.';
+    }
+
+    function updateFilters() {
+      filterCatalog();
+      if (current()?.wrapper.hidden) setFragment('');
+      else remember();
+    }
+
     for (const recipe of recipes) {
       if (!groups.has(recipe.group)) {
         const section = document.createElement('section');
@@ -126,49 +197,97 @@ async function loadCatalog() {
         groups.set(recipe.group, { section, cards: [] });
       }
       const group = groups.get(recipe.group);
+      const key = 'prep:' + recipe.id;
       const card = makeCard(recipe);
-      group.section.append(card);
-      group.cards.push({ card, matches: normalize([recipe.name, recipe.group, ...(recipe.aliases || [])].join(' ')) });
-    }
-    function filterCatalog() {
-      const terms = normalize(search.value).split(/\s+/).filter(Boolean);
-      let visible = false;
-      for (const { section, cards } of groups.values()) {
-        for (const { card, matches } of cards) {
-          card.hidden = !terms.every(term => matches.includes(term));
+      const wrapper = document.createElement('div');
+      wrapper.className = 'preparations__entry';
+      wrapper.append(card, Bar.favoriteButton(key, recipe.name, selected => {
+        if (!selected && favorites.checked) {
+          updateFilters();
+          favorites.focus({preventScroll: true});
         }
-        section.hidden = cards.every(({ card }) => card.hidden);
-        visible ||= !section.hidden;
-      }
-      status.textContent = visible ? '' : 'Заготовок с таким названием не найдено.';
+      }));
+      group.section.append(wrapper);
+      const index = Bar.searchIndex([
+        recipe.name, recipe.group, ...(recipe.aliases || []),
+        ...recipe.ingredients.flatMap(item => [item.name, ...(item.aliases || [])])
+      ]);
+      const entry = { card, wrapper, index, key, recipe };
+      group.cards.push(entry);
+      entries.set(recipe.id, entry);
+      if (recipe.legacyId) entries.set(recipe.legacyId, entry);
+      card.addEventListener('toggle', () => {
+        // Programmatic restoration sets opened before the queued toggle event.
+        if (opened.has(card.id) === card.open) return;
+        if (card.open) {
+          opened.add(card.id);
+          Bar.visit(key, recipe.name);
+          setFragment(card.id);
+        } else {
+          opened.delete(card.id);
+          if (current() === entry) setFragment('');
+          else remember();
+        }
+      });
     }
 
-    const ids = new Map(recipes.filter(r => r.legacyId).map(r => [r.legacyId, r.id]));
+    function restore(state) {
+      const ids = new Set(Array.isArray(state.open) ? state.open : []);
+      for (const id of opened) entries.get(id).card.open = false;
+      opened.clear();
+      for (const id of ids) {
+        const entry = entries.get(id);
+        if (!entry) continue;
+        opened.add(entry.card.id);
+        entry.card.open = true;
+      }
+      filterCatalog();
+      window.scrollTo(0, state.scroll || 0);
+    }
+
     function openLinkedRecipe() {
-      const hash = location.hash.slice(1);
-      const card = document.getElementById(ids.get(hash) || hash);
-      if (!card || !catalog.contains(card) || !card.matches('details')) return;
-      if (card.hidden) {
+      const entry = current();
+      if (!entry) return;
+      const { card, wrapper, key, recipe } = entry;
+      if (wrapper.hidden) {
         search.value = '';
+        favorites.checked = false;
         filterCatalog();
       }
+      opened.add(card.id);
       card.open = true;
+      Bar.visit(key, recipe.name);
       card.querySelector('summary').focus({preventScroll: true});
       card.scrollIntoView();
     }
-    window.addEventListener('hashchange', openLinkedRecipe);
-    // Following the same fragment again does not fire hashchange.
-    catalog.addEventListener('click', event => {
-      const link = event.target.closest('a[href^="#"]');
-      if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-        event.preventDefault();
+
+    window.addEventListener('hashchange', () => {
+      const state = history.state?.preparations;
+      if (state) {
+        search.value = state.query;
+        favorites.checked = state.favorites;
+        restore(state);
+      } else {
         openLinkedRecipe();
       }
     });
-    search.addEventListener('input', filterCatalog);
-    // The user may have typed while the recipes were loading.
-    filterCatalog();
-    openLinkedRecipe();
+    window.addEventListener('pagehide', () => remember());
+    catalog.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (link.hash === location.hash) {
+        event.preventDefault();
+        openLinkedRecipe();
+      } else {
+        // Keep this entry's filters and position for Back from a linked ingredient.
+        setFragment(location.hash);
+      }
+    });
+    search.addEventListener('input', updateFilters);
+    favorites.addEventListener('change', updateFilters);
+    // Keep any search typed while the recipes were loading.
+    restore(saved || {});
+    if (!saved) openLinkedRecipe();
   } catch {
     status.textContent = 'Не удалось загрузить рецепты. Обнови страницу.';
   }

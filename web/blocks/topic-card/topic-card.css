@@ -6,7 +6,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 1.05rem 2.1rem 1rem 1.07rem;
+  padding: 1.05rem 2.85rem 1rem 1.07rem;
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent-border);
   background: var(--surface);
@@ -31,14 +31,14 @@
   line-height: 1.55;
 }
 
-.topic-card__icon {
+[data-card] {
+  position: relative;
+}
+
+[data-card] .favorite {
   position: absolute;
-  right: .8rem;
-  top: 1.35rem;
-  width: .7rem;
-  height: .7rem;
-  border-top: 1px solid var(--accent-border);
-  border-right: 1px solid var(--accent-border);
+  top: .25rem;
+  right: .25rem;
 }
 
 @media (max-width: 440px) {

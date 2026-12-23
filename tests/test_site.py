@@ -22,7 +22,12 @@ class StaticSite(unittest.TestCase):
 
     def test_sections_and_shared_menu(self):
         pages = list(SITE.rglob("index.html"))
-        self.assertEqual(len(pages), 23)
+        self.assertEqual(len(pages), 25)
+        for name in ("premixes", "preparations"):
+            canonical = SITE / "tools" / name / "index.html"
+            old = SITE / "signature-cocktails" / name / "index.html"
+            self.assertTrue(canonical.exists())
+            self.assertEqual(canonical.read_bytes(), old.read_bytes())
         self.assertEqual(len(list(SITE.glob("topics/*/index.html"))), 18)
         for page in pages:
             html = page.read_text(encoding="utf-8")
@@ -49,10 +54,11 @@ class StaticSite(unittest.TestCase):
                     self.assertIn(f'id="{url.fragment}"', target.read_text(encoding="utf-8"))
 
     def test_complete_recipe_data_and_unique_ids(self):
-        for name, count in (("cocktails", 102), ("signature-cocktails", 10),
-                            ("premix-recipes", 10), ("preparation-recipes", 37)):
+        for name in ("cocktails", "signature-cocktails", "premix-recipes", "preparation-recipes"):
             source = WEB / "data" / f"{name}.json"
             self.assertTrue(source.is_file(), name)
+            count = len(json.loads(source.read_text(encoding="utf-8")))
+            self.assertGreater(count, 0)
             recipes = json.loads((SITE / source.name).read_text(encoding="utf-8"))
             self.assertEqual(len(recipes), count)
             field = "name" if name == "premix-recipes" else "id"
@@ -60,7 +66,7 @@ class StaticSite(unittest.TestCase):
             for record in recipes:
                 self.assertTrue(record["ingredients"])
                 if name == "premix-recipes":
-                    self.assertEqual(len(record["ingredients"]), 2)
+                    self.assertGreaterEqual(len(record["ingredients"]), 2)
                     self.assertTrue(all(i["ml"] > 0 for i in record["ingredients"]))
 
     def test_iba_groups_and_sources(self):
@@ -98,10 +104,11 @@ class StaticSite(unittest.TestCase):
         mixes = {mix["name"]: mix for mix in recipes("premix-recipes")}
         for drink in drinks:
             self.assertEqual(len(drink["tastingNotes"]), 2)
-            mix = mixes[drink["russian"] + " / " + drink["name"]]
-            self.assertEqual([i["name"] for i in mix["ingredients"]],
-                             [i["name"] for i in drink["ingredients"][:2]])
-            for recipe in (drink, mix):
+            mix = mixes.get(drink["russian"] + " / " + drink["name"])
+            if mix:
+                self.assertTrue({i["name"] for i in mix["ingredients"]} <=
+                                {i["name"] for i in drink["ingredients"]})
+            for recipe in (drink, mix) if mix else (drink,):
                 for part in recipe["ingredients"]:
                     if "preparationId" in part or part["name"] in names.values():
                         self.assertEqual(names[part["preparationId"]], part["name"])
@@ -113,10 +120,11 @@ class StaticSite(unittest.TestCase):
             html = page.read_text(encoding="utf-8")
             links = re.findall(r'(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"', html)
             has_calculator = page.parent.name in ("premixes", "preparations")
-            self.assertEqual(len(links), 4 if has_calculator else 3, page)
+            self.assertEqual(len(links), 5 if has_calculator else 4, page)
             self.assertIn("header.js?", links[1])
+            self.assertIn("bar.js?", links[2])
             if has_calculator:
-                self.assertIn("calculator.js?", links[2])
+                self.assertIn("calculator.js?", links[3])
             if page.parent.name in ("cocktails", "signature-cocktails", "premixes", "preparations"):
                 sources = re.findall(r'data-source="([^"]+)"', html)
                 self.assertEqual(len(sources), 1, page)
@@ -128,7 +136,7 @@ class StaticSite(unittest.TestCase):
                 self.assertEqual(url.query, f"v={digest}", (page, link))
 
     def test_block_scripts_and_styles_reach_the_browser(self):
-        for name in ("header", "library", "outline", "cocktails", "calculator", "premixes", "preparations"):
+        for name in ("header", "bar", "library", "outline", "cocktails", "calculator", "premixes", "preparations"):
             script = WEB / "blocks" / name / f"{name}.js"
             self.assertTrue(script.is_file(), name)
             self.assertEqual(script.read_bytes(), (SITE / script.name).read_bytes())

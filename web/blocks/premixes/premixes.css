@@ -101,7 +101,22 @@
     align-items: end;
   }
 
-  .premixes__fields label:first-child {
+  .premixes__choice {
     grid-column: 1 / -1;
   }
+}
+
+.premixes__choice {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.premixes__choice label {
+  grid-column: 1 / -1;
+}
+
+.premixes__choice select {
+  min-width: 0;
 }

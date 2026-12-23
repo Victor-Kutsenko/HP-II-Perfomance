@@ -114,3 +114,27 @@
 .library__filter {
   border-color: var(--control-line);
 }
+
+.library__recent {
+  margin-bottom: 1.35rem;
+  color: var(--sub);
+}
+
+.library__recent summary {
+  cursor: pointer;
+  font-size: .94rem;
+  padding-block: .6rem;
+}
+
+.library__recent ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.library__recent a {
+  color: var(--accent);
+}

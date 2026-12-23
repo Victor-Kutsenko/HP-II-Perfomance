@@ -15,7 +15,8 @@
   {
     "ingredients": [
       {
-        "ml": 440
+        "ml": 440,
+        "ingredientId": "hoppers-mandarin-rosemary"
       },
       {
         "ml": 550,
@@ -53,7 +54,8 @@
   {
     "ingredients": [
       {
-        "ml": 440
+        "ml": 440,
+        "ingredientId": "vodka"
       },
       {
         "ml": 550,

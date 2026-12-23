@@ -36,7 +36,7 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(active, ["Рабочие инструменты" if current else label.get(section, "Обучение")])
             for route, title in tools.items():
                 state = ' aria-current="page"' if current == title else ''
-                self.assertIn(f'/signature-cocktails/{route}/"{state}>{title}</a>', header)
+                self.assertIn(f'/tools/{route}/"{state}>{title}</a>', header)
             self.assertEqual('class="tabs"' in html, bool(current))
             if section == "topics":
                 self.assertIn('aria-controls="lesson-outline"', html)
@@ -53,4 +53,5 @@ class DeliveryTests(unittest.TestCase):
         self.assertIn('node --check "$script"', workflow)
         self.assertLess(workflow.index("node --test"), workflow.index("actions/upload-pages-artifact"))
         self.assertIn("python3 -m unittest", workflow)
+        self.assertLess(workflow.index("npm run test:browser"), workflow.index("actions/upload-pages-artifact"))
         self.assertIn("github-actions", (ROOT / ".github/dependabot.yml").read_text(encoding="utf-8"))

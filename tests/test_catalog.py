@@ -78,3 +78,50 @@ class CatalogTests(unittest.TestCase):
     def test_build_uses_current_data(self):
         for name, items in resolve_catalogs(self.data).items():
             self.assertEqual(json.loads((ROOT / "_site" / (name + ".json")).read_text(encoding="utf-8")), items)
+
+    def test_premixes_are_optional_and_not_position_dependent(self):
+        mix = self.data["premix-recipes"][0]
+        self.data["premix-recipes"] = [mix]
+        drink = next(row for row in self.data["signature-cocktails"] if row["id"] == mix["cocktailId"])
+        drink["ingredients"].insert(1, {"ingredientId":"juice", "name":"Сок", "amount":"10 мл"})
+        mix["ingredients"].append({"ingredientId":"juice", "ml":110})
+        result = resolve_catalogs(self.data)
+        self.assertEqual(result["premix-recipes"][0]["ingredients"][-1]["name"], "Сок")
+        mix["ingredients"][-1]["ml"] = 111
+        with self.assertRaisesRegex(ValueError, "пропорции"):
+            resolve_catalogs(self.data)
+
+    def test_bad_ingredient_reference_or_duplicate_is_rejected(self):
+        mix = self.data["premix-recipes"][0]
+        for extra in ({"ingredientId": "missing", "ml": 110}, mix["ingredients"][0]):
+            mix["ingredients"].append(extra)
+            with self.assertRaises(ValueError):
+                resolve_catalogs(self.data)
+            mix["ingredients"].pop()
+
+    def test_validate_references_even_without_a_premix(self):
+        drink = next(row for row in self.data["signature-cocktails"] if row["id"] == "spicy-daisy")
+        mixes = self.data["premix-recipes"]
+        mixes[:] = [row for row in mixes if row["cocktailId"] != drink["id"]]
+        self.assertEqual(len(resolve_catalogs(self.data)["premix-recipes"]), len(mixes))
+        first = drink["ingredients"][0]
+        with self.subTest("duplicate"):
+            drink["ingredients"].append(first.copy())
+            with self.assertRaisesRegex(ValueError, "повтор ингредиента"):
+                resolve_catalogs(self.data)
+            drink["ingredients"].pop()
+        first["ingredientId"] = "bad id"
+        with self.assertRaisesRegex(ValueError, "ingredientId"):
+            resolve_catalogs(self.data)
+
+    def test_review_flags_and_coin(self):
+        preps = {p["id"]: p for p in self.data["preparation-recipes"]}
+        for key in ("sugar-syrup", "foam-banana-vanilla"):
+            self.assertTrue(preps[key]["blockCalculation"])
+            self.assertTrue(preps[key]["note"])
+        cherry = next(d for d in self.data["signature-cocktails"] if d["id"] == "cherry-sherry")
+        self.assertEqual(cherry["garnishPreparationId"], "fondant-coin")
+        self.assertTrue(cherry["note"])
+        cherry["garnishPreparationId"] = "missing"
+        with self.assertRaises(ValueError):
+            resolve_catalogs(self.data)

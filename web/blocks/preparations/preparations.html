@@ -1,5 +1,8 @@
 <div class="preparations">
-  <label class="search preparations__search"><span class="page__sr">Название заготовки</span><input id="prep-search" class="search__input" type="search" placeholder="Например, красная база" autocomplete="off"></label>
+  <div class="preparations__filters">
+    <label class="search preparations__search"><span class="page__sr">Поиск по названию или составу</span><input id="prep-search" class="search__input" type="search" placeholder="Название или ингредиент" autocomplete="off"></label>
+    <label class="preparations__favorites"><input id="prep-favorites" type="checkbox">Только избранные</label>
+  </div>
   <p class="preparations__status" id="prep-status" role="status">Загружаю рецепты…</p>
   <div id="prep-catalog" data-source="/$source"></div>
   <noscript><p>Для просмотра рецептов и расчёта включи JavaScript в браузере.</p></noscript>
@@ -8,7 +11,11 @@
     <details class="preparations__card">
       <summary></summary>
       <div class="preparations__card-body">
-        <p class="preparations__source"></p>
+        <div class="preparations__actions">
+          <p class="preparations__source"></p>
+          <button type="button" class="preparations__copy">Скопировать ссылку</button>
+          <input class="preparations__link" type="text" readonly hidden aria-label="Ссылка на заготовку для копирования">
+        </div>
         <p class="preparations__note" hidden></p>
         <div class="preparations__grid">
           <section>
@@ -36,7 +43,7 @@
             <h4></h4>
             <dl class="preparations__ingredients"></dl>
             <p class="preparations__dose-note">Миллилитры показаны до десятых. Для граммов сохраняется точность исходной дозировки, минимум до десятых.</p>
-            <p class="preparations__dose-note" data-fractional hidden>Доли штучных ингредиентов, капель и дэшей указаны точными дробями.</p>
+            <p class="preparations__dose-note" data-fractional hidden>Доли указаны точными дробями. Если отмерить долю сложно, подбери размер партии так, чтобы получились целые штуки, капли или дэши.</p>
           </div>
         </form>
       </div>

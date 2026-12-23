@@ -67,8 +67,10 @@ def validate_prep(row):
     require(row.get("group") in PREP_GROUPS, "group")
     require(row.get("unit") in ("г", "мл"), "unit")
     require(text(row.get("method")), "method")
-    for flag in ("measure", "fresh"):
+    for flag in ("measure", "fresh", "blockCalculation"):
         require(isinstance(row.get(flag, False), bool), flag)
+    if row.get("blockCalculation"):
+        require(text(row.get("note")), "Для заблокированного расчёта нужна причина")
     if not row.get("measure") or "yieldQty" in row:
         require(positive(row.get("yieldQty")), "yieldQty")
     if row.get("fresh"):
@@ -109,21 +111,40 @@ def validate_topics(groups):
         require(text(topic.get("title")) and text(topic.get("description")), topic["slug"])
 
 
-def validate_premix(parts, serving):
-    require(len(parts) == len(serving) == 2 and all(positive(i.get("ml")) for i in parts), "ml")
-    amounts = []
-    for part, ingredient in zip(parts, serving):
-        require(part.get("preparationId") == ingredient.get("preparationId"),
-                "состав не совпадает с коктейлем")
-        # A bottled ingredient has no preparation card. Its name belongs to the cocktail.
-        if "preparationId" not in part:
-            require("name" not in part, "название ингредиента берётся из коктейля")
+def ingredient_key(part):
+    fields = [key for key in ("preparationId", "ingredientId") if key in part]
+    require(len(fields) == 1, "укажите preparationId или ingredientId")
+    field = fields[0]
+    value = part[field]
+    require(text(value) and SLUG.fullmatch(value), field)
+    return field, value
+
+
+def serving_ingredients(serving):
+    available = {}
+    for item in serving:
+        if "ingredientId" in item or "preparationId" in item:
+            key = ingredient_key(item)
+            require(key not in available, f"повтор ингредиента {key[1]}")
+            available[key] = item
+    return available
+
+
+def validate_premix(parts, available):
+    require(len(parts) >= 2 and all(positive(i.get("ml")) for i in parts), "ml")
+    ratios = set()
+    for part in parts:
+        key = ingredient_key(part)
+        require(key in available, f"отсутствующий или повторный ингредиент {key[1]}")
+        ingredient = available.pop(key)
+        require("name" not in part, "название ингредиента берётся из коктейля")
+        if "ingredientId" in part:
             part["name"] = ingredient["name"]
         amount = ingredient["amount"]
         require(re.fullmatch(r"[0-9]+(?:[.,][0-9]+)? мл", amount), "для премикса нужен объём в мл")
-        amounts.append(Fraction(amount.split()[0].replace(",", ".")))
-    require(Fraction(str(parts[0]["ml"])) * amounts[1] == Fraction(str(parts[1]["ml"])) * amounts[0],
-            "пропорции премикса не совпадают с коктейлем")
+        dose = Fraction(amount.split()[0].replace(",", "."))
+        ratios.add(Fraction(str(part["ml"])) / dose)
+    require(len(ratios) == 1, "пропорции премикса не совпадают с коктейлем")
 
 
 def resolve_catalogs(source):
@@ -132,7 +153,8 @@ def resolve_catalogs(source):
     drinks = index(data["signature-cocktails"], "id", "signature-cocktails")
     index(data["cocktails"], "id", "cocktails")
     mixes = index(data["premix-recipes"], "cocktailId", "premix-recipes")
-    require(mixes.keys() == drinks.keys(), "Проверьте соответствие коктейлей и премиксов")
+    require(mixes.keys() <= drinks.keys(), "Проверьте соответствие коктейлей и премиксов")
+    servings = {}
     taken = set(preps)
     for key, prep in preps.items():
         if "legacyId" in prep:
@@ -149,9 +171,13 @@ def resolve_catalogs(source):
                     drink = drinks[row["cocktailId"]]
                     require("name" not in row, "название берётся из авторского коктейля")
                     row["name"] = f'{drink["russian"]} / {drink["name"]}'
-                    validate_premix(parts, drink["ingredients"][:2])
+                    validate_premix(parts, servings[row["cocktailId"]].copy())
+                if "garnishPreparationId" in row:
+                    require(row["garnishPreparationId"] in preps, "garnishPreparationId")
                 require(text(row.get("name")), "name")
                 for part in parts:
+                    if "aliases" in part:
+                        words(part, "aliases", minimum=0)
                     if "preparationId" in part:
                         ref = part["preparationId"]
                         require(text(ref) and ref in preps and ref != key and "name" not in part,
@@ -164,6 +190,8 @@ def resolve_catalogs(source):
                     validate_prep(row)
                 elif catalog != "premix-recipes":
                     validate_drink(row, catalog == "cocktails")
+                    if catalog == "signature-cocktails":
+                        servings[key] = serving_ingredients(parts)
             except (ValueError, KeyError, TypeError) as exc:
                 raise ValueError(f"{catalog}/{key}: {exc}") from exc
     for catalog in CATALOGS:

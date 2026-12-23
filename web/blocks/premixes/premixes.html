@@ -2,9 +2,11 @@
   <form id="premix-form" data-source="/$source" novalidate>
     <fieldset id="premix-fields" disabled>
       <div class="premixes__fields">
-        <label for="premix-recipe">Премикс
+        <div class="premixes__choice">
+          <label for="premix-recipe">Премикс</label>
           <select id="premix-recipe" required></select>
-        </label>
+          <span id="premix-favorite"></span>
+        </div>
         <label for="premix-volume">Нужный выход
           <input id="premix-volume" type="text" inputmode="decimal" value="600" autocomplete="off" required aria-describedby="premix-status">
         </label>

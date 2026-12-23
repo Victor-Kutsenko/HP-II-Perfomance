@@ -10,8 +10,11 @@ const premixUnit = document.querySelector('#premix-unit');
 let premixRecipes = [];
 
 function updatePremix() {
-  const recipe = premixRecipes[premixSelect.value];
+  const recipe = premixRecipes.find(item => item.cocktailId === premixSelect.value);
   if (!recipe) return;
+  Bar.save('premix', {
+    cocktailId: recipe.cocktailId, volume: premixVolume.value, unit: premixUnit.value
+  });
   premixStatus.textContent = '';
   premixResult.hidden = true;
   if (!premixVolume.value.trim()) {
@@ -47,8 +50,18 @@ function updatePremix() {
 }
 
 premixVolume.addEventListener('input', updatePremix);
-premixSelect.addEventListener('change', updatePremix);
-premixUnit.addEventListener('change', updatePremix);
+function showRecipe() {
+  const recipe = premixRecipes.find(item => item.cocktailId === premixSelect.value);
+  const key = 'premix:' + recipe.cocktailId;
+  const option = premixSelect.selectedOptions[0];
+  const button = Bar.favoriteButton(key, recipe.name, selected => {
+    option.textContent = (selected ? '★ ' : '') + recipe.name;
+  });
+  document.querySelector('#premix-favorite').replaceChildren(button);
+  updatePremix();
+}
+
+premixSelect.addEventListener('change', showRecipe);
 premixForm.addEventListener('submit', event => {
   event.preventDefault();
   updatePremix();
@@ -56,18 +69,25 @@ premixForm.addEventListener('submit', event => {
 
 async function loadPremixes() {
   try {
-    const response = await fetch(premixForm.dataset.source);
-    if (!response.ok) throw new Error('Recipe data unavailable');
-    premixRecipes = await response.json();
-    if (!premixRecipes.length) throw new Error('Recipe list empty');
-    premixSelect.replaceChildren(...premixRecipes.map((recipe, index) => {
+    premixRecipes = await Bar.load(premixForm.dataset.source);
+    premixSelect.replaceChildren(...premixRecipes.map(recipe => {
       const option = document.createElement('option');
-      option.value = String(index);
-      option.textContent = recipe.name;
+      option.value = recipe.cocktailId;
+      option.textContent = (Bar.isFavorite('premix:' + recipe.cocktailId) ? '★ ' : '') + recipe.name;
       return option;
     }));
+    const saved = Bar.read('premix', null);
+    if (saved && premixRecipes.some(recipe => recipe.cocktailId === saved.cocktailId)) {
+      premixSelect.value = saved.cocktailId;
+      if (typeof saved.volume === 'string' && ['1', '1000'].includes(saved.unit)) {
+        premixVolume.value = saved.volume;
+        premixUnit.value = saved.unit;
+      }
+    }
+    calculator.bindUnit(premixVolume, premixUnit);
+    premixUnit.addEventListener('change', updatePremix);
     premixFields.disabled = false;
-    updatePremix();
+    showRecipe();
   } catch {
     premixStatus.textContent = 'Не удалось загрузить рецептуры. Обнови страницу.';
   }

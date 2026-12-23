@@ -1,0 +1,36 @@
+const assert = require('node:assert/strict');
+const {test} = require('node:test');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync(__dirname + '/../web/blocks/bar/bar.js', 'utf8');
+
+function create(env = {}) {
+  return vm.runInNewContext(source + '\nBar', env);
+}
+
+test('synonyms are bidirectional, accent-insensitive and match ingredients as words', () => {
+  const {searchIndex, matches} = create();
+  for (const pair of [['Сок лайма', 'лаймовый сок'], ['Лимонный сок', 'Фреш лимона'],
+    ['лимонный фреш', 'lemon juice'], ['lime juice', 'сок лайма'], ['Vodka', 'водка'],
+    ['Джин', 'gin'], ['rum', 'ром'], ['ликёр','ЛИКЕР'], ['Виски', 'whiskey']]) {
+    assert.ok(matches(searchIndex([pair[0]]), pair[1]), pair);
+    assert.ok(matches(searchIndex([pair[1]]), pair[0]), pair);
+  }
+  assert.ok(matches(searchIndex(['Piña Colada', 'Белый ром']), 'COL rum'));
+  assert.ok(!matches(searchIndex(['Ароматизатор', 'Ромашка']), 'ром'));
+});
+
+test('recent list deduplicates entries and session values work when storage is disabled', () => {
+  const bar = create();
+  bar.save('search', {filter:'Джин'});
+  assert.equal(bar.read('search', {}).filter, 'Джин');
+  for (const key of ['classic:vesper', 'topic:coffee', 'classic:vesper']) bar.visit(key, key);
+  assert.equal(bar.recent().map(x=>x.key).join(','), 'classic:vesper,topic:coffee');
+});
+
+test('does not present malformed responses as a loaded catalog', async () => {
+  for (const data of [[], null, {}]) {
+    const bar = create({fetch: async()=>({ok:true,json:async()=>data})});
+    await assert.rejects(bar.load('recipes.json'));
+  }
+});

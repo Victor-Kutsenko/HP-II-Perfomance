@@ -3,7 +3,91 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(__dirname + '/../web/blocks/calculator/calculator.js', 'utf8');
-const { parse, scale, format, sum } = vm.runInNewContext(source + '\ncalculator');
+const { parse, scale, format, sum, bindUnit } = vm.runInNewContext(source + '\ncalculator');
+
+test('switching ml/l or g/kg converts once and preserves every decimal digit', () => {
+  const input = { value: '600' };
+  const unit = new EventTarget();
+  unit.value = '1';
+  bindUnit(input, unit);
+  function change(value) {
+    unit.value = value;
+    unit.dispatchEvent(new Event('input'));
+    unit.dispatchEvent(new Event('change'));
+    return input.value;
+  }
+  assert.equal(change('1000'), '0,6');
+  assert.equal(change('1'), '600');
+  input.value = '1 001,290000000000000001';
+  assert.equal(change('1000'), '1,001290000000000000001');
+  assert.equal(change('1'), '1001,290000000000000001');
+  input.value = '';
+  assert.equal(change('1000'), '');
+  input.value = '0.29';
+  assert.equal(change('1'), '290');
+  input.value = '1,,2';
+  assert.equal(change('1000'), '1,,2');
+  input.value = '9007199254740991';
+  assert.equal(change('1'), '9007199254740991');
+  assert.equal(unit.value, '1000');
+});
+
+test('premix reload keeps the selected cocktail after reordering and recalculates all components', async () => {
+  const mixes = [
+    { cocktailId: 'apple', name: 'Яблоко', ingredients: [{ ml: 100, name: 'Сок' }] },
+    { cocktailId: 'pear', name: 'Груша', ingredients: [
+      { ml: 1, name: 'Сок' }, { ml: 2, name: 'Сироп' }, { ml: 3, name: 'Вода' }
+    ] },
+    { cocktailId: 'plum', name: 'Слива', ingredients: [{ ml: 200, name: 'Сок' }] }
+  ];
+  const state = new Map();
+  const bar = fs.readFileSync(__dirname + '/../web/blocks/bar/bar.js', 'utf8');
+  const script = fs.readFileSync(__dirname + '/../web/blocks/premixes/premixes.js', 'utf8');
+  async function load() {
+    function element() {
+      return Object.assign(new EventTarget(), {
+        children: [], dataset: {}, setAttribute() {},
+        append(...items) { this.children.push(...items); },
+        replaceChildren(...items) { this.children = items; this.value = items[0].value; }
+      });
+    }
+    const fields = {};
+    const querySelector = key => fields[key] ??= element();
+    const field = key => querySelector('#premix-' + key);
+    field('volume').value = '600';
+    field('unit').value = '1';
+    field('unit').selectedOptions = [{textContent: 'мл'}];
+    Object.defineProperty(field('recipe'), 'selectedOptions', {
+      get() { return this.children.filter(option => option.value === this.value); }
+    });
+    await vm.runInNewContext([source, bar, script].join('\n'), {
+      document: {querySelector, createElement: element, createDocumentFragment: element},
+      fetch: async () => ({ok: true, json: async () => mixes}),
+      sessionStorage: {getItem: key => state.get(key) ?? null, setItem: (key, value) => state.set(key, value)}
+    });
+    assert.equal(field('status').textContent, '');
+    return field;
+  }
+  const first = await load();
+  first('recipe').value = first('recipe').children[1].value;
+  first('recipe').dispatchEvent(new Event('change'));
+  first('volume').value = '750';
+  first('volume').dispatchEvent(new Event('input'));
+  first('unit').value = '1000';
+  first('unit').dispatchEvent(new Event('change'));
+  mixes.unshift(mixes.pop());
+  const restored = await load();
+  assert.equal(restored('volume').value, '0,75');
+  assert.equal(restored('unit').value, '1000');
+  assert.equal(restored('recipe').value, restored('recipe').children[2].value);
+  const rows = restored('ingredients').children[0].children;
+  assert.deepEqual(rows.map(row => row.children[1].textContent), ['125 мл', '250 мл', '375 мл']);
+  mixes.pop();
+  const fallback = await load();
+  assert.equal(fallback('recipe').value, fallback('recipe').children[0].value);
+  assert.equal(fallback('volume').value, '600');
+  assert.equal(fallback('unit').value, '1');
+});
 
 test('decimal separators, digit grouping, invalid and empty input', () => {
   for (const input of ['1000.5', '1000,5', '1 000,5', '1\u00a0000.5', '1\u202f000,50']) {

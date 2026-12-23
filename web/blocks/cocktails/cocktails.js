@@ -1,6 +1,8 @@
 const input = document.querySelector('#cocktail-search');
 const base = document.querySelector('#cocktail-base');
 const taste = document.querySelector('#cocktail-taste');
+const favorites = document.querySelector('#cocktail-favorites');
+const options = document.querySelector('#cocktail-filters');
 const active = document.querySelector('#cocktail-active');
 const reset = document.querySelector('#cocktail-reset');
 const list = document.querySelector('#cocktail-list');
@@ -12,28 +14,25 @@ const recipe = document.querySelector('#recipe');
 const error = document.querySelector('#cocktail-error');
 const filters = [...catalog.querySelectorAll('[data-iba]')];
 const groups = filters.filter(button => button.dataset.iba !== 'all');
-let selectedGroup = 'all';
+const kind = groups.length ? 'classic' : 'signature';
+const stateKey = 'catalog:' + kind;
+const defaults = {query: '', group: 'all', base: '', taste: '', favorites: false, scroll: 0};
+const state = {...defaults, ...Bar.read(stateKey, {})};
+if (!groups.some(button => button.dataset.iba === state.group)) state.group = 'all';
 const locale = new Intl.Collator('ru');
 const catalogTitle = document.title;
 let records = [];
-let baseNames = new Set();
 let recipesById = new Map();
 let displayedId = null;
-let catalogPosition = 0;
-
-function normalize(text) {
-  return text.toLowerCase().replaceAll('ё', 'е').normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-}
 
 function searchText(record) {
-  return normalize([
+  return Bar.searchIndex([
     record.russian, record.name, ...record.aliases,
     ...record.ingredients.flatMap(part => [part.name, ...(part.aliases || [])]),
     record.glass, record.garnish, record.note, record.description, record.profile,
     ...(record.highlights || []), ...(record.tastingNotes || []),
     ...record.bases, ...record.tastes
-  ].join(' '));
+  ].filter(Boolean));
 }
 
 function populateOptions(select, values) {
@@ -55,32 +54,41 @@ function recipeGrid(hits) {
     const item = element('li');
     const link = element('a', '', 'cocktails__link');
     link.href = '#' + record.id;
-    link.append(element('strong', record.russian), element('span', record.name));
+    link.dataset.base = record.bases[0];
+    const subtitle = element('span', record.name + ' · ', 'cocktails__subtitle');
+    subtitle.append(element('span', 'Основа: ', 'page__sr'), element('span', record.bases[0]));
+    link.append(element('strong', record.russian), subtitle);
     const notes = record.tastingNotes || record.highlights;
     if (notes) link.append(element('span', notes.join(' · '), 'cocktails__notes'));
     if (!groups.length) {
       const ingredients = record.ingredients.map(part => part.name.replace(' «', '\u00a0«')).join('\u00a0· ');
       link.append(element('span', ingredients, 'cocktails__ingredients'));
     }
-    item.append(link);
+    item.append(link, Bar.favoriteButton(record.key, record.russian, saved => {
+      if (!saved && favorites.checked) {
+        renderCatalog();
+        favorites.focus({preventScroll: true});
+      }
+    }));
     grid.append(item);
   }
   return grid;
 }
 
 function renderCatalog() {
-  const choices = [base.value, taste.value].filter(Boolean);
+  for (const button of filters) {
+    button.setAttribute('aria-pressed', String(button.dataset.iba === state.group));
+  }
+  const choices = [state.base, state.taste].filter(Boolean);
   active.textContent = choices.length ? ' · ' + choices.join(' · ') : '';
-  reset.hidden = !input.value && selectedGroup === 'all' && !choices.length;
+  reset.hidden = !state.query && state.group === 'all' && !choices.length && !state.favorites;
   if (!records.length) return;
-  // Match a named spirit as a word so «ром» does not find «аромат» or «ромашковый».
-  const tokens = normalize(input.value).split(/\s+/).filter(Boolean)
-    .map(token => baseNames.has(token) ? ' ' + token + ' ' : token);
-  const selection = selectedGroup === 'all' ? records : records.filter(r => r.ibaGroup === selectedGroup);
+  const selection = state.group === 'all' ? records : records.filter(r => r.ibaGroup === state.group);
   const hits = selection.filter(record =>
-    (!base.value || record.bases.includes(base.value)) &&
-    (!taste.value || record.tastes.includes(taste.value)) &&
-    tokens.every(token => record.search.includes(token))
+    (!state.base || record.bases.includes(state.base)) &&
+    (!state.taste || record.tastes.includes(state.taste)) &&
+    (!state.favorites || Bar.isFavorite(record.key)) &&
+    Bar.matches(record.search, state.query)
   );
   count.textContent = `${hits.length} из ${selection.length}`;
   empty.hidden = hits.length !== 0;
@@ -100,9 +108,19 @@ function renderCatalog() {
   }
 }
 
-function detail(label, value) {
+function recipeText(tag, value, preparationId) {
+  const text = element(tag, value);
+  if (preparationId) {
+    const link = element('a', value);
+    link.href = '../tools/preparations/#' + preparationId;
+    text.replaceChildren(link);
+  }
+  return text;
+}
+
+function detail(label, value, preparationId) {
   const section = element('section', '', 'recipe__detail');
-  section.append(element('h3', label), element('p', value));
+  section.append(element('h3', label), recipeText('p', value, preparationId));
   return section;
 }
 
@@ -110,6 +128,8 @@ function renderRecipe(record) {
   const title = element('h2', record.russian, 'recipe__title');
   title.id = 'recipe-title';
   title.tabIndex = -1;
+  const heading = element('div', '', 'cocktails__title');
+  heading.append(title, Bar.favoriteButton(record.key, record.russian, renderCatalog));
   const subtitle = element('p', record.name, 'recipe__subtitle');
   const group = groups.find(button => button.dataset.iba === record.ibaGroup);
   if (group) subtitle.append(element('span', ' · ' + group.textContent));
@@ -118,19 +138,14 @@ function renderRecipe(record) {
   const rows = element('dl');
   for (const part of record.ingredients) {
     const row = element('div');
-    const name = element('dt', part.name);
-    if (part.preparationId) {
-      const link = element('a', part.name);
-      link.href = 'preparations/#' + part.preparationId;
-      name.replaceChildren(link);
-    }
+    const name = recipeText('dt', part.name, part.preparationId);
     row.append(name, element('dd', part.amount));
     rows.append(row);
   }
   ingredients.append(element('h3', 'Состав на одну порцию'), rows);
   const service = element('div', '', 'recipe__service');
   service.append(detail('Приготовление', record.method), detail('Посуда и подача', record.glass),
-    detail('Украшение', record.garnish));
+    detail('Украшение', record.garnish, record.garnishPreparationId));
   const grid = element('div', '', 'recipe__grid');
   grid.append(ingredients, service);
   const attribution = element('p', '', 'recipe__source');
@@ -140,7 +155,7 @@ function renderRecipe(record) {
     link.href = record.sourceUrl;
     attribution.append(link);
   }
-  recipe.replaceChildren(title, subtitle, grid);
+  recipe.replaceChildren(heading, subtitle, grid);
   if (record.note) recipe.append(element('p', record.note, 'recipe__note'));
   if (record.story) {
     const story = detail('История для гостя', record.story);
@@ -157,7 +172,15 @@ function renderRecipe(record) {
   return title;
 }
 
-function route() {
+function rememberPosition() {
+  // A recipe or loading screen has a different scroll position from the results.
+  if (!records.length || displayedId) return;
+  state.scroll = window.scrollY;
+  Bar.save(stateKey, state);
+}
+
+function route(initial = false) {
+  if (!records.length) return;
   const id = location.hash.slice(1);
   const record = recipesById.get(id);
   if (!record) {
@@ -167,13 +190,16 @@ function route() {
     if (displayedId) {
       const current = list.querySelector(`a[href="#${displayedId}"]`);
       (current || input).focus({preventScroll: true});
-      window.scrollTo(0, catalogPosition);
+    }
+    if (displayedId || (initial && state.scroll && (!id || id === 'catalog'))) {
+      window.scrollTo(0, state.scroll);
     }
     displayedId = null;
     return;
   }
-  if (!displayedId) catalogPosition = window.scrollY;
+  if (!initial) rememberPosition();
   displayedId = record.id;
+  Bar.visit(record.key, record.russian);
   const title = renderRecipe(record);
   catalog.hidden = true;
   card.hidden = false;
@@ -182,42 +208,54 @@ function route() {
   card.scrollIntoView();
 }
 
-function selectGroup(group) {
-  selectedGroup = group;
-  for (const button of filters) {
-    button.setAttribute('aria-pressed', String(button.dataset.iba === group));
-  }
+function update(changes) {
+  Object.assign(state, changes, {scroll: 0});
+  Bar.save(stateKey, state);
   renderCatalog();
 }
 
-input.addEventListener('input', renderCatalog);
-base.addEventListener('change', renderCatalog);
-taste.addEventListener('change', renderCatalog);
+history.scrollRestoration = 'manual';
+input.value = state.query;
+favorites.checked = state.favorites;
+options.open = Boolean(state.open);
+options.addEventListener('toggle', () => {
+  state.open = options.open;
+  Bar.save(stateKey, state);
+});
+input.addEventListener('input', () => update({query: input.value}));
+base.addEventListener('change', () => update({base: base.value}));
+taste.addEventListener('change', () => update({taste: taste.value}));
+favorites.addEventListener('change', () => update({favorites: favorites.checked}));
 for (const button of filters) {
-  button.addEventListener('click', () => selectGroup(button.dataset.iba));
+  button.addEventListener('click', () => update({group: button.dataset.iba}));
 }
 reset.addEventListener('click', () => {
   input.value = '';
   base.value = '';
   taste.value = '';
-  selectGroup('all');
+  favorites.checked = false;
+  update(defaults);
   input.focus();
 });
-window.addEventListener('hashchange', route);
-fetch(catalog.dataset.source).then(response => {
-  if (!response.ok) throw new Error('Catalog unavailable');
-  return response.json();
-}).then(data => {
+window.addEventListener('hashchange', () => route());
+window.addEventListener('pagehide', rememberPosition);
+renderCatalog();
+Bar.load(catalog.dataset.source).then(data => {
   records = data.map(record => ({
-    ...record, search: ' ' + searchText(record) + ' '
+    ...record, key: kind + ':' + record.id, search: searchText(record)
   })).sort((a, b) => locale.compare(a.russian, b.russian));
   recipesById = new Map(records.map(record => [record.id, record]));
   const bases = new Set(records.flatMap(record => record.bases));
-  baseNames = new Set([...bases].map(normalize));
+  const tastes = new Set(records.flatMap(record => record.tastes));
   populateOptions(base, bases);
-  populateOptions(taste, new Set(records.flatMap(record => record.tastes)));
+  populateOptions(taste, tastes);
+  // Restore only choices still valid after any input or reset during loading.
+  if (!bases.has(state.base)) state.base = '';
+  if (!tastes.has(state.taste)) state.taste = '';
+  base.value = state.base;
+  taste.value = state.taste;
   renderCatalog();
-  route();
+  route(true);
 }).catch(() => {
   error.hidden = false;
   count.textContent = '';
