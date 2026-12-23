@@ -16,6 +16,21 @@
   font-size: .95rem;
 }
 
+.cocktails__group + .cocktails__group {
+  margin-top: 2.35rem;
+}
+
+.cocktails__heading {
+  margin: 0 0 .85rem;
+  font: 400 1.85rem/1.2 var(--heading);
+}
+
+.cocktails__heading span {
+  margin-left: .6rem;
+  color: var(--sub);
+  font: 400 1rem var(--sans);
+}
+
 .cocktails__grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));

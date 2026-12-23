@@ -6,6 +6,9 @@ const catalog = document.querySelector('#catalog');
 const card = document.querySelector('#cocktail-card');
 const recipe = document.querySelector('#recipe');
 const error = document.querySelector('#cocktail-error');
+const filters = [...catalog.querySelectorAll('[data-iba]')];
+const groups = filters.filter(button => button.dataset.iba !== 'all');
+let selectedGroup = 'all';
 const locale = new Intl.Collator('ru');
 const catalogTitle = document.title;
 let records = [];
@@ -25,19 +28,40 @@ function element(tag, text = '', className = '') {
   return node;
 }
 
-function renderCatalog() {
-  const tokens = normalize(input.value).split(/\s+/).filter(Boolean);
-  const hits = records.filter(record => tokens.every(token => record.search.includes(token)));
-  count.textContent = `${hits.length} из ${records.length}`;
-  empty.hidden = hits.length !== 0;
-  list.replaceChildren(...hits.map(record => {
+function recipeGrid(hits) {
+  const grid = element('ul', '', 'cocktails__grid');
+  for (const record of hits) {
     const item = element('li');
     const link = element('a', '', 'cocktails__link');
     link.href = '#' + record.id;
     link.append(element('strong', record.russian), element('span', record.name));
     item.append(link);
-    return item;
-  }));
+    grid.append(item);
+  }
+  return grid;
+}
+
+function renderCatalog() {
+  if (!records.length) return;
+  const tokens = normalize(input.value).split(/\s+/).filter(Boolean);
+  const selection = selectedGroup === 'all' ? records : records.filter(r => r.ibaGroup === selectedGroup);
+  const hits = selection.filter(record => tokens.every(token => record.search.includes(token)));
+  count.textContent = `${hits.length} из ${selection.length}`;
+  empty.hidden = hits.length !== 0;
+  if (!groups.length) {
+    list.replaceChildren(recipeGrid(hits));
+    return;
+  }
+  list.replaceChildren();
+  for (const button of groups) {
+    const matches = hits.filter(record => record.ibaGroup === button.dataset.iba);
+    if (!matches.length) continue;
+    const section = element('section', '', 'cocktails__group');
+    const heading = element('h2', button.textContent, 'cocktails__heading');
+    heading.append(element('span', ' ' + matches.length));
+    section.append(heading, recipeGrid(matches));
+    list.append(section);
+  }
 }
 
 function detail(label, value) {
@@ -51,6 +75,8 @@ function renderRecipe(record) {
   title.id = 'recipe-title';
   title.tabIndex = -1;
   const subtitle = element('p', record.name, 'recipe__subtitle');
+  const group = groups.find(button => button.dataset.iba === record.ibaGroup);
+  if (group) subtitle.append(element('span', ' · ' + group.textContent));
   if (record.abv) subtitle.append(element('span', ' · ' + record.abv + ' об.'));
   const ingredients = element('section', '', 'recipe__ingredients');
   const rows = element('dl');
@@ -115,6 +141,13 @@ function route() {
 }
 
 input.addEventListener('input', renderCatalog);
+for (const button of filters) {
+  button.addEventListener('click', () => {
+    selectedGroup = button.dataset.iba;
+    filters.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    renderCatalog();
+  });
+}
 window.addEventListener('hashchange', route);
 fetch(catalog.dataset.source).then(response => {
   if (!response.ok) throw new Error('Catalog unavailable');

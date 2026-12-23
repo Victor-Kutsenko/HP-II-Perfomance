@@ -103,7 +103,8 @@ def pages():
                          preparations=ACTIVE if name == "preparations" else "")
         if name == "cocktails":
             example = "Клоув Панч или Clove Punch" if tabs else "Негрони или Negroni"
-            panel = block(name, source=route.rstrip("/"), placeholder="Например, " + example)
+            panel = block(name, source=route.rstrip("/"), placeholder="Например, " + example,
+                          filters=block("iba-filters") if route == "cocktails/" else "")
         else:
             panel = block(name)
         layout = "catalog" + (" catalog_narrow" if name == "preparations" else "")

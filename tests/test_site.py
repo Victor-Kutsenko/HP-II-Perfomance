@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
@@ -61,6 +62,25 @@ class StaticSite(unittest.TestCase):
                 if name == "premix-recipes":
                     self.assertEqual(len(record["ingredients"]), 2)
                     self.assertTrue(all(i["ml"] > 0 for i in record["ingredients"]))
+
+    def test_iba_groups_and_sources(self):
+        classics = json.loads((SITE / "cocktails.json").read_text(encoding="utf-8"))
+        groups = {r["id"]: r.get("ibaGroup") for r in classics}
+        self.assertEqual(Counter(groups.values()), {"unforgettables": 34, "contemporary": 34, "new-era": 34})
+        self.assertEqual(groups["dry-martini"], "unforgettables")
+        self.assertEqual(groups["lemon-drop-martini"], "contemporary")
+        self.assertEqual(groups["french-martini"], "new-era")
+        urls = {r["sourceUrl"] for r in classics}
+        self.assertEqual(len(urls), len(classics))
+        for url in urls:
+            self.assertTrue(url.startswith("https://iba-world.com/iba-cocktail/"), url)
+
+    def test_iba_filters_only_in_classics(self):
+        classic = (SITE / "cocktails/index.html").read_text(encoding="utf-8")
+        signature = (SITE / "signature-cocktails/index.html").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'data-iba="([^"]+)"', classic),
+                         ["all", "unforgettables", "contemporary", "new-era"])
+        self.assertNotIn("data-iba=", signature)
 
     def test_block_scripts_and_styles_reach_the_browser(self):
         for name in ("library", "outline", "cocktails", "premixes", "preparations"):
