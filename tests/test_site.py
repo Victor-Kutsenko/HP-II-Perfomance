@@ -63,3 +63,24 @@ class StaticSite(unittest.TestCase):
         css = (SITE / "style.css").read_text(encoding="utf-8")
         for selector in (".recipe__title", ".premixes__result", ".preparations__card"):
             self.assertTrue(selector in css, selector)
+
+    def test_only_static_sections_remain(self):
+        for name in ("app.py", "checklist_service.py", "schedule_service.py", "checklist_sync.py",
+                     "Dockerfile", "amvera.yaml", "questions.txt", "requirements.txt"):
+            self.assertFalse((ROOT / name).exists(), name)
+        for folder in ("attest", "results", "schedule", "checklists"):
+            self.assertFalse((WEB / folder).exists(), folder)
+            self.assertFalse((SITE / folder).exists(), folder)
+        for path in SITE.rglob("*"):
+            if path.is_file():
+                self.assertIn(path.suffix, {".json", ".html", ".js", ".css", ".woff", ".webp", ".svg", ".txt"})
+                if path.suffix in {".html", ".js"}:
+                    self.assertNotRegex(path.read_text(encoding="utf-8"), r"/(api|attest|results|schedule|checklists)/")
+
+    def test_navigation_covers_every_heading(self):
+        for lesson in SITE.glob("topics/*/index.html"):
+            html = lesson.read_text(encoding="utf-8")
+            anchors = re.findall(r'<h[23] id="([^"]+)"', html)
+            self.assertGreater(len(anchors), 0)
+            self.assertEqual(len(set(anchors)), len(anchors), lesson)
+            self.assertEqual(re.findall(r'href="#(section-[^"]+)"', html), anchors, lesson)
