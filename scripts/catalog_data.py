@@ -1,0 +1,174 @@
+"""Validate the editorial catalogs and expand their references for static clients."""
+import json
+import re
+from copy import deepcopy
+from fractions import Fraction
+
+CATALOGS = ("cocktails", "signature-cocktails", "premix-recipes", "preparation-recipes")
+BASES = set("Джин Виски Водка Ром Текила Мескаль Бренди Писко Кашаса Агуардьенте Граппа Вино Вермут Ликёр Биттер".split()) | {"Игристое вино"}
+TASTES = set(("Кислый Сладкий Горький Сухой Пряный Травяной Цитрусовый Фруктовый Ягодный "
+              "Цветочный Ореховый Сливочный Кофейный Дымный Острый Освежающий").split())
+PREP_GROUPS = {"Базовые", "Кордиалы", "Б/А", "Алкоголь для коктейлей", "Ароматизаторы-спреи для бара",
+               "Настойки", "Пены", "Гарниши"}
+IBA_GROUPS = {"unforgettables", "contemporary", "new-era"}
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+AMOUNT = re.compile(
+    r"(?:[1-9]\d*(?:[.,]\d+)?|0[.,]\d*[1-9]\d*|½)(?:–[1-9]\d*)? "
+    r"(?:мл|г|шт\.?|барная ложка|барные ложки|ч\. л\.|дэш|дэша|кубик|ломтик|ломтика|тонких ломтика|"
+    r"порция|щепотка|капля|капли|капель|веточки|веточек|кружка)|доверху|немного|несколько капель|по вкусу"
+)
+
+
+def load_catalogs(folder):
+    return {name: json.loads((folder / f"{name}.json").read_text(encoding="utf-8")) for name in CATALOGS}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def positive(value):
+    # Outside this range JS may serialize a dose in exponent notation or lose integer precision.
+    return type(value) in (float, int) and 0.000001 <= value <= 2**53 - 1
+
+
+def words(row, field, choices=None, minimum=1):
+    values = row.get(field)
+    require(isinstance(values, list) and len(values) >= minimum and all(map(text, values)), field)
+    if choices:
+        require(set(values) <= choices, f"{field}: {values}")
+
+
+def validate_drink(row, classic):
+    for field in ("russian", "glass", "garnish", "method", "source"):
+        require(text(row.get(field)), field)
+    words(row, "aliases", minimum=0)
+    words(row, "bases", BASES)
+    words(row, "tastes", TASTES)
+    words(row, "highlights" if classic else "tastingNotes", minimum=2)
+    if classic:
+        require(row.get("ibaGroup") in IBA_GROUPS, "ibaGroup")
+    else:
+        for field in ("profile", "description", "abv"):
+            require(text(row.get(field)), field)
+    if classic or "sourceUrl" in row:
+        url = row.get("sourceUrl")
+        require(text(url) and re.fullmatch(r"https://iba-world\.com/iba-cocktail/[a-z0-9-]+/", url), "sourceUrl")
+    for item in row["ingredients"]:
+        require(text(item.get("amount")) and AMOUNT.fullmatch(item["amount"]), f"amount: {item['name']}")
+
+
+def validate_prep(row):
+    require(row.get("group") in PREP_GROUPS, "group")
+    require(row.get("unit") in ("г", "мл"), "unit")
+    require(text(row.get("method")), "method")
+    for flag in ("measure", "fresh"):
+        require(isinstance(row.get(flag, False), bool), flag)
+    if not row.get("measure") or "yieldQty" in row:
+        require(positive(row.get("yieldQty")), "yieldQty")
+    if row.get("fresh"):
+        require(row.get("measure") and len(row["ingredients"]) == 1, "fresh")
+    if "aliases" in row:
+        words(row, "aliases", minimum=0)
+    for item in row["ingredients"]:
+        require(item.get("unit") in {"г", "мл", "дэша", "капли", "капель", "палочки", "шт."}, "ingredient unit")
+        if not row.get("fresh") or "quantity" in item:
+            require(positive(item.get("quantity")), f"quantity: {item['name']}")
+    if row["group"] == "Кордиалы":
+        # Sum only known volumes. Drops and solids are not millilitres of finished product.
+        total = sum(i["quantity"] for i in row["ingredients"] if i["unit"] == "мл")
+        if total != row.get("yieldQty"):
+            require(row.get("measure") and text(row.get("note")), "подтвердите выход кордиала")
+            row["inputVolumeMl"] = total
+
+
+def index(rows, field, label):
+    require(isinstance(rows, list) and rows, label)
+    result = {}
+    for row in rows:
+        key = row.get(field) if isinstance(row, dict) else None
+        require(text(key) and SLUG.fullmatch(key) and key not in result, f"{label}: {field}={key}")
+        result[key] = row
+    return result
+
+
+def validate_topics(groups):
+    index(groups, "id", "categories")
+    topics = []
+    for group in groups:
+        require(text(group.get("title")), "category title")
+        require(isinstance(group.get("topics"), list) and group["topics"], "topics")
+        topics.extend(group["topics"])
+    index(topics, "slug", "topics")
+    for topic in topics:
+        require(text(topic.get("title")) and text(topic.get("description")), topic["slug"])
+
+
+def validate_premix(parts, serving):
+    require(len(parts) == len(serving) == 2 and all(positive(i.get("ml")) for i in parts), "ml")
+    amounts = []
+    for part, ingredient in zip(parts, serving):
+        require(part.get("preparationId") == ingredient.get("preparationId"),
+                "состав не совпадает с коктейлем")
+        # A bottled ingredient has no preparation card. Its name belongs to the cocktail.
+        if "preparationId" not in part:
+            require("name" not in part, "название ингредиента берётся из коктейля")
+            part["name"] = ingredient["name"]
+        amount = ingredient["amount"]
+        require(re.fullmatch(r"[0-9]+(?:[.,][0-9]+)? мл", amount), "для премикса нужен объём в мл")
+        amounts.append(Fraction(amount.split()[0].replace(",", ".")))
+    require(Fraction(str(parts[0]["ml"])) * amounts[1] == Fraction(str(parts[1]["ml"])) * amounts[0],
+            "пропорции премикса не совпадают с коктейлем")
+
+
+def resolve_catalogs(source):
+    data = deepcopy(source)
+    preps = index(data["preparation-recipes"], "id", "preparation-recipes")
+    drinks = index(data["signature-cocktails"], "id", "signature-cocktails")
+    index(data["cocktails"], "id", "cocktails")
+    mixes = index(data["premix-recipes"], "cocktailId", "premix-recipes")
+    require(mixes.keys() == drinks.keys(), "Проверьте соответствие коктейлей и премиксов")
+    taken = set(preps)
+    for key, prep in preps.items():
+        if "legacyId" in prep:
+            old = prep["legacyId"]
+            require(text(old) and re.fullmatch(r"prep-\d+", old) and old not in taken, f"{key}: legacyId")
+            taken.add(old)
+    for catalog in CATALOGS:
+        for row in data[catalog]:
+            key = row.get("id", row.get("cocktailId"))
+            try:
+                parts = row.get("ingredients")
+                require(isinstance(parts, list) and parts and all(isinstance(i, dict) for i in parts), "ingredients")
+                if catalog == "premix-recipes":
+                    drink = drinks[row["cocktailId"]]
+                    require("name" not in row, "название берётся из авторского коктейля")
+                    row["name"] = f'{drink["russian"]} / {drink["name"]}'
+                    validate_premix(parts, drink["ingredients"][:2])
+                require(text(row.get("name")), "name")
+                for part in parts:
+                    if "preparationId" in part:
+                        ref = part["preparationId"]
+                        require(text(ref) and ref in preps and ref != key and "name" not in part,
+                                f"preparationId: {ref}")
+                        part["name"] = preps[ref]["name"]
+                        if preps[ref].get("aliases"):
+                            part["aliases"] = preps[ref]["aliases"]
+                    require(text(part.get("name")), "ingredient name")
+                if catalog == "preparation-recipes":
+                    validate_prep(row)
+                elif catalog != "premix-recipes":
+                    validate_drink(row, catalog == "cocktails")
+            except (ValueError, KeyError, TypeError) as exc:
+                raise ValueError(f"{catalog}/{key}: {exc}") from exc
+    for catalog in CATALOGS:
+        names = [row["name"].casefold().strip() for row in data[catalog]]
+        require(len(set(names)) == len(names), f"{catalog}: повтор названия")
+    urls = [row["sourceUrl"] for row in data["cocktails"]]
+    require(len(set(urls)) == len(urls), "Повтор ссылки IBA")
+    return data

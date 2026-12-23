@@ -1,7 +1,7 @@
 <div class="preparations">
   <label class="search preparations__search"><span class="page__sr">Название заготовки</span><input id="prep-search" class="search__input" type="search" placeholder="Например, красная база" autocomplete="off"></label>
   <p class="preparations__status" id="prep-status" role="status">Загружаю рецепты…</p>
-  <div id="prep-catalog" data-source="/preparation-recipes.json"></div>
+  <div id="prep-catalog" data-source="/$source"></div>
   <noscript><p>Для просмотра рецептов и расчёта включи JavaScript в браузере.</p></noscript>
 
   <template id="prep-card">
@@ -9,6 +9,7 @@
       <summary></summary>
       <div class="preparations__card-body">
         <p class="preparations__source"></p>
+        <p class="preparations__note" hidden></p>
         <div class="preparations__grid">
           <section>
             <h3>Состав</h3>
@@ -20,14 +21,13 @@
             <p class="preparations__storage"></p>
           </section>
         </div>
-        <p class="preparations__note" hidden></p>
         <form class="preparations__form" novalidate>
           <h3>Калькулятор заготовки</h3>
           <div class="preparations__fields">
             <label class="preparations__raw-field" hidden>Масса лимонов для пробы, г <input class="preparations__raw" inputmode="decimal" type="text"></label>
             <label class="preparations__measure-field" hidden><span></span><input class="preparations__measure" inputmode="decimal" type="text"></label>
             <div class="preparations__target-fields">
-              <label>Сколько нужно готовой заготовки <input class="preparations__target" inputmode="decimal" type="text"></label>
+              <label>Нужный выход <input class="preparations__target" inputmode="decimal" type="text" autocomplete="off"></label>
               <label>Единица <select class="preparations__unit"></select></label>
             </div>
           </div>
@@ -35,7 +35,8 @@
           <div class="preparations__result" aria-live="polite" hidden>
             <h4></h4>
             <dl class="preparations__ingredients"></dl>
-            <p class="preparations__dose-note" hidden>Для капель, дэшей и штук показаны расчётные доли.</p>
+            <p class="preparations__dose-note">Миллилитры показаны до десятых. Для граммов сохраняется точность исходной дозировки, минимум до десятых.</p>
+            <p class="preparations__dose-note" data-fractional hidden>Доли штучных ингредиентов, капель и дэшей указаны точными дробями.</p>
           </div>
         </form>
       </div>

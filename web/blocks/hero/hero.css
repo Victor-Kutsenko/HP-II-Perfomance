@@ -14,7 +14,7 @@
   letter-spacing: -.024em;
   text-transform: uppercase;
   margin: 0;
-  padding-block: 2rem;
+  padding-block: 1.25rem 1.5rem;
 }
 
 .hero__art {
@@ -25,18 +25,20 @@
               url('./hero.webp') center/contain no-repeat;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 800px) {
   .hero__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: max-content minmax(0,1fr);
   }
 
   .hero__title {
-    font-size: clamp(2.85rem,10vw,5.2rem);
-    padding-block: 2rem 1rem;
+    font-size: clamp(1.65rem,9vw,3.2rem);
+    padding-block: 1rem;
   }
 
   .hero__art {
-    height: min(60vw,16rem);
+    grid-column: 2;
+    height: auto;
+    width: min(100%,46vw,16rem);
     mask-image: linear-gradient(transparent, black 8%);
   }
 }

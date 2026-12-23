@@ -1,12 +1,24 @@
 <div class="cocktails">
-  <div id="catalog" data-source="/$source.json">
+  <div id="catalog" data-source="/$source">
     <div class="cocktails__controls">
-      <label class="search"><span class="page__sr">Название коктейля на русском или английском</span><input id="cocktail-search" class="search__input" type="search" placeholder="$placeholder" autocomplete="off"></label>
+      <label class="search"><span class="page__sr">Поиск по названию коктейля, составу, посуде или вкусу</span><input id="cocktail-search" class="search__input" type="search" placeholder="Коктейль или ингредиент" autocomplete="off"></label>
       <p class="cocktails__count" id="cocktail-count" role="status">Загружаю каталог…</p>
+      <button id="cocktail-reset" class="cocktails__reset" type="button" hidden>Сбросить всё</button>
     </div>
     $filters
+    <details class="cocktails__filters">
+      <summary>Основа и вкус<span id="cocktail-active"></span></summary>
+      <div class="cocktails__options">
+        <label>Алкогольная основа
+          <select id="cocktail-base"><option value="">Любая</option></select>
+        </label>
+        <label>Вкус
+          <select id="cocktail-taste"><option value="">Любой</option></select>
+        </label>
+      </div>
+    </details>
     <p id="cocktail-error" role="alert" hidden>Не удалось загрузить каталог. Обнови страницу.</p>
-    <p id="cocktail-empty" hidden>Коктейлей с таким названием не найдено.</p>
+    <p id="cocktail-empty" hidden>Коктейлей не найдено. Измени запрос или сбрось фильтры.</p>
     <div id="cocktail-list"></div>
     <noscript><p>Для поиска и открытия карточек включи JavaScript в браузере.</p></noscript>
   </div>

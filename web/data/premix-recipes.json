@@ -1,132 +1,130 @@
 [
   {
-    "name": "Клоув Панч / Clove Punch",
     "ingredients": [
       {
-        "name": "Джин на гвоздике",
+        "ml": 440,
+        "preparationId": "gin-clove-linden"
+      },
+      {
+        "ml": 550,
+        "preparationId": "cordial-pear"
+      }
+    ],
+    "cocktailId": "clove-punch"
+  },
+  {
+    "ingredients": [
+      {
         "ml": 440
       },
       {
-        "name": "Кордиал груша",
-        "ml": 550
+        "ml": 550,
+        "preparationId": "cordial-tarragon"
       }
-    ]
+    ],
+    "cocktailId": "tarragon-smash"
   },
   {
-    "name": "Таррагон Смэш / Tarragon Smash",
     "ingredients": [
       {
-        "name": "Хопперс мандарин-розмарин",
+        "ml": 480,
+        "preparationId": "whisky-rooibos"
+      },
+      {
+        "ml": 480,
+        "preparationId": "cordial-cherry"
+      }
+    ],
+    "cocktailId": "cherry-sherry"
+  },
+  {
+    "ingredients": [
+      {
+        "ml": 550,
+        "preparationId": "whisky-walnut"
+      },
+      {
+        "ml": 440,
+        "preparationId": "cordial-banana"
+      }
+    ],
+    "cocktailId": "nut-fashion"
+  },
+  {
+    "ingredients": [
+      {
         "ml": 440
       },
       {
-        "name": "Кордиал эстрагон",
-        "ml": 550
+        "ml": 550,
+        "preparationId": "cordial-palo-santo"
       }
-    ]
+    ],
+    "cocktailId": "spicy-daisy"
   },
   {
-    "name": "Черри Шерри / Cherry Sherry",
     "ingredients": [
       {
-        "name": "Виски на ройбуше",
-        "ml": 480
+        "ml": 440,
+        "preparationId": "gin-pepper"
       },
       {
-        "name": "Кордиал вишня",
-        "ml": 480
+        "ml": 550,
+        "preparationId": "cordial-plum"
       }
-    ]
+    ],
+    "cocktailId": "pepper-gimlet"
   },
   {
-    "name": "Нат Фэшн / Nut Fashion",
     "ingredients": [
       {
-        "name": "Виски на грецком орехе",
-        "ml": 550
+        "ml": 480,
+        "preparationId": "rum-toasted-coconut"
       },
       {
-        "name": "Кордиал банан",
-        "ml": 440
+        "ml": 480,
+        "preparationId": "cordial-pineapple"
       }
-    ]
+    ],
+    "cocktailId": "toasted-highball"
   },
   {
-    "name": "Спайси Дейзи / Spicy Daisy",
     "ingredients": [
       {
-        "name": "Водка Беленькая",
-        "ml": 440
+        "ml": 440,
+        "preparationId": "vodka-sage"
       },
       {
-        "name": "Кордиал Пало Санто",
-        "ml": 550
+        "ml": 550,
+        "preparationId": "cordial-apple"
       }
-    ]
+    ],
+    "cocktailId": "sage-sour"
   },
   {
-    "name": "Пеппер Гимлет / Pepper Gimlet",
     "ingredients": [
       {
-        "name": "Джин на перце",
-        "ml": 440
+        "ml": 550,
+        "preparationId": "whisky-cinnamon-orange"
       },
       {
-        "name": "Кордиал слива",
-        "ml": 550
+        "ml": 440,
+        "preparationId": "cordial-almond"
       }
-    ]
+    ],
+    "cocktailId": "almond-rocks"
   },
   {
-    "name": "Тоустед Хайболл / Toasted Highball",
     "ingredients": [
       {
-        "name": "Ром на кокосовой стружке",
-        "ml": 480
+        "ml": 440,
+        "preparationId": "vodka-osmanthus"
       },
       {
-        "name": "Кордиал ананас",
-        "ml": 480
+        "ml": 550,
+        "preparationId": "cordial-peach"
       }
-    ]
-  },
-  {
-    "name": "Сейдж Cауэр / Sage Sour",
-    "ingredients": [
-      {
-        "name": "Водка на шалфее",
-        "ml": 440
-      },
-      {
-        "name": "Кордиал яблоко",
-        "ml": 550
-      }
-    ]
-  },
-  {
-    "name": "Алмонд Рокс / Almond Rocks",
-    "ingredients": [
-      {
-        "name": "Виски на корице и апельсине",
-        "ml": 550
-      },
-      {
-        "name": "Кордиал миндаль",
-        "ml": 440
-      }
-    ]
-  },
-  {
-    "name": "Блоссом Спритц / Blossom Spritz",
-    "ingredients": [
-      {
-        "name": "Водка на османтусе",
-        "ml": 440
-      },
-      {
-        "name": "Кордиал персик",
-        "ml": 550
-      }
-    ]
+    ],
+    "cocktailId": "blossom-spritz"
   }
 ]

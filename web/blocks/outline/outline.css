@@ -45,6 +45,7 @@
   .outline {
     position: static;
     max-height: none;
+    scroll-margin-top: 1rem;
   }
 }
 

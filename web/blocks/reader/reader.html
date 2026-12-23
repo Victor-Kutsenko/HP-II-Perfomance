@@ -1,12 +1,15 @@
 <div class="wrap reader">
   <aside class="outline">
-    <details open>
+    <details id="lesson-outline" open>
       <summary>В этом материале</summary>
       <ul>$outline</ul>
     </details>
   </aside>
   <article class="article" aria-label="$title">
     $body
+    <button class="reader__return" type="button" aria-controls="lesson-outline" hidden>
+      <span aria-hidden="true">↑</span> К содержанию
+    </button>
     <nav class="reader__next" aria-label="Соседние темы">$next_links</nav>
   </article>
 </div>

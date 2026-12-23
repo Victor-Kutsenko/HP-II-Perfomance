@@ -2,36 +2,26 @@ const catalog = document.querySelector('#prep-catalog');
 const search = document.querySelector('#prep-search');
 const status = document.querySelector('#prep-status');
 const template = document.querySelector('#prep-card');
-const standardAmount = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 3 });
-const tinyAmount = new Intl.NumberFormat('ru-RU', { maximumSignificantDigits: 3 });
 const proportionalUnits = new Set(['г', 'мл']);
-
-function formatAmount(value) {
-  return (value > 0 && value < 0.001 ? tinyAmount : standardAmount).format(value);
-}
-
-function parseAmount(value) {
-  const clean = value.trim().replace(/[\s\u00a0\u202f]+/g, '');
-  if (!/^\d+(?:[,.]\d+)?$/.test(clean)) return null;
-  const amount = Number(clean.replace(',', '.'));
-  return Number.isFinite(amount) && amount > 0 && amount <= Number.MAX_SAFE_INTEGER ? amount : null;
-}
-
-function scaleRecipe(recipe, desiredYield, actualYield, trialWeight) {
-  const factor = desiredYield / actualYield;
-  return recipe.ingredients.map(item => (recipe.fresh ? trialWeight : item.quantity) * factor);
-}
 
 function renderIngredients(container, ingredients, amounts) {
   const lines = ingredients.map((item, index) => {
     const row = document.createElement('div');
     const name = document.createElement('dt');
     const amount = document.createElement('dd');
-    name.textContent = item.name + (item.note ? ` ${item.note}` : '');
+    if (item.preparationId) {
+      const link = document.createElement('a');
+      link.href = '#' + item.preparationId;
+      link.textContent = item.name;
+      name.append(link);
+    } else {
+      name.textContent = item.name;
+    }
+    if (item.note) name.append(' ' + item.note);
     if (amounts) {
-      amount.textContent = `${formatAmount(amounts[index])} ${item.unit}`;
+      amount.textContent = `${amounts[index].text} ${item.unit}`;
     } else if (item.quantity !== undefined) {
-      amount.textContent = `${item.label || formatAmount(item.quantity)} ${item.unit}`;
+      amount.textContent = `${item.label || calculator.format(item.quantity)} ${item.unit}`;
     } else {
       amount.textContent = 'По пробному отжиму';
     }
@@ -47,7 +37,7 @@ function makeCard(recipe) {
   const find = selector => card.querySelector(selector);
   find('summary').textContent = recipe.name;
   find('.preparations__source').textContent = recipe.yieldQty
-    ? `Выход по ТТК: ${formatAmount(recipe.yieldQty)} ${recipe.unit}`
+    ? `Выход по ТТК: ${calculator.format(recipe.yieldQty)} ${recipe.unit}`
     : 'В ТТК не указан выход готовой заготовки.';
   find('.preparations__method').textContent = recipe.method;
   const storage = find('.preparations__storage');
@@ -56,7 +46,11 @@ function makeCard(recipe) {
   }
   if (recipe.note) {
     const note = find('.preparations__note');
-    note.textContent = recipe.note;
+    const heading = document.createElement('strong');
+    heading.textContent = recipe.measure ? 'Нужен замер' : 'Требует сверки';
+    const volumes = recipe.inputVolumeMl
+      ? `До смешивания по составу — ${calculator.format(recipe.inputVolumeMl)} мл. ` : '';
+    note.append(heading, volumes + recipe.note);
     note.hidden = false;
   }
   renderIngredients(find('.preparations__ingredients'), recipe.ingredients);
@@ -68,7 +62,7 @@ function makeCard(recipe) {
   const unit = find('.preparations__unit');
   const feedback = find('.preparations__feedback');
   const result = find('.preparations__result');
-  const doseNote = find('.preparations__dose-note');
+  const doseNote = find('[data-fractional]');
   unit.append(new Option(recipe.unit, '1'), new Option(recipe.unit === 'мл' ? 'л' : 'кг', '1000'));
   if (recipe.measure) {
     const field = find('.preparations__measure-field');
@@ -82,26 +76,25 @@ function makeCard(recipe) {
   function update() {
     result.hidden = true;
     feedback.textContent = '';
-    if (!target.value.trim()) return;
-    const targetQty = parseAmount(target.value);
-    const actualYield = recipe.measure ? parseAmount(measured.value) : recipe.yieldQty;
-    const trialWeight = recipe.fresh ? parseAmount(raw.value) : null;
+    if (!target.value.trim()) {
+      for (const field of [target, raw, measured]) field.removeAttribute('aria-invalid');
+      return;
+    }
+    const targetQty = calculator.read(target);
+    const actualYield = recipe.measure ? calculator.read(measured) : recipe.yieldQty;
+    const trialWeight = recipe.fresh ? calculator.read(raw) : null;
     if (!targetQty || !actualYield || (recipe.fresh && !trialWeight)) {
       feedback.textContent = recipe.measure
         ? 'Укажи нужный выход и данные замера положительными числами.'
         : 'Введи нужный выход положительным числом.';
       return;
     }
-    const desiredYield = targetQty * Number(unit.value);
-    const amounts = scaleRecipe(recipe, desiredYield, actualYield, trialWeight);
-    if (!amounts.every(amount => Number.isFinite(amount) && amount > 0)) {
-      feedback.textContent = 'Проверь введённые значения.';
-      return;
-    }
-    result.querySelector('h4').textContent = `На ${formatAmount(targetQty)} ${unit.selectedOptions[0].textContent} готовой заготовки`;
+    const amounts = recipe.ingredients.map(item =>
+      calculator.scale(recipe.fresh ? trialWeight : item.quantity, targetQty, actualYield, unit.value, item.unit));
+    result.querySelector('h4').textContent = `На ${calculator.format(targetQty)} ${unit.selectedOptions[0].textContent} готовой заготовки`;
     renderIngredients(result.querySelector('dl'), recipe.ingredients, amounts);
     doseNote.hidden = !recipe.ingredients.some((item, index) =>
-      !proportionalUnits.has(item.unit) && !Number.isInteger(amounts[index]));
+      !proportionalUnits.has(item.unit) && amounts[index].fractional);
     result.hidden = false;
   }
 
@@ -112,7 +105,7 @@ function makeCard(recipe) {
 }
 
 function normalize(text) {
-  return text.toLocaleLowerCase('ru').replaceAll('ё', 'е').trim();
+  return text.toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
 async function loadCatalog() {
@@ -135,7 +128,7 @@ async function loadCatalog() {
       const group = groups.get(recipe.group);
       const card = makeCard(recipe);
       group.section.append(card);
-      group.cards.push({ card, matches: normalize(`${recipe.name} ${recipe.group}`) });
+      group.cards.push({ card, matches: normalize([recipe.name, recipe.group, ...(recipe.aliases || [])].join(' ')) });
     }
     function filterCatalog() {
       const terms = normalize(search.value).split(/\s+/).filter(Boolean);
@@ -150,9 +143,32 @@ async function loadCatalog() {
       status.textContent = visible ? '' : 'Заготовок с таким названием не найдено.';
     }
 
+    const ids = new Map(recipes.filter(r => r.legacyId).map(r => [r.legacyId, r.id]));
+    function openLinkedRecipe() {
+      const hash = location.hash.slice(1);
+      const card = document.getElementById(ids.get(hash) || hash);
+      if (!card || !catalog.contains(card) || !card.matches('details')) return;
+      if (card.hidden) {
+        search.value = '';
+        filterCatalog();
+      }
+      card.open = true;
+      card.querySelector('summary').focus({preventScroll: true});
+      card.scrollIntoView();
+    }
+    window.addEventListener('hashchange', openLinkedRecipe);
+    // Following the same fragment again does not fire hashchange.
+    catalog.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        openLinkedRecipe();
+      }
+    });
     search.addEventListener('input', filterCatalog);
     // The user may have typed while the recipes were loading.
     filterCatalog();
+    openLinkedRecipe();
   } catch {
     status.textContent = 'Не удалось загрузить рецепты. Обнови страницу.';
   }

@@ -1,21 +1,24 @@
 <div class="premixes">
-  <form id="premix-form" data-source="/premix-recipes.json" novalidate>
+  <form id="premix-form" data-source="/$source" novalidate>
     <fieldset id="premix-fields" disabled>
       <div class="premixes__fields">
         <label for="premix-recipe">Премикс
           <select id="premix-recipe" required></select>
         </label>
-        <label for="premix-volume">Готовый объём, мл
+        <label for="premix-volume">Нужный выход
           <input id="premix-volume" type="text" inputmode="decimal" value="600" autocomplete="off" required aria-describedby="premix-status">
+        </label>
+        <label for="premix-unit">Единица
+          <select id="premix-unit"><option value="1">мл</option><option value="1000">л</option></select>
         </label>
       </div>
     </fieldset>
   </form>
   <p class="premixes__status" id="premix-status" role="status">Загружаю рецептуры…</p>
   <div class="premixes__result" id="premix-result" aria-live="polite" hidden>
-    <h2>На <span id="premix-amount"></span> мл премикса</h2>
+    <h2>На <span id="premix-amount"></span> премикса</h2>
     <dl class="premixes__ingredients" id="premix-ingredients"></dl>
-    <p class="premixes__rounding">Объёмы округлены до 0,1 мл.</p>
+    <p class="premixes__rounding">Показываем объёмы с точностью до 0,1 мл. Лишние цифры отбрасываем, поэтому сумма может быть чуть меньше заданного объёма.</p>
   </div>
   <noscript><p>Для расчёта включи JavaScript в браузере.</p></noscript>
 </div>

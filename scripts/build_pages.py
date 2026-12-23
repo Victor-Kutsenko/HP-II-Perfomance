@@ -8,13 +8,20 @@ from pathlib import Path
 from string import Template
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .catalog_data import load_catalogs, resolve_catalogs, validate_topics
+    from .site_security import CSP, HEADERS, static_headers
+else:
+    from catalog_data import load_catalogs, resolve_catalogs, validate_topics
+    from site_security import CSP, HEADERS, static_headers
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 BLOCKS = WEB / "blocks"
 SITE = ROOT / "_site"
 BRAND = "HP Perfomance Bar"
 ACTIVE = ' aria-current="page"'
-RECIPES = ("cocktails", "signature-cocktails", "premix-recipes", "preparation-recipes")
+LOCATION = ' aria-current="location"'
 
 
 def block(name, **values):
@@ -25,15 +32,22 @@ def block(name, **values):
 def page(assets, route, title, description, script, content):
     learning = route == "" or route.startswith("topics/")
     home = "/" if route else ""
+    is_tool = script in ("premixes", "preparations")
     header = block("header", home=home,
-                   learn=' aria-current="location"' if not route else "",
+                   learn=LOCATION if learning else "",
                    classic=ACTIVE if route == "cocktails/" else "",
-                   signature=ACTIVE if route == "signature-cocktails/" else "")
+                   signature=ACTIVE if route == "signature-cocktails/" else "",
+                   tools=LOCATION if is_tool else "",
+                   premixes=ACTIVE if script == "premixes" else "",
+                   preparations=ACTIVE if script == "preparations" else "")
     footer = block("footer", home=home,
                    mark='<span class="brand__mark" aria-hidden="true"></span>' if learning else "",
                    label="К материалам" if learning else "К обучению")
+    scripts = ["header", "calculator", script] if is_tool else ["header", script]
+    tags = [f'<script src="/{assets[name + ".js"]}" defer></script>' for name in scripts]
     html = block("page", header=header, footer=footer, content=content,
-                 stylesheet=assets["style.css"], script=assets[f"{script}.js"],
+                 csp=CSP, referrer=HEADERS["Referrer-Policy"],
+                 stylesheet=assets["style.css"], scripts="\n  ".join(tags),
                  title=f"{escape(title)} · {BRAND}" if title else BRAND, description=escape(description))
     # Keep one set of URLs for both root hosting and a repository subdirectory.
     prefix = "../" * route.count("/") or "./"
@@ -84,6 +98,7 @@ def lesson(topics, index):
 
 def pages(assets):
     groups = json.loads((WEB / "data/topics.json").read_text(encoding="utf-8"))
+    validate_topics(groups)
     topics = [dict(t, group=g["title"]) for g in groups for t in g["topics"]]
     yield "", page(assets, "", "", "Обучающие материалы для барменов о происхождении, производстве и вкусе напитков",
                   "library", block("hero") + library(groups))
@@ -99,16 +114,15 @@ def pages(assets):
     ]
     for route, title, intro, name in sections:
         tabs = ""
-        if route.startswith("signature-cocktails/"):
-            tabs = block("tabs", catalog=ACTIVE if name == "cocktails" else "",
-                         premixes=ACTIVE if name == "premixes" else "",
+        if name in ("premixes", "preparations"):
+            tabs = block("tabs", premixes=ACTIVE if name == "premixes" else "",
                          preparations=ACTIVE if name == "preparations" else "")
         if name == "cocktails":
-            example = "Клоув Панч или Clove Punch" if tabs else "Негрони или Negroni"
-            panel = block(name, source=route.rstrip("/"), placeholder="Например, " + example,
+            panel = block(name, source=assets[route.rstrip("/") + ".json"],
                           filters=block("iba-filters") if route == "cocktails/" else "")
         else:
-            panel = block(name)
+            source = "premix-recipes.json" if name == "premixes" else "preparation-recipes.json"
+            panel = block(name, source=assets[source])
         layout = "catalog" + (" catalog_narrow" if name == "preparations" else "")
         content = (banner(title, intro) + f'<section class="wrap {layout}" aria-label="{title}">\n'
                    f'{tabs}\n{panel}\n</section>')
@@ -122,11 +136,14 @@ def build_assets(output):
     (output / "style.css").write_text(css, encoding="utf-8")
     for script in BLOCKS.glob("*/*.js"):
         shutil.copyfile(script, output / script.name)
+    for name, records in resolve_catalogs(load_catalogs(WEB / "data")).items():
+        payload = json.dumps(records, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        (output / f"{name}.json").write_text(payload, encoding="utf-8")
 
     # Keep filenames stable for cached HTML and version each URL by the bytes served.
     assets = {}
     for path in output.iterdir():
-        if path.suffix in {".css", ".js"}:
+        if path.suffix in {".css", ".js", ".json"}:
             version = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
             assets[path.name] = f"{path.name}?v={version}"
     return assets
@@ -137,16 +154,13 @@ def build():
         output = Path(folder) / "site"
         output.mkdir()
         assets = build_assets(output)
+        (output / "_headers").write_text(static_headers(), encoding="utf-8")
         for route, html in pages(assets):
             target = output / route / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(html, encoding="utf-8")
         for name in ("mark.svg", "hero.webp"):
             shutil.copyfile(WEB / name, output / name)
-        for name in RECIPES:
-            source = WEB / "data" / f"{name}.json"
-            json.loads(source.read_text(encoding="utf-8"))
-            shutil.copyfile(source, output / source.name)
         shutil.copytree(WEB / "fonts", output / "fonts", ignore=shutil.ignore_patterns(".*"))
         shutil.copyfile(ROOT / "LICENSE", output / "LICENSE.txt")
         if SITE.exists():

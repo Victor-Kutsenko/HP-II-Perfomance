@@ -28,8 +28,8 @@ class StaticSite(unittest.TestCase):
             html = page.read_text(encoding="utf-8")
             self.assertEqual(html.count("<h1"), 1, page)
             header = html.split("</header>")[0]
-            self.assertEqual(header.count('class="header__link"'), 3, page)
-            for label in ("Обучение", "Классические коктейли", "Авторские коктейли"):
+            self.assertEqual(header.count('class="header__link"'), 4, page)
+            for label in ("Обучение", "Классические коктейли", "Авторские коктейли", "Рабочие инструменты"):
                 self.assertIn(label, header)
 
     def test_internal_links_and_topic_anchors(self):
@@ -53,8 +53,7 @@ class StaticSite(unittest.TestCase):
                             ("premix-recipes", 10), ("preparation-recipes", 37)):
             source = WEB / "data" / f"{name}.json"
             self.assertTrue(source.is_file(), name)
-            self.assertEqual(source.read_bytes(), (SITE / source.name).read_bytes())
-            recipes = json.loads(source.read_text(encoding="utf-8"))
+            recipes = json.loads((SITE / source.name).read_text(encoding="utf-8"))
             self.assertEqual(len(recipes), count)
             field = "name" if name == "premix-recipes" else "id"
             self.assertEqual(len({record[field] for record in recipes}), count)
@@ -83,11 +82,45 @@ class StaticSite(unittest.TestCase):
                          ["all", "unforgettables", "contemporary", "new-era"])
         self.assertNotIn("data-iba=", signature)
 
+    def test_preparation_links_and_card_details(self):
+        def recipes(name):
+            return json.loads((SITE / (name + ".json")).read_text(encoding="utf-8"))
+
+        preps = recipes("preparation-recipes")
+        names = {p["id"]: p["name"] for p in preps}
+        self.assertEqual(len(set(names.values())), len(preps))
+        for prep in preps:
+            if prep["group"] == "Кордиалы":
+                self.assertIn(prep["ingredients"][0]["name"], names.values())
+        aliases = {alias for p in preps for alias in p.get("aliases", [])}
+        self.assertTrue({"Джин с перцем", "Виски на корице", "Пена банан-ваниль"} <= aliases)
+        drinks = recipes("signature-cocktails")
+        mixes = {mix["name"]: mix for mix in recipes("premix-recipes")}
+        for drink in drinks:
+            self.assertEqual(len(drink["tastingNotes"]), 2)
+            mix = mixes[drink["russian"] + " / " + drink["name"]]
+            self.assertEqual([i["name"] for i in mix["ingredients"]],
+                             [i["name"] for i in drink["ingredients"][:2]])
+            for recipe in (drink, mix):
+                for part in recipe["ingredients"]:
+                    if "preparationId" in part or part["name"] in names.values():
+                        self.assertEqual(names[part["preparationId"]], part["name"])
+        for drink in recipes("cocktails"):
+            self.assertIn(len(drink["highlights"]), (2, 3))
+
     def test_asset_versions_match_built_files(self):
         for page in SITE.rglob("index.html"):
             html = page.read_text(encoding="utf-8")
             links = re.findall(r'(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"', html)
-            self.assertEqual(len(links), 2, page)
+            has_calculator = page.parent.name in ("premixes", "preparations")
+            self.assertEqual(len(links), 4 if has_calculator else 3, page)
+            self.assertIn("header.js?", links[1])
+            if has_calculator:
+                self.assertIn("calculator.js?", links[2])
+            if page.parent.name in ("cocktails", "signature-cocktails", "premixes", "preparations"):
+                sources = re.findall(r'data-source="([^"]+)"', html)
+                self.assertEqual(len(sources), 1, page)
+                links.extend(sources)
             for link in links:
                 url = urlsplit(link)
                 asset = page.parent / url.path
@@ -95,7 +128,7 @@ class StaticSite(unittest.TestCase):
                 self.assertEqual(url.query, f"v={digest}", (page, link))
 
     def test_block_scripts_and_styles_reach_the_browser(self):
-        for name in ("library", "outline", "cocktails", "premixes", "preparations"):
+        for name in ("header", "library", "outline", "cocktails", "calculator", "premixes", "preparations"):
             script = WEB / "blocks" / name / f"{name}.js"
             self.assertTrue(script.is_file(), name)
             self.assertEqual(script.read_bytes(), (SITE / script.name).read_bytes())
@@ -113,6 +146,8 @@ class StaticSite(unittest.TestCase):
             self.assertFalse((SITE / folder).exists(), folder)
         for path in SITE.rglob("*"):
             if path.is_file():
+                if path == SITE / "_headers":
+                    continue
                 # Finder and Explorer can add metadata after a local build.
                 if path.name in {".DS_Store", "Thumbs.db", "desktop.ini"}:
                     continue

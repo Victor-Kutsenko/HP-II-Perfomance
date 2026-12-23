@@ -72,16 +72,23 @@
 }
 
 @media (max-width: 680px) {
+  .library {
+    padding-top: 1.5rem;
+  }
+
   .library__heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: .9rem;
+    gap: .75rem;
+    margin-bottom: .85rem;
   }
-}
 
-@media (max-width: 680px) {
-  .library {
-    padding-top: 2.25rem;
+  .library__title {
+    font-size: 2rem;
+  }
+
+  .library__filters {
+    margin-bottom: 1.25rem;
   }
 }
 

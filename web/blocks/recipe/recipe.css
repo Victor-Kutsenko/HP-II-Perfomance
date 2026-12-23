@@ -57,6 +57,14 @@
   margin: 0;
 }
 
+.recipe__ingredients dt {
+  overflow-wrap: anywhere;
+}
+
+.recipe__ingredients a {
+  color: var(--accent);
+}
+
 .recipe__ingredients dl>div {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(4.5rem,auto);
