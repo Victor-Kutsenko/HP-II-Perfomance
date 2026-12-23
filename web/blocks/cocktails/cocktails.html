@@ -1,14 +1,16 @@
-<div class="cocktails" id="catalog" data-source="/$source.json">
-  <div class="cocktails__controls">
-    <label class="search"><span class="page__sr">Название коктейля на русском или английском</span><input id="cocktail-search" class="search__input" type="search" placeholder="$placeholder" autocomplete="off"></label>
-    <p class="cocktails__count" id="cocktail-count" role="status">Загружаю каталог…</p>
+<div class="cocktails">
+  <div id="catalog" data-source="/$source.json">
+    <div class="cocktails__controls">
+      <label class="search"><span class="page__sr">Название коктейля на русском или английском</span><input id="cocktail-search" class="search__input" type="search" placeholder="$placeholder" autocomplete="off"></label>
+      <p class="cocktails__count" id="cocktail-count" role="status">Загружаю каталог…</p>
+    </div>
+    <p id="cocktail-error" role="alert" hidden>Не удалось загрузить каталог. Обнови страницу.</p>
+    <p id="cocktail-empty" hidden>Коктейлей с таким названием не найдено.</p>
+    <ul class="cocktails__grid" id="cocktail-list"></ul>
+    <noscript><p>Для поиска и открытия карточек включи JavaScript в браузере.</p></noscript>
   </div>
-  <p id="cocktail-error" role="alert" hidden>Не удалось загрузить каталог. Обнови страницу.</p>
-  <p id="cocktail-empty" hidden>Коктейлей с таким названием не найдено.</p>
-  <ul class="cocktails__grid" id="cocktail-list"></ul>
-  <noscript><p>Для поиска и открытия карточек включи JavaScript в браузере.</p></noscript>
+  <section id="cocktail-card" hidden aria-labelledby="recipe-title">
+    <a class="cocktails__back" href="#catalog">Все коктейли</a>
+    <article id="recipe" class="recipe"></article>
+  </section>
 </div>
-<section id="cocktail-card" hidden aria-labelledby="recipe-title">
-  <a class="cocktails__back" href="#catalog">Все коктейли</a>
-  <article id="recipe" class="recipe"></article>
-</section>

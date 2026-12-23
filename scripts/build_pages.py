@@ -114,7 +114,8 @@ def pages():
 
 def build():
     with TemporaryDirectory(dir=ROOT) as folder:
-        output = Path(folder)
+        output = Path(folder) / "site"
+        output.mkdir()
         for route, html in pages():
             target = output / route / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)

@@ -84,3 +84,7 @@ class StaticSite(unittest.TestCase):
             self.assertGreater(len(anchors), 0)
             self.assertEqual(len(set(anchors)), len(anchors), lesson)
             self.assertEqual(re.findall(r'href="#(section-[^"]+)"', html), anchors, lesson)
+
+    def test_build_root_has_normal_directory_permissions(self):
+        # The staging directory itself is private, but the output must follow umask.
+        self.assertEqual(SITE.stat().st_mode & 0o777, (SITE / "topics").stat().st_mode & 0o777)
