@@ -117,7 +117,7 @@ function normalize(text) {
 
 async function loadCatalog() {
   try {
-    const response = await fetch('/preparation-recipes.json');
+    const response = await fetch(catalog.dataset.source);
     if (!response.ok) throw new Error('Recipe data unavailable');
     const recipes = await response.json();
     if (!recipes.length) throw new Error('Recipe list empty');

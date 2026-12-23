@@ -60,7 +60,7 @@ premixForm.addEventListener('submit', event => {
 
 async function loadPremixes() {
   try {
-    const response = await fetch('/premix-recipes.json');
+    const response = await fetch(premixForm.dataset.source);
     if (!response.ok) throw new Error('Recipe data unavailable');
     premixRecipes = await response.json();
     if (!premixRecipes.length) throw new Error('Recipe list empty');

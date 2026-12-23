@@ -116,7 +116,7 @@ function route() {
 
 input.addEventListener('input', renderCatalog);
 window.addEventListener('hashchange', route);
-fetch(catalog.dataset.source || '/cocktails.json').then(response => {
+fetch(catalog.dataset.source).then(response => {
   if (!response.ok) throw new Error('Catalog unavailable');
   return response.json();
 }).then(data => {
