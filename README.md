@@ -41,4 +41,4 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
 
 ## Права
 
-© 2026 Victor Kutsenko. Все права защищены. Использование регулирует [лицензия проекта](LICENSE). Шрифты [Inter](web/fonts/inter-OFL.txt) и [Oswald](web/fonts/oswald-OFL.txt) сохраняют свои лицензии.
+© 2026 Viktor Kutsenko & Artem Poluboyartsev. Все права защищены. Использование регулирует [лицензия проекта](LICENSE). Шрифты [Inter](web/fonts/inter-OFL.txt) и [Oswald](web/fonts/oswald-OFL.txt) сохраняют свои лицензии.

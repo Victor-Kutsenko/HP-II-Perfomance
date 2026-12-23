@@ -11,6 +11,13 @@ WEB = ROOT / "web"
 
 
 class StaticSite(unittest.TestCase):
+    def test_license_matches_source_and_readme(self):
+        license_file = ROOT / "LICENSE"
+        self.assertEqual((SITE / "LICENSE.txt").read_bytes(), license_file.read_bytes())
+        authors = "Viktor Kutsenko & Artem Poluboyartsev"
+        self.assertIn(authors, license_file.read_text(encoding="utf-8").splitlines()[0])
+        self.assertIn(authors, (ROOT / "README.md").read_text(encoding="utf-8"))
+
     def test_sections_and_shared_menu(self):
         pages = list(SITE.rglob("index.html"))
         self.assertEqual(len(pages), 23)
@@ -73,7 +80,10 @@ class StaticSite(unittest.TestCase):
             self.assertFalse((SITE / folder).exists(), folder)
         for path in SITE.rglob("*"):
             if path.is_file():
-                self.assertIn(path.suffix, {".json", ".html", ".js", ".css", ".woff", ".webp", ".svg", ".txt"})
+                # Finder and Explorer can add metadata after a local build.
+                if path.name in {".DS_Store", "Thumbs.db", "desktop.ini"}:
+                    continue
+                self.assertIn(path.suffix, {".json", ".html", ".js", ".css", ".woff", ".webp", ".svg", ".txt"}, path)
                 if path.suffix in {".html", ".js"}:
                     self.assertNotRegex(path.read_text(encoding="utf-8"), r"/(api|attest|results|schedule|checklists)/")
 

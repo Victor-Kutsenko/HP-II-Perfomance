@@ -137,8 +137,7 @@ async function loadCatalog() {
       group.section.append(card);
       group.cards.push({ card, matches: normalize(`${recipe.name} ${recipe.group}`) });
     }
-    status.textContent = '';
-    search.addEventListener('input', () => {
+    function filterCatalog() {
       const terms = normalize(search.value).split(/\s+/).filter(Boolean);
       let visible = false;
       for (const { section, cards } of groups.values()) {
@@ -149,7 +148,11 @@ async function loadCatalog() {
         visible ||= !section.hidden;
       }
       status.textContent = visible ? '' : 'Заготовок с таким названием не найдено.';
-    });
+    }
+
+    search.addEventListener('input', filterCatalog);
+    // The user may have typed while the recipes were loading.
+    filterCatalog();
   } catch {
     status.textContent = 'Не удалось загрузить рецепты. Обнови страницу.';
   }
