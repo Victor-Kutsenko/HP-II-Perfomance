@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/build_pages.py
       - run: python3 -m unittest discover -s tests
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
           path: _site
@@ -36,4 +36,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
