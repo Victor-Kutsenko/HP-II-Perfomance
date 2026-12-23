@@ -1,0 +1,33 @@
+.prep-layout { max-width: 62rem; }
+.prep-search { display: block; width: min(100%, 30rem); margin: 0 0 1.5rem; }
+#prep-status:empty, .prep-feedback:empty, .prep-storage:empty { display: none; }
+.prep-group { margin: 0 0 1.8rem; }
+.prep-group h2 { font: 400 1.75rem/1.2 var(--heading); margin: 0 0 .7rem; }
+.prep-card { margin-bottom: .5rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); }
+.prep-card > summary { cursor: pointer; font-weight: 700; padding: .8rem 1rem; }
+.prep-card > summary::marker { color: var(--accent); }
+.prep-card[open] > summary { border-bottom: 1px solid var(--line); }
+.prep-card-body { padding: .9rem clamp(.8rem, 3vw, 1.35rem) 1.2rem; }
+.prep-source, .prep-storage, .prep-dose-note { color: var(--sub); margin: 0 0 .65rem; }
+.prep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; }
+.prep-card h3 { font: 400 1.42rem/1.25 var(--heading); margin: 0 0 .5rem; }
+.prep-ingredients { margin: 0; }
+.prep-ingredients > div { display: flex; justify-content: space-between; gap: .75rem; border-bottom: 1px solid var(--line); padding: .36rem 0; }
+.prep-ingredients dt { min-width: 0; overflow-wrap: anywhere; }
+.prep-ingredients dd { margin: 0; text-align: right; flex: 0 0 auto; max-width: 46%; font-variant-numeric: tabular-nums; }
+.prep-method { white-space: pre-line; margin: 0 0 .6rem; }
+.prep-note { border-left: 2px solid var(--accent-border); padding: .32rem .75rem; margin: .9rem 0 0; color: var(--sub); }
+.prep-form { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+.prep-fields { display: grid; gap: .65rem; max-width: 34rem; }
+.prep-target-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5rem, 6.5rem); gap: .65rem; align-items: end; }
+.prep-fields label { font-weight: 700; }
+.prep-fields :is(input, select) { display: block; margin-top: .3rem; padding: .5rem .65rem; min-height: 2.75rem; width: 100%; font: inherit; background: var(--paper); color: var(--text); border: 1px solid var(--control-line); border-radius: .3rem; }
+.prep-fields select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.prep-feedback { color: var(--error); margin: .55rem 0 0; }
+.prep-result { max-width: 34rem; margin-top: .85rem; }
+.prep-result h4 { margin: 0 0 .25rem; }
+.prep-dose-note { font-size: .9rem; margin: .55rem 0 0; }
+
+@media (max-width: 42rem) {
+  .prep-grid { grid-template-columns: minmax(0, 1fr); }
+}

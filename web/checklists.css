@@ -1,0 +1,39 @@
+.checklists { max-width: 62rem; padding-block: 2rem 4rem; }
+.checklists h1 { font: 400 clamp(2.4rem, 6vw, 4.5rem)/1.07 var(--heading); text-transform: uppercase; margin: 0 0 1.4rem; }
+.checklists h2 { font: 400 1.8rem/1.2 var(--heading); margin: 0 0 .45rem; }
+.checklists h3 { font: 700 1rem/1.4 var(--sans); margin: 0 0 .35rem; }
+.checklists button { min-height: 2.75rem; cursor: pointer; border: 1px solid var(--control-line); border-radius: .32rem; background: var(--warm); color: var(--text); font: inherit; padding: .48rem .74rem; }
+.checklists button:hover:not(:disabled) { border-color: var(--accent); }
+.checklists button:disabled { opacity: .58; cursor: default; }
+.checklists button.primary, .checklists button.check-action { color: var(--on-action); background: var(--action); border-color: transparent; }
+.checklists button.primary:hover:not(:disabled), .checklists button.check-action:hover:not(:disabled) { background: var(--action-hover); }
+.checklists input, .checklists select, .checklists textarea { min-height: 2.75rem; width: 100%; color: var(--text); background: var(--paper); border: 1px solid var(--control-line); border-radius: .32rem; font: inherit; padding: .4rem .55rem; }
+.checklists :is(input, select, textarea, button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.checklists label { display: block; font-weight: 700; }
+.checklists label :is(input, select) { display: block; margin-top: .2rem; }
+.check-panel { background: var(--surface); border: 1px solid var(--line); border-radius: .45rem; padding: .85rem clamp(.8rem, 3vw, 1.25rem); }
+.check-entry { max-width: 30rem; }
+.check-entry form, #check-pin { display: grid; gap: .65rem; }
+.check-entry details { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .7rem; }
+.check-entry details form, #check-pin { padding-top: .65rem; }
+.checklists summary { cursor: pointer; font-weight: 700; }
+.check-feedback, .check-warning { color: var(--error); }
+.check-feedback:empty, .check-muted:empty, #check-pin-result:empty { display: none; }
+.check-feedback { position: sticky; z-index: 1; top: .25rem; background: var(--paper); border-left: 2px solid var(--accent); padding: .3rem .6rem; }
+.check-muted { color: var(--sub); margin: 0; }
+.check-toolbar, .check-actions { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin-bottom: 1rem; }
+.check-toolbar > div { flex: 1 1 14rem; }
+.check-toolbar label { min-width: 10.5rem; }
+#check-access { margin: .8rem 0 1rem; max-width: 30rem; }
+#check-pin-result { overflow-wrap: anywhere; margin: 0; font-weight: 700; }
+.check-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; }
+.checklists button.check-stage { display: grid; width: 100%; gap: .12rem; margin-top: .5rem; text-align: left; }
+.check-stage span { font-size: .86rem; }
+.check-sheet-header { margin-top: 1rem; }
+.check-items { padding-left: 1.2rem; }
+.check-items > li { margin-bottom: .6rem; }
+.check-items p { margin: .15rem 0; }
+.check-comment { white-space: pre-wrap; overflow-wrap: anywhere; }
+.check-mark { display: grid; gap: .4rem; margin-top: .6rem; max-width: 34rem; }
+.check-return { margin-top: .55rem; }
+.check-staff-controls { margin-top: .55rem; }

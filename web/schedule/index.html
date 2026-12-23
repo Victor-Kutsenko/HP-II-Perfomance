@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0e10">
+  <title>Расписание — HP Perfomance Bar</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/schedule.css">
+  <script src="/schedule.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>HP Perfomance Bar</a>
+      <nav aria-label="Главное меню">
+        <a href="/#obuchenie">Обучение</a>
+        <a href="/cocktails/">Классические коктейли</a>
+        <a href="/signature-cocktails/">Авторские коктейли</a>
+        <a href="/attest/">Аттестация</a>
+        <a href="/schedule/" aria-current="page">Расписание</a>
+      <a href="/checklists/">Чек-листы</a></nav>
+    </div>
+  </header>
+  <main class="wrap schedule" id="main">
+    <h1>Расписание</h1>
+    <form id="schedule-login" class="schedule-login">
+      <label for="schedule-password">Пароль расписания или кабинета</label>
+      <div class="schedule-actions">
+        <input id="schedule-password" required type="password" autocomplete="current-password">
+        <button type="submit" class="primary">Открыть</button>
+      </div>
+    </form>
+    <section id="schedule-panel" aria-label="Календарь смен" hidden>
+      <div class="schedule-actions schedule-toolbar">
+        <label for="schedule-month">Месяц</label>
+        <select id="schedule-month"></select>
+        <button type="button" id="schedule-refresh">Обновить</button>
+        <button type="button" id="schedule-logout">Выйти</button>
+      </div>
+      <p class="schedule-hint" id="schedule-hint" hidden>Нажмите на смену или пустую строку сотрудника, чтобы внести правку.</p>
+    </section>
+    <p id="schedule-feedback" role="status"></p>
+    <div id="schedule-calendar" class="schedule-calendar" hidden></div>
+  </main>
+  <dialog id="schedule-editor" aria-labelledby="schedule-editor-title">
+    <form id="schedule-edit-form">
+      <h2 id="schedule-editor-title">Редактирование смены</h2>
+      <p id="schedule-slot-label"></p>
+      <label for="schedule-value">Смена</label>
+      <input id="schedule-value" maxlength="80" placeholder="Например, 17:00–02:00">
+      <p class="schedule-hint">Оставьте поле пустым, чтобы убрать смену.</p>
+      <p id="schedule-edit-feedback" role="alert"></p>
+      <div class="schedule-actions">
+        <button type="submit" class="primary">Сохранить</button>
+        <button type="button" id="schedule-cancel">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,37 @@
+.schedule {padding-block: 2.8rem 4rem;}
+.schedule h1 {font: 400 clamp(2.5rem, 6vw, 4.8rem)/1.04 var(--heading); letter-spacing: -.01em; text-transform: uppercase; margin: 0 0 1.4rem;}
+.schedule h2, #schedule-editor h2 {font: 400 1.8rem/1.16 var(--heading); margin: 0 0 .65rem;}
+.schedule-login {border: 1px solid var(--line); background: var(--surface); padding: 1.2rem; border-radius: .55rem; max-width: 33rem;}
+.schedule-login label {display: block; margin-bottom: .45rem;}
+.schedule-actions {display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;}
+.schedule input, .schedule select, #schedule-editor input {font: inherit; color: var(--text); border: 1px solid var(--control-line); background: var(--surface); border-radius: .32rem; padding: .55rem; min-height: 2.75rem;}
+.schedule-login input {flex: 1; min-width: min(100%, 12rem);}
+.schedule button, #schedule-editor button {font: inherit; font-weight: 650; color: var(--text); border: 1px solid var(--line); border-radius: .32rem; background: var(--surface); padding: .5rem .75rem; min-height: 2.75rem; cursor: pointer;}
+.schedule button.primary, #schedule-editor button.primary {background: var(--action); color: var(--on-action); border-color: transparent;}
+.schedule button:hover, #schedule-editor button:hover {border-color: var(--accent);}
+.schedule button:disabled, #schedule-editor button:disabled {opacity: .55; cursor: default;}
+.schedule-hint, #schedule-feedback {color: var(--sub); margin: .55rem 0;}
+#schedule-feedback:empty, #schedule-edit-feedback:empty {display: none;}
+#schedule-logout {margin-inline-start: auto;}
+.schedule-calendar {display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; margin-top: 1rem;}
+.schedule-day {background: var(--surface); border: 1px solid var(--line); border-radius: .38rem; min-height: 7rem; min-width: 0; padding: .55rem;}
+.schedule-day.today {border: 2px solid var(--accent);}
+.schedule-day h2 {font: 600 .94rem/1.35 var(--sans); margin: 0 0 .3rem; text-transform: capitalize;}
+.schedule-slot {display: block; font-size: .85rem; line-height: 1.25; overflow-wrap: anywhere; padding: .35rem 0; border-top: 1px solid var(--line);}
+.schedule button.schedule-slot {font-size: .85rem; text-align: left; width: 100%; padding: .35rem; margin-bottom: .25rem; background: var(--warm);}
+.schedule-slot span {display: block;}
+.schedule-slot span + span, .schedule-empty {color: var(--sub); font-size: .8rem; margin: .2rem 0 0;}
+#schedule-editor {max-width: min(28rem, calc(100% - 2rem)); width: 100%; border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); color: var(--text); padding: 1.25rem;}
+#schedule-editor::backdrop {background: rgb(0 0 0 / 72%);}
+#schedule-editor input {display: block; width: 100%;}
+#schedule-edit-feedback {color: var(--error);}
+@media (max-width: 66rem) {
+  .schedule-calendar {grid-template-columns: repeat(4, minmax(0, 1fr));}
+  .schedule-placeholder {display: none;}
+}
+@media (max-width: 42rem) {
+  .schedule-calendar {grid-template-columns: repeat(2, minmax(0, 1fr));}
+  .schedule {width: calc(100% - 1.25rem); padding-top: 1.7rem;}
+}
+
+.schedule button.primary:hover, #schedule-editor button.primary:hover {background: var(--action-hover);}

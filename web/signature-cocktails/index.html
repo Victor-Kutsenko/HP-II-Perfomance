@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Авторские коктейли · HP Perfomance Bar</title>
+<meta name="description" content="Авторские коктейли Hookah Place Perfomance с рецептурами и подачей.">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/cocktails.css">
+<script src="/cocktails.js" defer></script></head>
+<body><a class="skip" href="#main">К содержанию</a>
+<header class="top"><div class="wrap top-inner">
+<a class="brand" href="/"><span class="mark" aria-hidden="true"></span>HP Perfomance Bar</a>
+<nav aria-label="Главное меню"><a href="/#obuchenie">Обучение</a><a href="/cocktails/">Классические коктейли</a><a href="/signature-cocktails/" aria-current="page">Авторские коктейли</a><a href="/attest/">Аттестация</a><a href="/schedule/">Расписание</a><a href="/checklists/">Чек-листы</a></nav>
+</div></header>
+<main id="main">
+<div class="article-banner spirits cocktail-banner"><div class="wrap"><h1>Авторские коктейли</h1><p>Актуальное меню Hookah Place Perfomance.</p></div></div>
+<section class="wrap cocktail-layout" aria-label="Каталог коктейлей">
+<nav class="cocktail-subnav" aria-label="Авторские коктейли">
+<a href="/signature-cocktails/" aria-current="page">Каталог</a>
+<a href="/signature-cocktails/premixes/">Калькулятор премиксов</a>
+<a href="/signature-cocktails/preparations/">Рецепты заготовок</a>
+</nav>
+<div id="catalog" data-source="/signature-cocktails.json">
+<div class="cocktail-controls">
+<label class="search"><span class="sr">Название коктейля на русском или английском</span><input id="cocktail-search" type="search" placeholder="Например, Клоув Панч или Clove Punch" autocomplete="off"></label>
+<p class="cocktail-count" id="cocktail-count" role="status">Загружаю каталог…</p>
+</div>
+<p id="cocktail-error" role="alert" hidden>Не удалось загрузить каталог. Обнови страницу.</p>
+<p id="cocktail-empty" hidden>Коктейлей с таким названием не найдено.</p>
+<ul class="cocktail-grid" id="cocktail-list"></ul>
+<noscript><p>Для поиска и открытия карточек включи JavaScript в браузере.</p></noscript>
+</div>
+<section id="cocktail-card" hidden aria-labelledby="recipe-title">
+<a class="back-to-list" href="#catalog">Все коктейли</a>
+<article id="recipe" class="recipe"></article>
+</section>
+</section></main>
+<footer class="footer"><div class="wrap foot-inner"><a class="brand" href="/">HP Perfomance Bar</a><a href="/#obuchenie">К обучению</a></div></footer>
+</body></html>
