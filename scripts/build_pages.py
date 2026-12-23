@@ -84,7 +84,7 @@ def pages():
     groups = json.loads((WEB / "data/topics.json").read_text(encoding="utf-8"))
     topics = [dict(t, group=g["title"]) for g in groups for t in g["topics"]]
     yield "", page("", "", "Обучающие материалы для барменов о происхождении, производстве и вкусе напитков",
-                  "library", block("hero", count=len(topics)) + library(groups))
+                  "library", block("hero") + library(groups))
     for index, topic in enumerate(topics):
         route = f'topics/{topic["slug"]}/'
         yield route, page(route, topic["title"], topic["description"], "outline", lesson(topics, index))
