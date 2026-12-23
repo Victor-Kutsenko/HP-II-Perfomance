@@ -9,12 +9,19 @@
 *service_account*.json
 /secrets/
 
-# Python and local server data
+# Python environments, caches and test coverage
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+/htmlcov/
+
+# Local data and logs from the previous server version
 *.sqlite*
 *.db
 *.db-*
@@ -23,9 +30,26 @@ venv/
 
 # Generated deployments
 /_site/
+/_site.zip
 /web-assets.zip
 
-# Local tools
-.DS_Store
+# Local browser tests and tooling
+node_modules/
+/.playwright-cli/
+/playwright-report/
+/test-results/
+/output/playwright/
+/.superpowers/
+
+# Editors and backup files
 .idea/
 .vscode/
+*.swp
+*.swo
+*~
+
+# macOS and Windows metadata
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
