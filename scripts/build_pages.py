@@ -1,70 +1,143 @@
-"""Build the static GitHub Pages site without server-only routes or data."""
-
+"""Build the portable static site from BEM blocks and editorial content."""
 import json
 import re
 import shutil
+from html import escape
 from pathlib import Path
+from string import Template
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
+BLOCKS = WEB / "blocks"
 SITE = ROOT / "_site"
-
-# Only these assets and the selected pages below may enter the public artifact.
-ASSETS = """
-    mark.svg hero.webp style.css catalog.js reader.js
-    fonts/inter-regular.woff fonts/inter-bold.woff fonts/inter-OFL.txt
-    fonts/oswald-regular.woff fonts/oswald-OFL.txt
-    cocktails.css cocktails.js cocktails.json signature-cocktails.json
-    premixes.js premix-recipes.json
-    preparations.css preparations.js preparation-recipes.json
-""".split()
-PAGES = [
-    "index.html", "cocktails/index.html", "signature-cocktails/index.html",
-    "signature-cocktails/premixes/index.html",
-    "signature-cocktails/preparations/index.html",
-    *(page.relative_to(WEB).as_posix() for page in sorted(WEB.glob("topics/*/index.html"))),
-]
-SERVER_LINK = re.compile(r'<a href="/(?:attest|results|schedule|checklists)/"[^>]*>[^<]*</a>')
-LOCAL_URL = re.compile(r"""((?:href|src|data-source)=["']|url\(["']?)/(?!/)([^"')]*)""")
+BRAND = "HP Perfomance Bar"
+ACTIVE = ' aria-current="page"'
+RECIPES = ("cocktails", "signature-cocktails", "premix-recipes", "preparation-recipes")
 
 
-def render(name, files):
-    content = (WEB / name).read_text(encoding="utf-8")
-    if name.endswith(".html"):
-        content = SERVER_LINK.sub("", content)
-        content = content.replace(
-            '</div></footer>',
-            '<a href="/LICENSE.txt">Все права защищены</a></div></footer>',
-        )
-    prefix = "../" * name.count("/") or "./"
+def block(name, **values):
+    template = (BLOCKS / name / f"{name}.html").read_text(encoding="utf-8")
+    return Template(template).substitute(values).strip()
 
-    def relative(match):
-        attr, url = match.groups()
-        path = url.split("#")[0].split("?")[0]
-        target = path + "index.html" if not path or path.endswith("/") else path
-        if target not in files:
-            raise ValueError(f"{name} links to unpublished file /{url}")
-        return attr + prefix + url
 
-    return LOCAL_URL.sub(relative, content)
+def page(route, title, description, script, content):
+    learning = route == "" or route.startswith("topics/")
+    home = "/" if route else ""
+    header = block("header", home=home,
+                   learn=' aria-current="location"' if not route else "",
+                   classic=ACTIVE if route == "cocktails/" else "",
+                   signature=ACTIVE if route == "signature-cocktails/" else "")
+    footer = block("footer", home=home,
+                   mark='<span class="brand__mark" aria-hidden="true"></span>' if learning else "",
+                   label="К материалам" if learning else "К обучению")
+    html = block("page", header=header, footer=footer, content=content, script=script,
+                 title=f"{escape(title)} · {BRAND}" if title else BRAND, description=escape(description))
+    # Keep one set of URLs for both root hosting and a repository subdirectory.
+    prefix = "../" * route.count("/") or "./"
+    return re.sub(r'((?:href|src|data-source)=")/(?!/)', r'\1' + prefix, html) + "\n"
+
+
+def library(groups):
+    filters, sections = [], []
+    for group in groups:
+        key, title = group["id"], escape(group["title"])
+        filters.append(f'<button class="library__filter" type="button" aria-pressed="false" '
+                       f'data-filter="{key}">{title}</button>')
+        cards = "\n".join(block("topic-card", **{k: escape(v) for k, v in topic.items()})
+                          for topic in group["topics"])
+        sections.append(f'<section class="library__group" data-group="{key}">\n'
+                        f'<h3 class="library__group-title">{title}</h3>\n'
+                        f'<ul class="library__list">{cards}</ul>\n</section>')
+    return block("library", filters="\n".join(filters), groups="\n".join(sections))
+
+
+def banner(title, description="", group=""):
+    crumb = ""
+    if group:
+        crumb = ('<nav class="banner__crumb" aria-label="Навигация по разделам">'
+                 '<a href="/#obuchenie">Обучение</a><span aria-hidden="true">/</span>'
+                 f'<span>{escape(group)}</span></nav>')
+    subtitle = f'<p class="banner__description">{escape(description)}</p>' if description else ""
+    return block("banner", title=escape(title), crumb=crumb, subtitle=subtitle,
+                 modifier="" if group else " banner__title_catalog")
+
+
+def lesson(topics, index):
+    topic = topics[index]
+    body = (WEB / "topics" / f'{topic["slug"]}.html').read_text(encoding="utf-8")
+    outline, neighbors = [], []
+    for level, anchor, label in re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', body):
+        nested = " outline__item_nested" if level == "3" else ""
+        outline.append(f'<li class="outline__item{nested}"><a href="#{anchor}">{label}</a></li>')
+    for pos, label in ((index - 1, "Предыдущая тема"), (index + 1, "Следующая тема")):
+        if 0 <= pos < len(topics):
+            other = topics[pos]
+            neighbors.append(f'<a href="/topics/{other["slug"]}/"><span>{label}</span>'
+                             f'<strong>{escape(other["title"])}</strong></a>')
+    return banner(topic["title"], topic["description"], topic["group"]) + block(
+        "reader", title=escape(topic["title"]), body=body, outline="\n".join(outline),
+        next_links="\n".join(neighbors))
+
+
+def pages():
+    groups = json.loads((WEB / "data/topics.json").read_text(encoding="utf-8"))
+    topics = [dict(t, group=g["title"]) for g in groups for t in g["topics"]]
+    yield "", page("", "", "Обучающие материалы для барменов о происхождении, производстве и вкусе напитков",
+                  "library", block("hero", count=len(topics)) + library(groups))
+    for index, topic in enumerate(topics):
+        route = f'topics/{topic["slug"]}/'
+        yield route, page(route, topic["title"], topic["description"], "outline", lesson(topics, index))
+
+    sections = [
+        ("cocktails/", "Классические коктейли", "Рецептуры из учебника и официального списка IBA.", "cocktails"),
+        ("signature-cocktails/", "Авторские коктейли", "Актуальное меню Hookah Place Perfomance.", "cocktails"),
+        ("signature-cocktails/premixes/", "Калькулятор премиксов", "", "premixes"),
+        ("signature-cocktails/preparations/", "Рецепты заготовок", "", "preparations"),
+    ]
+    for route, title, intro, name in sections:
+        tabs = ""
+        if route.startswith("signature-cocktails/"):
+            tabs = block("tabs", catalog=ACTIVE if name == "cocktails" else "",
+                         premixes=ACTIVE if name == "premixes" else "",
+                         preparations=ACTIVE if name == "preparations" else "")
+        if name == "cocktails":
+            example = "Клоув Панч или Clove Punch" if tabs else "Негрони или Negroni"
+            panel = block(name, source=route.rstrip("/"), placeholder="Например, " + example)
+        else:
+            panel = block(name)
+        layout = "cocktail-layout" + (" prep-layout" if name == "preparations" else "")
+        content = (banner(title, intro) + f'<section class="wrap {layout}" aria-label="{title}">\n'
+                   f'{tabs}\n{panel}\n</section>')
+        yield route, page(route, title, intro or title, name, content)
 
 
 def build():
-    if SITE.exists():
-        shutil.rmtree(SITE)
-    SITE.mkdir()
-    shutil.copyfile(ROOT / "LICENSE", SITE / "LICENSE.txt")
-    files = set(PAGES + ASSETS + ["LICENSE.txt"])
-    for name in PAGES + ASSETS:
-        source, target = WEB / name, SITE / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        if name.endswith((".html", ".css")):
-            target.write_text(render(name, files), encoding="utf-8")
-        else:
-            if name.endswith(".json"):
-                json.loads(source.read_text(encoding="utf-8"))
-            shutil.copyfile(source, target)
-    print(f"Built {len(PAGES)} pages, {len(files)} files in {SITE}")
+    with TemporaryDirectory(dir=ROOT) as folder:
+        output = Path(folder)
+        for route, html in pages():
+            target = output / route / "index.html"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(html, encoding="utf-8")
+        styles = [BLOCKS / "page/page.css"]
+        styles.extend(p for p in sorted(BLOCKS.glob("*/*.css")) if p.stem != "page")
+        styles.extend([WEB / "cocktails.css", WEB / "preparations.css"])
+        css = "\n".join(path.read_text(encoding="utf-8") for path in styles)
+        (output / "style.css").write_text(css, encoding="utf-8")
+        for script in BLOCKS.glob("*/*.js"):
+            shutil.copyfile(script, output / script.name)
+        for name in ("cocktails.js", "premixes.js", "preparations.js", "mark.svg", "hero.webp"):
+            shutil.copyfile(WEB / name, output / name)
+        for name in RECIPES:
+            source = WEB / f"{name}.json"
+            json.loads(source.read_text(encoding="utf-8"))
+            shutil.copyfile(source, output / source.name)
+        shutil.copytree(WEB / "fonts", output / "fonts", ignore=shutil.ignore_patterns(".*"))
+        shutil.copyfile(ROOT / "LICENSE", output / "LICENSE.txt")
+        if SITE.exists():
+            shutil.rmtree(SITE)
+        output.rename(SITE)
+    print(f"Built {len(list(SITE.rglob('index.html')))} pages in {SITE}")
 
 
 if __name__ == "__main__":

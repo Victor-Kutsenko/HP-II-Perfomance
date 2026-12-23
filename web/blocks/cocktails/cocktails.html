@@ -1,0 +1,14 @@
+<div id="catalog" data-source="/$source.json">
+<div class="cocktail-controls">
+<label class="search"><span class="page__sr">Название коктейля на русском или английском</span><input id="cocktail-search" class="search__input" type="search" placeholder="$placeholder" autocomplete="off"></label>
+<p class="cocktail-count" id="cocktail-count" role="status">Загружаю каталог…</p>
+</div>
+<p id="cocktail-error" role="alert" hidden>Не удалось загрузить каталог. Обнови страницу.</p>
+<p id="cocktail-empty" hidden>Коктейлей с таким названием не найдено.</p>
+<ul class="cocktail-grid" id="cocktail-list"></ul>
+<noscript><p>Для поиска и открытия карточек включи JavaScript в браузере.</p></noscript>
+</div>
+<section id="cocktail-card" hidden aria-labelledby="recipe-title">
+<a class="back-to-list" href="#catalog">Все коктейли</a>
+<article id="recipe" class="recipe"></article>
+</section>

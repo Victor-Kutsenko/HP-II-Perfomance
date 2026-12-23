@@ -1,0 +1,6 @@
+.footer__inner { min-height:4.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.footer a:hover { text-decoration:underline }
+.footer { background:var(--warm); border-top:1px solid var(--line); color:var(--sub) }
+.footer a { font-size:.95rem; text-decoration:none }
+.footer .footer__brand { font-size:1.15rem }
+@media (max-width: 420px)  { .footer__inner { flex-wrap: wrap;  padding-block: .9rem;  gap: .45rem 1rem; } }

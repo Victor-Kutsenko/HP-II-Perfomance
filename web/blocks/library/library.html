@@ -1,0 +1,16 @@
+<section class="wrap library" id="obuchenie">
+  <div class="library__heading">
+    <h2 class="library__title">Обучение</h2>
+    <label class="search">
+      <span class="page__sr">Найти тему</span>
+      <input class="search__input" id="query" type="search" placeholder="Найти тему" autocomplete="off">
+    </label>
+  </div>
+  <div class="library__filters" aria-label="Категории материалов">
+    <button class="library__filter" type="button" aria-pressed="true" data-filter="all">Все темы</button>
+    $filters
+  </div>
+  <p class="page__sr" id="result-count" aria-live="polite"></p>
+  <p id="no-results" hidden>По этому запросу ничего не найдено.</p>
+  $groups
+</section>

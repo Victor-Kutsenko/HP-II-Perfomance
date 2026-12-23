@@ -1,0 +1,5 @@
+.search { width:min(100%,21rem); position:relative }
+.search::before { content:""; position:absolute; top:1rem; left:1rem; width:.71rem; height:.71rem; border:1.5px solid var(--sub); border-radius:50%; pointer-events:none }
+.search::after { content:""; position:absolute; height:1.5px; width:.36rem; top:1.78rem; left:1.72rem; transform:rotate(45deg); background:var(--sub); pointer-events:none }
+.search__input { font:inherit; width:100%; border:1px solid var(--control-line); border-radius:.32rem; background:var(--surface); color:var(--text); min-height:3rem; padding:.55rem .85rem .55rem 2.45rem }
+@media(max-width:680px) { .search { width:100% } }

@@ -1,0 +1,2 @@
+.brand { font-family:var(--heading); font-size:1.31rem; letter-spacing:.015em; display:inline-flex; align-items:center; gap:.65rem; text-decoration:none }
+.brand__mark { width:1.75rem; height:1.75rem; background:url('./mark.svg') center/contain no-repeat; flex:none }

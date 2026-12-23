@@ -1,0 +1,42 @@
+<label class="search prep-search"><span class="page__sr">Название заготовки</span><input id="prep-search" class="search__input" type="search" placeholder="Например, красная база" autocomplete="off"></label>
+<p id="prep-status" role="status">Загружаю рецепты…</p>
+<div id="prep-catalog" data-source="/preparation-recipes.json"></div>
+<noscript><p>Для просмотра рецептов и расчёта включи JavaScript в браузере.</p></noscript>
+
+<template id="prep-card">
+<details class="prep-card">
+<summary></summary>
+<div class="prep-card-body">
+<p class="prep-source"></p>
+<div class="prep-grid">
+<section>
+<h3>Состав</h3>
+<dl class="prep-ingredients"></dl>
+</section>
+<section>
+<h3>Как приготовить</h3>
+<p class="prep-method"></p>
+<p class="prep-storage"></p>
+</section>
+</div>
+<p class="prep-note" hidden></p>
+<form class="prep-form" novalidate>
+<h3>Калькулятор заготовки</h3>
+<div class="prep-fields">
+<label class="prep-raw-field" hidden>Масса лимонов для пробы, г <input class="prep-raw" inputmode="decimal" type="text"></label>
+<label class="prep-measure-field" hidden><span></span><input class="prep-measure" inputmode="decimal" type="text"></label>
+<div class="prep-target-fields">
+<label>Сколько нужно готовой заготовки <input class="prep-target" inputmode="decimal" type="text"></label>
+<label>Единица <select class="prep-unit"></select></label>
+</div>
+</div>
+<p class="prep-feedback" role="status"></p>
+<div class="prep-result" aria-live="polite" hidden>
+<h4></h4>
+<dl class="prep-ingredients"></dl>
+<p class="prep-dose-note" hidden>Для капель, дэшей и штук показаны расчётные доли.</p>
+</div>
+</form>
+</div>
+</details>
+</template>
