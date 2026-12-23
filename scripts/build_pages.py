@@ -1,4 +1,5 @@
 """Build the portable static site from BEM blocks and editorial content."""
+import hashlib
 import json
 import re
 import shutil
@@ -21,7 +22,7 @@ def block(name, **values):
     return Template(template).substitute(values).strip()
 
 
-def page(route, title, description, script, content):
+def page(assets, route, title, description, script, content):
     learning = route == "" or route.startswith("topics/")
     home = "/" if route else ""
     header = block("header", home=home,
@@ -31,7 +32,8 @@ def page(route, title, description, script, content):
     footer = block("footer", home=home,
                    mark='<span class="brand__mark" aria-hidden="true"></span>' if learning else "",
                    label="К материалам" if learning else "К обучению")
-    html = block("page", header=header, footer=footer, content=content, script=script,
+    html = block("page", header=header, footer=footer, content=content,
+                 stylesheet=assets["style.css"], script=assets[f"{script}.js"],
                  title=f"{escape(title)} · {BRAND}" if title else BRAND, description=escape(description))
     # Keep one set of URLs for both root hosting and a repository subdirectory.
     prefix = "../" * route.count("/") or "./"
@@ -80,14 +82,14 @@ def lesson(topics, index):
         next_links="\n".join(neighbors))
 
 
-def pages():
+def pages(assets):
     groups = json.loads((WEB / "data/topics.json").read_text(encoding="utf-8"))
     topics = [dict(t, group=g["title"]) for g in groups for t in g["topics"]]
-    yield "", page("", "", "Обучающие материалы для барменов о происхождении, производстве и вкусе напитков",
+    yield "", page(assets, "", "", "Обучающие материалы для барменов о происхождении, производстве и вкусе напитков",
                   "library", block("hero") + library(groups))
     for index, topic in enumerate(topics):
         route = f'topics/{topic["slug"]}/'
-        yield route, page(route, topic["title"], topic["description"], "outline", lesson(topics, index))
+        yield route, page(assets, route, topic["title"], topic["description"], "outline", lesson(topics, index))
 
     sections = [
         ("cocktails/", "Классические коктейли", "Рецептуры из учебника и официального списка IBA.", "cocktails"),
@@ -110,23 +112,35 @@ def pages():
         layout = "catalog" + (" catalog_narrow" if name == "preparations" else "")
         content = (banner(title, intro) + f'<section class="wrap {layout}" aria-label="{title}">\n'
                    f'{tabs}\n{panel}\n</section>')
-        yield route, page(route, title, intro or title, name, content)
+        yield route, page(assets, route, title, intro or title, name, content)
+
+
+def build_assets(output):
+    styles = [BLOCKS / "page/page.css"]
+    styles.extend(p for p in sorted(BLOCKS.glob("*/*.css")) if p.stem != "page")
+    css = "\n".join(path.read_text(encoding="utf-8") for path in styles)
+    (output / "style.css").write_text(css, encoding="utf-8")
+    for script in BLOCKS.glob("*/*.js"):
+        shutil.copyfile(script, output / script.name)
+
+    # Keep filenames stable for cached HTML and version each URL by the bytes served.
+    assets = {}
+    for path in output.iterdir():
+        if path.suffix in {".css", ".js"}:
+            version = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+            assets[path.name] = f"{path.name}?v={version}"
+    return assets
 
 
 def build():
     with TemporaryDirectory(dir=ROOT) as folder:
         output = Path(folder) / "site"
         output.mkdir()
-        for route, html in pages():
+        assets = build_assets(output)
+        for route, html in pages(assets):
             target = output / route / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(html, encoding="utf-8")
-        styles = [BLOCKS / "page/page.css"]
-        styles.extend(p for p in sorted(BLOCKS.glob("*/*.css")) if p.stem != "page")
-        css = "\n".join(path.read_text(encoding="utf-8") for path in styles)
-        (output / "style.css").write_text(css, encoding="utf-8")
-        for script in BLOCKS.glob("*/*.js"):
-            shutil.copyfile(script, output / script.name)
         for name in ("mark.svg", "hero.webp"):
             shutil.copyfile(WEB / name, output / name)
         for name in RECIPES:

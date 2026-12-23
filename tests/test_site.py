@@ -1,4 +1,5 @@
 """Checks on the actual output, including deployment below a URL prefix."""
+import hashlib
 import json
 import re
 import unittest
@@ -82,13 +83,25 @@ class StaticSite(unittest.TestCase):
                          ["all", "unforgettables", "contemporary", "new-era"])
         self.assertNotIn("data-iba=", signature)
 
+    def test_asset_versions_match_built_files(self):
+        for page in SITE.rglob("index.html"):
+            html = page.read_text(encoding="utf-8")
+            links = re.findall(r'(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"', html)
+            self.assertEqual(len(links), 2, page)
+            for link in links:
+                url = urlsplit(link)
+                asset = page.parent / url.path
+                digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:16]
+                self.assertEqual(url.query, f"v={digest}", (page, link))
+
     def test_block_scripts_and_styles_reach_the_browser(self):
         for name in ("library", "outline", "cocktails", "premixes", "preparations"):
             script = WEB / "blocks" / name / f"{name}.js"
             self.assertTrue(script.is_file(), name)
             self.assertEqual(script.read_bytes(), (SITE / script.name).read_bytes())
         css = (SITE / "style.css").read_text(encoding="utf-8")
-        for selector in (".recipe__title", ".premixes__result", ".preparations__card"):
+        for selector in (".recipe__title", ".premixes__result", ".preparations__card",
+                         ".iba-filters__button", ".cocktails__heading"):
             self.assertTrue(selector in css, selector)
 
     def test_only_static_sections_remain(self):

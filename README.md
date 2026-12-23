@@ -1,48 +1,75 @@
 # HP Perfomance Bar
 
-Статический справочник для сотрудников бара. В меню три раздела — обучение, классические коктейли и авторские коктейли. Поиск, фильтрация, просмотр рецептов и оба калькулятора работают в браузере.
+[![Статус сборки GitHub Pages](https://github.com/Victor-Kutsenko/HP-II-Perfomance/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/Victor-Kutsenko/HP-II-Perfomance/actions/workflows/pages.yml)
+![HTML5](https://img.shields.io/badge/HTML5-242428?logo=html5&logoColor=FF856B)
+![CSS](https://img.shields.io/badge/CSS-242428?logo=css&logoColor=CAADFF)
+![JavaScript](https://img.shields.io/badge/JavaScript-242428?logo=javascript)
+![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-38577A?logo=python&logoColor=white)
 
-## Локальный просмотр
+Справочник для команды бара. Здесь можно изучить теорию напитков, найти рецепт коктейля на русском или английском языке и рассчитать ингредиенты для смены.
 
-Для сборки нужен Python 3.9 или новее со стандартной библиотекой. Выполните в корне проекта
+**[Открыть справочник](https://victor-kutsenko.github.io/HP-II-Perfomance/)**
+
+[![Главная страница HP Perfomance Bar с поиском по темам и пособиями о кофе и чае](docs/images/home.png)](https://victor-kutsenko.github.io/HP-II-Perfomance/)
+
+## Возможности
+
+### [Обучение](https://victor-kutsenko.github.io/HP-II-Perfomance/#obuchenie)
+
+18 пособий в пяти категориях. Выберите тему через поиск или фильтр, а внутри пособия перейдите к нужному разделу по оглавлению.
+
+### [Классические коктейли](https://victor-kutsenko.github.io/HP-II-Perfomance/cocktails/)
+
+102 коктейля из [каталога IBA](https://iba-world.com/cocktails/). Поиск работает по всему списку и внутри каждой группы — Unforgettables, Contemporary и New era. В карточке есть состав на одну порцию, способ приготовления, посуда и украшение.
+
+### [Авторские коктейли](https://victor-kutsenko.github.io/HP-II-Perfomance/signature-cocktails/)
+
+10 рецептов с описаниями вкуса для гостей. Для подготовки к смене доступны два инструмента.
+
+- [Калькулятор премиксов](https://victor-kutsenko.github.io/HP-II-Perfomance/signature-cocktails/premixes/) пересчитывает пропорции 10 смесей на заданный объём.
+- [Рецепты заготовок](https://victor-kutsenko.github.io/HP-II-Perfomance/signature-cocktails/preparations/) содержат 37 инструкций с расчётом ингредиентов на нужный выход.
+
+## Технологии
+
+Статический сайт на HTML5, CSS и JavaScript. Интерфейс собран из БЭМ-блоков. Python создаёт страницы, GitHub Actions проверяет сборку и публикует её на GitHub Pages по ручному запуску.
+
+## Структура проекта
+
+```text
+web/
+├── blocks/    Шаблоны, стили и скрипты интерфейса
+├── data/      Каталоги рецептов и список тем
+├── topics/    Тексты пособий
+└── fonts/     Шрифты и их лицензии
+scripts/       Сборка сайта
+tests/         Проверки готовых страниц и данных
+docs/          Документация проекта
+```
+
+## Локальный запуск
+
+Понадобится Python 3.9 или новее. Все зависимости входят в стандартную библиотеку. Из корня проекта выполните
 
 ```sh
 python3 scripts/build_pages.py
-python3 -m unittest discover -s tests
 python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
-Откройте [локальную главную](http://127.0.0.1:8000/). Остановить просмотр можно сочетанием Ctrl+C. При открытии HTML двойным щелчком браузер может запретить чтение файлов JSON. Используйте локальный HTTP-сервер.
+Откройте [локальную версию](http://127.0.0.1:8000/). Для остановки сервера нажмите `Ctrl+C`.
 
-Сборка пересоздаёт `_site/`. Размещать на статическом хостинге можно всё содержимое этой папки. Для работы сайта там нужны только готовые файлы. Ссылки относительные, поэтому сайт работает и в подкаталоге. Любой, кому доступна сборка, сможет скачать рецептуры.
+## Документация
 
-## Структура
+- [Архитектура и БЭМ](docs/architecture.md)
+- [Обновление пособий и рецептов](docs/content.md)
+- [Разработка, сборка и тестирование](docs/development.md)
+- [Публикация и кеширование](docs/deployment.md)
 
-Проект следует [методологии БЭМ, схема Flex](https://ru.bem.info/methodology/filestructure/). Каждый блок находится в одноимённой папке. Разметка, стили и поведение блока хранятся рядом. Примеры имён — `library`, `library__filter`, `banner__title_catalog`.
+## Авторы
 
-| Путь | Назначение |
-| --- | --- |
-| `web/blocks/page/`, `header/`, `footer/` | Каркас страницы и общее меню |
-| `web/blocks/hero/`, `library/`, `topic-card/` | Обложка, поиск, фильтры и карточки тем |
-| `web/blocks/reader/`, `outline/`, `article/` | Чтение пособий и содержание |
-| `web/blocks/cocktails/`, `recipe/`, `tabs/` | Оба каталога, карточка напитка и вкладки |
-| `web/blocks/premixes/`, `preparations/` | Расчёты и рецепты заготовок |
-| `web/data/topics.json`, `web/topics/*.html` | Порядок тем, описания и тексты 18 пособий |
-| `web/data/cocktails.json`, `web/data/signature-cocktails.json` | 102 классических и 10 авторских коктейлей |
-| `web/data/premix-recipes.json`, `web/data/preparation-recipes.json` | 10 премиксов и 37 заготовок |
-| `scripts/build_pages.py` | Сборка шаблонов, оглавлений, ссылок и стилей |
-| `tests/test_site.py` | Проверки собранного сайта |
+Viktor Kutsenko и Artem Poluboyartsev
 
-## Классические коктейли
+## Лицензия
 
-В [официальном каталоге IBA](https://iba-world.com/cocktails/) на момент сверки было 102 коктейля, по 34 в каждой группе. В `web/data/cocktails.json` поле `ibaGroup` хранит группу (`unforgettables`, `contemporary` или `new-era`), а `sourceUrl` ведёт на карточку IBA. Поиск работает во всех группах или в выбранной.
+© 2026 Viktor Kutsenko & Artem Poluboyartsev. Все права защищены. [Условия использования](LICENSE).
 
-## Обновление материалов
-
-Редактируйте исходники в `web/`, затем повторяйте сборку и тесты. В статьях сохраняйте идентификаторы заголовков вида `<h2 id="section-1">`. Содержание строится по заголовкам h2 и h3, соседние темы берутся из порядка в `topics.json`. Для сохранения прямых ссылок на рецепты оставляйте прежние значения `id`. Если объём каталога меняется, обновите ожидаемые количества в тестах.
-
-Сценарий GitHub Pages проверяет сборку при отправке в main. Публикация запускается вручную из main. Предыдущая версия проекта с серверными разделами доступна в Git по ревизии `12d7ae2`.
-
-## Права
-
-© 2026 Viktor Kutsenko & Artem Poluboyartsev. Все права защищены. Использование регулирует [лицензия проекта](LICENSE). Шрифты [Inter](web/fonts/inter-OFL.txt) и [Oswald](web/fonts/oswald-OFL.txt) сохраняют свои лицензии.
+Шрифты [Inter](web/fonts/inter-OFL.txt) и [Oswald](web/fonts/oswald-OFL.txt) распространяются по SIL Open Font License 1.1.
