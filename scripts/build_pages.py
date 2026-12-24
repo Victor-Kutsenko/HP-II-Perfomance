@@ -191,27 +191,36 @@ def pages(assets):
 
 
 def build_assets(output):
+    assets = {}
+
+    def register(path):
+        version = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+        name = path.relative_to(output).as_posix()
+        assets[name] = f"{name}?v={version}"
+
     styles = [BLOCKS / "page/page.css"]
     styles.extend(p for p in sorted(BLOCKS.glob("*/*.css")) if p.stem != "page")
     css = "\n".join(path.read_text(encoding="utf-8") for path in styles)
     (output / "style.css").write_text(css, encoding="utf-8")
     for script in BLOCKS.glob("*/*.js"):
         shutil.copyfile(script, output / script.name)
+    for folder in ("bottles", "cocktail-photos"):
+        (output / folder).mkdir()
+        for photo in (WEB / folder).glob("*.webp"):
+            target = output / folder / photo.name
+            shutil.copyfile(photo, target)
+            register(target)
     for name, records in resolve_catalogs(load_catalogs(WEB / "data")).items():
+        if name == "cocktails":
+            for record in records:
+                record["photo"] = assets[f'cocktail-photos/{record["id"]}.webp']
         payload = json.dumps(records, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         (output / f"{name}.json").write_text(payload, encoding="utf-8")
 
     # Keep filenames stable for cached HTML and version each URL by the bytes served.
-    assets = {}
-    bottles = output / "bottles"
-    bottles.mkdir()
-    for photo in (WEB / "bottles").glob("*.webp"):
-        shutil.copyfile(photo, bottles / photo.name)
-    for path in output.rglob("*"):
-        if path.suffix in {".css", ".js", ".json", ".webp"}:
-            version = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
-            name = path.relative_to(output).as_posix()
-            assets[name] = f"{name}?v={version}"
+    for path in output.iterdir():
+        if path.suffix in {".css", ".js", ".json"}:
+            register(path)
     return assets
 
 

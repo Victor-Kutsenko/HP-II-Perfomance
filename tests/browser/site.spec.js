@@ -93,6 +93,29 @@ test('review notes, ingredient search, direct links and measurements', async ({p
   await expect(page.locator('#cordial-almond .preparations__result')).toBeVisible();
 });
 
+test('only the opened classic loads its IBA photo', async ({page}) => {
+  const photos = [];
+  page.on('request', request => {
+    if (request.url().includes('/cocktail-photos/')) photos.push(new URL(request.url()).pathname);
+  });
+  await page.goto('/cocktails/');
+  await expect(page.locator('.cocktails__link')).toHaveCount(102);
+  expect(photos).toEqual([]);
+  await page.locator('a[href="#negroni"]').click();
+  const image = page.locator('.recipe__photo');
+  await expect(image).toBeVisible();
+  await image.evaluate(img => img.decode());
+  expect(photos).toEqual(['/cocktail-photos/negroni.webp']);
+  await expect(image).toHaveAttribute('alt', /Негрони/);
+  await expect(page.locator('.recipe__source a')).toHaveAttribute('href', 'https://iba-world.com/iba-cocktail/negroni/');
+  await page.goto('/cocktails/#mojito');
+  await expect(image).toHaveAttribute('src', /mojito\.webp\?v=/);
+  await image.evaluate(img => img.decode());
+  await page.goto('/signature-cocktails/#cherry-sherry');
+  await expect(page.locator('#recipe-title')).toBeVisible();
+  await expect(image).toHaveCount(0);
+});
+
 test('search, filters, favorites and scroll survive navigation', async ({page}) => {
   await page.goto('/cocktails/');
   await page.locator('.cocktails__link').first().waitFor();

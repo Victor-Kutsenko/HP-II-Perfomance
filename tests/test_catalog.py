@@ -1,4 +1,5 @@
 """Contract of the editorial JSON and generated website."""
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -77,6 +78,11 @@ class CatalogTests(unittest.TestCase):
 
     def test_build_uses_current_data(self):
         for name, items in resolve_catalogs(self.data).items():
+            if name == "cocktails":
+                for item in items:
+                    path = f'cocktail-photos/{item["id"]}.webp'
+                    digest = hashlib.sha256((ROOT / "web" / path).read_bytes()).hexdigest()[:16]
+                    item["photo"] = f"{path}?v={digest}"
             self.assertEqual(json.loads((ROOT / "_site" / (name + ".json")).read_text(encoding="utf-8")), items)
 
     def test_premixes_are_optional_and_not_position_dependent(self):

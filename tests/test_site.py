@@ -105,6 +105,16 @@ class StaticSite(unittest.TestCase):
         for url in urls:
             self.assertTrue(url.startswith("https://iba-world.com/iba-cocktail/"), url)
 
+    def test_iba_photos(self):
+        classics = json.loads((SITE / "cocktails.json").read_text(encoding="utf-8"))
+        for drink in classics:
+            path = f'cocktail-photos/{drink["id"]}.webp'
+            data = (SITE / path).read_bytes()
+            self.assertEqual(data[8:12], b"WEBP", path)
+            self.assertEqual(drink["photo"], f"{path}?v={hashlib.sha256(data).hexdigest()[:16]}")
+        signature = json.loads((SITE / "signature-cocktails.json").read_text(encoding="utf-8"))
+        self.assertFalse(any("photo" in drink for drink in signature))
+
     def test_iba_filters_only_in_classics(self):
         classic = (SITE / "cocktails/index.html").read_text(encoding="utf-8")
         signature = (SITE / "signature-cocktails/index.html").read_text(encoding="utf-8")

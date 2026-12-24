@@ -149,6 +149,14 @@ function servingGrid(record, serving) {
   if (record.garnish) service.append(detail('Украшение', record.garnish, record.garnishPreparationId));
   if (record.note && !record.method) service.append(detail('Приготовление', record.note));
   const grid = element('div', '', 'recipe__grid');
+  if (record.photo) {
+    const photo = element('img', '', 'recipe__photo');
+    photo.alt = 'Подача коктейля «' + record.russian + '» по версии IBA';
+    photo.decoding = 'async';
+    photo.addEventListener('error', () => photo.remove(), {once: true});
+    photo.src = '../' + record.photo;
+    grid.append(photo);
+  }
   grid.append(ingredients, service);
   return grid;
 }
@@ -190,7 +198,7 @@ function renderRecipe(record) {
   const attribution = element('p', '', 'recipe__source');
   attribution.append(element('span', 'Рецептура: ' + record.source + '. '));
   if (record.sourceUrl) {
-    const link = element('a', 'Карточка IBA');
+    const link = element('a', record.photo ? 'Фото и карточка IBA' : 'Карточка IBA');
     link.href = record.sourceUrl;
     attribution.append(link);
   }

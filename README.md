@@ -22,7 +22,7 @@
 
 ### [Классические коктейли](https://victor-kutsenko.github.io/HP-II-Perfomance/cocktails/)
 
-102 коктейля из [каталога IBA](https://iba-world.com/cocktails/). Поиск работает по всему списку и внутри каждой группы — Unforgettables, Contemporary и New era. В карточке есть состав на одну порцию, способ приготовления, посуда и украшение.
+102 коктейля из [каталога IBA](https://iba-world.com/cocktails/). Поиск работает по всему списку и внутри каждой группы — Unforgettables, Contemporary и New era. В карточке есть фото подачи от IBA, состав на одну порцию, способ приготовления, посуда и украшение.
 
 ### [Авторское меню](https://victor-kutsenko.github.io/HP-II-Perfomance/signature-cocktails/)
 
