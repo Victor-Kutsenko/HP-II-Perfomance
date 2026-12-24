@@ -25,18 +25,20 @@ function storage() {
 
 function find(parent, predicate) {
   if (predicate(parent)) return parent;
-  for (const child of parent.children) {
+  for (const child of parent.children || []) {
     const found = find(child, predicate);
     if (found) return found;
   }
 }
 
 // Exercise the catalog's event handlers without a browser or a network request.
-function catalog(data, {session = storage(), local = storage(), hash = '', duringLoad} = {}) {
+function catalog(data, {session = storage(), local = storage(), hash = '', searchParams = '', duringLoad} = {}) {
   function node() {
     return {
       value: '', checked: false, dataset: {}, children: [],
       append(...items) { this.children.push(...items); },
+      prepend(...items) { this.children.unshift(...items); },
+      getAttribute(key) { return this[key]; },
       replaceChildren(...items) { this.children = items; },
       addEventListener(event, handler) {
         this[event] = () => handler({preventDefault() {}, stopPropagation() {}});
@@ -51,15 +53,21 @@ function catalog(data, {session = storage(), local = storage(), hash = '', durin
   const groups = data[0]?.ibaGroup ? ['all', 'unforgettables', 'contemporary', 'new-era'] : [];
   const buttons = groups.map(iba => ({...node(), dataset: {iba}}));
   querySelector('#catalog').querySelectorAll = () => buttons;
-  const location = {hash};
+  const location = new URL('https://example.test/catalog/' + searchParams + hash);
+  const history = {
+    replaceState(state, title, url) { this.state = state; location.href = url; },
+    pushState(state, title, url) { this.previous = location.href; this.replaceState(state, title, url); }
+  };
   const window = vm.createContext({
-    ...node(), document: {querySelector, createElement: node},
-    location, history: {}, sessionStorage: session, localStorage: local,
+    ...node(), document: {querySelector, querySelectorAll: () => [], createElement: node},
+    URL, location, history, sessionStorage: session, localStorage: local,
     scrollY: 0, scrollTo(x, y) { this.scrollY = y; },
     fetch: async () => ({ok: true, json: () => data})
   });
   window.window = window;
   const bar = vm.runInContext(barSource + '\nBar', window);
+  bar.related = (key, container) => { container.dataset.related = key; };
+  bar.zoom = photo => { photo.zoom = true; };
   const ready = vm.runInContext(source, window);
   function search(query) {
     field('search').value = query;
@@ -70,10 +78,11 @@ function catalog(data, {session = storage(), local = storage(), hash = '', durin
     field(name).change();
   }
   function links(parent = field('list')) {
-    return parent.href ? [parent.href] : parent.children.flatMap(links);
+    return parent.href ? [parent.href] : (parent.children || []).flatMap(links);
   }
   function navigate(hash) {
     location.hash = hash;
+    history.state = null;
     window.hashchange();
   }
   field('list').querySelector = () => null;
@@ -81,6 +90,49 @@ function catalog(data, {session = storage(), local = storage(), hash = '', durin
   if (duringLoad) duringLoad(page);
   return ready.then(() => page);
 }
+
+test('recipe warnings link to the source, without duplicating a garnish note', async () => {
+  const review = {preparationId: 'coin', name: 'Коин', note: 'Сверь массу.', blockCalculation: true};
+  const drink = {...sample, method: 'Смешай.', note: review.note, reviews: [review]};
+  const {recipe, links} = await catalog([drink], {hash: '#sample'});
+  const warnings = find(recipe, node => node.className === 'recipe__reviews');
+  assert.deepEqual(links(warnings), ['../tools/preparations/#coin']);
+  assert.ok(find(warnings, node => /Пересчёт заготовки недоступен/.test(node.textContent)));
+  assert.ok(find(warnings, node => String(node).includes('Сверь массу.')));
+  assert.equal(find(recipe, node => node.className === 'recipe__note'), undefined);
+  assert.ok(find(recipe, node => node.dataset?.related === 'signature:sample'));
+});
+
+test('classic photos enable zoom and related links use the classic id', async () => {
+  const drink = {...classics[0], photo: 'sample.webp'};
+  const {recipe} = await catalog([drink], {hash: '#' + drink.id});
+  assert.ok(find(recipe, node => node.zoom && node.src === '../sample.webp'));
+  assert.ok(find(recipe, node => node.dataset?.related === 'classic:' + drink.id));
+});
+
+test('lemonade size supports direct links, history and an independent next recipe', async () => {
+  const drink = {...sample, volume: '350 мл', glass: 'Банка', pitcher: {
+    volume: '1 л', glass: 'Графин', ingredients: [{name: 'Сок', amount: '60 мл'}]
+  }};
+  const data = [drink, {...drink, id: 'other'}];
+  const {window, recipe, navigate} = await catalog(data, {hash: '#sample', searchParams: '?from=bar&volume=1000'});
+  const selected = () => find(recipe, node => node['aria-pressed'] === 'true');
+  assert.equal(selected().textContent, 'Графин · 1 л');
+  find(recipe, node => node.textContent === 'Банка · 350 мл').click();
+  assert.equal(window.location.search, '?from=bar&volume=350');
+  assert.equal(selected().textContent, 'Банка · 350 мл');
+  window.location.href = window.history.previous;
+  window.popstate();
+  assert.equal(selected().textContent, 'Графин · 1 л');
+  navigate('#other');
+  assert.equal(selected().textContent, 'Банка · 350 мл');
+  navigate('#catalog');
+  assert.equal(window.location.search, '?from=bar');
+  window.location.href = window.history.previous;
+  window.history.state = {drinkId: 'sample'};
+  window.popstate();
+  assert.equal(selected().textContent, 'Графин · 1 л');
+});
 
 test('query during loading, aliases, accents, partial terms, notes and glass', async () => {
   const {search, links} = await catalog(classics, {duringLoad: page => page.search('колад PIÑA')});

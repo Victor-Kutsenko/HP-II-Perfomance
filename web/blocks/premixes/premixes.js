@@ -7,6 +7,7 @@ const premixResult = document.querySelector('#premix-result');
 const premixAmount = document.querySelector('#premix-amount');
 const premixIngredients = document.querySelector('#premix-ingredients');
 const premixUnit = document.querySelector('#premix-unit');
+const premixReviews = document.querySelector('#premix-reviews');
 let premixRecipes = [];
 
 function updatePremix() {
@@ -58,10 +59,34 @@ function showRecipe() {
     option.textContent = (selected ? '★ ' : '') + recipe.name;
   });
   document.querySelector('#premix-favorite').replaceChildren(button);
+  premixReviews.replaceChildren(...(recipe.reviews || []).map(review => {
+    const line = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = '../preparations/#' + review.preparationId;
+    link.textContent = review.name;
+    const label = review.blockCalculation ? 'Пересчёт заготовки недоступен'
+      : review.measure ? 'Нужен замер выхода' : 'Требует сверки';
+    line.append(label + ' · ', link, ' — ' + review.note);
+    return line;
+  }));
+  const related = document.createElement('div');
+  document.querySelector('#premix-related').replaceChildren(related);
+  Bar.related(key, related);
+  Bar.visit(key, recipe.name);
   updatePremix();
 }
 
-premixSelect.addEventListener('change', showRecipe);
+function openPremix() {
+  const id = location.hash.slice(1) || history.state?.premix;
+  if (premixRecipes.some(recipe => recipe.cocktailId === id)) premixSelect.value = id;
+  history.replaceState({...history.state, premix: premixSelect.value}, '');
+  showRecipe();
+}
+
+premixSelect.addEventListener('change', () => {
+  history.pushState({...history.state, premix: premixSelect.value}, '', '#' + premixSelect.value);
+  showRecipe();
+});
 premixForm.addEventListener('submit', event => {
   event.preventDefault();
   updatePremix();
@@ -87,7 +112,8 @@ async function loadPremixes() {
     calculator.bindUnit(premixVolume, premixUnit);
     premixUnit.addEventListener('change', updatePremix);
     premixFields.disabled = false;
-    showRecipe();
+    openPremix();
+    window.addEventListener('hashchange', openPremix);
   } catch {
     premixStatus.textContent = 'Не удалось загрузить рецептуры. Обнови страницу.';
   }

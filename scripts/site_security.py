@@ -1,7 +1,7 @@
 """One policy for the HTML fallback, static hosts with _headers and local preview."""
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; "
        "img-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; "
-       "form-action 'none'; frame-src 'none'")
+       "form-action 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'")
 HEADERS = {
     "Content-Security-Policy": CSP + "; frame-ancestors 'none'",
     "Referrer-Policy": "no-referrer",

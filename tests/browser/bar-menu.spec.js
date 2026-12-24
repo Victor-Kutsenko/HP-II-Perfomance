@@ -1,0 +1,52 @@
+const {test, expect} = require('@playwright/test');
+
+test('wine filters match the same serving, preserve state and exclude unknown sizes', async ({page}) => {
+  await page.goto('/bar-menu/');
+  const cards = page.locator('.bar-menu-item__card:visible');
+  await page.locator('#bar-filters summary').click();
+  await page.selectOption('#bar-group', 'Винная карта');
+  await page.selectOption('#bar-serving', 'Бокал');
+  await expect(cards).toHaveCount(11);
+  await page.selectOption('#bar-price', '5090');
+  await expect(cards).toHaveCount(0);
+  await page.selectOption('#bar-serving', 'Бутылка');
+  await page.selectOption('#bar-color', 'Белое');
+  await page.selectOption('#bar-sweetness', 'Сухое');
+  await page.selectOption('#bar-grape', 'Совиньон блан');
+  await page.selectOption('#bar-country', 'Новая Зеландия');
+  await page.reload();
+  await expect(page.locator('#bar-grape')).toHaveValue('Совиньон блан');
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText('Paddle Creek');
+  await page.click('#bar-reset');
+  await page.fill('#bar-search', 'сухое');
+  await expect(cards.filter({hasText: 'Полусухое'})).toHaveCount(0);
+  await page.click('#bar-reset');
+  await page.selectOption('#bar-type', 'Купажированный виски');
+  await page.selectOption('#bar-age', '12');
+  await page.selectOption('#bar-strength', '40');
+  await expect(cards.filter({hasText: "Dewar's 12"})).toHaveCount(1);
+  await expect(cards.filter({hasText: 'White Label'})).toHaveCount(0);
+});
+
+test('direct bottle links, browser history and favorites', async ({page}) => {
+  await page.goto('/bar-menu/#campari');
+  const dialog = page.locator('#bar-lesson');
+  await expect(dialog).toHaveAccessibleName('Campari');
+  await dialog.locator('.favorite').click();
+  await dialog.getByRole('button', {name: 'Закрыть', exact: true}).click();
+  await expect(page).toHaveURL(/\/bar-menu\/$/);
+  await page.click('#bar-favorites');
+  const cards = page.locator('.bar-menu-item__card:visible');
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText('Campari');
+  await cards.click();
+  await expect(page).toHaveURL(/#campari$/);
+  await page.goBack();
+  await expect(dialog).not.toBeVisible();
+  await page.goForward();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/\/bar-menu\/$/);
+  await expect(cards).toBeFocused();
+});

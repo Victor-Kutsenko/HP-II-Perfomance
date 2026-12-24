@@ -30,16 +30,65 @@
   cursor: pointer;
 }
 
-.bar-menu__group {
-  margin-top: 1.65rem;
+.bar-menu__controls details {
+  flex-basis: 100%;
+  min-width: 0;
 }
 
-.bar-menu__group h2 {
-  margin: 0 0 .75rem;
+.bar-menu__controls summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: .5rem 0;
+}
+
+.bar-menu__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: .75rem;
+  margin-top: .5rem;
+}
+
+.bar-menu__filters label {
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+}
+
+.bar-menu__controls select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.bar-menu__controls [aria-pressed="true"] {
+  padding: 0 .75rem;
+  color: #ffca88;
+  background: var(--warm);
+  border-radius: .32rem;
+}
+
+.bar-menu__verified, .bar-menu__controls details p {
+  margin: .25rem 0;
+  color: var(--sub);
+  font-size: .85rem;
+}
+
+.bar-menu__controls details p {
+  margin-top: .8rem;
+}
+
+.bar-menu__section h2 {
+  margin: 1.75rem 0 0;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--line);
+  font: 400 2.2rem/1.2 var(--heading);
+}
+
+.bar-menu__group h3 {
+  margin: 1.25rem 0 .75rem;
   font: 400 1.8rem/1.2 var(--heading);
 }
 
-.bar-menu__group h2 span {
+.bar-menu__group h3 span {
   font: 1rem var(--sans);
   margin-left: .35rem;
   color: var(--sub);
@@ -75,6 +124,7 @@ body:has(.bar-menu__lesson[open]) {
 
 .bar-menu__lesson form {
   position: sticky;
+  z-index: 1;
   top: .4rem;
   height: 0;
   display: flex;
@@ -82,7 +132,7 @@ body:has(.bar-menu__lesson[open]) {
   padding-right: .4rem;
 }
 
-.bar-menu__lesson button {
+.bar-menu__lesson form button {
   border-radius: 50%;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -143,6 +193,16 @@ body:has(.bar-menu__lesson[open]) {
   margin: 0;
 }
 
+.bar-menu__body .favorite {
+  float: right;
+}
+
+.bar-menu__body .bar-menu__facts:not(:empty) {
+  margin-bottom: .8rem;
+  color: var(--sub);
+  font-size: .92rem;
+}
+
 .bar-menu__body .bar-menu__category {
   padding-right: 2rem;
   color: var(--accent);
@@ -180,9 +240,14 @@ body:has(.bar-menu__lesson[open]) {
   }
 
   .bar-menu__controls select {
-    flex: 1;
+    flex: 1 1 12rem;
+    padding-inline: .35rem;
     min-width: 0;
     width: 100%;
+  }
+
+  .bar-menu__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .bar-menu__body figure {
@@ -198,4 +263,47 @@ body:has(.bar-menu__lesson[open]) {
     font-size: .94rem;
     padding: 1.1rem;
   }
+}
+
+@media (max-width: 680px) {
+  .bar-menu__controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .45rem .75rem;
+  }
+  .bar-menu__controls .search, .bar-menu__controls details {
+    grid-column: 1 / -1;
+  }
+  .bar-menu__controls details:not([open]) {
+    grid-column: 1 / 2;
+    grid-row: 3;
+  }
+  .bar-menu__controls details:not([open]) summary {
+    min-height: 2.75rem;
+    display: list-item;
+    padding-block: .65rem;
+  }
+  #bar-count { grid-column: 2; text-align: right; }
+  #bar-reset { grid-column: 1 / -1; text-align: left; }
+}
+
+@media (min-width: 681px) and (max-width: 1000px) {
+  .bar-menu__controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: .5rem .75rem;
+  }
+  .bar-menu__controls .search {
+    width: 100%;
+    grid-column: span 3;
+  }
+  .bar-menu__controls details {
+    grid-column: 1 / -1;
+  }
+  .bar-menu__controls details:not([open]) {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  #bar-group { grid-column: 4; }
+  #bar-count { text-align: right; }
 }

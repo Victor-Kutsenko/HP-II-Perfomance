@@ -35,7 +35,8 @@ test('switching ml/l or g/kg converts once and preserves every decimal digit', (
 test('premix reload keeps the selected cocktail after reordering and recalculates all components', async () => {
   const mixes = [
     { cocktailId: 'apple', name: 'Яблоко', ingredients: [{ ml: 100, name: 'Сок' }] },
-    { cocktailId: 'pear', name: 'Груша', ingredients: [
+    { cocktailId: 'pear', name: 'Груша',
+      reviews: [{preparationId: 'juice', name: 'Сок', note: 'Проверь состав.'}], ingredients: [
       { ml: 1, name: 'Сок' }, { ml: 2, name: 'Сироп' }, { ml: 3, name: 'Вода' }
     ] },
     { cocktailId: 'plum', name: 'Слива', ingredients: [{ ml: 200, name: 'Сок' }] }
@@ -43,12 +44,12 @@ test('premix reload keeps the selected cocktail after reordering and recalculate
   const state = new Map();
   const bar = fs.readFileSync(__dirname + '/../web/blocks/bar/bar.js', 'utf8');
   const script = fs.readFileSync(__dirname + '/../web/blocks/premixes/premixes.js', 'utf8');
-  async function load() {
+  async function load(hash = '') {
     function element() {
       return Object.assign(new EventTarget(), {
         children: [], dataset: {}, setAttribute() {},
         append(...items) { this.children.push(...items); },
-        replaceChildren(...items) { this.children = items; this.value = items[0].value; }
+        replaceChildren(...items) { this.children = items; this.value = items[0]?.value; }
       });
     }
     const fields = {};
@@ -60,17 +61,30 @@ test('premix reload keeps the selected cocktail after reordering and recalculate
     Object.defineProperty(field('recipe'), 'selectedOptions', {
       get() { return this.children.filter(option => option.value === this.value); }
     });
-    await vm.runInNewContext([source, bar, script].join('\n'), {
+    const location = {hash};
+    const window = new EventTarget();
+    const history = {
+      replaceState(state) { this.state = state; },
+      pushState(state, title, fragment) { this.state = state; location.hash = fragment; }
+    };
+    const context = vm.createContext({
+      location, window, history,
       document: {querySelector, createElement: element, createDocumentFragment: element},
       fetch: async () => ({ok: true, json: async () => mixes}),
       sessionStorage: {getItem: key => state.get(key) ?? null, setItem: (key, value) => state.set(key, value)}
     });
+    await vm.runInContext([source, bar, 'Bar.related = () => {};', script].join('\n'), context);
+    const barApi = vm.runInContext('Bar', context);
     assert.equal(field('status').textContent, '');
+    assert.equal(barApi.recent()[0].key, 'premix:' + field('recipe').value);
+    Object.assign(field, {location, window});
     return field;
   }
   const first = await load();
   first('recipe').value = first('recipe').children[1].value;
   first('recipe').dispatchEvent(new Event('change'));
+  assert.equal(first.location.hash, '#pear');
+  assert.equal(first('reviews').children[0].children[1].href, '../preparations/#juice');
   first('volume').value = '750';
   first('volume').dispatchEvent(new Event('input'));
   first('unit').value = '1000';
@@ -82,6 +96,12 @@ test('premix reload keeps the selected cocktail after reordering and recalculate
   assert.equal(restored('recipe').value, restored('recipe').children[2].value);
   const rows = restored('ingredients').children[0].children;
   assert.deepEqual(rows.map(row => row.children[1].textContent), ['125 мл', '250 мл', '375 мл']);
+  const linked = await load('#apple');
+  assert.equal(linked('recipe').value, 'apple');
+  assert.equal(linked('reviews').children.length, 0);
+  linked.location.hash = '#pear';
+  linked.window.dispatchEvent(new Event('hashchange'));
+  assert.equal(linked('recipe').value, 'pear');
   mixes.pop();
   const fallback = await load();
   assert.equal(fallback('recipe').value, fallback('recipe').children[0].value);

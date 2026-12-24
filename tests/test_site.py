@@ -22,7 +22,7 @@ class StaticSite(unittest.TestCase):
 
     def test_sections_and_shared_menu(self):
         pages = list(SITE.rglob("index.html"))
-        self.assertEqual(len(pages), 26)
+        self.assertEqual(len(pages), 27)
         for name in ("premixes", "preparations"):
             canonical = SITE / "tools" / name / "index.html"
             old = SITE / "signature-cocktails" / name / "index.html"
@@ -60,7 +60,8 @@ class StaticSite(unittest.TestCase):
                     self.fail(f"Missing anchor {link} linked from {page}")
 
     def test_bar_menu(self):
-        groups = json.loads((WEB / "data/bar-menu.json").read_text(encoding="utf-8"))
+        from scripts.bar_catalog import load_bar_menu
+        groups = load_bar_menu()
         html = (SITE / "bar-menu/index.html").read_text(encoding="utf-8")
         items = [item for group in groups for item in group["items"]]
         self.assertEqual(len(groups), 13)
@@ -157,12 +158,15 @@ class StaticSite(unittest.TestCase):
             html = page.read_text(encoding="utf-8")
             links = re.findall(r'(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"', html)
             has_calculator = page.parent.name in ("premixes", "preparations")
-            expected = 4 + int(has_calculator)
+            expected = 6 + int(has_calculator) - int(page.parent.name == "favorites")
             self.assertEqual(len(links), expected, page)
             self.assertIn("header.js?", links[1])
             self.assertIn("bar.js?", links[2])
+            self.assertIn("directory.js?", links[3])
+            self.assertIn("offline.js?", links[-1])
             if has_calculator:
-                self.assertIn("calculator.js?", links[3])
+                self.assertIn("calculator.js?", links[4])
+            links.append(re.search(r'data-index="([^"]+)"', html)[1])
             if page.parent.name in ("cocktails", "signature-cocktails", "premixes", "preparations"):
                 sources = re.findall(r'data-source="([^"]+)"', html)
                 self.assertEqual(len(sources), 1, page)
@@ -175,7 +179,7 @@ class StaticSite(unittest.TestCase):
                 self.assertEqual(url.query, f"v={digest}", (page, link))
 
     def test_block_scripts_and_styles_reach_the_browser(self):
-        for name in ("header", "bar", "bar-menu", "library", "outline", "cocktails", "calculator", "premixes", "preparations"):
+        for name in ("directory", "offline", "header", "bar", "bar-menu", "library", "outline", "cocktails", "calculator", "premixes", "preparations"):
             script = WEB / "blocks" / name / f"{name}.js"
             self.assertTrue(script.is_file(), name)
             self.assertEqual(script.read_bytes(), (SITE / script.name).read_bytes())
@@ -198,14 +202,14 @@ class StaticSite(unittest.TestCase):
                 # Finder and Explorer can add metadata after a local build.
                 if path.name in {".DS_Store", "Thumbs.db", "desktop.ini"}:
                     continue
-                self.assertIn(path.suffix, {".json", ".html", ".js", ".css", ".woff", ".webp", ".svg", ".txt"}, path)
+                self.assertIn(path.suffix, {".json", ".html", ".js", ".css", ".woff", ".webp", ".svg", ".txt", ".webmanifest", ".png"}, path)
                 if path.suffix in {".html", ".js"}:
                     self.assertNotRegex(path.read_text(encoding="utf-8"), r"/(api|attest|results|schedule|checklists)/")
 
     def test_navigation_covers_every_heading(self):
         for lesson in SITE.glob("topics/*/index.html"):
             html = lesson.read_text(encoding="utf-8")
-            anchors = re.findall(r'<h[23] id="([^"]+)"', html)
+            anchors = re.findall(r'<h[23] id="([^"]+)"', html.split('<article ')[1])
             self.assertGreater(len(anchors), 0)
             self.assertEqual(len(set(anchors)), len(anchors), lesson)
             self.assertEqual(re.findall(r'href="#(section-[^"]+)"', html), anchors, lesson)

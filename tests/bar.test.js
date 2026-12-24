@@ -34,3 +34,13 @@ test('does not present malformed responses as a loaded catalog', async () => {
     await assert.rejects(bar.load('recipes.json'));
   }
 });
+
+test('wine styles match whole words and recent includes products and calculators', () => {
+  const bar = create();
+  for (const word of ['сухое', 'сладкое']) {
+    assert.ok(!bar.matches(bar.searchIndex(['полу' + word]), word));
+    assert.ok(bar.matches(bar.searchIndex(['вино ' + word]), word));
+  }
+  for (const key of ['bar:campari', 'premix:nut-fashion', 'bar:../unsafe']) bar.visit(key, key);
+  assert.equal(bar.recent().map(x => x.key).join(','), 'premix:nut-fashion,bar:campari');
+});

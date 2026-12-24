@@ -2,6 +2,7 @@ const {defineConfig} = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests/browser',
+  snapshotPathTemplate: '{testDir}/../../output/playwright/{platform}/{arg}{ext}',
   workers: 2,
   use: {
     baseURL: 'http://127.0.0.1:61874/',

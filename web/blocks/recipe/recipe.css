@@ -70,7 +70,7 @@
     grid-template-columns: 32% minmax(0,1fr);
   }
 
-  .recipe__photo ~ .recipe__service {
+  .recipe__grid:has(.recipe__photo) > .recipe__service {
     grid-column: 1 / -1;
   }
 }
@@ -143,4 +143,21 @@
   font-weight: 600;
   color: var(--sub);
   margin-bottom: .35rem;
+}
+
+.recipe__reviews:not(:empty) {
+  border-left: 3px solid var(--accent-border);
+  padding: .7rem .95rem;
+  margin: 0 0 1.25rem;
+  background: var(--selected);
+  font-size: .96rem;
+  overflow-wrap: anywhere;
+}
+
+.recipe__reviews p:last-child {
+  margin-bottom: 0;
+}
+
+.recipe__reviews a {
+  color: var(--accent);
 }

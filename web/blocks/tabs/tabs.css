@@ -18,3 +18,17 @@
   border-bottom-color: var(--accent);
   color: var(--text);
 }
+
+.tabs__short { display: none; }
+
+@media (max-width: 600px) {
+  .tabs {
+    gap: .25rem;
+    justify-content: space-between;
+    font-size: clamp(.82rem, 3.9vw, 1rem);
+    margin-bottom: 1rem;
+  }
+  .tabs__link { min-height: 2.75rem; }
+  .tabs__full { display: none; }
+  .tabs__short { display: inline; }
+}

@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from scripts.catalog_data import load_catalogs, resolve_catalogs
+from scripts.check_recipes import checklist
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "web/data"
@@ -131,6 +132,54 @@ class CatalogTests(unittest.TestCase):
         cherry["garnishPreparationId"] = "missing"
         with self.assertRaises(ValueError):
             resolve_catalogs(self.data)
+
+    def test_warnings_follow_only_the_components_of_each_recipe(self):
+        result = resolve_catalogs(self.data)
+        drinks = {row["id"]: row for row in result["signature-cocktails"]}
+        mixes = {row["cocktailId"]: row for row in result["premix-recipes"]}
+        preps = {row["id"]: row for row in result["preparation-recipes"]}
+
+        def ids(row):
+            return [item["preparationId"] for item in row.get("reviews", [])]
+
+        self.assertEqual(ids(drinks["spicy-daisy"]), ["foam-banana-vanilla"])
+        foam = drinks["spicy-daisy"]["reviews"][0]
+        self.assertTrue(foam["blockCalculation"])
+        self.assertEqual(foam["note"], preps["foam-banana-vanilla"]["note"])
+        self.assertFalse(ids(mixes["spicy-daisy"]))
+        self.assertEqual(ids(drinks["nut-fashion"]), ["whisky-walnut", "walnut-chocolate"])
+        self.assertEqual(ids(mixes["nut-fashion"]), ["whisky-walnut"])
+        self.assertFalse(mixes["nut-fashion"]["reviews"][0]["blockCalculation"])
+        self.assertEqual(ids(drinks["cherry-sherry"]), ["fondant-coin"])
+        self.assertFalse(ids(mixes["cherry-sherry"]))
+        self.assertEqual(ids(preps["tincture-apple"]), ["sugar-syrup"])
+        self.assertNotIn("blockCalculation", preps["tincture-apple"])
+        self.assertTrue(mixes["almond-rocks"]["reviews"][0]["measure"])
+
+    def test_nested_warnings_and_pitcher_are_resolved_separately(self):
+        base = next(row for row in self.data["preparation-recipes"] if row["id"] == "base-green")
+        base["note"] = "Сверить состав базы."
+        drink = next(row for row in self.data["signature-cocktails"] if row.get("pitcher"))
+        drink["pitcher"]["ingredients"] = [
+            {"preparationId": "cordial-pear", "amount": "30 мл"},
+            {"preparationId": "cordial-apple", "amount": "20 мл"},
+        ]
+        result = resolve_catalogs(self.data)
+        row = next(r for r in result["signature-cocktails"] if r["id"] == drink["id"])
+        self.assertEqual([r["preparationId"] for r in row["reviews"]], ["lemon-fresh"])
+        self.assertEqual([r["preparationId"] for r in row["pitcher"]["reviews"]], ["base-green"])
+        self.assertEqual(row["pitcher"]["reviews"][0]["note"], base["note"])
+
+    def test_checklist_uses_recorded_issues_and_clears_resolved_fields(self):
+        report = checklist(resolve_catalogs(self.data))
+        self.assertIn("срок хранения и условия хранения", report)
+        self.assertIn("оставшиеся 20 мл", report)
+        self.assertEqual(report.count("Уточни массу мастики"), 1)
+        self.assertIn("1060 мл, выход по ТТК 1120 мл", report)
+        self.assertEqual(report.count("температура и время заваривания"), 4)
+        fresh = next(row for row in self.data["preparation-recipes"] if row["id"] == "lemon-fresh")
+        fresh["storage"] = "Тестовое значение"
+        self.assertNotIn("условия хранения", checklist(resolve_catalogs(self.data)))
 
     def test_signature_menu_servings(self):
         menu = resolve_catalogs(self.data)["signature-cocktails"]

@@ -7,11 +7,14 @@
 ## Сборка и запуск
 
 ```sh
+python3 scripts/check_repository.py
 python3 scripts/build_pages.py
+python3 scripts/verify_pages.py
 python3 -m unittest discover -s tests
 for script in _site/*.js; do node --check "$script" || break; done
 node --test tests/*.test.js
 npm ci --ignore-scripts
+npm audit --audit-level=high
 npx playwright install --only-shell chromium
 npm run test:browser
 python3 scripts/preview.py
@@ -36,6 +39,13 @@ python3 -m unittest discover -s tests -v
 [Тесты данных](../tests/test_catalog.py) проверяют ссылки, переименование и некорректные рецепты. [Тесты публикации](../tests/test_delivery.py) проверяют настройки безопасности и GitHub Actions. Node.js запускает [проверки калькулятора](../tests/calculator.test.js) и [поиска с фильтрами](../tests/catalog.test.js), включая ввод до загрузки данных.
 
 [Сценарии Playwright](../tests/browser/site.spec.js) проверяют адаптивность, навигацию с клавиатуры, возврат к расчёту, старые ссылки, поиск и избранное. Команда `npm run test:browser` запускает отдельный сервер на порту 61874 и останавливает его после тестов. При повторном запуске без обновления зависимостей установку можно пропустить.
+
+## Контроль данных и макета
+
+- `python3 scripts/check_menu.py` сравнивает названия, порции и цены в известных блоках [меню бара](bar-menu.md). Можно передать локальный файл через `--html menu.html`. Код выхода 1 означает расхождение, 2 — ошибку загрузки или разбора. Изменения в справочник вносятся вручную после сверки.
+- `python3 scripts/check_recipes.py` выводит список расхождений в составе, замеров выхода, недостающих условий хранения и параметров заваривания. В рецептах и премиксах предупреждения о заготовках собираются по ссылкам на состав и украшения.
+- `python3 scripts/check_repository.py` ищет в файлах Git и новых файлах вне правил исключения характерные имена конфигураций, ключи и некоторые типы токенов. Проверка выводит только имена файлов и не гарантирует обнаружение всех секретов.
+- Браузерные тесты проверяют расположение карточек и шапки на ширине 375, 768 и 1 440 пикселей. Для локального сравнения снимков создайте эталоны командой `HP_SCREENSHOTS=1 npm run test:browser -- layout.spec.js --update-snapshots`. Затем запускайте `HP_SCREENSHOTS=1 npm run test:browser -- layout.spec.js`. Эталоны хранятся в `output/playwright/` отдельно для каждой системы и исключены из Git.
 
 ## Проверка в браузере
 

@@ -1,14 +1,21 @@
 <div class="wrap catalog bar-menu">
   <div class="bar-menu__controls">
     <label class="search">
-      <span class="page__sr">Поиск по названию или группе</span>
+      <span class="page__sr">Поиск по названию, типу, стране или сорту винограда</span>
       <input id="bar-search" class="search__input" type="search" placeholder="Например, Мартини или Martini" autocomplete="off">
     </label>
     <select id="bar-group" aria-label="Группа алкоголя"><option value="">Все группы</option>$options</select>
+    <button id="bar-favorites" type="button" aria-pressed="false">★ Избранное</button>
     <span id="bar-count" role="status"></span>
     <button id="bar-reset" type="button" hidden>Сбросить</button>
+    <details id="bar-filters">
+      <summary>Фильтры <span></span></summary>
+      <div class="bar-menu__filters">$filters</div>
+      <p>Фильтры учитывают только известные характеристики. Для купажей указаны основные сорта. Крепость конкретного выпуска проверь на этикетке.</p>
+    </details>
   </div>
-  <p id="bar-empty" hidden>Ничего не найдено. Измени запрос или выбери другую группу.</p>
+  <p class="bar-menu__verified">Цены сверены с <a href="https://hpekb.ru/perfomance/menu">меню бара</a> <time datetime="2026-12-24">24 декабря 2026 г.</time></p>
+  <p id="bar-empty" hidden>Ничего не найдено. Измени запрос или сбрось фильтры.</p>
   $sections
   <dialog id="bar-lesson" class="bar-menu__lesson" aria-labelledby="bar-name">
     <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>

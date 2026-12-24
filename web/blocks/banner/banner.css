@@ -9,7 +9,7 @@
   background: var(--dark);
   color: var(--text);
   border-bottom: 3px solid var(--accent-border);
-  padding: 1.4rem 0 1.8rem;
+  padding: 1.05rem 0 1.4rem;
 }
 
 .banner__title {
@@ -34,7 +34,7 @@
 
 @media (max-width: 680px) {
   .banner {
-    padding: 1rem 0 1.15rem;
+    padding: .75rem 0 .9rem;
   }
 }
 

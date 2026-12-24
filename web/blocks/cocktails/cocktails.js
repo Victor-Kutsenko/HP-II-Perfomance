@@ -25,6 +25,7 @@ const catalogTitle = document.title;
 let records = [];
 let recipesById = new Map();
 let displayedId = null;
+let restoreVolume = null;
 
 function searchText(record, serving = record) {
   return Bar.searchIndex([
@@ -133,6 +134,19 @@ function detail(label, value, preparationId) {
   return section;
 }
 
+function reviewNotes(reviews) {
+  const notes = element('div', '', 'recipe__reviews');
+  for (const review of reviews) {
+    const line = recipeText('p', review.name, review.preparationId);
+    const label = review.blockCalculation ? 'Пересчёт заготовки недоступен'
+      : review.measure ? 'Нужен замер выхода' : 'Требует сверки';
+    line.prepend(element('strong', label + ' · '));
+    line.append(' — ' + review.note);
+    notes.append(line);
+  }
+  return notes;
+}
+
 function servingGrid(record, serving) {
   const ingredients = element('section', '', 'recipe__ingredients');
   const rows = element('dl');
@@ -153,12 +167,47 @@ function servingGrid(record, serving) {
     const photo = element('img', '', 'recipe__photo');
     photo.alt = 'Подача коктейля «' + record.russian + '» по версии IBA';
     photo.decoding = 'async';
-    photo.addEventListener('error', () => photo.remove(), {once: true});
     photo.src = '../' + record.photo;
     grid.append(photo);
+    Bar.zoom(photo);
   }
   grid.append(ingredients, service);
   return grid;
+}
+
+function volumeMl(serving) {
+  const [amount, unit] = serving.volume.split(' ');
+  return String(Number(amount.replace(',', '.')) * (unit === 'л' ? 1000 : 1));
+}
+
+function servingOptions(record, container) {
+  const sizes = element('div', '', 'catalog-filters');
+  sizes.setAttribute('role', 'group');
+  sizes.setAttribute('aria-label', 'Объём лимонада');
+  const options = [record, record.pitcher];
+  function show(option, push = false) {
+    const url = new URL(location.href);
+    url.searchParams.set('volume', volumeMl(option));
+    const state = {...history.state, drinkId: record.id};
+    if (push) history.pushState(state, '', url);
+    else history.replaceState(state, '', url);
+    options.forEach((serving, i) => sizes.children[i].setAttribute('aria-pressed', String(serving === option)));
+    container.replaceChildren(reviewNotes(option.reviews || []), servingGrid(record, option));
+  }
+  for (const option of options) {
+    const button = element('button', option.glass + ' · ' + option.volume, 'catalog-filters__button');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') !== 'true') show(option, true);
+    });
+    sizes.append(button);
+  }
+  restoreVolume = () => {
+    const volume = new URL(location.href).searchParams.get('volume');
+    show(options.find(option => volumeMl(option) === volume) || selectedServing(record));
+  };
+  restoreVolume();
+  return sizes;
 }
 
 function renderRecipe(record) {
@@ -172,29 +221,13 @@ function renderRecipe(record) {
   if (group && record.ibaGroup) subtitle.append(element('span', ' · ' + group.textContent));
   if (record.abv) subtitle.append(element('span', ' · ' + record.abv + ' об.'));
   recipe.replaceChildren(heading, subtitle);
-  const serving = record.pitcher && history.state?.drinkId === record.id
-    ? (history.state.pitcher ? record.pitcher : record) : selectedServing(record);
-  let grid = servingGrid(record, serving);
   if (record.pitcher) {
-    const sizes = element('div', '', 'catalog-filters');
-    sizes.setAttribute('role', 'group');
-    sizes.setAttribute('aria-label', 'Объём лимонада');
-    for (const option of [record, record.pitcher]) {
-      const button = element('button', option.glass + ' · ' + option.volume, 'catalog-filters__button');
-      button.type = 'button';
-      button.setAttribute('aria-pressed', String(option === serving));
-      button.addEventListener('click', () => {
-        history.replaceState({...history.state, drinkId: record.id, pitcher: option === record.pitcher}, '');
-        for (const item of sizes.children) item.setAttribute('aria-pressed', String(item === button));
-        const next = servingGrid(record, option);
-        grid.replaceWith(next);
-        grid = next;
-      });
-      sizes.append(button);
-    }
-    recipe.append(sizes);
+    const serving = element('div');
+    recipe.append(servingOptions(record, serving), serving);
+  } else {
+    if (record.reviews) recipe.append(reviewNotes(record.reviews));
+    recipe.append(servingGrid(record, record));
   }
-  recipe.append(grid);
   const attribution = element('p', '', 'recipe__source');
   attribution.append(element('span', 'Рецептура: ' + record.source + '. '));
   if (record.sourceUrl) {
@@ -202,7 +235,9 @@ function renderRecipe(record) {
     link.href = record.sourceUrl;
     attribution.append(link);
   }
-  if (record.note && record.method) recipe.append(element('p', record.note, 'recipe__note'));
+  if (record.note && record.method && !record.reviews?.some(review => review.note === record.note)) {
+    recipe.append(element('p', record.note, 'recipe__note'));
+  }
   if (record.story) {
     const story = detail('История для гостя', record.story);
     story.classList.add('recipe__story');
@@ -214,7 +249,9 @@ function renderRecipe(record) {
     if (record.profile) taste.lastElementChild.before(element('p', record.profile, 'recipe__profile'));
     recipe.append(taste);
   }
-  recipe.append(attribution);
+  const related = element('div');
+  recipe.append(related, attribution);
+  Bar.related(record.key, related);
   return title;
 }
 
@@ -229,6 +266,15 @@ function route(initial = false) {
   if (!records.length) return;
   const id = location.hash.slice(1);
   const record = recipesById.get(id);
+  restoreVolume = null;
+  // Hash links inherit the query. Only an explicit link or history entry owns its size.
+  if (kind === 'signature' && (!record?.pitcher || (!initial && history.state?.drinkId !== id))) {
+    const url = new URL(location.href);
+    if (url.searchParams.has('volume')) {
+      url.searchParams.delete('volume');
+      history.replaceState(history.state, '', url);
+    }
+  }
   if (!record) {
     catalog.hidden = false;
     card.hidden = true;
@@ -283,7 +329,14 @@ reset.addEventListener('click', () => {
   update(defaults);
   input.focus();
 });
-window.addEventListener('hashchange', () => route());
+window.addEventListener('hashchange', () => {
+  if ((recipesById.get(location.hash.slice(1))?.id || null) !== displayedId) route();
+});
+window.addEventListener('popstate', () => {
+  // Back can change both query and fragment without dispatching hashchange.
+  if (displayedId === location.hash.slice(1)) restoreVolume?.();
+  else route();
+});
 window.addEventListener('pagehide', rememberPosition);
 renderCatalog();
 Bar.load(catalog.dataset.source).then(data => {

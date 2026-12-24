@@ -11,6 +11,7 @@ const test = base.extend({
 
 test('menu keyboard navigation, aliases and old fragments', async ({page}) => {
   await page.goto('/');
+  await page.click('.header__toggle');
   const summary = page.locator('.header__tools summary');
   await summary.press('Enter');
   await expect(page.locator('.header__dropdown')).toBeVisible();
@@ -181,6 +182,7 @@ test('catalog works when the browser blocks storage', async ({page}) => {
 
 test('signature menu separates drinks and uses the correct recipe for each volume', async ({page}) => {
   await page.goto('/');
+  await page.click('.header__toggle');
   await page.getByRole('link', {name: 'Авторское меню'}).click();
   await expect(page.locator('#cocktail-count')).toHaveText('18 из 18');
   await page.click('[data-menu="cocktails"]');
@@ -210,6 +212,7 @@ test('signature menu separates drinks and uses the correct recipe for each volum
 
 test('bar menu filters, opens bottle training and links to house recipes', async ({page}) => {
   await page.goto('/');
+  await page.click('.header__toggle');
   await page.getByRole('link', {name: 'Меню бара'}).click();
   const cards = page.locator('.bar-menu-item__card:visible');
   await expect(cards).toHaveCount(84);
@@ -236,21 +239,35 @@ test('bar menu filters, opens bottle training and links to house recipes', async
 test('wine and fortified wine show the right prices for each serving', async ({page}) => {
   await page.goto('/bar-menu/');
   const cards = page.locator('.bar-menu-item__card:visible');
-  await page.selectOption('#bar-group', {label: 'Херес/Порто'});
+  await page.selectOption('#bar-group', {label: 'Алкоголь'});
+  await expect(cards).toHaveCount(53);
+  await expect(page.locator('.bar-menu__section:visible h2')).toHaveText('Алкоголь');
+  await expect(cards.filter({hasText: '80 мл'})).toHaveCount(2);
+  await page.fill('#bar-search', 'портвейн');
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText('Kopke Porto');
+  await page.fill('#bar-search', 'херес');
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText('Pedro Ximenez');
+  await page.fill('#bar-search', '');
+  await page.selectOption('#bar-group', {label: 'Херес и портвейн'});
   await expect(cards).toHaveCount(2);
-  await expect(cards.locator('b')).toHaveText(['990 ₽', '1390 ₽']);
+  await expect(cards.locator('b')).toHaveText(['990 ₽', '1 390 ₽']);
   await cards.first().click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toContainText('80 мл · 990 ₽');
   await page.keyboard.press('Escape');
+  await page.selectOption('#bar-group', {label: 'Винная карта'});
+  await expect(cards).toHaveCount(31);
+  await expect(cards.filter({hasText: '80 мл'})).toHaveCount(0);
   await page.selectOption('#bar-group', {label: 'Белое вино'});
   await expect(cards).toHaveCount(12);
   await page.fill('#bar-search', 'совиньон Паддл');
   await expect(cards).toHaveCount(1);
   await expect(cards.locator('.bar-menu-item__volume')).toHaveText(['125 мл', '750 мл']);
-  await expect(cards.locator('b')).toHaveText(['790 ₽', '5090 ₽']);
+  await expect(cards.locator('b')).toHaveText(['790 ₽', '5 090 ₽']);
   await cards.click();
-  await expect(dialog.locator('.bar-menu__category span')).toHaveText(['125 мл · 790 ₽', '750 мл · 5090 ₽']);
+  await expect(dialog.locator('.bar-menu__category span')).toHaveText(['125 мл · 790 ₽', '750 мл · 5 090 ₽']);
   await dialog.locator('img').evaluate(img => img.decode());
   await page.keyboard.press('Escape');
   await page.click('#bar-reset');
@@ -259,11 +276,11 @@ test('wine and fortified wine show the right prices for each serving', async ({p
   await expect(cards.filter({hasText: 'Объём уточнить'})).toHaveCount(2);
   await page.selectOption('#bar-group', {label: 'Красное вино'});
   await expect(cards).toHaveCount(8);
-  await expect(cards.last().locator('b')).toHaveText(['7900 ₽']);
+  await expect(cards.last().locator('b')).toHaveText(['7 900 ₽']);
 });
 
 test('no page overflow at mobile or desktop widths', async ({page}) => {
-  for (const path of ['/', '/topics/coffee/', '/cocktails/', '/signature-cocktails/', '/bar-menu/', '/tools/premixes/', '/tools/preparations/']) {
+  for (const path of ['/', '/topics/coffee/', '/cocktails/', '/signature-cocktails/', '/bar-menu/', '/tools/premixes/', '/tools/preparations/', '/tools/favorites/']) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     for (const width of [320,390,768,1280]) {

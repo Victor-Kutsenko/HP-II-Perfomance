@@ -9,10 +9,16 @@ from string import Template
 from tempfile import TemporaryDirectory
 
 if __package__:
-    from .catalog_data import load_catalogs, resolve_catalogs, validate_topics, validate_bar_menu
+    from .catalog_data import load_catalogs, resolve_catalogs, validate_topics
+    from .bar_catalog import bar_menu, load_bar_menu
+    from .directory import directory
+    from .offline import generate
     from .site_security import CSP, HEADERS, static_headers
 else:
-    from catalog_data import load_catalogs, resolve_catalogs, validate_topics, validate_bar_menu
+    from catalog_data import load_catalogs, resolve_catalogs, validate_topics
+    from bar_catalog import bar_menu, load_bar_menu
+    from directory import directory
+    from offline import generate
     from site_security import CSP, HEADERS, static_headers
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +38,7 @@ def block(name, **values):
 def page(assets, route, title, description, script, content):
     learning = route == "" or route.startswith("topics/")
     home = "/" if route else ""
-    is_tool = script in ("premixes", "preparations")
+    is_tool = route.startswith("tools/")
     header = block("header", home=home,
                    learn=LOCATION if learning else "",
                    classic=ACTIVE if route == "cocktails/" else "",
@@ -40,23 +46,26 @@ def page(assets, route, title, description, script, content):
                    bar_menu=ACTIVE if route == "bar-menu/" else "",
                    tools=LOCATION if is_tool else "",
                    premixes=ACTIVE if script == "premixes" else "",
+                   favorites=ACTIVE if route == "tools/favorites/" else "",
                    preparations=ACTIVE if script == "preparations" else "")
     footer = block("footer", home=home,
                    mark='<span class="brand__mark" aria-hidden="true"></span>' if learning else "",
                    label="К материалам" if learning else "К обучению")
-    scripts = ["header", "bar"]
-    if is_tool:
+    scripts = ["header", "bar", "directory"]
+    if script in ("premixes", "preparations"):
         scripts.append("calculator")
     if script:
         scripts.append(script)
+    scripts.append("offline")
     tags = [f'<script src="/{assets[name + ".js"]}" defer></script>' for name in scripts]
     html = block("page", header=header, footer=footer, content=content,
+                 offline=block("offline"), directory=block("directory", index=assets["directory.json"]),
                  csp=CSP, referrer=HEADERS["Referrer-Policy"],
                  stylesheet=assets["style.css"], scripts="\n  ".join(tags),
                  title=f"{escape(title)} · {BRAND}" if title else BRAND, description=escape(description))
     # Keep one set of URLs for both root hosting and a repository subdirectory.
     prefix = "../" * route.count("/") or "./"
-    return re.sub(r'((?:href|src|data-source)=")/(?!/)', r'\1' + prefix, html) + "\n"
+    return re.sub(r'((?:href|src|data-source|data-index)=")/(?!/)', r'\1' + prefix, html) + "\n"
 
 
 def library(groups):
@@ -113,39 +122,6 @@ def catalog_filters(classic):
     return block("catalog-filters", kind=kind, label=label, buttons="\n  ".join(buttons))
 
 
-def bar_menu(assets):
-    groups = json.loads((WEB / "data/bar-menu.json").read_text(encoding="utf-8"))
-    preps = json.loads((WEB / "data/preparation-recipes.json").read_text(encoding="utf-8"))
-    validate_bar_menu(groups, {p["id"] for p in preps})
-    options, sections = [], []
-    for group in groups:
-        title = escape(group["title"])
-        options.append(f'<option>{title}</option>')
-        cards = []
-        for item in group["items"]:
-            region = item.get("region", "")
-            meta = [part for part in (item.get("style"), region) if part]
-            if item.get("assorted"):
-                meta.append("В ассортименте")
-            prep = item.get("preparationId")
-            link = f'<a href="/tools/preparations/#{prep}">Рецепт заготовки</a>' if prep else ""
-            caption = "Пример на фото — " + escape(item["example"]) if item.get("example") else ""
-            prices, details = [], [title, *map(escape, meta)]
-            for serving in item["servings"]:
-                volume = f'{serving["ml"]} мл' if serving["ml"] else "Объём уточнить"
-                price = f'{serving["price"]} ₽'
-                prices.append(f'<span class="bar-menu-item__volume">{volume}</span><b>{price}</b>')
-                details.append(f'<span>{volume} · {price}</span>')
-            cards.append(block("bar-menu-item", drink=escape(item["name"]), prices="".join(prices),
-                               meta=escape(" · ".join(meta)), details=" · ".join(details), aliases=escape(item["aliases"]),
-                               image=assets["bottles/" + item["id"] + ".webp"], caption=caption,
-                               about=escape(item["about"]), taste=escape(item["taste"]),
-                               service=escape(item["service"]), link=link))
-        sections.append(f'<section class="bar-menu__group"><h2>{title} <span>{len(cards)}</span></h2>'
-                        f'<ul>{"".join(cards)}</ul></section>')
-    return block("bar-menu", options="".join(options), sections="\n".join(sections))
-
-
 def pages(assets):
     groups = json.loads((WEB / "data/topics.json").read_text(encoding="utf-8"))
     validate_topics(groups)
@@ -157,17 +133,19 @@ def pages(assets):
         yield route, page(assets, route, topic["title"], topic["description"], "outline", lesson(topics, index))
 
     yield "bar-menu/", page(assets, "bar-menu/", "Меню бара", "Алкоголь и винная карта, объёмы порций, цены и обучение для барменов",
-                            "bar-menu", banner("Меню бара") + bar_menu(assets))
+                            "bar-menu", banner("Меню бара") + bar_menu(assets, block))
     sections = [
         ("cocktails/", "Классические коктейли", "Рецептуры из учебника и официального списка IBA.", "cocktails"),
         ("signature-cocktails/", "Авторское меню", "Коктейли, лимонады и чай Hookah Place Perfomance.", "cocktails"),
         ("tools/premixes/", "Калькулятор премиксов", "", "premixes"),
+        ("tools/favorites/", "Избранное", "", "favorites"),
         ("tools/preparations/", "Рецепты заготовок", "", "preparations"),
     ]
     for route, title, intro, name in sections:
         tabs = ""
-        if name in ("premixes", "preparations"):
-            tabs = block("tabs", premixes=ACTIVE if name == "premixes" else "",
+        if route.startswith("tools/"):
+            tabs = block("tabs", favorites=ACTIVE if name == "favorites" else "",
+                         premixes=ACTIVE if name == "premixes" else "",
                          preparations=ACTIVE if name == "preparations" else "")
         if name == "cocktails":
             classic = route == "cocktails/"
@@ -177,15 +155,17 @@ def pages(assets):
                           base_label="Алкогольная основа" if classic else "Основа",
                           empty="Коктейлей не найдено." if classic else "Напитков не найдено.",
                           back="Все коктейли" if classic else "К авторскому меню")
+        elif name == "favorites":
+            panel = block(name)
         else:
             source = "premix-recipes.json" if name == "premixes" else "preparation-recipes.json"
             panel = block(name, source=assets[source])
         layout = "catalog" + (" catalog_narrow" if name == "preparations" else "")
-        content = (banner(title, intro) + f'<section class="wrap {layout}" aria-label="{title}">\n'
+        content = (banner("Рабочие инструменты" if tabs else title, intro) + f'<section class="wrap {layout}" aria-label="{title}">\n'
                    f'{tabs}\n{panel}\n</section>')
-        html = page(assets, route, title, intro or title, name, content)
+        html = page(assets, route, title, intro or title, None if name == "favorites" else name, content)
         yield route, html
-        if route.startswith("tools/"):
+        if name in ("premixes", "preparations"):
             # Old bookmarks still render without a network redirect, including fragments.
             yield f"signature-cocktails/{name}/", html
 
@@ -210,7 +190,9 @@ def build_assets(output):
             target = output / folder / photo.name
             shutil.copyfile(photo, target)
             register(target)
-    for name, records in resolve_catalogs(load_catalogs(WEB / "data")).items():
+    catalogs = resolve_catalogs(load_catalogs(WEB / "data"))
+    catalogs["directory"] = directory(WEB, catalogs, load_bar_menu())
+    for name, records in catalogs.items():
         if name == "cocktails":
             for record in records:
                 record["photo"] = assets[f'cocktail-photos/{record["id"]}.webp']
@@ -238,6 +220,7 @@ def build():
             shutil.copyfile(WEB / name, output / name)
         shutil.copytree(WEB / "fonts", output / "fonts", ignore=shutil.ignore_patterns(".*"))
         shutil.copyfile(ROOT / "LICENSE", output / "LICENSE.txt")
+        generate(output)
         if SITE.exists():
             shutil.rmtree(SITE)
         output.rename(SITE)

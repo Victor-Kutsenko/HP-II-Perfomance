@@ -1,4 +1,4 @@
-<li class="bar-menu-item" data-aliases="$aliases">
+<li class="bar-menu-item" data-id="$key" data-aliases="$aliases" data-filters="$filters">
   <button type="button" class="bar-menu-item__card" aria-haspopup="dialog" aria-controls="bar-lesson">
     <span><strong>$drink</strong><small>$meta</small></span>
     <span class="bar-menu-item__prices">$prices</span>
@@ -11,12 +11,15 @@
     <article>
       <p class="bar-menu__category">$details</p>
       <h2 id="bar-name">$drink</h2>
+      <p class="bar-menu__facts">$facts</p>
       <p>$about</p>
       <h3>Вкус и аромат</h3>
       <p>$taste</p>
       <h3>За барной стойкой</h3>
       <p>$service</p>
+      $lesson
       $link
+      <div class="bar-menu__related"></div>
     </article>
   </template>
 </li>

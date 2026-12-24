@@ -7,15 +7,38 @@
 
 {
   const tools = document.querySelector('.header__tools');
-  function closeOutside(event) {
-    if (tools.open && !tools.contains(event.target)) tools.open = false;
+  const nav = document.querySelector('.header__nav');
+  const toggle = document.querySelector('.header__toggle');
+  const mobile = matchMedia('(max-width: 760px)');
+
+  function setMenu(open) {
+    toggle.hidden = !mobile.matches;
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.hidden = mobile.matches && !open;
+    if (!open) tools.open = false;
   }
+
+  function closeOutside(event) {
+    if (!tools.contains(event.target)) tools.open = false;
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
+  }
+
+  setMenu(false);
+  mobile.addEventListener('change', () => setMenu(false));
+  toggle.addEventListener('click', () => setMenu(nav.hidden));
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) setMenu(false);
+  });
   document.addEventListener('click', closeOutside);
   document.addEventListener('focusin', closeOutside);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && tools.open) {
+    if (event.key !== 'Escape') return;
+    if (tools.open) {
       tools.open = false;
       tools.querySelector('summary').focus();
+    } else if (mobile.matches && !nav.hidden) {
+      setMenu(false);
+      toggle.focus();
     }
   });
 }

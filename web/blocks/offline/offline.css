@@ -1,0 +1,38 @@
+.offline {
+  background: var(--selected);
+  border-bottom: 1px solid var(--accent-border);
+}
+
+.offline__inner, .offline__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  padding-block: .75rem;
+  font-size: .94rem;
+}
+
+.offline__controls {
+  border-top: 1px solid var(--line);
+}
+
+.offline__button {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  border-radius: .5rem;
+  padding: .5rem .85rem;
+  min-height: 2.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.offline__button:disabled {
+  color: var(--sub);
+  border-color: var(--control-line);
+  cursor: default;
+}
+
+.offline__button:enabled:hover {
+  text-decoration: underline;
+}

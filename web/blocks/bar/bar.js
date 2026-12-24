@@ -41,7 +41,7 @@ const Bar = (() => {
     const options = group.split(' ');
     for (const word of options) synonyms.set(word, options);
   }
-  const exact = new Set('джин gin ром rum rhum водка vodka виски текила мескаль бренди вермут ликер биттер вино писко кашаса агуардьенте граппа'.split(' '));
+  const exact = new Set('джин gin ром rum rhum водка vodka виски текила мескаль бренди вермут ликер биттер вино писко кашаса агуардьенте граппа сухое сладкое сухой сладкий сухая сладкая'.split(' '));
 
   function tokens(text) {
     return text.toLowerCase().replaceAll('ё', 'е').normalize('NFD').replaceAll('и\u0306', 'й')
@@ -73,33 +73,42 @@ const Bar = (() => {
     return read('favorite:' + key, false, 'localStorage') === true;
   }
 
+  function renderFavorite(button) {
+    const selected = isFavorite(button.dataset.favorite);
+    button.setAttribute('aria-pressed', String(selected));
+    button.title = selected ? 'Убрать из избранного' : 'Добавить в избранное';
+    button.textContent = selected ? '★' : '☆';
+  }
+
+  function syncFavorites(key) {
+    for (const button of document.querySelectorAll('.favorite[data-favorite]')) {
+      if (!key || key === button.dataset.favorite) renderFavorite(button);
+    }
+  }
+
   function favoriteButton(key, label, onChange) {
     const button = document.createElement('button');
     button.type = 'button';
+    button.dataset.favorite = key;
     button.className = 'favorite';
     button.setAttribute('aria-label', 'Избранное — ' + label);
-    function render() {
-      const selected = isFavorite(key);
-      button.setAttribute('aria-pressed', String(selected));
-      button.title = selected ? 'Убрать из избранного' : 'Добавить в избранное';
-      button.textContent = selected ? '★' : '☆';
-    }
     button.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
       const selected = !isFavorite(key);
       save('favorite:' + key, selected, 'localStorage');
-      render();
+      renderFavorite(button);
+      syncFavorites(key);
       if (onChange) onChange(selected);
     });
-    render();
+    renderFavorite(button);
     return button;
   }
 
   function recent() {
     const values = read('recent', [], 'localStorage');
     return Array.isArray(values) ? values.filter(item => item && typeof item.label === 'string'
-      && /^(classic|signature|prep|topic):[a-z0-9-]+$/.test(item.key)).slice(0, 6) : [];
+      && /^(classic|signature|prep|topic|bar|premix):[a-z0-9-]+$/.test(item.key)).slice(0, 6) : [];
   }
 
   function visit(key, label) {
@@ -107,5 +116,5 @@ const Bar = (() => {
     save('recent', [{key, label}, ...others].slice(0, 6), 'localStorage');
   }
 
-  return {read, save, searchIndex, matches, load, isFavorite, favoriteButton, recent, visit};
+  return {read, save, syncFavorites, searchIndex, matches, load, isFavorite, favoriteButton, recent, visit};
 })();

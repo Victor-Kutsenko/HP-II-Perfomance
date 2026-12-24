@@ -21,6 +21,7 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - run: python3 scripts/check_repository.py
       - run: python3 scripts/build_pages.py
       - run: python3 -m unittest discover -s tests
       - name: Check browser scripts
@@ -30,8 +31,10 @@ jobs:
           done
       - run: node --test tests/*.test.js
       - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:browser
+      - run: python3 scripts/verify_pages.py
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
@@ -42,6 +45,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     concurrency: github-pages
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     permissions:
       pages: write
       id-token: write
@@ -52,3 +57,18 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/build_pages.py
+      - name: Verify the published revision and public resources
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: python3 scripts/verify_pages.py --url "${PAGE_URL:?Missing deployment URL}"

@@ -44,12 +44,9 @@ function refresh() {
 
 function showRecent() {
   const links = Bar.recent().map(({key, label}) => {
-    const [kind, id] = key.split(':');
-    const paths = {topic: 'topics/' + id + '/', classic: 'cocktails/#' + id,
-      signature: 'signature-cocktails/#' + id, prep: 'tools/preparations/#' + id};
     const item = document.createElement('li');
     const link = document.createElement('a');
-    link.href = paths[kind];
+    link.href = Bar.path(key);
     link.textContent = label;
     item.append(link);
     return item;

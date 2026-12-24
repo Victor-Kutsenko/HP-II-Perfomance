@@ -1,7 +1,13 @@
 <header class="header">
   <div class="wrap header__inner">
     <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>HP Perfomance Bar</a>
-    <nav class="header__nav" aria-label="Главное меню">
+    <button class="header__icon header__search" type="button" aria-label="Поиск по сайту" aria-haspopup="dialog" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    </button>
+    <button class="header__icon header__toggle" type="button" aria-label="Меню" aria-controls="navigation" aria-expanded="false" hidden>
+      <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+    </button>
+    <nav id="navigation" class="header__nav" aria-label="Главное меню">
       <a class="header__link" href="$home#obuchenie"$learn>Обучение</a>
       <a class="header__link" href="/cocktails/"$classic>Классические коктейли</a>
       <a class="header__link" href="/signature-cocktails/"$signature>Авторское меню</a>
@@ -11,6 +17,7 @@
         <div class="header__dropdown">
           <a href="/tools/premixes/"$premixes>Калькулятор премиксов</a>
           <a href="/tools/preparations/"$preparations>Рецепты заготовок</a>
+          <a href="/tools/favorites/"$favorites>Избранное</a>
         </div>
       </details>
     </nav>

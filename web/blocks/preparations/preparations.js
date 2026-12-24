@@ -59,21 +59,32 @@ function makeCard(recipe) {
     ? `Выход по ТТК: ${calculator.format(recipe.yieldQty)} ${recipe.unit}`
     : 'В ТТК не указан выход готовой заготовки.';
   find('.preparations__method').textContent = recipe.method;
-  const storage = recipe.storage ? `Хранение по ТТК: ${recipe.storage}. ` : '';
+  const storage = recipe.storage ? `Хранение по ТТК: ${recipe.storage}. ` : 'Условия хранения в ТТК не указаны. ';
   find('.preparations__storage').textContent = storage + (recipe.life
     ? `Срок хранения по ТТК: ${recipe.life}.`
     : 'Срок хранения в ТТК не указан.');
   const form = find('.preparations__form');
   const result = find('.preparations__result');
   const blocked = recipe.blockCalculation === true;
+  const note = find('.preparations__note');
   if (recipe.note) {
-    const note = find('.preparations__note');
     const heading = document.createElement('strong');
     heading.textContent = recipe.measure ? 'Нужен замер' : 'Требует сверки';
     const volumes = recipe.inputVolumeMl
       ? `До смешивания по составу — ${calculator.format(recipe.inputVolumeMl)} мл. ` : '';
     note.append(heading, volumes + recipe.note);
     note.hidden = false;
+  }
+  for (const review of recipe.reviews || []) {
+    const link = document.createElement('a');
+    link.href = '#' + review.preparationId;
+    link.textContent = review.name;
+    const heading = document.createElement('strong');
+    heading.append(review.blockCalculation ? 'Пересчёт заготовки недоступен · ' : 'Требует сверки · ', link);
+    note.append(heading, review.note);
+    note.hidden = false;
+  }
+  if (!note.hidden) {
     const headingSelector = blocked ? '.preparations__form h3' : '.preparations__result h4';
     find(headingSelector).after(note.cloneNode(true));
   }
@@ -216,7 +227,10 @@ async function loadCatalog() {
       group.cards.push(entry);
       entries.set(recipe.id, entry);
       if (recipe.legacyId) entries.set(recipe.legacyId, entry);
+      const related = document.createElement('div');
+      card.querySelector('.preparations__card-body').append(related);
       card.addEventListener('toggle', () => {
+        if (card.open && !related.childElementCount) Bar.related(key, related);
         // Programmatic restoration sets opened before the queued toggle event.
         if (opened.has(card.id) === card.open) return;
         if (card.open) {

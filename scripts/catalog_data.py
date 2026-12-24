@@ -117,8 +117,12 @@ def index(rows, field, label):
 def validate_bar_menu(groups, prep_ids):
     require(isinstance(groups, list) and groups, "bar-menu")
     items = []
+    titles = set()
     for group in groups:
+        require(text(group.get("section")), "bar section")
         require(text(group.get("title")) and isinstance(group.get("items"), list) and group["items"], "bar group")
+        require(group["title"] not in titles, "duplicate bar group")
+        titles.add(group["title"])
         items.extend(group["items"])
     for key, row in index(items, "id", "bar-menu").items():
         for field in ("name", "aliases", "about", "taste", "service"):
@@ -202,6 +206,33 @@ def resolve_ingredients(parts, preps, key):
         require(text(part.get("name")), "ingredient name")
 
 
+def add_reviews(serving, preps, garnish=None):
+    """Keep warnings scoped to the components in this serving or batch."""
+    reviews = []
+    seen = set()
+
+    def visit(ref):
+        if not ref or ref in seen:
+            return
+        seen.add(ref)
+        prep = preps[ref]
+        if prep.get("note") or prep.get("measure"):
+            reviews.append({
+                "preparationId": ref, "name": prep["name"],
+                "note": prep.get("note") or "Для пересчёта измерь выход исходной партии.",
+                "measure": prep.get("measure", False),
+                "blockCalculation": prep.get("blockCalculation", False),
+            })
+        for item in prep["ingredients"]:
+            visit(item.get("preparationId"))
+
+    for item in serving["ingredients"]:
+        visit(item.get("preparationId"))
+    visit(garnish)
+    if reviews:
+        serving["reviews"] = reviews
+
+
 def resolve_catalogs(source):
     data = deepcopy(source)
     preps = index(data["preparation-recipes"], "id", "preparation-recipes")
@@ -245,6 +276,10 @@ def resolve_catalogs(source):
     for catalog in CATALOGS:
         names = [row["name"].casefold().strip() for row in data[catalog]]
         require(len(set(names)) == len(names), f"{catalog}: повтор названия")
+        for row in data[catalog]:
+            add_reviews(row, preps, row.get("garnishPreparationId"))
+            if "pitcher" in row:
+                add_reviews(row["pitcher"], preps, row.get("garnishPreparationId"))
     urls = [row["sourceUrl"] for row in data["cocktails"]]
     require(len(set(urls)) == len(urls), "Повтор ссылки IBA")
     return data

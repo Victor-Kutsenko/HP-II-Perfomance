@@ -32,7 +32,7 @@ class DeliveryTests(unittest.TestCase):
                      "bar-menu": "Меню бара"}
             header = html.split("</header>")[0]
             active = re.findall(r'class="header__link"[^>]*aria-current="[^"]+">([^<]+)<', header)
-            tools = {"premixes": "Калькулятор премиксов", "preparations": "Рецепты заготовок"}
+            tools = {"favorites": "Избранное", "premixes": "Калькулятор премиксов", "preparations": "Рецепты заготовок"}
             current = tools.get(page.parent.name)
             self.assertEqual(active, ["Рабочие инструменты" if current else label.get(section, "Обучение")])
             for route, title in tools.items():
@@ -51,6 +51,11 @@ class DeliveryTests(unittest.TestCase):
         self.assertTrue(actions)
         for action in actions:
             self.assertRegex(action, r'^actions/[-a-z]+@[a-f0-9]{40}$')
+        self.assertIn('python3 scripts/check_repository.py', workflow)
+        self.assertNotIn('pull_request_target:', workflow)
+        self.assertIn('permissions:\n  contents: read', workflow)
+        self.assertEqual(workflow.count('pages: write'), 1)
+        self.assertEqual(workflow.count('persist-credentials: false'), workflow.count('uses: actions/checkout@'))
         self.assertIn('node --check "$script"', workflow)
         self.assertLess(workflow.index("node --test"), workflow.index("actions/upload-pages-artifact"))
         self.assertIn("python3 -m unittest", workflow)

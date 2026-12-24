@@ -22,3 +22,5 @@ returnButton.addEventListener('click', () => {
   outline.querySelector('summary').focus({ preventScroll: true });
   outline.closest('.outline').scrollIntoView({ block: 'start' });
 });
+
+Bar.related('topic:' + slug, document.querySelector('.reader__related'));
