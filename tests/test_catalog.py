@@ -125,3 +125,25 @@ class CatalogTests(unittest.TestCase):
         cherry["garnishPreparationId"] = "missing"
         with self.assertRaises(ValueError):
             resolve_catalogs(self.data)
+
+    def test_signature_menu_servings(self):
+        menu = resolve_catalogs(self.data)["signature-cocktails"]
+        lemonades = [row for row in menu if row["menuGroup"] == "lemonades"]
+        teas = [row for row in menu if row["menuGroup"] == "teas"]
+        self.assertEqual((len(lemonades), len(teas)), (4, 4))
+        for row in lemonades:
+            self.assertEqual((row["volume"], row["pitcher"]["volume"]), ("350 мл", "1 л"))
+            self.assertEqual(row["pitcher"]["ingredients"][2]["name"], "Лимонный фреш")
+        peach_lemonade = next(row for row in lemonades if "Персик" in row["russian"])
+        for serving in (peach_lemonade, peach_lemonade["pitcher"]):
+            self.assertEqual(serving["ingredients"][-1], {"name": "Содовая", "amount": "доверху"})
+            self.assertNotIn("Тоник", [part["name"] for part in serving["ingredients"]])
+        for row in teas:
+            self.assertEqual(row["volume"], "850 мл")
+            self.assertNotIn("abv", row)
+        peach = next(row for row in teas if "Персик" in row["russian"])
+        self.assertEqual(peach["ingredients"][1]["amount"], "50 г")
+        source = next(r for r in self.data["signature-cocktails"] if r.get("pitcher"))
+        source["pitcher"]["ingredients"][0]["amount"] = "0 мл"
+        with self.assertRaisesRegex(ValueError, "amount"):
+            resolve_catalogs(self.data)

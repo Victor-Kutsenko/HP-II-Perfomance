@@ -22,7 +22,7 @@ class StaticSite(unittest.TestCase):
 
     def test_sections_and_shared_menu(self):
         pages = list(SITE.rglob("index.html"))
-        self.assertEqual(len(pages), 25)
+        self.assertEqual(len(pages), 26)
         for name in ("premixes", "preparations"):
             canonical = SITE / "tools" / name / "index.html"
             old = SITE / "signature-cocktails" / name / "index.html"
@@ -33,8 +33,8 @@ class StaticSite(unittest.TestCase):
             html = page.read_text(encoding="utf-8")
             self.assertEqual(html.count("<h1"), 1, page)
             header = html.split("</header>")[0]
-            self.assertEqual(header.count('class="header__link"'), 4, page)
-            for label in ("Обучение", "Классические коктейли", "Авторские коктейли", "Рабочие инструменты"):
+            self.assertEqual(header.count('class="header__link"'), 5, page)
+            for label in ("Обучение", "Классические коктейли", "Авторское меню", "Меню бара", "Рабочие инструменты"):
                 self.assertIn(label, header)
 
     def test_internal_links_and_topic_anchors(self):
@@ -50,8 +50,32 @@ class StaticSite(unittest.TestCase):
                 if target.is_dir():
                     target /= "index.html"
                 self.assertTrue(target.is_file(), (page, link))
-                if url.fragment:
-                    self.assertIn(f'id="{url.fragment}"', target.read_text(encoding="utf-8"))
+                if not url.fragment or f'id="{url.fragment}"' in target.read_text(encoding="utf-8"):
+                    continue
+                if target == SITE / "tools/preparations/index.html":
+                    # Individual cards are rendered from JSON after load.
+                    recipes = json.loads((SITE / "preparation-recipes.json").read_text(encoding="utf-8"))
+                    self.assertIn(url.fragment, {r["id"] for r in recipes})
+                else:
+                    self.fail(f"Missing anchor {link} linked from {page}")
+
+    def test_bar_menu(self):
+        groups = json.loads((WEB / "data/bar-menu.json").read_text(encoding="utf-8"))
+        html = (SITE / "bar-menu/index.html").read_text(encoding="utf-8")
+        items = [item for group in groups for item in group["items"]]
+        self.assertEqual(len(groups), 13)
+        self.assertEqual(len(items), 84)
+        self.assertEqual(Counter(s["ml"] for item in items for s in item["servings"]),
+                         {40: 51, 80: 2, 125: 11, 750: 29, None: 2})
+        for ml, count in [(40, 51), (80, 2), (125, 11), (750, 29)]:
+            self.assertEqual(html.count(f'class="bar-menu-item__volume">{ml} мл'), count)
+        self.assertEqual(html.count('class="bar-menu-item__volume">Объём уточнить'), 2)
+        self.assertEqual(html.count("<template>"), len(items))
+        self.assertEqual(len(set(row["about"] for row in items)), len(items))
+        for item in items:
+            path = SITE / "bottles" / (item["id"] + ".webp")
+            self.assertEqual(path.read_bytes()[8:12], b"WEBP")
+            self.assertIn(f'../bottles/{path.name}?v=', html)
 
     def test_complete_recipe_data_and_unique_ids(self):
         for name in ("cocktails", "signature-cocktails", "premix-recipes", "preparation-recipes"):
@@ -87,6 +111,9 @@ class StaticSite(unittest.TestCase):
         self.assertEqual(re.findall(r'data-iba="([^"]+)"', classic),
                          ["all", "unforgettables", "contemporary", "new-era"])
         self.assertNotIn("data-iba=", signature)
+        self.assertEqual(re.findall(r'data-menu="([^"]+)"', signature),
+                         ["all", "cocktails", "lemonades", "teas"])
+        self.assertNotIn('data-menu=', classic)
 
     def test_preparation_links_and_card_details(self):
         def recipes(name):
@@ -120,7 +147,8 @@ class StaticSite(unittest.TestCase):
             html = page.read_text(encoding="utf-8")
             links = re.findall(r'(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"', html)
             has_calculator = page.parent.name in ("premixes", "preparations")
-            self.assertEqual(len(links), 5 if has_calculator else 4, page)
+            expected = 4 + int(has_calculator)
+            self.assertEqual(len(links), expected, page)
             self.assertIn("header.js?", links[1])
             self.assertIn("bar.js?", links[2])
             if has_calculator:
@@ -129,6 +157,7 @@ class StaticSite(unittest.TestCase):
                 sources = re.findall(r'data-source="([^"]+)"', html)
                 self.assertEqual(len(sources), 1, page)
                 links.extend(sources)
+            links.extend(re.findall(r'src="([^"]+\.webp\?[^"]*)"', html))
             for link in links:
                 url = urlsplit(link)
                 asset = page.parent / url.path
@@ -136,13 +165,13 @@ class StaticSite(unittest.TestCase):
                 self.assertEqual(url.query, f"v={digest}", (page, link))
 
     def test_block_scripts_and_styles_reach_the_browser(self):
-        for name in ("header", "bar", "library", "outline", "cocktails", "calculator", "premixes", "preparations"):
+        for name in ("header", "bar", "bar-menu", "library", "outline", "cocktails", "calculator", "premixes", "preparations"):
             script = WEB / "blocks" / name / f"{name}.js"
             self.assertTrue(script.is_file(), name)
             self.assertEqual(script.read_bytes(), (SITE / script.name).read_bytes())
         css = (SITE / "style.css").read_text(encoding="utf-8")
         for selector in (".recipe__title", ".premixes__result", ".preparations__card",
-                         ".iba-filters__button", ".cocktails__heading"):
+                         ".catalog-filters__button", ".cocktails__heading"):
             self.assertTrue(selector in css, selector)
 
     def test_only_static_sections_remain(self):

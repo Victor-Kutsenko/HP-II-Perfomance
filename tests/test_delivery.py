@@ -28,7 +28,8 @@ class DeliveryTests(unittest.TestCase):
         for page in SITE.rglob("index.html"):
             html = page.read_text(encoding="utf-8")
             section = page.relative_to(SITE).parts[0]
-            label = {"cocktails": "Классические коктейли", "signature-cocktails": "Авторские коктейли"}
+            label = {"cocktails": "Классические коктейли", "signature-cocktails": "Авторское меню",
+                     "bar-menu": "Меню бара"}
             header = html.split("</header>")[0]
             active = re.findall(r'class="header__link"[^>]*aria-current="[^"]+">([^<]+)<', header)
             tools = {"premixes": "Калькулятор премиксов", "preparations": "Рецепты заготовок"}

@@ -25,6 +25,7 @@ const Bar = (() => {
 
   const synonyms = new Map();
   for (const group of [
+    'чай чаи tea', 'лимонад лимонады lemonade',
     'джин gin', 'ром rum rhum', 'водка vodka', 'виски whiskey whisky',
     'текила tequila', 'мескаль mezcal', 'бренди brandy', 'коньяк cognac',
     'вермут vermouth', 'ликер liqueur', 'биттер bitter', 'вино wine',

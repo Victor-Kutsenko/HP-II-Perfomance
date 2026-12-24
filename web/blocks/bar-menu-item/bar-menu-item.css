@@ -1,0 +1,70 @@
+.bar-menu-item__card {
+  width: 100%;
+  height: 100%;
+  min-height: 3.5rem;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-border);
+  border-radius: .32rem;
+  padding: .6rem .85rem;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  font: .96rem/1.35 var(--sans);
+  cursor: pointer;
+}
+
+.bar-menu-item__card:hover {
+  border-color: var(--accent);
+  background: var(--warm);
+}
+
+.bar-menu-item__card strong {
+  overflow-wrap: anywhere;
+}
+
+.bar-menu-item__prices {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: .25rem .65rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bar-menu-item__card small:not(:empty) {
+  display: block;
+  margin-top: .15rem;
+}
+
+.bar-menu-item__card small,
+.bar-menu-item__volume {
+  font-size: .82rem;
+  color: var(--sub);
+}
+
+.bar-menu-item__card b {
+  text-align: right;
+  min-width: 3.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 400px) {
+  .bar-menu-item__card {
+    gap: .45rem;
+    padding-inline: .65rem;
+    font-size: .91rem;
+  }
+
+  .bar-menu-item__prices {
+    column-gap: .35rem;
+  }
+
+  .bar-menu-item__volume {
+    white-space: normal;
+    max-width: 4.25rem;
+  }
+}

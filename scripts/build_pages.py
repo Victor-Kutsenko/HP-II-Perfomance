@@ -9,10 +9,10 @@ from string import Template
 from tempfile import TemporaryDirectory
 
 if __package__:
-    from .catalog_data import load_catalogs, resolve_catalogs, validate_topics
+    from .catalog_data import load_catalogs, resolve_catalogs, validate_topics, validate_bar_menu
     from .site_security import CSP, HEADERS, static_headers
 else:
-    from catalog_data import load_catalogs, resolve_catalogs, validate_topics
+    from catalog_data import load_catalogs, resolve_catalogs, validate_topics, validate_bar_menu
     from site_security import CSP, HEADERS, static_headers
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +37,7 @@ def page(assets, route, title, description, script, content):
                    learn=LOCATION if learning else "",
                    classic=ACTIVE if route == "cocktails/" else "",
                    signature=ACTIVE if route == "signature-cocktails/" else "",
+                   bar_menu=ACTIVE if route == "bar-menu/" else "",
                    tools=LOCATION if is_tool else "",
                    premixes=ACTIVE if script == "premixes" else "",
                    preparations=ACTIVE if script == "preparations" else "")
@@ -46,7 +47,8 @@ def page(assets, route, title, description, script, content):
     scripts = ["header", "bar"]
     if is_tool:
         scripts.append("calculator")
-    scripts.append(script)
+    if script:
+        scripts.append(script)
     tags = [f'<script src="/{assets[name + ".js"]}" defer></script>' for name in scripts]
     html = block("page", header=header, footer=footer, content=content,
                  csp=CSP, referrer=HEADERS["Referrer-Policy"],
@@ -99,6 +101,51 @@ def lesson(topics, index):
         next_links="\n".join(neighbors))
 
 
+def catalog_filters(classic):
+    if classic:
+        kind, label = "iba", "Группы коктейлей IBA"
+        groups = [("unforgettables", "Unforgettables"), ("contemporary", "Contemporary"), ("new-era", "New era")]
+    else:
+        kind, label = "menu", "Разделы авторского меню"
+        groups = [("cocktails", "Коктейли"), ("lemonades", "Лимонады"), ("teas", "Чай")]
+    buttons = [f'<button class="catalog-filters__button" type="button" aria-pressed="false" '
+               f'data-{kind}="{key}">{title}</button>' for key, title in groups]
+    return block("catalog-filters", kind=kind, label=label, buttons="\n  ".join(buttons))
+
+
+def bar_menu(assets):
+    groups = json.loads((WEB / "data/bar-menu.json").read_text(encoding="utf-8"))
+    preps = json.loads((WEB / "data/preparation-recipes.json").read_text(encoding="utf-8"))
+    validate_bar_menu(groups, {p["id"] for p in preps})
+    options, sections = [], []
+    for group in groups:
+        title = escape(group["title"])
+        options.append(f'<option>{title}</option>')
+        cards = []
+        for item in group["items"]:
+            region = item.get("region", "")
+            meta = [part for part in (item.get("style"), region) if part]
+            if item.get("assorted"):
+                meta.append("В ассортименте")
+            prep = item.get("preparationId")
+            link = f'<a href="/tools/preparations/#{prep}">Рецепт заготовки</a>' if prep else ""
+            caption = "Пример на фото — " + escape(item["example"]) if item.get("example") else ""
+            prices, details = [], [title, *map(escape, meta)]
+            for serving in item["servings"]:
+                volume = f'{serving["ml"]} мл' if serving["ml"] else "Объём уточнить"
+                price = f'{serving["price"]} ₽'
+                prices.append(f'<span class="bar-menu-item__volume">{volume}</span><b>{price}</b>')
+                details.append(f'<span>{volume} · {price}</span>')
+            cards.append(block("bar-menu-item", drink=escape(item["name"]), prices="".join(prices),
+                               meta=escape(" · ".join(meta)), details=" · ".join(details), aliases=escape(item["aliases"]),
+                               image=assets["bottles/" + item["id"] + ".webp"], caption=caption,
+                               about=escape(item["about"]), taste=escape(item["taste"]),
+                               service=escape(item["service"]), link=link))
+        sections.append(f'<section class="bar-menu__group"><h2>{title} <span>{len(cards)}</span></h2>'
+                        f'<ul>{"".join(cards)}</ul></section>')
+    return block("bar-menu", options="".join(options), sections="\n".join(sections))
+
+
 def pages(assets):
     groups = json.loads((WEB / "data/topics.json").read_text(encoding="utf-8"))
     validate_topics(groups)
@@ -109,9 +156,11 @@ def pages(assets):
         route = f'topics/{topic["slug"]}/'
         yield route, page(assets, route, topic["title"], topic["description"], "outline", lesson(topics, index))
 
+    yield "bar-menu/", page(assets, "bar-menu/", "Меню бара", "Алкоголь и винная карта, объёмы порций, цены и обучение для барменов",
+                            "bar-menu", banner("Меню бара") + bar_menu(assets))
     sections = [
         ("cocktails/", "Классические коктейли", "Рецептуры из учебника и официального списка IBA.", "cocktails"),
-        ("signature-cocktails/", "Авторские коктейли", "Актуальное меню Hookah Place Perfomance.", "cocktails"),
+        ("signature-cocktails/", "Авторское меню", "Коктейли, лимонады и чай Hookah Place Perfomance.", "cocktails"),
         ("tools/premixes/", "Калькулятор премиксов", "", "premixes"),
         ("tools/preparations/", "Рецепты заготовок", "", "preparations"),
     ]
@@ -121,8 +170,13 @@ def pages(assets):
             tabs = block("tabs", premixes=ACTIVE if name == "premixes" else "",
                          preparations=ACTIVE if name == "preparations" else "")
         if name == "cocktails":
+            classic = route == "cocktails/"
             panel = block(name, source=assets[route.rstrip("/") + ".json"],
-                          filters=block("iba-filters") if route == "cocktails/" else "")
+                          filters=catalog_filters(classic),
+                          placeholder="Коктейль или ингредиент" if classic else "Напиток или ингредиент",
+                          base_label="Алкогольная основа" if classic else "Основа",
+                          empty="Коктейлей не найдено." if classic else "Напитков не найдено.",
+                          back="Все коктейли" if classic else "К авторскому меню")
         else:
             source = "premix-recipes.json" if name == "premixes" else "preparation-recipes.json"
             panel = block(name, source=assets[source])
@@ -149,10 +203,15 @@ def build_assets(output):
 
     # Keep filenames stable for cached HTML and version each URL by the bytes served.
     assets = {}
-    for path in output.iterdir():
-        if path.suffix in {".css", ".js", ".json"}:
+    bottles = output / "bottles"
+    bottles.mkdir()
+    for photo in (WEB / "bottles").glob("*.webp"):
+        shutil.copyfile(photo, bottles / photo.name)
+    for path in output.rglob("*"):
+        if path.suffix in {".css", ".js", ".json", ".webp"}:
             version = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
-            assets[path.name] = f"{path.name}?v={version}"
+            name = path.relative_to(output).as_posix()
+            assets[name] = f"{name}?v={version}"
     return assets
 
 

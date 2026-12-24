@@ -156,8 +156,91 @@ test('catalog works when the browser blocks storage', async ({page}) => {
   await expect(page.locator('#recipe')).toBeVisible();
 });
 
+test('signature menu separates drinks and uses the correct recipe for each volume', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('link', {name: 'Авторское меню'}).click();
+  await expect(page.locator('#cocktail-count')).toHaveText('18 из 18');
+  await page.click('[data-menu="cocktails"]');
+  await expect(page.locator('.cocktails__link')).toHaveCount(10);
+  await page.click('[data-menu="lemonades"]');
+  await expect(page.locator('.cocktails__link')).toHaveCount(4);
+  await page.click('a[href="#lemonade-peach-cherry"]');
+  const composition = page.locator('.recipe__ingredients');
+  await expect(composition.locator('dd')).toHaveText(['40 мл', '20 мл', '30 мл', '1 шт.', 'доверху']);
+  await expect(composition.locator('dt').last()).toHaveText('Содовая');
+  await page.getByRole('button', {name: 'Графин · 1 л'}).click();
+  await expect(composition.locator('dd')).toHaveText(['120 мл', '60 мл', '80 мл', 'доверху']);
+  await expect(composition.locator('dt').last()).toHaveText('Содовая');
+  await expect(page.locator('#recipe')).not.toContainText('Тоник');
+  await composition.locator('a').click();
+  await expect(page.locator('#lemon-fresh[open]')).toBeVisible();
+  await page.goBack();
+  await expect(composition.locator('h3')).toHaveText('Состав на 1 л');
+  await page.click('.cocktails__back');
+  await page.click('[data-menu="teas"]');
+  await expect(page.locator('.cocktails__link')).toHaveCount(4);
+  await page.fill('#cocktail-search', 'кардамон');
+  await page.locator('.cocktails__link').click();
+  await expect(page.locator('#recipe-title')).toContainText('Мандарин — Пряности');
+  await expect(composition.locator('h3')).toHaveText('Состав на 850 мл');
+});
+
+test('bar menu filters, opens bottle training and links to house recipes', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('link', {name: 'Меню бара'}).click();
+  const cards = page.locator('.bar-menu-item__card:visible');
+  await expect(cards).toHaveCount(84);
+  await page.fill('#bar-search', 'мартини');
+  await expect(cards).toHaveCount(7);
+  const fiero = cards.filter({hasText: 'Martini Fiero'});
+  await expect(fiero).toContainText('390 ₽');
+  await fiero.press('Enter');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toHaveAccessibleName('Martini Fiero');
+  await expect(dialog).toContainText('Аперитив · 40 мл · 390 ₽');
+  await dialog.locator('img').evaluate(img => img.decode());
+  await page.keyboard.press('Escape');
+  await expect(fiero).toBeFocused();
+  await page.selectOption('#bar-group', {label: 'Настойки'});
+  await expect(page.locator('#bar-empty')).toBeVisible();
+  await page.fill('#bar-search', '');
+  await expect(cards).toHaveCount(3);
+  await cards.filter({hasText: 'Сливовая'}).click();
+  await dialog.getByRole('link', {name: 'Рецепт заготовки'}).click();
+  await expect(page.locator('#tincture-plum[open]')).toBeVisible();
+});
+
+test('wine and fortified wine show the right prices for each serving', async ({page}) => {
+  await page.goto('/bar-menu/');
+  const cards = page.locator('.bar-menu-item__card:visible');
+  await page.selectOption('#bar-group', {label: 'Херес/Порто'});
+  await expect(cards).toHaveCount(2);
+  await expect(cards.locator('b')).toHaveText(['990 ₽', '1390 ₽']);
+  await cards.first().click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('80 мл · 990 ₽');
+  await page.keyboard.press('Escape');
+  await page.selectOption('#bar-group', {label: 'Белое вино'});
+  await expect(cards).toHaveCount(12);
+  await page.fill('#bar-search', 'совиньон Паддл');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.locator('.bar-menu-item__volume')).toHaveText(['125 мл', '750 мл']);
+  await expect(cards.locator('b')).toHaveText(['790 ₽', '5090 ₽']);
+  await cards.click();
+  await expect(dialog.locator('.bar-menu__category span')).toHaveText(['125 мл · 790 ₽', '750 мл · 5090 ₽']);
+  await dialog.locator('img').evaluate(img => img.decode());
+  await page.keyboard.press('Escape');
+  await page.click('#bar-reset');
+  await page.selectOption('#bar-group', {label: 'Игристое вино'});
+  await expect(cards).toHaveCount(11);
+  await expect(cards.filter({hasText: 'Объём уточнить'})).toHaveCount(2);
+  await page.selectOption('#bar-group', {label: 'Красное вино'});
+  await expect(cards).toHaveCount(8);
+  await expect(cards.last().locator('b')).toHaveText(['7900 ₽']);
+});
+
 test('no page overflow at mobile or desktop widths', async ({page}) => {
-  for (const path of ['/', '/topics/coffee/', '/cocktails/', '/signature-cocktails/', '/tools/premixes/', '/tools/preparations/']) {
+  for (const path of ['/', '/topics/coffee/', '/cocktails/', '/signature-cocktails/', '/bar-menu/', '/tools/premixes/', '/tools/preparations/']) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     for (const width of [320,390,768,1280]) {

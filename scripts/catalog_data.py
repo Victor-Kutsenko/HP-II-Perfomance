@@ -45,21 +45,36 @@ def words(row, field, choices=None, minimum=1):
 
 
 def validate_drink(row, classic):
-    for field in ("russian", "glass", "garnish", "method", "source"):
+    group = "cocktails" if classic else row.get("menuGroup")
+    require(group in ("cocktails", "lemonades", "teas"), "menuGroup")
+    for field in ("russian", "source"):
         require(text(row.get(field)), field)
+    if group != "teas":
+        for field in ("glass", "garnish", "method"):
+            require(text(row.get(field)), field)
     words(row, "aliases", minimum=0)
-    words(row, "bases", BASES)
+    words(row, "bases", BASES if group == "cocktails" else {"Без алкоголя"})
     words(row, "tastes", TASTES)
     words(row, "highlights" if classic else "tastingNotes", minimum=2)
     if classic:
         require(row.get("ibaGroup") in IBA_GROUPS, "ibaGroup")
     else:
-        for field in ("profile", "description", "abv"):
+        for field in ("profile", "description"):
             require(text(row.get(field)), field)
+        if group == "cocktails":
+            require(text(row.get("abv")), "abv")
+        else:
+            require("abv" not in row and text(row.get("volume")), "volume")
+    if group == "lemonades":
+        pitcher = row.get("pitcher")
+        require(isinstance(pitcher, dict) and text(pitcher.get("glass"))
+                and text(pitcher.get("volume")) and pitcher["volume"] != row["volume"], "pitcher")
+    else:
+        require("pitcher" not in row, "pitcher")
     if classic or "sourceUrl" in row:
         url = row.get("sourceUrl")
         require(text(url) and re.fullmatch(r"https://iba-world\.com/iba-cocktail/[a-z0-9-]+/", url), "sourceUrl")
-    for item in row["ingredients"]:
+    for item in row["ingredients"] + row.get("pitcher", {}).get("ingredients", []):
         require(text(item.get("amount")) and AMOUNT.fullmatch(item["amount"]), f"amount: {item['name']}")
 
 
@@ -97,6 +112,31 @@ def index(rows, field, label):
         require(text(key) and SLUG.fullmatch(key) and key not in result, f"{label}: {field}={key}")
         result[key] = row
     return result
+
+
+def validate_bar_menu(groups, prep_ids):
+    require(isinstance(groups, list) and groups, "bar-menu")
+    items = []
+    for group in groups:
+        require(text(group.get("title")) and isinstance(group.get("items"), list) and group["items"], "bar group")
+        items.extend(group["items"])
+    for key, row in index(items, "id", "bar-menu").items():
+        for field in ("name", "aliases", "about", "taste", "service"):
+            require(text(row.get(field)), f"{key}: {field}")
+        servings = row.get("servings")
+        require(isinstance(servings, list) and servings, f"{key}: servings")
+        volumes = set()
+        for serving in servings:
+            require(isinstance(serving, dict) and "ml" in serving, f"{key}: serving")
+            ml = serving["ml"]
+            require((ml is None and len(servings) == 1) or (type(ml) is int and ml > 0), f"{key}: ml")
+            require(ml not in volumes, f"{key}: duplicate volume")
+            volumes.add(ml)
+            require(type(serving.get("price")) is int and serving["price"] > 0, f"{key}: price")
+        if "preparationId" in row:
+            require(row["preparationId"] in prep_ids, f"{key}: preparationId")
+        if row.get("assorted"):
+            require(text(row.get("example")), f"{key}: example")
 
 
 def validate_topics(groups):
@@ -147,6 +187,21 @@ def validate_premix(parts, available):
     require(len(ratios) == 1, "пропорции премикса не совпадают с коктейлем")
 
 
+def resolve_ingredients(parts, preps, key):
+    require(isinstance(parts, list) and parts and all(isinstance(i, dict) for i in parts), "ingredients")
+    for part in parts:
+        if "aliases" in part:
+            words(part, "aliases", minimum=0)
+        if "preparationId" in part:
+            ref = part["preparationId"]
+            require(text(ref) and ref in preps and ref != key and "name" not in part,
+                    f"preparationId: {ref}")
+            part["name"] = preps[ref]["name"]
+            if preps[ref].get("aliases"):
+                part["aliases"] = preps[ref]["aliases"]
+        require(text(part.get("name")), "ingredient name")
+
+
 def resolve_catalogs(source):
     data = deepcopy(source)
     preps = index(data["preparation-recipes"], "id", "preparation-recipes")
@@ -175,17 +230,10 @@ def resolve_catalogs(source):
                 if "garnishPreparationId" in row:
                     require(row["garnishPreparationId"] in preps, "garnishPreparationId")
                 require(text(row.get("name")), "name")
-                for part in parts:
-                    if "aliases" in part:
-                        words(part, "aliases", minimum=0)
-                    if "preparationId" in part:
-                        ref = part["preparationId"]
-                        require(text(ref) and ref in preps and ref != key and "name" not in part,
-                                f"preparationId: {ref}")
-                        part["name"] = preps[ref]["name"]
-                        if preps[ref].get("aliases"):
-                            part["aliases"] = preps[ref]["aliases"]
-                    require(text(part.get("name")), "ingredient name")
+                resolve_ingredients(parts, preps, key)
+                if "pitcher" in row:
+                    require(isinstance(row["pitcher"], dict), "pitcher")
+                    resolve_ingredients(row["pitcher"].get("ingredients"), preps, key)
                 if catalog == "preparation-recipes":
                     validate_prep(row)
                 elif catalog != "premix-recipes":

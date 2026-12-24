@@ -52,8 +52,12 @@
   text-underline-offset: .2em;
 }
 
-.cocktails .iba-filters {
+.cocktails .catalog-filters {
   margin-bottom: .5rem;
+}
+
+.recipe .catalog-filters {
+  margin-bottom: 1.25rem;
 }
 
 .cocktails__filters {
@@ -176,6 +180,7 @@
 .cocktails__link[data-base="Кашаса"] { border-left-color: #a0b76e; }
 .cocktails__link[data-base="Агуардьенте"] { border-left-color: #b6a677; }
 .cocktails__link[data-base="Граппа"] { border-left-color: #ada4bd; }
+.cocktails__link[data-base="Без алкоголя"] { border-left-color: #80aeae; }
 
 .cocktails__link strong,
 .cocktails__link .cocktails__subtitle {

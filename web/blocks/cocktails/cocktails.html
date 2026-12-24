@@ -1,7 +1,7 @@
 <div class="cocktails">
   <div id="catalog" data-source="/$source">
     <div class="cocktails__controls">
-      <label class="search"><span class="page__sr">Поиск по названию коктейля, составу, посуде или вкусу</span><input id="cocktail-search" class="search__input" type="search" placeholder="Коктейль или ингредиент" autocomplete="off"></label>
+      <label class="search"><span class="page__sr">Поиск по названию напитка, составу, посуде или вкусу</span><input id="cocktail-search" class="search__input" type="search" placeholder="$placeholder" autocomplete="off"></label>
       <p class="cocktails__count" id="cocktail-count" role="status">Загружаю каталог…</p>
       <label class="cocktails__favorites"><input id="cocktail-favorites" type="checkbox">Только избранные</label>
       <button id="cocktail-reset" class="cocktails__reset" type="button" hidden>Сбросить всё</button>
@@ -10,7 +10,7 @@
     <details id="cocktail-filters" class="cocktails__filters">
       <summary>Основа и вкус<span id="cocktail-active"></span></summary>
       <div class="cocktails__options">
-        <label>Алкогольная основа
+        <label>$base_label
           <select id="cocktail-base"><option value="">Любая</option></select>
         </label>
         <label>Вкус
@@ -19,12 +19,12 @@
       </div>
     </details>
     <p id="cocktail-error" role="alert" hidden>Не удалось загрузить каталог. Обнови страницу.</p>
-    <p id="cocktail-empty" hidden>Коктейлей не найдено. Измени запрос или сбрось фильтры.</p>
+    <p id="cocktail-empty" hidden>$empty Измени запрос или сбрось фильтры.</p>
     <div id="cocktail-list"></div>
     <noscript><p>Для поиска и открытия карточек включи JavaScript в браузере.</p></noscript>
   </div>
   <section id="cocktail-card" hidden aria-labelledby="recipe-title">
-    <a class="cocktails__back" href="#catalog">Все коктейли</a>
+    <a class="cocktails__back" href="#catalog">$back</a>
     <article id="recipe" class="recipe"></article>
   </section>
 </div>
