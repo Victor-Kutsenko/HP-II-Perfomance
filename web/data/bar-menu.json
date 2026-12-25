@@ -134,8 +134,8 @@
     "section": "Винная карта",
     "title": "Игристое вино",
     "items": [
-      {"id": "martini-asti", "servings": [{"ml": null, "price": 1080}]},
-      {"id": "martini-prosecco", "servings": [{"ml": null, "price": 1080}]},
+      {"id": "martini-asti", "servings": [{"ml": 187, "price": 1080}]},
+      {"id": "martini-prosecco", "servings": [{"ml": 187, "price": 1080}]},
       {"id": "martini-brut", "servings": [{"ml": 750, "price": 4600}]},
       {"id": "bruni-prosecco", "servings": [{"ml": 125, "price": 810}, {"ml": 750, "price": 4600}]},
       {"id": "pradio-passaparola", "servings": [{"ml": 125, "price": 940}, {"ml": 750, "price": 5400}]},

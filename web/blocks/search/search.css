@@ -1,6 +1,32 @@
 .search {
   width: min(100%,21rem);
   position: relative;
+  scroll-margin-top: .75rem;
+}
+
+.search__slot {
+  visibility: hidden;
+  height: 3rem;
+}
+
+.page main .search_pinned {
+  position: fixed;
+  top: calc(.5rem + env(safe-area-inset-top));
+  left: max(1rem, (100% - 35.5rem) / 2);
+  z-index: 4;
+  margin: 0;
+  width: min(calc(100% - 5.5rem), 32rem);
+  border-radius: .32rem;
+  box-shadow: 0 0 0 .45rem var(--paper), 0 .6rem 1.4rem #0009;
+}
+.page:has(main .search_pinned) .page__top {
+  top: calc(.55rem + env(safe-area-inset-top));
+  right: max(1rem, (100% - 35.5rem) / 2);
+  bottom: auto;
+}
+.search_pinned .search__input {
+  font-size: 1rem;
+  border-color: var(--accent-border);
 }
 
 .search::before {

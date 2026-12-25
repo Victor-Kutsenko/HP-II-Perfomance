@@ -3,11 +3,25 @@ import re
 import unittest
 from pathlib import Path
 
+from scripts.site_security import HEADERS
+from scripts.verify_pages import check_headers
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_strict_verification_rejects_missing_or_incorrect_headers(self):
+        check_headers(HEADERS, True)
+        for key in HEADERS:
+            changed = dict(HEADERS)
+            changed[key] = 'unexpected'
+            with self.assertRaisesRegex(ValueError, key):
+                check_headers(changed, True)
+            del changed[key]
+            with self.assertRaisesRegex(ValueError, key):
+                check_headers(changed, True)
+
     def test_policy_on_every_page(self):
         for page in SITE.rglob("index.html"):
             head = page.read_text(encoding="utf-8").split("</head>")[0]

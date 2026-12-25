@@ -49,14 +49,15 @@ class OfflineTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             site = Path(folder)
             (site / "index.html").touch()
-            check_output(site)
+            with self.assertRaisesRegex(ValueError, "Missing public files"):
+                check_output(site)
             private = site / "service-account.json"
             private.touch()
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "Unexpected public file"):
                 check_output(site)
             private.unlink()
             (site / "style.css").symlink_to(site / "index.html")
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "Unexpected symlink"):
                 check_output(site)
 
     def test_publication_stays_manual_and_verifies_the_deployed_url(self):

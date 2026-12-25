@@ -52,16 +52,15 @@
     display: block;
     position: sticky;
     bottom: calc(1rem + env(safe-area-inset-bottom));
-    margin: 1.5rem 0 0 auto;
-    width: 2.75rem;
+    margin: 1.5rem auto 0 0;
     height: 2.75rem;
-    padding: 0;
+    padding: 0 .9rem;
     border: 1px solid var(--accent-border);
     border-radius: 2rem;
     background: var(--selected);
     color: var(--text);
     box-shadow: 0 .25rem .75rem #0006;
-    font: 700 1.3rem/1 var(--sans);
+    font: 600 .9rem/1 var(--sans);
     cursor: pointer;
   }
 }

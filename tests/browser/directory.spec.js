@@ -61,10 +61,12 @@ test('mobile menu closes outside, on Escape and when switching to desktop', asyn
 
 test('review links, lemonade history and premix deep links', async ({page}) => {
   await page.goto('/signature-cocktails/#spicy-daisy');
-  await expect(page.locator('.recipe__reviews a[href$="#foam-banana-vanilla"]')).toBeVisible();
+  await expect(page.locator('.recipe__ingredients a[href$="#foam-banana-vanilla"]')).toBeVisible();
+  await expect(page.locator('.recipe__reviews')).toHaveCount(0);
   await page.goto('/tools/premixes/#nut-fashion');
   await expect(page.locator('#premix-recipe')).toHaveValue('nut-fashion');
-  await expect(page.locator('#premix-reviews a[href$="#whisky-walnut"]')).toBeVisible();
+  await expect(page.locator('#premix-ingredients a[href$="#whisky-walnut"]')).toBeVisible();
+  await expect(page.locator('#premix-reviews')).toBeEmpty();
   await page.goto('/signature-cocktails/?volume=1000#lemonade-peach-cherry');
   await expect(page.locator('.recipe__ingredients h3')).toHaveText('Состав на 1 л');
   await page.getByRole('button', {name: /350 мл/}).click();
@@ -75,4 +77,25 @@ test('review links, lemonade history and premix deep links', async ({page}) => {
   await expect(page.locator('.recipe__ingredients h3')).toHaveText('Состав на 350 мл');
   await page.click('.cocktails__back');
   await expect(page).not.toHaveURL(/volume=/);
+});
+
+test('global search ranks names and aliases before ingredients and lessons, ignoring punctuation', async ({page}) => {
+  await page.goto('/');
+  await page.click('.header__search');
+  const field = page.locator('.directory input');
+  const links = page.locator('.directory li a');
+  await field.fill('--- !!!');
+  await expect(page.locator('.directory__status')).toContainText('Ищите');
+  await expect(links).toHaveCount(0);
+  await field.fill('КамПари');
+  await expect(links.first()).toHaveText('Campari');
+  const urls = await links.evaluateAll(items => items.map(item => item.href));
+  expect(urls.findIndex(url => url.endsWith('#negroni'))).toBeLessThan(urls.findIndex(url => url.endsWith('/topics/amaro/')));
+  expect(urls.some(url => url.endsWith('#negroni'))).toBe(true);
+  await field.fill('мартини');
+  await expect(links.first()).toHaveText(/^Martini /);
+  await field.fill('  negroni!');
+  await expect(links.first()).toHaveText('Негрони / Negroni');
+  await field.fill('…');
+  await expect(links).toHaveCount(0);
 });

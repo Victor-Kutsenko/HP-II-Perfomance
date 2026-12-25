@@ -20,11 +20,12 @@ function renderIngredients(container, ingredients, amounts) {
     }
     if (item.note) name.append(' ' + item.note);
     if (amounts) {
-      amount.textContent = `${amounts[index].text} ${item.unit}`;
-    } else if (item.quantity !== undefined) {
-      amount.textContent = `${item.label || calculator.format(item.quantity)} ${item.unit}`;
+      const unit = item.unit === 'капли' || item.unit === 'капель' ? 'кап.' : item.unit;
+      amount.textContent = `${amounts[index].text} ${unit}`;
+    } else if (item.byEye) {
+      amount.textContent = 'На глаз';
     } else {
-      amount.textContent = 'По пробному отжиму';
+      amount.textContent = `${item.label || calculator.format(item.quantity)} ${item.unit}`;
     }
     row.append(name, amount);
     return row;
@@ -55,9 +56,10 @@ function makeCard(recipe) {
   const find = selector => card.querySelector(selector);
   find('summary').textContent = recipe.name;
   find('.preparations__copy').addEventListener('click', () => copyRecipe(card));
-  find('.preparations__source').textContent = recipe.yieldQty
-    ? `Выход по ТТК: ${calculator.format(recipe.yieldQty)} ${recipe.unit}`
-    : 'В ТТК не указан выход готовой заготовки.';
+  const source = find('.preparations__source');
+  if (recipe.yieldQty) source.textContent = `Выход по ТТК: ${calculator.format(recipe.yieldQty)} ${recipe.unit}`;
+  else if (recipe.recipeOnly) source.remove();
+  else source.textContent = 'В ТТК не указан выход готовой заготовки.';
   find('.preparations__method').textContent = recipe.method;
   const storage = recipe.storage ? `Хранение по ТТК: ${recipe.storage}. ` : 'Условия хранения в ТТК не указаны. ';
   find('.preparations__storage').textContent = storage + (recipe.life
@@ -84,11 +86,15 @@ function makeCard(recipe) {
     note.append(heading, review.note);
     note.hidden = false;
   }
+  renderIngredients(find('.preparations__ingredients'), recipe.ingredients);
+  if (recipe.recipeOnly) {
+    form.remove();
+    return card;
+  }
   if (!note.hidden) {
     const headingSelector = blocked ? '.preparations__form h3' : '.preparations__result h4';
     find(headingSelector).after(note.cloneNode(true));
   }
-  renderIngredients(find('.preparations__ingredients'), recipe.ingredients);
   if (blocked) {
     find('.preparations__fields').remove();
     result.remove();
@@ -96,50 +102,48 @@ function makeCard(recipe) {
     return card;
   }
 
-  const raw = find('.preparations__raw');
   const measured = find('.preparations__measure');
   const target = find('.preparations__target');
   const unit = find('.preparations__unit');
   const feedback = find('.preparations__feedback');
   const doseNote = find('[data-fractional]');
+  const scalable = recipe.ingredients.filter(item => !item.byEye);
   unit.append(new Option(recipe.unit, '1'), new Option(recipe.unit === 'мл' ? 'л' : 'кг', '1000'));
   calculator.bindUnit(target, unit);
   if (recipe.measure) {
     const field = find('.preparations__measure-field');
-    field.querySelector('span').textContent = recipe.fresh
-      ? 'Выход сока при пробном отжиме, мл'
-      : `Фактический выход исходной партии, ${recipe.unit}`;
+    field.querySelector('span').textContent = `Фактический выход исходной партии, ${recipe.unit}`;
     field.hidden = false;
   }
-  find('.preparations__raw-field').hidden = !recipe.fresh;
 
   function update() {
     result.hidden = true;
     feedback.textContent = '';
     if (!target.value.trim()) {
-      for (const field of [target, raw, measured]) field.removeAttribute('aria-invalid');
+      for (const field of [target, measured]) field.removeAttribute('aria-invalid');
       return;
     }
     const targetQty = calculator.read(target);
     const actualYield = recipe.measure ? calculator.read(measured) : recipe.yieldQty;
-    const trialWeight = recipe.fresh ? calculator.read(raw) : null;
-    if (!targetQty || !actualYield || (recipe.fresh && !trialWeight)) {
+    if (!targetQty || !actualYield) {
       feedback.textContent = recipe.measure
         ? 'Укажи нужный выход и данные замера положительными числами.'
         : 'Введи нужный выход положительным числом.';
       return;
     }
-    const amounts = recipe.ingredients.map(item =>
-      calculator.scale(recipe.fresh ? trialWeight : item.quantity, targetQty, actualYield, unit.value, item.unit));
+    const amounts = scalable.map(item =>
+      calculator.scale(item.quantity, targetQty, actualYield, unit.value, item.unit));
     result.querySelector('h4').textContent = `На ${calculator.format(targetQty)} ${unit.selectedOptions[0].textContent} готовой заготовки`;
-    renderIngredients(result.querySelector('dl'), recipe.ingredients, amounts);
-    doseNote.hidden = !recipe.ingredients.some((item, index) =>
+    renderIngredients(result.querySelector('dl'), scalable, amounts);
+    result.querySelector('.calculator__total strong').textContent = calculator.totals(amounts);
+    doseNote.hidden = !scalable.some((item, index) =>
       !proportionalUnits.has(item.unit) && amounts[index].fractional);
     result.hidden = false;
   }
 
   form.addEventListener('input', update);
-  form.addEventListener('change', update);
+  // Text inputs already updated on input. Rebuilding on blur removes a link mid-click.
+  unit.addEventListener('change', update);
   form.addEventListener('submit', event => { event.preventDefault(); update(); });
   return card;
 }

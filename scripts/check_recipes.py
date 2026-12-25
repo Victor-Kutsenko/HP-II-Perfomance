@@ -22,8 +22,6 @@ def checklist(catalogs):
             if prep.get("inputVolumeMl"):
                 details = (f'до смешивания {prep["inputVolumeMl"]} мл, '
                            f'выход по ТТК {prep["yieldQty"]} {prep["unit"]}.')
-            elif prep.get("fresh"):
-                details = "взвесить лимоны и измерить объём сока при пробном отжиме."
             else:
                 details = f'измерить выход партии в {prep["unit"]}.'
             measurements.append(f'{label} — {details}')

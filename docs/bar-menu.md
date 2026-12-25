@@ -13,9 +13,10 @@
 
 ## Сверка винной карты
 
-- В заголовке карты указаны 125 и 750 мл. Две цены перенесены в порядке «бокал, бутылка». Единственную цену от 4 400 ₽ отнесли к бутылке. Для Martini ASTI DOC и Martini Prosecco DOC объём за 1 080 ₽ нужно уточнить.
-- Названия оставлены по меню. Для поиска добавлены написания с этикеток Henri Bourgeois и Geoffroy. У Martini ASTI DOC в меню стоит Германия. В карточке указана [Италия](https://www.wine.com/product/martini-and-rossi-asti/7794), на [сайте Martini](https://www.martini.com/products/martini-asti/) обозначение DOCG.
-- У Kopke Porto нужно сверить серию, у Pedro Ximenez — производителя. Фото показывают примеры этих стилей.
+- В заголовке карты указаны 125 и 750 мл. Две цены перенесены в порядке «бокал, бутылка». Единственную цену от 4 400 ₽ отнесли к бутылке. Для Martini Asti DOCG и Martini Prosecco DOC бар подтвердил порцию 187 мл за 1 080 ₽. В фильтре «Подача» для неё есть отдельный вариант «187 мл».
+- В справочнике указаны [Martini Asti DOCG](https://www.martini.com/products/martini-asti/) и страна производства Италия. Поиск и сверка цен сохраняют поддержку прежнего названия «Martini ASTI DOC». Для поиска также добавлены написания с этикеток Henri Bourgeois и Geoffroy.
+- В баре используют Kopke Fine Ruby Porto. Поиск и сверка цен распознают также «Kopke Porto» и «Kopke Fine Rubi Porto».
+- В баре используют Valdespino El Candado Pedro Ximénez Sherry. Сверка цен и поиск учитывают сокращённое название «Pedro Ximenez» из меню.
 
 ## Материалы и фотографии
 
@@ -72,8 +73,8 @@
 | Jagermeister | [Описание](https://presskit.mast-jaegermeister.com/taste/) | [Фото](https://www.donsliquorsandwine.com/products/jagermeister-herbal-liqueur) |
 | Becherovka | [Описание](https://www.becherovka.com/en/products/becherovka-original/) | [Фото](https://bottlery.eu/produktas/becherovka-original/) |
 | Fernet Branca | [Описание](https://brancainternational.com/wp-content/uploads/2025/11/FLLI-BRANCA_BDS-24_folder_EN.pdf#page=14) | [Фото](https://shop.klauss.de/products/fernet-branca-1-liter) |
-| Kopke Porto | [Описание](https://kopke1638.com/store/port-wines/fine/kopke-fine-ruby-port/) | [Фото](https://henksmit.nl/en/artikel/fles-kopke-reserve-ruby-75cl/) |
-| Pedro Ximenez | [Описание](https://lustau.es/en/shop/sherry-wines/solera-familiar-en/lustau-px-san-emilio/) | [Фото](https://dandm.com/products/lustau-solera-reserva-pedro-ximenez-san-emilio-sherry) |
+| Kopke Fine Ruby Porto | [Описание](https://kopke1638.com/store/port-wines/fine/kopke-fine-ruby-port/) | [Фото](https://kopke1638.com/wp-content/uploads/2018/03/KOPKE_PORTO_-FINE-RUBY-_-2018-508x1250.webp) |
+| Valdespino El Candado Pedro Ximénez Sherry | [Описание](https://www.grupoestevez.com/tienda/p-x-el-candado/) | [Фото](https://winesellersdirect.com.au/cdn/shop/products/valdespino-pedro-ximenez-el-candado-sherry-new.jpg?v=1678761648) |
 | Mare & Grill | [Описание](https://online.metro-cc.ru/products/075l-vino-mare-gril-vinya-verde-uayt-bl-psh) | [Фото](https://www.kluchik-vologda.ru/product/vino-mare-grill-branco-vinho-verde-doc-ordinarnoe-beloe-polusukhoe-95-075-l-portugaliya) |
 | Crab & More Chardonnay | [Описание](https://www.alcoplaza.ru/Wine/bronco-wine-company-crab-more-chardonnay-california-ava-075-2025) | [Фото](https://vinotheque.ru/catalog/vino/beloe/vino_chardonnay_crab_more_2023_0_75_l/) |
 | Nik Weis Urban Riesling | [Описание](https://www.nikweis.com/wp-content/uploads/eng_Nik-Weis_Urban-Riesling.pdf#page=1) | [Фото](https://tienda.cvne.com/es/productos/576-nikweis-urban-botella-75cl.html) |
@@ -86,7 +87,7 @@
 | Nastl "Gruner Veltliner Klassik" | [Описание](https://iwsc.net/results/detail/165400/grner-veltliner-klassik-2024) | [Фото](https://jeroboamstrade.co.uk/product/2024-gruner-veltliner-klassik-niederosterreich-weingut-nastl/) |
 | Medusa Albarino | [Описание](https://felixsolisavantis.com/en/wine/medusa/) | [Фото](https://secure.carrefour.com.br/vinho-espanhol-medusa-albarino-750ml-mp931983246/p) |
 | Henri Borgeois "La Demoiselle De Bourgeois" | [Описание](https://famillebourgeois-sancerre.com/wp-content/uploads/2021/06/La-Demoiselle-de-Bourgeois-Pouilly-Fume-FR.pdf#page=1) | [Фото](https://winegroup.vn/ruou-vang-henri-bourgeois-la-demoiselle-de-bourgeois-pouilly-fume) |
-| Martini ASTI DOC | [Описание](https://www.martini.com/products/martini-asti/) | [Фото](https://saboresmas.blogspot.com/2012/12/nuevos-espumantes-de-martini.html) |
+| Martini Asti DOCG | [Описание](https://www.martini.com/products/martini-asti/) | [Фото](https://saboresmas.blogspot.com/2012/12/nuevos-espumantes-de-martini.html) |
 | Martini Prosecco DOC | [Описание](https://www.martini.com/products/martini-prosecco/) | [Фото](https://bevasarlas.tesco.hu/groceries/hu-HU/products/121323085) |
 | Martini Brut | [Описание](https://www.martini.com/products/martini-brut/) | [Фото](https://simplealcohol.com/products/martini-brut-sparkling-wine) |
 | Bruni Prosecco Extra Dry | [Описание](https://www.1nos.ru/bruni/) | [Фото](https://winezone.ru/shampanskoe/bruni-prosekko-ekstra-dray) |

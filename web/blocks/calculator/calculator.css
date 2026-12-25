@@ -1,0 +1,16 @@
+.calculator__total {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  margin: .85rem 0;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.calculator__total strong {
+  margin-left: auto;
+  color: var(--accent);
+  text-align: right;
+  overflow-wrap: anywhere;
+}

@@ -217,6 +217,67 @@
   font-weight: 600;
 }
 
+.cocktails__back-short { display: none; }
+
+@media (max-width: 760px) {
+  #cocktail-card { scroll-margin-top: .75rem; }
+  .page:has(#cocktail-card:not([hidden])) {
+    --actions-inset: calc(.5rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(3.75rem + var(--actions-inset));
+  }
+  html:has(#cocktail-card:not([hidden])) {
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+  #cocktail-card::before {
+    content: "";
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    height: calc(3.25rem + var(--actions-inset));
+    border-top: 1px solid var(--line);
+    background: var(--dark);
+  }
+  .cocktails__back, .cocktails__title .favorite {
+    position: fixed;
+    z-index: 3;
+    bottom: var(--actions-inset);
+    width: calc(50% - 1.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
+    gap: .45rem;
+    margin: 0;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    background: var(--surface);
+  }
+  .cocktails__back {
+    left: 1rem;
+    text-decoration: none;
+    font-size: .94rem;
+  }
+  .cocktails__back > span:first-child { display: none; }
+  .cocktails__back-short { display: inline; }
+  .cocktails__back-short span { color: var(--accent); }
+  .cocktails__title .favorite {
+    right: 1rem;
+    color: var(--accent);
+    background: var(--selected);
+    border-color: var(--accent-border);
+  }
+  .cocktails__title .favorite::after {
+    content: "В избранное";
+    font: 600 clamp(.8rem, 3.9vw, .94rem)/1.2 var(--sans);
+    color: var(--text);
+  }
+  .cocktails__title .favorite[aria-pressed="true"]::after { content: "В избранном"; }
+  .page:has(#cocktail-card:not([hidden])) .page__top {
+    bottom: calc(4.25rem + var(--actions-inset));
+  }
+}
+
 .cocktails__title {
   display: flex;
   align-items: flex-start;

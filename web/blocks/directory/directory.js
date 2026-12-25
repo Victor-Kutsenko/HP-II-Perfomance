@@ -19,14 +19,44 @@
 
   function index() {
     if (!pending) {
-      pending = Bar.load(dialog.dataset.index).then(rows => rows.map(row => ({
-        ...row, kind: row.key.split(':')[0], search: Bar.searchIndex([row.title, row.text])
-      }))).catch(error => {
+      pending = Bar.load(dialog.dataset.index).then(rows => rows.map(row => {
+        const names = row.title.split(' / ');
+        const labels = [...names, ...(row.aliases || [])];
+        return {
+          ...row, kind: row.key.split(':')[0],
+          names: names.map(name => Bar.tokens(name).join(' ')),
+          labels: Bar.searchIndex(labels),
+          parts: Bar.searchIndex([row.ingredients]),
+          search: Bar.searchIndex([...labels, row.ingredients, row.text])
+        };
+      })).catch(error => {
         pending = null;
         throw error;
       });
     }
     return pending;
+  }
+
+  function rank(row, query) {
+    if (row.names.includes(query)) return 0;
+    if (row.names.some(name => name.startsWith(query))) return 1;
+    if (Bar.matches(row.labels, query)) return 2;
+    if (Bar.matches(row.parts, query)) return 3;
+    return 4;
+  }
+
+  function resultGroups(matches, query, saved) {
+    if (saved) {
+      return Object.entries(categories).map(([kind, label]) =>
+        [label, matches.filter(row => row.kind === kind)]);
+    }
+    const levels = [[], [], [], [], []];
+    for (const row of matches) levels[rank(row, query)].push(row);
+    return [
+      ['По названию', [...levels[0], ...levels[1], ...levels[2]]],
+      ['В составе', levels[3]],
+      ['Другие совпадения', levels[4]]
+    ];
   }
 
   function element(tag, label) {
@@ -48,7 +78,8 @@
     let revision = 0;
     async function render() {
       const current = ++revision;
-      if (!saved && !field.value.trim()) {
+      const query = Bar.tokens(field.value).join(' ');
+      if (!saved && !query) {
         list.replaceChildren();
         status.textContent = 'Ищите по названию напитка, теме или ингредиенту.';
         return;
@@ -63,8 +94,6 @@
         return;
       }
       if (revision !== current) return;
-      const query = field.value.trim();
-      if (!saved && !query) return;
       if (saved) rows = rows.filter(row => Bar.isFavorite(row.key));
       const matches = rows.filter(row => Bar.matches(row.search, query));
       status.textContent = matches.length ? 'Найдено материалов: ' + matches.length
@@ -72,8 +101,7 @@
         : 'Нажмите звёздочку рядом с нужным материалом, чтобы сохранить его на этом устройстве.';
       list.replaceChildren();
       list.scrollTop = 0;
-      for (const [kind, label] of Object.entries(categories)) {
-        const group = matches.filter(row => row.kind === kind);
+      for (const [label, group] of resultGroups(matches, query, saved)) {
         if (!group.length) continue;
         const section = element('section');
         section.append(element('h3', label + ' · ' + group.length));
@@ -81,6 +109,7 @@
         for (const row of group) {
           const item = element('li');
           item.append(link(row));
+          if (!saved) item.append(element('small', categories[row.kind]));
           if (saved) item.append(Bar.favoriteButton(row.key, row.title, () => {
             render();
             field.focus({preventScroll: true});

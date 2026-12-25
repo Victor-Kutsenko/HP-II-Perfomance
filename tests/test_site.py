@@ -67,10 +67,10 @@ class StaticSite(unittest.TestCase):
         self.assertEqual(len(groups), 13)
         self.assertEqual(len(items), 84)
         self.assertEqual(Counter(s["ml"] for item in items for s in item["servings"]),
-                         {40: 51, 80: 2, 125: 11, 750: 29, None: 2})
-        for ml, count in [(40, 51), (80, 2), (125, 11), (750, 29)]:
+                         {40: 51, 80: 2, 125: 11, 187: 2, 750: 29})
+        for ml, count in [(40, 51), (80, 2), (125, 11), (187, 2), (750, 29)]:
             self.assertEqual(html.count(f'class="bar-menu-item__volume">{ml} мл'), count)
-        self.assertEqual(html.count('class="bar-menu-item__volume">Объём уточнить'), 2)
+        self.assertNotIn('Объём уточнить', html)
         self.assertEqual(html.count("<template>"), len(items))
         self.assertEqual(len(set(row["about"] for row in items)), len(items))
         for item in items:

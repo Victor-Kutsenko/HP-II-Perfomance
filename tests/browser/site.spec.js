@@ -57,8 +57,10 @@ test('changing units preserves the batch across a visit to a preparation', async
   await page.fill('#premix-volume','750');
   const amounts = page.locator('#premix-ingredients dd');
   await expect(amounts).toHaveText(['416,6 мл','333,3 мл']);
+  await expect(page.locator('#premix-total')).toHaveText('749,9 мл');
   await page.selectOption('#premix-unit', '1000');
   await expect(page.locator('#premix-volume')).toHaveValue('0,75');
+  await expect(page.locator('#premix-total')).toHaveText('749,9 мл');
   await page.locator('#premix-ingredients a').first().click();
   await expect(page.locator('#whisky-walnut[open]')).toBeVisible();
   await page.goBack();
@@ -77,21 +79,41 @@ test('review notes, ingredient search, direct links and measurements', async ({p
   await page.goto('/tools/preparations/');
   await page.fill('#prep-search','сорбат');
   await page.locator('#sugar-syrup summary').click();
-  await expect(page.locator('#sugar-syrup .preparations__feedback')).toBeVisible();
-  await expect(page.locator('#sugar-syrup input.preparations__target')).toHaveCount(0);
-  await page.fill('#prep-search','');
+  await page.fill('#sugar-syrup .preparations__target', '800');
+  await expect(page.locator('#sugar-syrup .preparations__result dd')).toHaveText(['500 мл', '500 г', '5 мл']);
+  await page.locator('#sugar-syrup .preparations__result dl a').click();
+  const solution = page.locator('#potassium-sorbate-solution[open]');
+  await expect(solution.locator('.preparations__grid dd')).toHaveText(['100 мл', '4 г']);
+  await expect(solution.locator('.preparations__source')).toContainText('100 мл');
+  await expect(solution.locator('.preparations__measure')).toBeHidden();
+  await solution.locator('.preparations__target').fill('50');
+  await expect(solution.locator('.preparations__result dd')).toHaveText(['50 мл', '2 г']);
+  await page.fill('#prep-search','банановая пена');
+  await page.locator('#foam-banana-vanilla summary').click();
+  await page.fill('#foam-banana-vanilla .preparations__target', '350');
+  await expect(page.locator('#foam-banana-vanilla .preparations__result dd'))
+    .toHaveText(['300 мл', '2,5 г', '1,5 г', '15 мл', '10 мл']);
+  await page.fill('#prep-search','ядра грецкого ореха');
   await page.locator('#whisky-walnut summary').click();
   await page.fill('#whisky-walnut .preparations__target','375');
   await page.selectOption('#whisky-walnut select','1000');
   await expect(page.locator('#whisky-walnut .preparations__target')).toHaveValue('0,375');
-  await expect(page.locator('#whisky-walnut .preparations__result .preparations__note')).toBeVisible();
+  await expect(page.locator('#whisky-walnut .calculator__total strong')).toHaveText('375 мл · 48,7 г · 3/16 пал. · 1 1/2 кап.');
+  await expect(page.locator('#whisky-walnut .preparations__result dl div')
+    .filter({hasText: 'Ядра грецкого ореха'}).locator('dd')).toHaveText('37,5 г');
+  await expect(page.locator('#whisky-walnut .preparations__note')).toBeHidden();
   await expect(page.locator('#whisky-walnut [data-fractional]')).toBeVisible();
-  await expect(page.locator('#whisky-walnut .preparations__storage')).toContainText('не указан');
+  await expect(page.locator('#whisky-walnut .preparations__storage')).toContainText(/Холодильник.*28 дней/);
+  await page.fill('#prep-search','');
   await page.locator('#cordial-almond summary').click();
-  await page.fill('#cordial-almond .preparations__target','560');
-  await expect(page.locator('#cordial-almond .preparations__result')).toBeHidden();
-  await page.fill('#cordial-almond .preparations__measure','1060');
-  await expect(page.locator('#cordial-almond .preparations__result')).toBeVisible();
+  await expect(page.locator('#cordial-almond .preparations__measure')).toBeHidden();
+  await page.fill('#cordial-almond .preparations__target', '530');
+  await expect(page.locator('#cordial-almond .preparations__result dd')).toHaveText(['500 мл', '30 мл']);
+  const pineapple = page.locator('#cordial-pineapple');
+  await pineapple.locator('summary').click();
+  await expect(pineapple.locator('.preparations__measure')).toBeHidden();
+  await pineapple.locator('.preparations__target').fill('540');
+  await expect(pineapple.locator('.preparations__result dd')).toHaveText(['500 мл', '40 мл', '1 кап.']);
 });
 
 test('only the opened classic loads its IBA photo', async ({page}) => {
@@ -140,20 +162,74 @@ test('search, filters, favorites and scroll survive navigation', async ({page}) 
   await page.click('a[href="#cherry-sherry"]');
   await page.click('a[href$="#fondant-coin"]');
   await expect(page.locator('#fondant-coin[open]')).toBeVisible();
+  await expect(page.locator('#fondant-coin .preparations__storage')).toContainText(/Ящик.*28 дней/);
   await page.goBack();
   await page.click('.cocktails__back');
   await expect(page.locator('#cocktail-search')).toHaveValue('мастика');
 });
 
-test('weight conversion preserves quantities and recipe links work without clipboard access', async ({page}) => {
+test('lemon juice scales from a fixed yield without a trial squeeze', async ({page}) => {
+  await page.goto('/tools/preparations/#lemon-fresh');
+  const card = page.locator('#lemon-fresh[open]');
+  await expect(card.locator('.preparations__source')).toContainText('350 мл');
+  await expect(card.locator('.preparations__storage')).toContainText(/Холодильник.*2 дня/);
+  await expect(card.locator('input:visible')).toHaveCount(1);
+  const target = card.locator('.preparations__target');
+  const amount = card.locator('.preparations__result dd');
+  await target.fill('700');
+  await expect(amount).toHaveText(/^2\s?000 г$/);
+  await card.locator('select').selectOption('1000');
+  await target.fill('0,175');
+  await expect(amount).toHaveText('500 г');
+});
+
+test('walnut chocolate lists kandurin but scales only glaze and walnuts', async ({page}) => {
+  await page.goto('/tools/preparations/#walnut-chocolate');
+  const card = page.locator('#walnut-chocolate');
+  await expect(card.locator('.preparations__storage')).toContainText(/Сухой контейнер.*28 дней/);
+  await expect(card.locator('.preparations__ingredients div').filter({hasText: 'Кандурин'}).locator('dd')).toHaveText('На глаз');
+  await card.locator('.preparations__target').fill('120');
+  await expect(card.locator('.preparations__result dt')).toHaveText(['Шоколадная глазурь', 'Грецкий орех']);
+  await expect(card.locator('.preparations__result dd')).toHaveText(['100 г', '20 г']);
+});
+
+test('kiwi chips keep the recipe and copy link without a calculator', async ({page}) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {value: undefined}));
   await page.goto('/tools/preparations/#chip-kiwi');
   const card = page.locator('#chip-kiwi');
+  await expect(card.locator('.preparations__method')).toContainText('Суши в дегидраторе');
+  await expect(card.locator('.preparations__storage')).toContainText(/Сухой контейнер.*28 дней/);
+  await expect(card.locator('.preparations__form')).toHaveCount(0);
+  await expect(card.locator('.preparations__source')).toHaveCount(0);
+  await expect(card.locator('.preparations__ingredients div').filter({hasText: 'Сахарная пудра'}).locator('dd')).toHaveText('На глаз');
   await card.locator('.preparations__copy').click();
   await expect(card.locator('.preparations__link')).toHaveValue(page.url());
-  await card.locator('.preparations__measure').fill('250');
+});
+
+test('pineapple chips keep the recipe without calculator or yield warning', async ({page}) => {
+  await page.goto('/signature-cocktails/#toasted-highball');
+  await expect(page.locator('#recipe')).not.toContainText('измерь выход');
+  await page.locator('.recipe__ingredients a[href$="#chip-pineapple"]').click();
+  const card = page.locator('#chip-pineapple[open]');
+  await expect(card.locator('.preparations__ingredients dt')).toHaveText('Свежий ананас');
+  await expect(card.locator('.preparations__ingredients dd')).toHaveText(/^1\s?000 г$/);
+  await expect(card.locator('.preparations__method')).toContainText('10 часов при 70 °C');
+  await expect(card.locator('.preparations__storage')).toContainText(/Сухой контейнер.*28 дней/);
+  await expect(card.locator('.preparations__form, .preparations__source')).toHaveCount(0);
+});
+
+test('measured yield preserves converted quantities', async ({page}) => {
+  await page.route('**/preparation-recipes.json*', route => route.fulfill({json: [{
+    id: 'trial', name: 'Пробная партия', group: 'Гарниши', unit: 'г', measure: true,
+    ingredients: [{name: 'Свежий фрукт', quantity: 1000, unit: 'г'}], method: 'Нарежь и высуши.'
+  }]}));
+  await page.goto('/tools/preparations/#trial');
+  const card = page.locator('#trial');
   const target = card.locator('.preparations__target');
   await target.fill('125');
+  await expect(card.locator('.preparations__result')).toBeHidden();
+  await card.locator('.preparations__measure').fill('250');
+  await expect(card.locator('.preparations__result dt')).toHaveText(['Свежий фрукт']);
   const amount = card.locator('.preparations__result dd');
   await expect(amount).toHaveText('500 г');
   await card.locator('select').selectOption('1000');
@@ -179,6 +255,16 @@ test('catalog works when the browser blocks storage', async ({page}) => {
   await page.locator('.cocktails__link').click();
   await expect(page.locator('#recipe')).toBeVisible();
 });
+
+for (const tea of ['sea-buckthorn-passion-fruit', 'peach-cherry', 'mandarin-spices', 'pear-kiwi']) {
+  test(`tea ${tea} shows the final volume and steam wand method`, async ({page}) => {
+    await page.goto('/signature-cocktails/#tea-' + tea);
+    await expect(page.locator('.recipe__ingredients dt').last()).toHaveText('Вода');
+    await expect(page.locator('.recipe__ingredients dd').last()).toHaveText('до 850 мл');
+    await expect(page.locator('.recipe__service')).toContainText(/100 °C.*850 мл.*стимером/);
+    await expect(page.locator('#recipe')).not.toContainText('не указаны');
+  });
+}
 
 test('signature menu separates drinks and uses the correct recipe for each volume', async ({page}) => {
   await page.goto('/');
@@ -245,10 +331,10 @@ test('wine and fortified wine show the right prices for each serving', async ({p
   await expect(cards.filter({hasText: '80 мл'})).toHaveCount(2);
   await page.fill('#bar-search', 'портвейн');
   await expect(cards).toHaveCount(1);
-  await expect(cards).toContainText('Kopke Porto');
+  await expect(cards).toContainText('Kopke Fine Ruby Porto');
   await page.fill('#bar-search', 'херес');
   await expect(cards).toHaveCount(1);
-  await expect(cards).toContainText('Pedro Ximenez');
+  await expect(cards).toContainText('Valdespino El Candado Pedro Ximénez Sherry');
   await page.fill('#bar-search', '');
   await page.selectOption('#bar-group', {label: 'Херес и портвейн'});
   await expect(cards).toHaveCount(2);
@@ -273,7 +359,8 @@ test('wine and fortified wine show the right prices for each serving', async ({p
   await page.click('#bar-reset');
   await page.selectOption('#bar-group', {label: 'Игристое вино'});
   await expect(cards).toHaveCount(11);
-  await expect(cards.filter({hasText: 'Объём уточнить'})).toHaveCount(2);
+  await expect(cards.filter({hasText: 'Объём уточнить'})).toHaveCount(0);
+  await expect(cards.filter({hasText: '187 мл'}).locator('strong')).toHaveText(['Martini Asti DOCG', 'Martini Prosecco DOC']);
   await page.selectOption('#bar-group', {label: 'Красное вино'});
   await expect(cards).toHaveCount(8);
   await expect(cards.last().locator('b')).toHaveText(['7 900 ₽']);

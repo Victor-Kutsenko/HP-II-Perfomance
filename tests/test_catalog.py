@@ -66,16 +66,25 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_topics(groups)
 
-    def test_aliases_and_uncertain_yields(self):
+    def test_aliases_and_cordial_yields(self):
         items = resolve_catalogs(self.data)["preparation-recipes"]
         lookup = {p["legacyId"]: p for p in items if "legacyId" in p}
         self.assertEqual(len(lookup), 36)
         self.assertEqual(lookup["prep-29"]["id"], "gin-pepper")
-        for key, ml in [("prep-16", 1060), ("prep-20", 1080)]:
+        for key, name, ml in [("prep-16", "cordial-almond", 1060), ("prep-20", "cordial-pineapple", 1080)]:
             prep = lookup[key]
-            self.assertEqual(prep["inputVolumeMl"], ml)
-            self.assertTrue(prep["measure"])
-            self.assertEqual(prep["yieldQty"], 1120)
+            self.assertEqual((prep["id"], prep["yieldQty"], prep["unit"]), (name, ml, "мл"))
+            self.assertFalse(prep.get("measure"))
+            self.assertNotIn("note", prep)
+
+    def test_cordial_discrepancy_requires_measurement_and_ignores_drops(self):
+        prep = next(p for p in self.data["preparation-recipes"] if p["id"] == "cordial-pineapple")
+        prep["yieldQty"] = 1120
+        with self.assertRaisesRegex(ValueError, "подтвердите выход кордиала"):
+            resolve_catalogs(self.data)
+        prep.update(measure=True, note="Сверить выход.")
+        report = checklist(resolve_catalogs(self.data))
+        self.assertIn("1080 мл, выход по ТТК 1120 мл", report)
 
     def test_build_uses_current_data(self):
         for name, items in resolve_catalogs(self.data).items():
@@ -121,15 +130,64 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ingredientId"):
             resolve_catalogs(self.data)
 
+    def test_sorbate_solution_and_doses(self):
+        preps = {p["id"]: p for p in resolve_catalogs(self.data)["preparation-recipes"]}
+        solution = preps["potassium-sorbate-solution"]
+        self.assertEqual([(i["name"], i["quantity"], i["unit"]) for i in solution["ingredients"]],
+                         [("Вода", 100, "мл"), ("Сорбат калия", 4, "г")])
+        self.assertFalse(solution.get("measure"))
+        self.assertEqual((solution["yieldQty"], solution["unit"]), (100, "мл"))
+        self.assertEqual((solution.get("storage"), solution.get("life")), ("Холодильник", "14 дней"))
+        doses = {key: (i["quantity"], i["unit"]) for key, prep in preps.items()
+                 for i in prep["ingredients"] if i.get("preparationId") == solution["id"]}
+        self.assertEqual(doses, {"lemon-superjuice": (50, "мл"), "sugar-syrup": (10, "мл"),
+                                 "base-green": (10, "мл"), "base-yellow": (10, "мл"), "base-red": (10, "мл")})
+        syrup = preps["sugar-syrup"]
+        self.assertEqual([(i["name"], i["quantity"], i["unit"]) for i in syrup["ingredients"]],
+                         [("Вода", 1000, "мл"), ("Сахар", 1000, "г"), ("Раствор сорбата калия", 10, "мл")])
+        self.assertIn("раствор сорбата калия", syrup["method"])
+        self.assertFalse(syrup.get("blockCalculation"))
+        self.assertNotIn("note", syrup)
+
     def test_review_flags_and_coin(self):
         preps = {p["id"]: p for p in self.data["preparation-recipes"]}
-        for key in ("sugar-syrup", "foam-banana-vanilla"):
-            self.assertTrue(preps[key]["blockCalculation"])
-            self.assertTrue(preps[key]["note"])
+        foam = preps["foam-banana-vanilla"]
+        self.assertFalse(foam.get("blockCalculation"))
+        self.assertNotIn("note", foam)
+        self.assertIn("банановое молоко", foam["method"])
+        self.assertIn("банановый сироп", foam["method"])
+        self.assertNotRegex(foam["method"], "кокосов|красител")
         cherry = next(d for d in self.data["signature-cocktails"] if d["id"] == "cherry-sherry")
         self.assertEqual(cherry["garnishPreparationId"], "fondant-coin")
-        self.assertTrue(cherry["note"])
+        coin = preps[cherry["garnishPreparationId"]]
+        fondant = next(i for i in cherry["ingredients"] if i.get("name") == "Мастика сахарная")
+        self.assertEqual(fondant["amount"], "8 г")
+        self.assertIn(f'порции по {fondant["amount"]}.', coin["method"])
+        self.assertNotIn("note", coin)
+        self.assertNotIn("note", cherry)
         cherry["garnishPreparationId"] = "missing"
+        with self.assertRaises(ValueError):
+            resolve_catalogs(self.data)
+
+    def test_fruit_chips_need_no_yield_measurement(self):
+        result = resolve_catalogs(self.data)
+        report = checklist(result).split("## Хранение")[0]
+        for key in ("chip-kiwi", "chip-pineapple"):
+            chip = next(r for r in self.data["preparation-recipes"] if r["id"] == key)
+            self.assertTrue(chip.get("recipeOnly"), key)
+            self.assertNotIn(key, report)
+            chip["measure"] = True
+            with self.assertRaisesRegex(ValueError, "recipeOnly"):
+                resolve_catalogs(self.data)
+            del chip["measure"]
+
+    def test_kiwi_chip_sugar_is_added_by_eye(self):
+        kiwi = next(r for r in self.data["preparation-recipes"] if r["id"] == "chip-kiwi")
+        self.assertIn({"name": "Сахарная пудра", "byEye": True}, kiwi["ingredients"])
+        self.assertIn("на глаз", kiwi["method"])
+        self.assertNotIn("note", kiwi)
+        sugar = next(i for i in kiwi["ingredients"] if i.get("byEye"))
+        sugar.update(quantity=10, unit="г")
         with self.assertRaises(ValueError):
             resolve_catalogs(self.data)
 
@@ -142,19 +200,43 @@ class CatalogTests(unittest.TestCase):
         def ids(row):
             return [item["preparationId"] for item in row.get("reviews", [])]
 
-        self.assertEqual(ids(drinks["spicy-daisy"]), ["foam-banana-vanilla"])
-        foam = drinks["spicy-daisy"]["reviews"][0]
-        self.assertTrue(foam["blockCalculation"])
-        self.assertEqual(foam["note"], preps["foam-banana-vanilla"]["note"])
+        self.assertFalse(ids(drinks["spicy-daisy"]))
         self.assertFalse(ids(mixes["spicy-daisy"]))
-        self.assertEqual(ids(drinks["nut-fashion"]), ["whisky-walnut", "walnut-chocolate"])
-        self.assertEqual(ids(mixes["nut-fashion"]), ["whisky-walnut"])
-        self.assertFalse(mixes["nut-fashion"]["reviews"][0]["blockCalculation"])
-        self.assertEqual(ids(drinks["cherry-sherry"]), ["fondant-coin"])
+        marmalade = preps["peach-marmalade"]
+        water = next(i for i in marmalade["ingredients"] if i["name"] == "Вода")
+        self.assertEqual((water["quantity"], water["unit"]), (120, "мл"))
+        self.assertIn("желатин в 100 мл холодной воды", marmalade["method"])
+        self.assertIn("пюре с сиропом и добавь 20 мл воды", marmalade["method"])
+        self.assertNotIn("peach-marmalade", ids(drinks["blossom-spritz"]))
+        whisky = preps["whisky-walnut"]
+        nuts = next(i for i in whisky["ingredients"] if i["name"] == "Ядра грецкого ореха")
+        self.assertEqual((nuts["quantity"], nuts["unit"]), (50, "г"))
+        self.assertNotIn("перегородк", str(whisky).lower())
+        chocolate = preps["walnut-chocolate"]
+        self.assertIn({"name": "Кандурин", "byEye": True}, chocolate["ingredients"])
+        self.assertNotIn("note", chocolate)
+        self.assertNotIn("walnut-chocolate", ids(drinks["nut-fashion"]))
+        self.assertFalse(ids(mixes["nut-fashion"]))
+        self.assertNotIn("ароматизатор", preps["rum-toasted-coconut"]["method"].lower())
+        self.assertNotIn("chip-kiwi", ids(drinks["sage-sour"]))
+        self.assertFalse(ids(drinks["toasted-highball"]))
+        self.assertFalse(ids(mixes["toasted-highball"]))
+        self.assertNotIn("fondant-coin", ids(drinks["cherry-sherry"]))
         self.assertFalse(ids(mixes["cherry-sherry"]))
-        self.assertEqual(ids(preps["tincture-apple"]), ["sugar-syrup"])
+        for key in ("sugar-syrup", "lemon-superjuice", "base-green", "base-yellow", "base-red"):
+            self.assertNotIn("potassium-sorbate-solution", ids(preps[key]))
+        self.assertFalse(ids(preps["tincture-apple"]))
         self.assertNotIn("blockCalculation", preps["tincture-apple"])
-        self.assertTrue(mixes["almond-rocks"]["reviews"][0]["measure"])
+        self.assertNotIn("cordial-almond", ids(drinks["almond-rocks"]))
+        self.assertNotIn("cordial-almond", ids(mixes["almond-rocks"]))
+
+    def test_lemon_juice_fixed_yield(self):
+        catalogs = resolve_catalogs(self.data)
+        juice = next(r for r in catalogs["preparation-recipes"] if r["id"] == "lemon-fresh")
+        self.assertEqual((juice.get("yieldQty"), juice["unit"]), (350, "мл"))
+        self.assertEqual(juice["ingredients"], [{"name": "Свежие лимоны", "quantity": 1000, "unit": "г"}])
+        self.assertEqual((juice.get("storage"), juice.get("life")), ("Холодильник", "2 дня"))
+        self.assertNotIn("lemon-fresh", checklist(catalogs))
 
     def test_nested_warnings_and_pitcher_are_resolved_separately(self):
         base = next(row for row in self.data["preparation-recipes"] if row["id"] == "base-green")
@@ -166,20 +248,40 @@ class CatalogTests(unittest.TestCase):
         ]
         result = resolve_catalogs(self.data)
         row = next(r for r in result["signature-cocktails"] if r["id"] == drink["id"])
-        self.assertEqual([r["preparationId"] for r in row["reviews"]], ["lemon-fresh"])
+        self.assertFalse(row.get("reviews"))
         self.assertEqual([r["preparationId"] for r in row["pitcher"]["reviews"]], ["base-green"])
         self.assertEqual(row["pitcher"]["reviews"][0]["note"], base["note"])
 
     def test_checklist_uses_recorded_issues_and_clears_resolved_fields(self):
         report = checklist(resolve_catalogs(self.data))
-        self.assertIn("срок хранения и условия хранения", report)
-        self.assertIn("оставшиеся 20 мл", report)
-        self.assertEqual(report.count("Уточни массу мастики"), 1)
-        self.assertIn("1060 мл, выход по ТТК 1120 мл", report)
-        self.assertEqual(report.count("температура и время заваривания"), 4)
+        self.assertNotIn("peach-marmalade", report)
+        self.assertNotIn("fondant-coin", report)
+        self.assertNotIn("cordial-almond", report)
+        self.assertNotIn("cordial-pineapple", report)
+        self.assertIn("## Заваривание чая (0)", report)
+        tea = next(row for row in self.data["signature-cocktails"] if row["menuGroup"] == "teas")
+        del tea["method"]
+        self.assertIn("Уточнить способ заваривания", checklist(resolve_catalogs(self.data)))
         fresh = next(row for row in self.data["preparation-recipes"] if row["id"] == "lemon-fresh")
-        fresh["storage"] = "Тестовое значение"
-        self.assertNotIn("условия хранения", checklist(resolve_catalogs(self.data)))
+        del fresh["life"]
+        place = fresh.pop("storage")
+        self.assertRegex(checklist(resolve_catalogs(self.data)), r"lemon-fresh.*срок хранения и условия хранения")
+        fresh["storage"] = place
+        storage = checklist(resolve_catalogs(self.data)).split("## Хранение")[1]
+        self.assertRegex(storage, r"lemon-fresh.*срок хранения")
+        self.assertNotRegex(storage, r"lemon-fresh.*условия хранения")
+        self.assertNotIn("potassium-sorbate-solution", storage)
+
+    def test_tea_water_is_added_to_the_final_volume(self):
+        teas = [r for r in self.data["signature-cocktails"] if r["menuGroup"] == "teas"]
+        for tea in teas:
+            with self.subTest(tea=tea["id"]):
+                self.assertEqual(tea["ingredients"][-1], {"name": "Вода", "amount": "до 850 мл"})
+                self.assertEqual(tea["method"], "Долей воду температурой 100 °C до общего объёма 850 мл. Провари смесь стимером.")
+                self.assertNotIn("note", tea)
+        teas[0]["ingredients"][-1]["amount"] = "до 900 мл"
+        with self.assertRaisesRegex(ValueError, "amount"):
+            resolve_catalogs(self.data)
 
     def test_signature_menu_servings(self):
         menu = resolve_catalogs(self.data)["signature-cocktails"]

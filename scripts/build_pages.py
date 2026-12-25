@@ -1,6 +1,7 @@
 """Build the portable static site from BEM blocks and editorial content."""
 import hashlib
 import json
+import os
 import re
 import shutil
 from html import escape
@@ -14,12 +15,14 @@ if __package__:
     from .directory import directory
     from .offline import generate
     from .site_security import CSP, HEADERS, static_headers
+    from .verify_pages import check_output
 else:
     from catalog_data import load_catalogs, resolve_catalogs, validate_topics
     from bar_catalog import bar_menu, load_bar_menu
     from directory import directory
     from offline import generate
     from site_security import CSP, HEADERS, static_headers
+    from verify_pages import check_output
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
@@ -35,7 +38,7 @@ def block(name, **values):
     return Template(template).substitute(values).strip()
 
 
-def page(assets, route, title, description, script, content):
+def page(assets, route, title, description, script, content, *, error_root=None):
     learning = route == "" or route.startswith("topics/")
     home = "/" if route else ""
     is_tool = route.startswith("tools/")
@@ -65,6 +68,10 @@ def page(assets, route, title, description, script, content):
                  title=f"{escape(title)} · {BRAND}" if title else BRAND, description=escape(description))
     # Keep one set of URLs for both root hosting and a repository subdirectory.
     prefix = "../" * route.count("/") or "./"
+    if error_root is not None:
+        # A missing address may be nested at any depth below the Pages project.
+        prefix = error_root
+        html = html.replace("<head>", '<head>\n  <meta name="robots" content="noindex">')
     return re.sub(r'((?:href|src|data-source|data-index)=")/(?!/)', r'\1' + prefix, html) + "\n"
 
 
@@ -206,8 +213,40 @@ def build_assets(output):
     return assets
 
 
+def install_output(output, site):
+    """Keep directory and unchanged file identities stable across local rebuilds."""
+    check_output(output)
+    if site.is_symlink():
+        raise ValueError(f"Unsafe publish directory: {site}")
+    if not site.exists():
+        output.rename(site)
+        return
+    # Only the generated tree is reconciled. Never write through a link.
+    for path in sorted(site.rglob("*"), reverse=True):
+        source = output / path.relative_to(site)
+        if path.is_symlink():
+            raise ValueError(f"Unexpected symlink: {path}")
+        if path.is_dir():
+            if not source.is_dir():
+                path.rmdir()
+        elif not source.is_file():
+            path.unlink()
+    for source in sorted(output.rglob("*")):
+        target = site / source.relative_to(output)
+        if source.is_dir():
+            target.mkdir(exist_ok=True)
+        elif not target.exists() or target.read_bytes() != source.read_bytes():
+            source.replace(target)
+    check_output(site)
+
+
+def error_root():
+    repo = os.environ.get("GITHUB_REPOSITORY", "").split("/")[-1]
+    return f"/{repo}/" if repo and not repo.lower().endswith(".github.io") else "/"
+
+
 def build():
-    with TemporaryDirectory(dir=ROOT) as folder:
+    with TemporaryDirectory(dir=SITE.parent, suffix=".nosync") as folder:
         output = Path(folder) / "site"
         output.mkdir()
         assets = build_assets(output)
@@ -216,14 +255,15 @@ def build():
             target = output / route / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(html, encoding="utf-8")
+        error = page(assets, "404.html", "Страница не найдена", "Вернуться к материалам бара",
+                     None, block("not-found"), error_root=error_root())
+        (output / "404.html").write_text(error, encoding="utf-8")
         for name in ("mark.svg", "hero.webp"):
             shutil.copyfile(WEB / name, output / name)
         shutil.copytree(WEB / "fonts", output / "fonts", ignore=shutil.ignore_patterns(".*"))
         shutil.copyfile(ROOT / "LICENSE", output / "LICENSE.txt")
         generate(output)
-        if SITE.exists():
-            shutil.rmtree(SITE)
-        output.rename(SITE)
+        install_output(output, SITE)
     print(f"Built {len(list(SITE.rglob('index.html')))} pages in {SITE}")
 
 

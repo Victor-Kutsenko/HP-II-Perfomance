@@ -8,6 +8,7 @@
   const body = lesson.querySelector('.bar-menu__body');
   const favorites = document.querySelector('#bar-favorites');
   const panel = document.querySelector('#bar-filters');
+  const chips = document.querySelector('.bar-menu__active');
   const filters = [...panel.querySelectorAll('select')];
   const controls = [search, category, ...filters];
   const saved = Bar.read('bar-menu', {});
@@ -82,25 +83,73 @@
       open: panel.open, scroll: window.scrollY});
   }
 
+  function inCategory({section, group}) {
+    return ['', section.dataset.section, group.dataset.group].includes(category.value);
+  }
+
+  function matchesFilter(data, [size, cost], control) {
+    const field = control.dataset.filter;
+    if (field === 'serving') return size === control.value;
+    if (field === 'price') return cost === Number(control.value);
+    if (field === 'grape') return data.grape.includes(control.value);
+    return String(data[field]) === control.value;
+  }
+
+  function keepCompatibleFilters() {
+    const active = filters.filter(control => control.value);
+    if (!active.length) return;
+    // Keep the largest set a single serving in the new group can satisfy.
+    // Search text and favorites must not cause unrelated filters to be cleared.
+    let best = [];
+    for (const group of groups.filter(inCategory)) {
+      for (const {data} of group.cards) {
+        for (const serving of data.servings) {
+          const shared = active.filter(control => matchesFilter(data, serving, control));
+          if (shared.length === active.length) return;
+          if (shared.length > best.length) best = shared;
+        }
+      }
+    }
+    for (const control of active) {
+      if (!best.includes(control)) control.value = '';
+    }
+  }
+
+  function showFilters(active) {
+    chips.hidden = !active.length;
+    chips.replaceChildren(...active.map((control, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const label = control.labels[0].firstChild.textContent.trim();
+      const value = control.selectedOptions[0].textContent;
+      button.textContent = label + ' · ' + value;
+      button.setAttribute('aria-label', 'Убрать фильтр «' + label + '», ' + value);
+      button.addEventListener('click', () => {
+        control.value = '';
+        filterMenu();
+        (chips.children[index] || chips.lastElementChild || panel.querySelector('summary')).focus();
+      });
+      return button;
+    }));
+  }
+
   function filterMenu() {
     const active = filters.filter(control => control.value);
-    const selected = Object.fromEntries(active.map(control => [control.dataset.filter, control.value]));
-    const {serving, price, grape, ...fields} = selected;
+    showFilters(active);
     const onlyFavorites = favorites.getAttribute('aria-pressed') === 'true';
     panel.querySelector('summary span').textContent = active.length ? '(' + active.length + ')' : '';
     let total = 0;
     let found = 0;
     for (const section of sections) section.hidden = true;
-    for (const {section, group, amount, cards} of groups) {
-      group.hidden = !['', section.dataset.section, group.dataset.group].includes(category.value);
+    for (const entry of groups) {
+      const {section, group, amount, cards} = entry;
+      group.hidden = !inCategory(entry);
       if (group.hidden) continue;
       total += cards.length;
       let visible = 0;
       for (const {card, index, data, key} of cards) {
         card.hidden = (onlyFavorites && !Bar.isFavorite(key)) || !Bar.matches(index, search.value)
-          || (grape && !data.grape.includes(grape))
-          || Object.entries(fields).some(([field, value]) => String(data[field]) !== value)
-          || !data.servings.some(([size, cost]) => (!serving || serving === size) && (!price || Number(price) === cost));
+          || !data.servings.some(serving => active.every(control => matchesFilter(data, serving, control)));
         if (!card.hidden) visible++;
       }
       group.hidden = !visible;
@@ -115,7 +164,11 @@
   }
 
   search.addEventListener('input', filterMenu);
-  for (const field of [category, ...filters]) field.addEventListener('change', filterMenu);
+  category.addEventListener('change', () => {
+    keepCompatibleFilters();
+    filterMenu();
+  });
+  for (const field of filters) field.addEventListener('change', filterMenu);
   panel.addEventListener('toggle', saveMenu);
   favorites.addEventListener('click', () => {
     favorites.setAttribute('aria-pressed', String(favorites.getAttribute('aria-pressed') !== 'true'));
@@ -128,6 +181,7 @@
     search.focus();
   });
   window.addEventListener('pagehide', saveMenu);
+  if (category.value) keepCompatibleFilters();
   filterMenu();
   if (saved.scroll > 0) window.scrollTo(0, saved.scroll);
   syncLesson();

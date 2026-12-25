@@ -9,7 +9,8 @@ class DirectoryTests(unittest.TestCase):
     def test_index_covers_all_records_and_has_valid_relations(self):
         rows = json.loads((SITE / 'directory.json').read_text(encoding='utf-8'))
         items = {row['key']: row for row in rows}
-        self.assertEqual(len(items), 18 + 102 + 18 + 84 + 37 + 10)
+        self.assertEqual(len(items), 18 + 102 + 18 + 84 + 38 + 10)
+        self.assertIn('prep:potassium-sorbate-solution', items['prep:sugar-syrup']['related'])
         self.assertEqual(len(items), len(rows))
         self.assertIn('bar:campari', items['classic:negroni']['related'])
         self.assertIn('classic:americano', items['bar:campari']['related'])

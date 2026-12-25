@@ -35,6 +35,30 @@
   min-width: 0;
 }
 
+.bar-menu__active:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.bar-menu__active button {
+  padding: .5rem .85rem;
+  max-width: 100%;
+  border: 1px solid var(--accent);
+  border-radius: 1.5rem;
+  background: var(--selected);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.bar-menu__active button::after {
+  content: " ×";
+  color: var(--accent);
+}
+
 .bar-menu__controls summary {
   cursor: pointer;
   width: fit-content;

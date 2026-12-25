@@ -75,30 +75,38 @@ def validate_drink(row, classic):
         url = row.get("sourceUrl")
         require(text(url) and re.fullmatch(r"https://iba-world\.com/iba-cocktail/[a-z0-9-]+/", url), "sourceUrl")
     for item in row["ingredients"] + row.get("pitcher", {}).get("ingredients", []):
-        require(text(item.get("amount")) and AMOUNT.fullmatch(item["amount"]), f"amount: {item['name']}")
+        amount = item.get("amount")
+        if group == "teas" and item["name"] == "Вода" and amount == f"до {row['volume']}":
+            amount = row["volume"]
+        require(text(amount) and AMOUNT.fullmatch(amount), f"amount: {item['name']}")
 
 
 def validate_prep(row):
     require(row.get("group") in PREP_GROUPS, "group")
     require(row.get("unit") in ("г", "мл"), "unit")
     require(text(row.get("method")), "method")
-    for flag in ("measure", "fresh", "blockCalculation"):
+    for flag in ("measure", "blockCalculation", "recipeOnly"):
         require(isinstance(row.get(flag, False), bool), flag)
+    if row.get("recipeOnly"):
+        require(not row.get("measure") and not row.get("blockCalculation"), "recipeOnly")
     if row.get("blockCalculation"):
         require(text(row.get("note")), "Для заблокированного расчёта нужна причина")
-    if not row.get("measure") or "yieldQty" in row:
+    if "yieldQty" in row or not (row.get("measure") or row.get("recipeOnly")):
         require(positive(row.get("yieldQty")), "yieldQty")
-    if row.get("fresh"):
-        require(row.get("measure") and len(row["ingredients"]) == 1, "fresh")
     if "aliases" in row:
         words(row, "aliases", minimum=0)
+    if not row.get("recipeOnly"):
+        require(any(not item.get("byEye") for item in row["ingredients"]), "Нужен ингредиент для пересчёта")
     for item in row["ingredients"]:
+        require(isinstance(item.get("byEye", False), bool), "byEye")
+        if item.get("byEye"):
+            require(not {"quantity", "unit", "label"}.intersection(item), "Для ингредиента на глаз не задавайте дозировку")
+            continue
         require(item.get("unit") in {"г", "мл", "дэша", "капли", "капель", "палочки", "шт."}, "ingredient unit")
-        if not row.get("fresh") or "quantity" in item:
-            require(positive(item.get("quantity")), f"quantity: {item['name']}")
+        require(positive(item.get("quantity")), f"quantity: {item['name']}")
     if row["group"] == "Кордиалы":
         # Sum only known volumes. Drops and solids are not millilitres of finished product.
-        total = sum(i["quantity"] for i in row["ingredients"] if i["unit"] == "мл")
+        total = sum(i["quantity"] for i in row["ingredients"] if i.get("unit") == "мл")
         if total != row.get("yieldQty"):
             require(row.get("measure") and text(row.get("note")), "подтвердите выход кордиала")
             row["inputVolumeMl"] = total
@@ -210,13 +218,16 @@ def add_reviews(serving, preps, garnish=None):
     """Keep warnings scoped to the components in this serving or batch."""
     reviews = []
     seen = set()
+    direct = {part.get("preparationId") for part in serving["ingredients"]} | {garnish}
 
     def visit(ref):
         if not ref or ref in seen:
             return
         seen.add(ref)
         prep = preps[ref]
-        if prep.get("note") or prep.get("measure"):
+        # A yield-only measurement matters when scaling this component.
+        # Actual recipe discrepancies still propagate through nested preparations.
+        if prep.get("note") or (prep.get("measure") and ref in direct):
             reviews.append({
                 "preparationId": ref, "name": prep["name"],
                 "note": prep.get("note") or "Для пересчёта измерь выход исходной партии.",

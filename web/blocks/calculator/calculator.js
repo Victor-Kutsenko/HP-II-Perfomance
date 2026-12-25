@@ -53,13 +53,36 @@ const calculator = (() => {
     const denominator = q.scale * t.scale * y.digits;
     const fractional = numerator % denominator !== 0n;
     if (unit !== 'г' && unit !== 'мл') {
-      return { text: countText(numerator, denominator), fractional };
+      return { text: countText(numerator, denominator), fractional, unit, numerator, denominator };
     }
     const precision = unit === 'г' && q.scale > 10n ? q.scale : 10n;
     const truncated = numerator * precision / denominator;
-    const text = truncated ? format(decimalText(truncated, precision)) :
-      '< ' + format(decimalText(1n, precision));
-    return { text, fractional };
+    const value = decimalText(truncated || 1n, precision);
+    const text = (truncated ? '' : '< ') + format(value);
+    return { text, fractional, unit, value, below: !truncated };
+  }
+
+  // Sum the displayed doses. A sub-resolution amount remains an upper bound.
+  function totals(amounts) {
+    const groups = new Map();
+    for (const dose of amounts) {
+      const unit = dose.unit === 'капель' ? 'капли' : dose.unit;
+      if (!groups.has(unit)) groups.set(unit, []);
+      groups.get(unit).push(dose);
+    }
+    return Array.from(groups, ([unit, doses]) => {
+      if (unit === 'мл' || unit === 'г') {
+        const total = sum(doses.map(dose => dose.value));
+        return (doses.some(dose => dose.below) ? '< ' : '') + format(total) + ' ' + unit;
+      }
+      let n = 0n, d = 1n;
+      for (const dose of doses) {
+        n = n * dose.denominator + dose.numerator * d;
+        d *= dose.denominator;
+      }
+      const label = { 'капли': 'кап.', 'дэша': 'дэш.', 'палочки': 'пал.' }[unit] || unit;
+      return countText(n, d) + ' ' + label;
+    }).join(' · ');
   }
 
   function read(input) {
@@ -89,5 +112,5 @@ const calculator = (() => {
     unit.addEventListener('change', convert);
   }
 
-  return { parse, read, format, scale, sum, bindUnit };
+  return { parse, read, format, scale, sum, totals, bindUnit };
 })();

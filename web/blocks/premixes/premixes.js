@@ -5,6 +5,7 @@ const premixVolume = document.querySelector('#premix-volume');
 const premixStatus = document.querySelector('#premix-status');
 const premixResult = document.querySelector('#premix-result');
 const premixAmount = document.querySelector('#premix-amount');
+const premixTotal = document.querySelector('#premix-total');
 const premixIngredients = document.querySelector('#premix-ingredients');
 const premixUnit = document.querySelector('#premix-unit');
 const premixReviews = document.querySelector('#premix-reviews');
@@ -29,7 +30,9 @@ function updatePremix() {
   }
   const total = calculator.sum(recipe.ingredients.map(item => item.ml));
   const fragment = document.createDocumentFragment();
-  recipe.ingredients.forEach(ingredient => {
+  const amounts = recipe.ingredients.map(ingredient =>
+    calculator.scale(ingredient.ml, volume, total, premixUnit.value));
+  recipe.ingredients.forEach((ingredient, index) => {
     const row = document.createElement('div');
     const name = document.createElement('dt');
     const amount = document.createElement('dd');
@@ -41,12 +44,13 @@ function updatePremix() {
     } else {
       name.textContent = ingredient.name;
     }
-    amount.textContent = `${calculator.scale(ingredient.ml, volume, total, premixUnit.value).text} мл`;
+    amount.textContent = amounts[index].text + ' мл';
     row.append(name, amount);
     fragment.append(row);
   });
   premixAmount.textContent = calculator.format(volume) + ' ' + premixUnit.selectedOptions[0].textContent;
   premixIngredients.replaceChildren(fragment);
+  premixTotal.textContent = calculator.totals(amounts);
   premixResult.hidden = false;
 }
 

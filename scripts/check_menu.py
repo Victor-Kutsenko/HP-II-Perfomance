@@ -48,8 +48,17 @@ class MenuParser(HTMLParser):
                 self.records[self.record].append((*self.coords, ' '.join(self.parts).strip()))
 
 
+MENU_ALIASES = {
+    'martiniastidoc': 'martiniastidocg',
+    'kopkeporto': 'kopkefinerubyporto',
+    'kopkefinerubiporto': 'kopkefinerubyporto',
+    'pedroximenez': 'valdespinoelcandadopedroximenezsherry',
+}
+
+
 def normalize(name):
-    return re.sub(r'\W+', '', name.casefold().replace('ё', 'е'))
+    key = re.sub(r'\W+', '', name.casefold().replace('ё', 'е').replace('ximénez', 'ximenez'))
+    return MENU_ALIASES.get(key, key)
 
 
 def extract(cells, wine):
@@ -65,14 +74,20 @@ def extract(cells, wine):
         names = [name for top, left, name in cells if left < 650 and abs(top - y) <= 16]
         if len(names) != 1 or normalize(names[0]) in result:
             raise ValueError(f'Проверьте строку {names} за {text}')
-        if wine:
-            sizes = [125, 750] if len(values) == 2 else [750 if values[0] >= 4400 else None]
-        else:
-            sizes = [int(m[1]) for top, left, size in cells if abs(top - y) <= 16
-                     and (m := re.fullmatch(r'(\d+)\s*мл', size.lower()))]
-            if len(sizes) != 1 or len(values) != 1:
-                raise ValueError(f'Проверьте объём {names[0]}')
-        result[normalize(names[0])] = list(zip(sizes, values))
+        key = normalize(names[0])
+        sizes = [int(m[1]) for top, left, size in cells if abs(top - y) <= 16
+                 and (m := re.fullmatch(r'(\d+)\s*мл', size.lower()))]
+        if wine and not sizes:
+            if len(values) == 2:
+                sizes = [125, 750]
+            elif values[0] >= 4400:
+                sizes = [750]
+            else:
+                # Bar-confirmed sizes for single prices without a volume in the wine list.
+                sizes = [187 if key in {'martiniastidocg', 'martiniproseccodoc'} else None]
+        if len(sizes) != len(values) or (not wine and len(sizes) != 1):
+            raise ValueError(f'Проверьте объём {names[0]}')
+        result[key] = list(zip(sizes, values))
     if not result:
         raise ValueError('Не найдены строки меню. Проверьте разметку источника.')
     return result
@@ -118,4 +133,4 @@ if __name__ == '__main__':
     if diff:
         print(*diff, sep='\n')
         raise SystemExit(1)
-    print('Цены совпадают. Для одиночных цен вин объём требует подтверждения.')
+    print('Цены совпадают. Для вин без явного объёма применены правила сверки винной карты.')

@@ -116,5 +116,5 @@ const Bar = (() => {
     save('recent', [{key, label}, ...others].slice(0, 6), 'localStorage');
   }
 
-  return {read, save, syncFavorites, searchIndex, matches, load, isFavorite, favoriteButton, recent, visit};
+  return {read, save, syncFavorites, tokens, searchIndex, matches, load, isFavorite, favoriteButton, recent, visit};
 })();

@@ -101,3 +101,22 @@ input::placeholder {
   color: var(--sub);
   opacity: 1;
 }
+
+.page__top {
+  position: fixed;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  right: max(1rem, (100vw - 81rem) / 2);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  padding: 0;
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  background: var(--selected);
+  color: var(--accent);
+  box-shadow: 0 .25rem .8rem #0006;
+  cursor: pointer;
+}
+.page__top:hover { background: var(--warm); }

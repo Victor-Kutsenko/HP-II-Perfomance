@@ -3,7 +3,15 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(__dirname + '/../web/blocks/calculator/calculator.js', 'utf8');
-const { parse, scale, format, sum, bindUnit } = vm.runInNewContext(source + '\ncalculator');
+const { parse, scale, format, sum, totals, bindUnit } = vm.runInNewContext(source + '\ncalculator');
+
+test('totals use displayed doses, separate units and retain small-dose upper bounds', () => {
+  assert.equal(totals([scale(5, 750, 9), scale(4, 750, 9)]), '749,9 мл');
+  assert.equal(totals([scale(1, 0.1, 1), scale(2, 0.1, 1)]), '0,3 мл');
+  assert.equal(totals([scale(1, '0.01', 1), scale(1, 1, 1)]), '< 1,1 мл');
+  assert.equal(totals([scale(5, 1, 1), scale(3.75, 1, 2, 1, 'г'), scale(2, 1, 2, 1, 'г'),
+    scale(1, 1, 2, 1, 'капли'), scale(1, 1, 3, 1, 'капель')]), '5 мл · 2,87 г · 5/6 кап.');
+});
 
 test('switching ml/l or g/kg converts once and preserves every decimal digit', () => {
   const input = { value: '600' };
@@ -154,6 +162,7 @@ test('the original batch reproduces every stated preparation dose', () => {
   for (const recipe of require('../web/data/preparation-recipes.json')) {
     if (!recipe.yieldQty) continue;
     for (const item of recipe.ingredients) {
+      if (item.byEye) continue;
       const dose = scale(item.quantity, recipe.yieldQty, recipe.yieldQty, 1, item.unit);
       assert.equal(dose.text, item.label || format(item.quantity), recipe.name + ' / ' + item.name);
     }

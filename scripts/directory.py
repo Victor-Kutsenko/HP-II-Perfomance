@@ -29,10 +29,14 @@ def directory(web, catalogs, bar_menu):
     rows = {}
     edges = []
 
-    def add(key, title, words):
+    def add(key, title, words, *, aliases=(), parts=()):
         if key in rows:
             raise ValueError(f'Повтор в поиске {key}')
         rows[key] = dict(key=key, title=title, text=' '.join(str(w) for w in words if w), related=[])
+        if aliases:
+            rows[key]['aliases'] = aliases
+        if parts:
+            rows[key]['ingredients'] = ' '.join(dict.fromkeys(parts))
 
     def topic_link(key, slug):
         if slug:
@@ -60,11 +64,11 @@ def directory(web, catalogs, bar_menu):
             if product.get('preparationId'):
                 edges.append((key, 'prep:' + product['preparationId']))
             # A serving suggestion may mention an entirely different drink.
-            fields = ('type', 'aliases', 'country', 'region', 'style', 'color',
+            fields = ('type', 'country', 'region', 'style', 'color',
                       'sweetness', 'taste', 'strength', 'age')
             heading = group['title'] if slug and '/' not in group['title'] and ' и ' not in group['title'] else ''
             add(key, product['name'], [group['section'], heading, *(product.get(k) for k in fields),
-                                       *product.get('grapes', [])])
+                                       *product.get('grapes', [])], aliases=[product['aliases']])
 
     for name, kind in [('cocktails', 'classic'), ('signature-cocktails', 'signature'),
                        ('preparation-recipes', 'prep'), ('premix-recipes', 'premix')]:
@@ -93,10 +97,11 @@ def directory(web, catalogs, bar_menu):
                         edges.append((key, 'bar:' + product_id))
             if kind == 'premix':
                 edges.append((key, 'signature:' + record['cocktailId']))
-            add(key, title, [*parts, *record.get('aliases', []), *record.get('tastingNotes', []),
+            add(key, title, [*record.get('tastingNotes', []),
                              *record.get('bases', []), *record.get('tastes', []),
                              record.get('glass'), record.get('group'), record.get('garnish'),
-                             record.get('profile'), record.get('description'), record.get('ibaGroup')])
+                             record.get('profile'), record.get('description'), record.get('ibaGroup')],
+                aliases=record.get('aliases', []), parts=parts)
 
     for left, right in dict.fromkeys(edges):
         for source, target in ((left, right), (right, left)):
