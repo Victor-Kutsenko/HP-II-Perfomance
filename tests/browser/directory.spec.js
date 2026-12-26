@@ -14,7 +14,7 @@ test('search from a lesson reaches a bottle, a cocktail, and both saved items', 
   await expect(page.locator('.directory__viewer')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(bottle).toBeVisible();
-  await bottle.locator('.directory__related summary').click();
+  await expect(bottle.locator('.bar-menu__cocktails')).toContainText('Марка указана в рецепте');
   await bottle.locator('a[href$="/cocktails/#negroni"]').click();
   await page.locator('#recipe .favorite').click();
   await page.click('.recipe__photo');

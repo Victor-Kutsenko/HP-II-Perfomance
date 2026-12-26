@@ -38,6 +38,11 @@ class StaticSite(unittest.TestCase):
                 self.assertIn(label, header)
 
     def test_internal_links_and_topic_anchors(self):
+        dynamic = {SITE / "tools/preparations/index.html": "preparation-recipes",
+                   SITE / "cocktails/index.html": "cocktails",
+                   SITE / "signature-cocktails/index.html": "signature-cocktails"}
+        anchors = {path: {r["id"] for r in json.loads((SITE / f"{name}.json").read_text(encoding="utf-8"))}
+                   for path, name in dynamic.items()}
         for page in SITE.rglob("index.html"):
             html = page.read_text(encoding="utf-8")
             base = "/bar/" + page.relative_to(SITE).as_posix()
@@ -52,23 +57,45 @@ class StaticSite(unittest.TestCase):
                 self.assertTrue(target.is_file(), (page, link))
                 if not url.fragment or f'id="{url.fragment}"' in target.read_text(encoding="utf-8"):
                     continue
-                if target == SITE / "tools/preparations/index.html":
-                    # Individual cards are rendered from JSON after load.
-                    recipes = json.loads((SITE / "preparation-recipes.json").read_text(encoding="utf-8"))
-                    self.assertIn(url.fragment, {r["id"] for r in recipes})
+                if target in anchors:
+                    self.assertIn(url.fragment, anchors[target])
                 else:
                     self.fail(f"Missing anchor {link} linked from {page}")
+
+    def test_bar_selection_and_prices(self):
+        from scripts.bar_catalog import load_bar_menu
+        groups = load_bar_menu()
+        items = {item["name"]: item for group in groups for item in group["items"]}
+        self.assertNotIn("Настойки", {group["title"] for group in groups})
+        for name in ("Tier", "Arette Reposado", "Bosford Gin", "Soju", "Mare", "Carlo Alberto", "Ginato", "UKIYO", "Frapin VS"):
+            self.assertNotIn(name, items)
+        for price, names in [
+            (390, ["Jinro " + flavor for flavor in ("Grapefruit", "Green Grape", "Plum", "Strawberry", "Peach")]),
+            (890, ["Beach House " + color + " Spiced" for color in ("Gold", "Pink", "White")]),
+            (440, ["LAB №38 " + flavor for flavor in ("Ваниль — Бобы тонка", "Чёрная смородина — Бузина", "Клюква — Мята")]),
+            (540, ["Fernet Branca", "Branca Menta"]),
+            (790, ["Carlo Alberto Riserva White"]),
+            (590, ["Dewar's 8 Y.O. French Smooth"]),
+            (940, ["Gin Mare Capri", "Ginato Melograno", "Ginato Pompelmo"]),
+            (1290, ["UKIYO Japanese Blossom Gin", "UKIYO Japanese Yuzu Gin"]),
+            (1490, ["Frapin VS 1270 Grande Champagne"]),
+        ]:
+            for name in names:
+                with self.subTest(name=name):
+                    self.assertEqual(items[name]["servings"], [{"ml": 40, "price": price}])
+                    self.assertNotIn("assorted", items[name])
+                    self.assertNotIn("example", items[name])
 
     def test_bar_menu(self):
         from scripts.bar_catalog import load_bar_menu
         groups = load_bar_menu()
         html = (SITE / "bar-menu/index.html").read_text(encoding="utf-8")
         items = [item for group in groups for item in group["items"]]
-        self.assertEqual(len(groups), 13)
-        self.assertEqual(len(items), 84)
+        self.assertEqual(len(groups), 12)
+        self.assertEqual(len(items), 89)
         self.assertEqual(Counter(s["ml"] for item in items for s in item["servings"]),
-                         {40: 51, 80: 2, 125: 11, 187: 2, 750: 29})
-        for ml, count in [(40, 51), (80, 2), (125, 11), (187, 2), (750, 29)]:
+                         {40: 56, 80: 2, 125: 11, 187: 2, 750: 29})
+        for ml, count in [(40, 56), (80, 2), (125, 11), (187, 2), (750, 29)]:
             self.assertEqual(html.count(f'class="bar-menu-item__volume">{ml} мл'), count)
         self.assertNotIn('Объём уточнить', html)
         self.assertEqual(html.count("<template>"), len(items))

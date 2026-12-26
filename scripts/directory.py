@@ -10,16 +10,16 @@ BASE_TOPIC = {
     'Вермут': 'vermouth', 'Коньяк': 'cognac',
 }
 GROUP_TOPIC = {
-    **BASE_TOPIC, 'Виски / Бурбон': 'whisky', 'Текила / Мескаль': 'tequila',
+    **BASE_TOPIC, 'Виски / Бурбон': 'whisky',
     'Коньяк / Бренди': 'brandy-pisco', 'Белое вино': 'wine', 'Красное вино': 'wine',
-    'Херес и портвейн': 'fortified', 'Настойки': 'liqueurs',
+    'Херес и портвейн': 'fortified',
 }
 PRODUCT_TOPIC = {
     **dict.fromkeys(['martini-fiero', 'martini-rosso', 'martini-bianco', 'martini-extra-dry',
                      'carlo-alberto'], 'vermouth'),
-    **dict.fromkeys(['campari', 'aperol', 'sarti-rose', 'fernet-branca', 'jagermeister',
-                     'becherovka'], 'amaro'),
-    'tier': 'mezcal', 'frapin-vs': 'cognac', 'frapin-vsop': 'cognac',
+    **dict.fromkeys(['campari', 'aperol', 'sarti-rose', 'fernet-branca', 'branca-menta',
+                     'jagermeister', 'becherovka'], 'amaro'),
+    'frapin-vs': 'cognac', 'frapin-vsop': 'cognac',
 }
 BRANDS = {'кампари': 'campari', 'апероль': 'aperol', 'фернет бранка': 'fernet-branca',
           'бейлис': 'baileys', 'егермейстер': 'jagermeister'}
@@ -64,7 +64,7 @@ def directory(web, catalogs, bar_menu):
             if product.get('preparationId'):
                 edges.append((key, 'prep:' + product['preparationId']))
             # A serving suggestion may mention an entirely different drink.
-            fields = ('type', 'country', 'region', 'style', 'color',
+            fields = ('type', 'country', 'region', 'producer', 'materials', 'appellation', 'style', 'color',
                       'sweetness', 'taste', 'strength', 'age')
             heading = group['title'] if slug and '/' not in group['title'] and ' и ' not in group['title'] else ''
             add(key, product['name'], [group['section'], heading, *(product.get(k) for k in fields),

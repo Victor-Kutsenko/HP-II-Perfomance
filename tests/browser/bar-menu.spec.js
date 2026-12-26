@@ -28,6 +28,30 @@ test('Asti is searchable by its previous name and shows Italy and DOCG', async (
   await expect(dialog).not.toContainText('Германия');
 });
 
+test('gin variants are searchable separately and old bottle links still open', async ({page}) => {
+  await page.goto('/bar-menu/');
+  const titles = page.locator('.bar-menu-item__card:visible strong');
+  for (const [query, names] of [
+    ['Ginato', ['Ginato Melograno', 'Ginato Pompelmo']],
+    ['UKIYO', ['UKIYO Japanese Blossom Gin', 'UKIYO Japanese Yuzu Gin']],
+    ['Помпельмо', ['Ginato Pompelmo']],
+    ['Юдзу', ['UKIYO Japanese Yuzu Gin']]
+  ]) {
+    await page.fill('#bar-search', query);
+    await expect(titles).toHaveText(names);
+  }
+  for (const [id, name] of [
+    ['frapin-vs', 'Frapin VS 1270 Grande Champagne'],
+    ['ginato', 'Ginato Melograno'], ['ginato-pompelmo', 'Ginato Pompelmo'],
+    ['ukiyo', 'UKIYO Japanese Blossom Gin'], ['ukiyo-yuzu', 'UKIYO Japanese Yuzu Gin']
+  ]) {
+    await page.goto('/bar-menu/#' + id);
+    const dialog = page.getByRole('dialog', {name});
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('img')).toHaveAttribute('src', new RegExp('/' + id + '[.]webp'));
+  }
+});
+
 test('wine filters match the same serving and preserve state', async ({page}) => {
   await page.goto('/bar-menu/');
   const cards = page.locator('.bar-menu-item__card:visible');
@@ -119,7 +143,7 @@ test('group changes keep compatible filters and expose removable chips even when
   await page.selectOption('#bar-serving', 'Бокал');
   await page.click('#bar-filters summary');
   await page.selectOption('#bar-group', 'Алкоголь');
-  await expect(page.locator('#bar-count')).toHaveText('53 из 53');
+  await expect(page.locator('#bar-count')).toHaveText('58 из 58');
   await page.reload();
   await expect(page.locator('#bar-serving')).toHaveValue('');
   await page.click('#bar-filters summary');
@@ -134,4 +158,56 @@ test('group changes keep compatible filters and expose removable chips even when
   await expect(page.locator('#bar-count')).toHaveText('31 из 31');
   await expect(page.locator('#bar-country')).toHaveValue('');
   await expect(page.locator('#bar-group')).toHaveValue('Винная карта');
+});
+
+test('all bottle lessons have a profile and serving guide, including fortified wines', async ({page}) => {
+  await page.goto('/bar-menu/');
+  const lessons = await page.locator('.bar-menu-item template').evaluateAll(nodes => nodes.map(node => {
+    const labels = selector => [...node.content.querySelectorAll(selector)].map(el => el.textContent.trim());
+    return {
+      name: labels('h2')[0], facts: labels('dt'), values: labels('dd'), sections: labels('h3'),
+      guest: labels('blockquote')[0], drinks: labels('.bar-menu__cocktails p')[0]
+    };
+  }));
+  expect(lessons).toHaveLength(89);
+  expect(lessons.filter(item => item.facts.includes('Танины'))).toHaveLength(33);
+  for (const lesson of lessons) {
+    expect(lesson.facts, lesson.name).toEqual(expect.arrayContaining([
+      'Страна', 'Регион', 'Производитель', 'Категория', 'Крепость', 'Сырьё', 'Выдержка'
+    ]));
+    expect(lesson.values, lesson.name).not.toContain('');
+    expect(lesson.sections, lesson.name).toEqual([
+      'Особенности производства', 'Вкус и аромат', 'Послевкусие', 'Рекомендуемая подача',
+      'Гастрономические сочетания', 'Как рассказать гостю', 'В каких коктейлях используется'
+    ]);
+    expect(lesson.guest).toMatch(/^«.+»$/);
+    expect(lesson.drinks).toBeTruthy();
+    if (lesson.facts.includes('Танины')) {
+      expect(lesson.facts).toEqual(expect.arrayContaining([
+        'Аппелласьон', 'Сортовой состав', 'Категория сладости', 'Температура подачи', 'Кислотность'
+      ]));
+    }
+  }
+});
+
+test('producer search and cocktail suggestions work even when the directory is offline', async ({page}) => {
+  await page.route('**/directory.json*', route => route.abort());
+  await page.goto('/bar-menu/');
+  await page.fill('#bar-search', 'John Dewar');
+  const cards = page.locator('.bar-menu-item__card:visible');
+  await expect(cards).toHaveCount(3);
+  await page.fill('#bar-search', 'Pouilly-Fumé');
+  await expect(cards).toHaveCount(1);
+  await cards.click();
+  const dialog = page.locator('#bar-lesson');
+  await expect(dialog.locator('dd')).toContainText(['Henri Bourgeois', 'Совиньон блан']);
+  await page.keyboard.press('Escape');
+  await page.fill('#bar-search', 'maker');
+  await cards.click();
+  await expect(dialog.locator('.bar-menu__cocktails')).toContainText('Подходит по стилю');
+  await dialog.locator('a[href$="/cocktails/#old-fashioned"]').click();
+  await expect(page.locator('#recipe')).toBeVisible();
+  await page.goto('/bar-menu/#kopke-porto');
+  await expect(dialog.locator('.bar-menu__cocktails')).toContainText('Tawny');
+  await expect(dialog.locator('a[href$="#porto-flip"]')).toHaveCount(0);
 });

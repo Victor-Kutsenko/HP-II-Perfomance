@@ -129,7 +129,7 @@ def catalog_filters(classic):
     return block("catalog-filters", kind=kind, label=label, buttons="\n  ".join(buttons))
 
 
-def pages(assets):
+def pages(assets, menu, entries):
     groups = json.loads((WEB / "data/topics.json").read_text(encoding="utf-8"))
     validate_topics(groups)
     topics = [dict(t, group=g["title"]) for g in groups for t in g["topics"]]
@@ -140,7 +140,7 @@ def pages(assets):
         yield route, page(assets, route, topic["title"], topic["description"], "outline", lesson(topics, index))
 
     yield "bar-menu/", page(assets, "bar-menu/", "Меню бара", "Алкоголь и винная карта, объёмы порций, цены и обучение для барменов",
-                            "bar-menu", banner("Меню бара") + bar_menu(assets, block))
+                            "bar-menu", banner("Меню бара") + bar_menu(assets, block, menu, entries))
     sections = [
         ("cocktails/", "Классические коктейли", "Рецептуры из учебника и официального списка IBA.", "cocktails"),
         ("signature-cocktails/", "Авторское меню", "Коктейли, лимонады и чай Hookah Place Perfomance.", "cocktails"),
@@ -177,7 +177,7 @@ def pages(assets):
             yield f"signature-cocktails/{name}/", html
 
 
-def build_assets(output):
+def build_assets(output, catalogs):
     assets = {}
 
     def register(path):
@@ -197,8 +197,6 @@ def build_assets(output):
             target = output / folder / photo.name
             shutil.copyfile(photo, target)
             register(target)
-    catalogs = resolve_catalogs(load_catalogs(WEB / "data"))
-    catalogs["directory"] = directory(WEB, catalogs, load_bar_menu())
     for name, records in catalogs.items():
         if name == "cocktails":
             for record in records:
@@ -249,9 +247,12 @@ def build():
     with TemporaryDirectory(dir=SITE.parent, suffix=".nosync") as folder:
         output = Path(folder) / "site"
         output.mkdir()
-        assets = build_assets(output)
+        menu = load_bar_menu()
+        catalogs = resolve_catalogs(load_catalogs(WEB / "data"))
+        catalogs["directory"] = directory(WEB, catalogs, menu)
+        assets = build_assets(output, catalogs)
         (output / "_headers").write_text(static_headers(), encoding="utf-8")
-        for route, html in pages(assets):
+        for route, html in pages(assets, menu, catalogs["directory"]):
             target = output / route / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(html, encoding="utf-8")

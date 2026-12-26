@@ -8,6 +8,10 @@
       {"id": "martini-rosso", "servings": [{"ml": 40, "price": 390}]},
       {"id": "martini-extra-dry", "servings": [{"ml": 40, "price": 390}]},
       {"id": "soju", "servings": [{"ml": 40, "price": 390}]},
+      {"id": "jinro-green-grape", "servings": [{"ml": 40, "price": 390}]},
+      {"id": "jinro-plum", "servings": [{"ml": 40, "price": 390}]},
+      {"id": "jinro-strawberry", "servings": [{"ml": 40, "price": 390}]},
+      {"id": "jinro-peach", "servings": [{"ml": 40, "price": 390}]},
       {"id": "campari", "servings": [{"ml": 40, "price": 440}]},
       {"id": "aperol", "servings": [{"ml": 40, "price": 440}]},
       {"id": "sarti-rose", "servings": [{"ml": 40, "price": 490}]},
@@ -23,6 +27,8 @@
       {"id": "oakheart-white", "servings": [{"ml": 40, "price": 490}]},
       {"id": "angostura-tamboo", "servings": [{"ml": 40, "price": 890}]},
       {"id": "beach-house", "servings": [{"ml": 40, "price": 890}]},
+      {"id": "beach-house-pink", "servings": [{"ml": 40, "price": 890}]},
+      {"id": "beach-house-white", "servings": [{"ml": 40, "price": 890}]},
       {"id": "diplomatico-reserva-exclusiva", "servings": [{"ml": 40, "price": 1290}]}
     ]
   },
@@ -32,16 +38,9 @@
     "items": [
       {"id": "lab-40", "servings": [{"ml": 40, "price": 390}]},
       {"id": "lab-38", "servings": [{"ml": 40, "price": 440}]},
+      {"id": "lab-38-currant", "servings": [{"ml": 40, "price": 440}]},
+      {"id": "lab-38-cranberry", "servings": [{"ml": 40, "price": 440}]},
       {"id": "grey-goose", "servings": [{"ml": 40, "price": 590}]}
-    ]
-  },
-  {
-    "section": "Алкоголь",
-    "title": "Настойки",
-    "items": [
-      {"id": "plum", "servings": [{"ml": 40, "price": 340}]},
-      {"id": "currant", "servings": [{"ml": 40, "price": 340}]},
-      {"id": "creamy-limoncello", "servings": [{"ml": 40, "price": 340}]}
     ]
   },
   {
@@ -72,14 +71,12 @@
   },
   {
     "section": "Алкоголь",
-    "title": "Текила / Мескаль",
+    "title": "Текила",
     "items": [
       {"id": "espolon-blanco", "servings": [{"ml": 40, "price": 790}]},
       {"id": "espolon-reposado", "servings": [{"ml": 40, "price": 840}]},
-      {"id": "tier", "servings": [{"ml": 40, "price": 940}]},
       {"id": "espolon-anejo", "servings": [{"ml": 40, "price": 1140}]},
-      {"id": "espolon-cristalino", "servings": [{"ml": 40, "price": 1490}]},
-      {"id": "arette-reposado", "servings": [{"ml": 40, "price": 1490}]}
+      {"id": "espolon-cristalino", "servings": [{"ml": 40, "price": 1490}]}
     ]
   },
   {
@@ -87,10 +84,11 @@
     "title": "Джин",
     "items": [
       {"id": "bombay-sapphire", "servings": [{"ml": 40, "price": 690}]},
-      {"id": "bosford", "servings": [{"ml": 40, "price": 690}]},
       {"id": "gin-mare", "servings": [{"ml": 40, "price": 940}]},
       {"id": "ginato", "servings": [{"ml": 40, "price": 940}]},
-      {"id": "ukiyo", "servings": [{"ml": 40, "price": 1290}]}
+      {"id": "ginato-pompelmo", "servings": [{"ml": 40, "price": 940}]},
+      {"id": "ukiyo", "servings": [{"ml": 40, "price": 1290}]},
+      {"id": "ukiyo-yuzu", "servings": [{"ml": 40, "price": 1290}]}
     ]
   },
   {
@@ -101,7 +99,8 @@
       {"id": "baileys", "servings": [{"ml": 40, "price": 440}]},
       {"id": "jagermeister", "servings": [{"ml": 40, "price": 440}]},
       {"id": "becherovka", "servings": [{"ml": 40, "price": 540}]},
-      {"id": "fernet-branca", "servings": [{"ml": 40, "price": 540}]}
+      {"id": "fernet-branca", "servings": [{"ml": 40, "price": 540}]},
+      {"id": "branca-menta", "servings": [{"ml": 40, "price": 540}]}
     ]
   },
   {

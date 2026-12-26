@@ -32,8 +32,8 @@
       const data = JSON.parse(card.dataset.filters);
       // A joint heading such as "Херес и портвейн" is not a synonym for each item.
       const heading = / и |\//.test(group.dataset.group) ? '' : group.dataset.group;
-      const facts = card.querySelector('template').content.querySelector('.bar-menu__facts').textContent;
-      const index = Bar.searchIndex([section.dataset.section, heading, aliases, label, data.type, facts]);
+      const facts = [...card.querySelector('template').content.querySelectorAll('dd')].map(node => node.textContent);
+      const index = Bar.searchIndex([section.dataset.section, heading, aliases, label, data.type, ...facts]);
       const entry = {card, index, key, label, data};
       entries.set(id, entry);
       card.append(Bar.favoriteButton(key, label, filterMenu));
@@ -58,23 +58,27 @@
     body.querySelector('h2').before(Bar.favoriteButton(key, label, filterMenu));
     Bar.visit(key, label);
     Bar.zoom(body.querySelector('img'));
-    Bar.related(key, body.querySelector('.bar-menu__related'));
     if (!lesson.open) lesson.showModal();
     lesson.scrollTop = 0;
   }
 
   window.addEventListener('hashchange', syncLesson);
-  lesson.addEventListener('close', () => {
-    if (lesson.open || !entries.has(location.hash.slice(1))) return;
+  // Only user actions change history. A queued close event can belong to a previous card.
+  function closeLesson(event) {
+    event.preventDefault();
+    if (!lesson.open) return;
+    lesson.close();
     // A direct link has no previous list entry in this tab.
     if (history.state?.barLesson === location.hash.slice(1)) history.back();
     else history.replaceState(history.state, '', location.pathname + location.search);
-  });
+  }
+  lesson.addEventListener('cancel', closeLesson);
+  lesson.querySelector('form').addEventListener('submit', closeLesson);
   lesson.addEventListener('click', event => {
     if (event.target !== lesson) return;
     const rect = lesson.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) lesson.close();
+        event.clientY < rect.top || event.clientY > rect.bottom) closeLesson(event);
   });
 
   function saveMenu() {

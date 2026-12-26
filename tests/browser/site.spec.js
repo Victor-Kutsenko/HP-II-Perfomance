@@ -296,12 +296,12 @@ test('signature menu separates drinks and uses the correct recipe for each volum
   await expect(composition.locator('h3')).toHaveText('Состав на 850 мл');
 });
 
-test('bar menu filters, opens bottle training and links to house recipes', async ({page}) => {
+test('bar menu filters, opens bottle training and keeps house tinctures in preparations only', async ({page}) => {
   await page.goto('/');
   await page.click('.header__toggle');
   await page.getByRole('link', {name: 'Меню бара'}).click();
   const cards = page.locator('.bar-menu-item__card:visible');
-  await expect(cards).toHaveCount(84);
+  await expect(cards).toHaveCount(89);
   await page.fill('#bar-search', 'мартини');
   await expect(cards).toHaveCount(7);
   const fiero = cards.filter({hasText: 'Martini Fiero'});
@@ -313,12 +313,20 @@ test('bar menu filters, opens bottle training and links to house recipes', async
   await dialog.locator('img').evaluate(img => img.decode());
   await page.keyboard.press('Escape');
   await expect(fiero).toBeFocused();
-  await page.selectOption('#bar-group', {label: 'Настойки'});
+  await expect(page.locator('#bar-group option', {hasText: 'Настойки'})).toHaveCount(0);
+  await page.fill('#bar-search', 'настойки');
   await expect(page.locator('#bar-empty')).toBeVisible();
-  await page.fill('#bar-search', '');
-  await expect(cards).toHaveCount(3);
-  await cards.filter({hasText: 'Сливовая'}).click();
-  await dialog.getByRole('link', {name: 'Рецепт заготовки'}).click();
+  await page.fill('#bar-search', 'soju');
+  await expect(cards).toHaveCount(5);
+  await page.fill('#bar-search', 'зелёный виноград');
+  await expect(cards.locator('strong')).toHaveText('Jinro Green Grape');
+  await cards.click();
+  await expect(dialog).toContainText('40 мл · 390 ₽');
+  await dialog.locator('img').evaluate(img => img.decode());
+  await page.keyboard.press('Escape');
+  await page.fill('#bar-search', 'brancamenta');
+  await expect(cards.locator('strong')).toHaveText('Branca Menta');
+  await page.goto('/tools/preparations/#tincture-plum');
   await expect(page.locator('#tincture-plum[open]')).toBeVisible();
 });
 
@@ -326,7 +334,7 @@ test('wine and fortified wine show the right prices for each serving', async ({p
   await page.goto('/bar-menu/');
   const cards = page.locator('.bar-menu-item__card:visible');
   await page.selectOption('#bar-group', {label: 'Алкоголь'});
-  await expect(cards).toHaveCount(53);
+  await expect(cards).toHaveCount(58);
   await expect(page.locator('.bar-menu__section:visible h2')).toHaveText('Алкоголь');
   await expect(cards.filter({hasText: '80 мл'})).toHaveCount(2);
   await page.fill('#bar-search', 'портвейн');

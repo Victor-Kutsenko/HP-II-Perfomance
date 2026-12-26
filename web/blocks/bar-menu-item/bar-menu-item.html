@@ -4,22 +4,31 @@
     <span class="bar-menu-item__prices">$prices</span>
   </button>
   <template>
-    <figure>
-      <img src="/$image" alt="Бутылка — $drink">
-      <figcaption>$caption</figcaption>
-    </figure>
-    <article>
+    <div class="bar-menu__title">
       <p class="bar-menu__category">$details</p>
       <h2 id="bar-name">$drink</h2>
-      <p class="bar-menu__facts">$facts</p>
-      <p>$about</p>
-      <h3>Вкус и аромат</h3>
-      <p>$taste</p>
-      <h3>За барной стойкой</h3>
-      <p>$service</p>
-      $lesson
+    </div>
+    <div class="bar-menu__profile">
+      <figure>
+        <img src="/$image" alt="Бутылка — $drink">
+        <figcaption>$caption</figcaption>
+      </figure>
+      <div>
+        <dl class="bar-menu__facts">$facts</dl>
+        $reference
+        <section class="bar-menu__production"><h3>Особенности производства</h3><p>$production</p></section>
+      </div>
+    </div>
+    <div class="bar-menu__notes">
+      <section class="bar-menu__detail"><h3>Вкус и аромат</h3><p>$taste</p></section>
+      <section class="bar-menu__detail"><h3>Послевкусие</h3><p>$finish</p></section>
+      <section class="bar-menu__detail"><h3>Рекомендуемая подача</h3><p>$service</p></section>
+      <section class="bar-menu__detail"><h3>Гастрономические сочетания</h3><p>$pairing</p></section>
+      <section class="bar-menu__guest"><h3>Как рассказать гостю</h3><blockquote>«$guest»</blockquote></section>
+      <section class="bar-menu__cocktails"><h3>В каких коктейлях используется</h3>$recipes</section>
+      <details><summary>Что запомнить</summary><p>$about</p>$lesson</details>
       $link
-      <div class="bar-menu__related"></div>
-    </article>
+      $topics
+    </div>
   </template>
 </li>

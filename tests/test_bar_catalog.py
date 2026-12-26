@@ -52,3 +52,25 @@ class BarCatalogTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.load()
                 del row[field]
+
+    def test_lesson_fields_and_wine_details_are_required(self):
+        wine = next(row for row in self.products if row['type'] == 'Тихое вино')
+        for row, fields in [
+            (self.product, ('producer', 'materials', 'production', 'finish', 'pairing', 'guest')),
+            (wine, ('temperature', 'acidity', 'tannins', 'appellation', 'sweetness')),
+        ]:
+            for field in fields:
+                with self.subTest(field=field):
+                    value = row.pop(field)
+                    with self.assertRaisesRegex(ValueError, field):
+                        self.load()
+                    row[field] = value
+
+    def test_edition_notes_are_separate_from_filter_values(self):
+        self.product['strengthNote'] = 'Другой выпуск'
+        with self.assertRaisesRegex(ValueError, 'conflicting strength'):
+            self.load()
+        del self.product['strengthNote']
+        self.product['recipeIdeas'] = ['spritz', 'spritz']
+        with self.assertRaisesRegex(ValueError, 'duplicate recipe'):
+            self.load()

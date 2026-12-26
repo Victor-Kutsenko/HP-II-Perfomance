@@ -133,7 +133,7 @@ body:has(.bar-menu__lesson[open]) {
 
 .bar-menu__lesson {
   padding: 0;
-  width: min(48rem, 94vw);
+  width: min(55rem, 94vw);
   max-height: 90dvh;
   background: var(--surface);
   color: var(--text);
@@ -168,67 +168,33 @@ body:has(.bar-menu__lesson[open]) {
 }
 
 .bar-menu__body {
-  display: grid;
-  grid-template-columns: 31% minmax(0,1fr);
-}
-
-.bar-menu__body figure {
-  margin: 0;
-  padding: 1.25rem .75rem;
-  background: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: .8rem;
-}
-
-.bar-menu__body img {
-  width: 100%;
-  height: 21rem;
-  object-fit: contain;
-}
-
-.bar-menu__body figcaption {
-  font-size: .8rem;
-  text-align: center;
-  color: #48454a;
-}
-
-.bar-menu__body figcaption:empty {
-  display: none;
-}
-
-.bar-menu__body article {
-  padding: 1.8rem;
+  --inset: clamp(1rem, 3vw, 2rem);
   line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bar-menu__body :is(p, h2, h3, figure, dl, dd, blockquote) {
+  margin: 0;
+}
+
+.bar-menu__title {
+  padding: 1.4rem 6.7rem 1.25rem var(--inset);
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar-menu__title .favorite {
+  position: absolute;
+  top: .4rem;
+  right: 3.35rem;
 }
 
 .bar-menu__body h2 {
-  font: 400 clamp(1.85rem,4vw,2.4rem)/1.15 var(--heading);
-  margin: .4rem 0 .9rem;
+  margin-top: .3rem;
+  font: 400 clamp(1.8rem, 4vw, 2.45rem)/1.16 var(--heading);
 }
 
-.bar-menu__body h3 {
-  font: 700 1rem var(--sans);
-  margin: 1.15rem 0 .3rem;
-}
-
-.bar-menu__body p {
-  margin: 0;
-}
-
-.bar-menu__body .favorite {
-  float: right;
-}
-
-.bar-menu__body .bar-menu__facts:not(:empty) {
-  margin-bottom: .8rem;
-  color: var(--sub);
-  font-size: .92rem;
-}
-
-.bar-menu__body .bar-menu__category {
-  padding-right: 2rem;
+.bar-menu__category {
   color: var(--accent);
   font-size: .92rem;
 }
@@ -237,10 +203,139 @@ body:has(.bar-menu__lesson[open]) {
   display: inline-block;
 }
 
-.bar-menu__body a {
-  display: inline-block;
+.bar-menu__profile {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  gap: var(--inset);
+  margin: var(--inset);
+  align-items: start;
+}
+
+.bar-menu__body figure {
+  position: sticky;
+  top: 1rem;
+  padding: 1rem;
+  background: white;
+  border-radius: .45rem;
+}
+
+.bar-menu__body img {
+  display: block;
+  width: 100%;
+  height: clamp(13rem, 32dvh, 19rem);
+  object-fit: contain;
+}
+
+.bar-menu__body figcaption {
+  font-size: .8rem;
+  text-align: center;
+  color: #48454a;
+  margin-top: .5rem;
+}
+
+.bar-menu__body figcaption:empty {
+  display: none;
+}
+
+.bar-menu__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem 1.2rem;
+  font-size: .95rem;
+  line-height: 1.38;
+}
+
+.bar-menu__facts dt {
+  color: var(--sub);
+  font-size: .84rem;
+  margin-bottom: .15rem;
+}
+
+.bar-menu__notes {
+  margin: 0 var(--inset);
+  padding: 1.2rem 0 var(--inset);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 1.2rem 1.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bar-menu__notes > * {
+  grid-column: 1 / -1;
+}
+
+.bar-menu__body .bar-menu__reference {
+  margin-top: .9rem;
+  color: var(--sub);
+  font-size: .83rem;
+}
+
+.bar-menu__production {
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.2rem;
+}
+
+.bar-menu__notes > .bar-menu__detail {
+  grid-column: auto;
+}
+
+.bar-menu__body h3 {
+  font: 700 1rem/1.35 var(--sans);
+  margin-bottom: .35rem;
+}
+
+.bar-menu__production p, .bar-menu__notes p {
+  color: var(--sub);
+}
+
+.bar-menu__guest {
+  border-left: 3px solid var(--accent-border);
+  padding: 1rem 1.2rem;
+  border-radius: .3rem;
+  background: var(--warm);
+}
+
+.bar-menu__guest h3 {
   color: var(--accent);
-  margin-top: 1rem;
+}
+
+.bar-menu__recipes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .65rem;
+}
+
+.bar-menu__notes a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--accent);
+}
+
+.bar-menu__recipes a {
+  color: var(--text);
+  border: 1px solid var(--control-line);
+  border-radius: 2rem;
+  padding: .4rem 1rem;
+  text-decoration: none;
+}
+
+.bar-menu__recipes a:hover {
+  background: var(--selected);
+  border-color: var(--accent);
+}
+
+.bar-menu__notes summary {
+  border-top: 1px solid var(--line);
+  padding: .8rem 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.bar-menu__notes p + p {
+  margin-top: .5rem;
 }
 
 @media (max-width: 1000px) {
@@ -250,7 +345,7 @@ body:has(.bar-menu__lesson[open]) {
 }
 
 @media (max-width: 680px) {
-  .bar-menu__group ul, .bar-menu__body {
+  .bar-menu__group ul, .bar-menu__profile, .bar-menu__notes {
     grid-template-columns: 1fr;
   }
 
@@ -274,22 +369,38 @@ body:has(.bar-menu__lesson[open]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .bar-menu__body {
+    font-size: .94rem;
+  }
+
+  .bar-menu__title {
+    padding: 1rem;
+  }
+
+  .bar-menu__category {
+    padding-right: 5.2rem;
+    min-height: 2.25rem;
+    font-size: .85rem;
+  }
+
   .bar-menu__body figure {
-    padding: .8rem 1rem;
-    gap: .45rem;
+    position: static;
+    padding: .65rem;
   }
 
   .bar-menu__body img {
-    height: clamp(9rem,25dvh,15rem);
+    height: clamp(8rem, 23dvh, 13rem);
   }
 
-  .bar-menu__body article {
-    font-size: .94rem;
-    padding: 1.1rem;
+  .bar-menu__facts {
+    gap: .85rem .75rem;
+    font-size: .9rem;
   }
-}
 
-@media (max-width: 680px) {
+  .bar-menu__notes {
+    gap: 1rem;
+  }
+
   .bar-menu__controls {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

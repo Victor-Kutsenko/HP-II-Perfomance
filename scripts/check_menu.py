@@ -12,7 +12,8 @@ else:
 
 URL = 'https://hpekb.ru/perfomance/menu'
 WINE = 'rec2213657871'
-RECORDS = ('rec2186483461', 'rec2213085111', 'rec2213136061', 'rec2213148561',
+TINCTURES = 'rec2213148561'
+RECORDS = ('rec2186483461', 'rec2213085111', 'rec2213136061', TINCTURES,
            'rec2213165091', 'rec2213238991', 'rec2213253671', 'rec2213283461',
            'rec2213301101', 'rec2213354581', WINE)
 
@@ -53,6 +54,21 @@ MENU_ALIASES = {
     'kopkeporto': 'kopkefinerubyporto',
     'kopkefinerubiporto': 'kopkefinerubyporto',
     'pedroximenez': 'valdespinoelcandadopedroximenezsherry',
+}
+
+
+# The restaurant lists one serving per range. Keep product names in the catalog.
+MENU_RANGES = {
+    'Soju': ('soju', 'jinro-green-grape', 'jinro-plum', 'jinro-strawberry', 'jinro-peach'),
+    'Beach House': ('beach-house', 'beach-house-pink', 'beach-house-white'),
+    'LAB №38': ('lab-38', 'lab-38-currant', 'lab-38-cranberry'),
+    'Fernet Branca': ('fernet-branca', 'branca-menta'),
+    'Carlo Alberto': ('carlo-alberto',),
+    "Dewar's 8 Y.O.": ('dewars-8',),
+    'Mare': ('gin-mare',),
+    'Frapin VS': ('frapin-vs',),
+    'Ginato': ('ginato', 'ginato-pompelmo'),
+    'UKIYO': ('ukiyo', 'ukiyo-yuzu'),
 }
 
 
@@ -98,11 +114,27 @@ def differences(old, new):
             for name in sorted(old.keys() | new.keys()) if old.get(name) != new.get(name)]
 
 
+def expand_ranges(prices, items):
+    names = {item['id']: normalize(item['name']) for item in items}
+    expanded = prices.copy()
+    for title, ids in MENU_RANGES.items():
+        key = normalize(title)
+        if key not in prices:
+            continue
+        servings = expanded.pop(key)
+        for product_id in ids:
+            # A separate price for a particular flavor takes precedence.
+            expanded.setdefault(names[product_id], servings)
+    return expanded
+
+
 def compare(html):
     parser = MenuParser()
     parser.feed(html)
     actual = {}
     for record, cells in parser.records.items():
+        if record == TINCTURES and not cells:
+            continue
         if record == WINE and not any(re.sub(r'\s+', '', text.lower()) == '125мл/750мл' for _, _, text in cells):
             raise ValueError('Проверьте заголовок винной карты и объёмы порций')
         rows = extract(cells, record == WINE)
@@ -114,7 +146,7 @@ def compare(html):
     if len(expected) != len(items):
         raise ValueError('Повтор названия в справочнике')
     print(f'Позиций в справочнике — {len(expected)}, в меню — {len(actual)}.')
-    return differences(expected, actual)
+    return differences(expected, expand_ranges(actual, items))
 
 
 if __name__ == '__main__':

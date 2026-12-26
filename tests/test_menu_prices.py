@@ -1,8 +1,30 @@
 import unittest
-from scripts.check_menu import differences, extract
+from scripts.check_menu import differences, expand_ranges, extract
 
 
 class PriceTests(unittest.TestCase):
+    def test_range_price_applies_unless_a_flavor_has_its_own_price(self):
+        from scripts.bar_catalog import load_bar_menu
+        items = [item for group in load_bar_menu() for item in group['items']]
+        prices = {'soju': [(40, 390)], 'jinropeach': [(40, 490)], 'fernetbranca': [(40, 540)]}
+        expanded = expand_ranges(prices, items)
+        self.assertNotIn('soju', expanded)
+        self.assertEqual(expanded['jinroplum'], [(40, 390)])
+        self.assertEqual(expanded['jinropeach'], [(40, 490)])
+        self.assertEqual(expanded['fernetbranca'], [(40, 540)])
+        self.assertEqual(expanded['brancamenta'], [(40, 540)])
+        self.assertEqual(expand_ranges({'jinropeach': [(40, 490)]}, items), {'jinropeach': [(40, 490)]})
+
+    def test_menu_short_names_match_specific_bottles(self):
+        from scripts.bar_catalog import load_bar_menu
+        items = [item for group in load_bar_menu() for item in group['items']]
+        prices = {'frapinvs': [(40, 1490)], 'ginato': [(40, 940)], 'ukiyo': [(40, 1290)]}
+        self.assertEqual(expand_ranges(prices, items), {
+            'frapinvs1270grandechampagne': [(40, 1490)],
+            'ginatomelograno': [(40, 940)], 'ginatopompelmo': [(40, 940)],
+            'ukiyojapaneseblossomgin': [(40, 1290)], 'ukiyojapaneseyuzugin': [(40, 1290)],
+        })
+
     def test_el_candado_recognizes_menu_name_and_accents(self):
         def sherry(name, price=1390):
             return extract([(100, 300, name), (100, 700, '80 мл'), (100, 830, f'{price}.-')], False)
