@@ -24,7 +24,7 @@ test('Asti is searchable by its previous name and shows Italy and DOCG', async (
   await card.click();
   await expect(page).toHaveURL(/#martini-asti$/);
   const dialog = page.getByRole('dialog', {name: 'Martini Asti DOCG'});
-  await expect(dialog.locator('.bar-menu__facts')).toContainText('Италия');
+  await expect(dialog.locator('.bar-menu__profile .bar-menu__facts')).toContainText('Италия');
   await expect(dialog).not.toContainText('Германия');
 });
 
@@ -59,9 +59,9 @@ test('wine filters match the same serving and preserve state', async ({page}) =>
   await page.selectOption('#bar-group', 'Винная карта');
   await page.selectOption('#bar-serving', 'Бокал');
   await expect(cards).toHaveCount(11);
-  await page.selectOption('#bar-price', '5090');
-  await expect(cards).toHaveCount(0);
+  await expect(page.locator('#bar-price option[value="5090"]')).toBeDisabled();
   await page.selectOption('#bar-serving', 'Бутылка');
+  await page.selectOption('#bar-price', '5090');
   await page.selectOption('#bar-color', 'Белое');
   await page.selectOption('#bar-sweetness', 'Сухое');
   await page.selectOption('#bar-grape', 'Совиньон блан');
@@ -77,7 +77,7 @@ test('wine filters match the same serving and preserve state', async ({page}) =>
   await page.selectOption('#bar-type', 'Купажированный виски');
   await page.selectOption('#bar-age', '12');
   await page.selectOption('#bar-strength', '40');
-  await expect(cards.filter({hasText: "Dewar's 12"})).toHaveCount(1);
+  await expect(cards.filter({hasText: "Dewar’s 12"})).toHaveCount(1);
   await expect(cards.filter({hasText: 'White Label'})).toHaveCount(0);
 });
 
@@ -173,12 +173,12 @@ test('all bottle lessons have a profile and serving guide, including fortified w
   expect(lessons.filter(item => item.facts.includes('Танины'))).toHaveLength(33);
   for (const lesson of lessons) {
     expect(lesson.facts, lesson.name).toEqual(expect.arrayContaining([
-      'Страна', 'Регион', 'Производитель', 'Категория', 'Крепость', 'Сырьё', 'Выдержка'
+      'Страна', 'Регион', 'Производитель', 'Категория', 'Крепость', 'Сырьё'
     ]));
     expect(lesson.values, lesson.name).not.toContain('');
     expect(lesson.sections, lesson.name).toEqual([
-      'Особенности производства', 'Вкус и аромат', 'Послевкусие', 'Рекомендуемая подача',
-      'Гастрономические сочетания', 'Как рассказать гостю', 'В каких коктейлях используется'
+      'Как рассказать гостю', 'Вкус и аромат', 'Послевкусие', 'Рекомендуемая подача',
+      'Гастрономические сочетания', 'Аллергены', 'В каких коктейлях используется'
     ]);
     expect(lesson.guest).toMatch(/^«.+»$/);
     expect(lesson.drinks).toBeTruthy();
@@ -200,7 +200,9 @@ test('producer search and cocktail suggestions work even when the directory is o
   await expect(cards).toHaveCount(1);
   await cards.click();
   const dialog = page.locator('#bar-lesson');
-  await expect(dialog.locator('dd')).toContainText(['Henri Bourgeois', 'Совиньон блан']);
+  await expect(dialog.locator('dd')).toContainText(['Совиньон блан']);
+  await dialog.getByText('Особенности производства', {exact:true}).click();
+  await expect(dialog.getByText('Henri Bourgeois', {exact:true})).toBeVisible();
   await page.keyboard.press('Escape');
   await page.fill('#bar-search', 'maker');
   await cards.click();
@@ -210,4 +212,66 @@ test('producer search and cocktail suggestions work even when the directory is o
   await page.goto('/bar-menu/#kopke-porto');
   await expect(dialog.locator('.bar-menu__cocktails')).toContainText('Tawny');
   await expect(dialog.locator('a[href$="#porto-flip"]')).toHaveCount(0);
+});
+
+test('wine terms and dependent filters keep unrelated spirits out', async ({page}) => {
+  await page.goto('/bar-menu/');
+  const cards = page.locator('.bar-menu-item__card:visible');
+  await page.fill('#bar-search', 'шампанское');
+  await expect(cards).toHaveCount(2);
+  await page.fill('#bar-search', 'пино');
+  await expect(cards.filter({hasText: 'Valdespino'})).toHaveCount(0);
+  await page.fill('#bar-search', '');
+  await page.click('#bar-filters summary');
+  await page.selectOption('#bar-group', 'Джин');
+  await expect(page.locator('#bar-grape')).toBeHidden();
+  await expect(page.locator('#bar-strength option[value="12.5"]')).toBeDisabled();
+  await page.selectOption('#bar-country', 'Япония');
+  await expect(page.locator('#bar-strength option[value="43"]')).toBeDisabled();
+  await page.click('#bar-reset');
+  await expect(page.locator('#bar-grape')).toBeVisible();
+  await page.selectOption('#bar-group', 'Винная карта');
+  await expect(page.locator('#bar-strength-info')).toContainText('из 31');
+});
+
+test('filtered list and count follow changes in another tab', async ({page, context}) => {
+  const other = await context.newPage();
+  await Promise.all([page.goto('/bar-menu/'), other.goto('/bar-menu/')]);
+  const star = '[data-favorite="bar:ginato"]';
+  await page.click(star);
+  await page.click('#bar-favorites');
+  await expect(page.locator('#bar-count')).toHaveText('1 из 89');
+  await other.click(star);
+  await expect(page.locator('#bar-count')).toHaveText('0 из 89');
+  await expect(page.locator(star)).toBeHidden();
+});
+
+test('guest pitch is visible immediately and controls stay outside scrolling text', async ({page}) => {
+  await page.goto('/bar-menu/#ginato');
+  const dialog = page.locator('#bar-lesson');
+  await expect(dialog.locator('blockquote')).toBeInViewport();
+  await dialog.locator('.bar-menu__scroll').evaluate(el => el.scrollTop = el.scrollHeight);
+  const close = await dialog.getByRole('button', {name:'Закрыть'}).boundingBox();
+  const body = await dialog.locator('.bar-menu__scroll').boundingBox();
+  expect(close.y + close.height).toBeLessThanOrEqual(body.y);
+  await expect(dialog.locator('h2')).toBeInViewport();
+});
+
+test('vintage strengths are opt-in and allergen information has a source', async ({page}) => {
+  await page.goto('/bar-menu/');
+  await page.click('#bar-filters summary');
+  await page.selectOption('#bar-group', 'Винная карта');
+  await page.selectOption('#bar-strength', '12.5');
+  const cards = page.locator('.bar-menu-item__card:visible');
+  await expect(cards).toHaveCount(1);
+  await page.check('#bar-editions');
+  await expect(cards.filter({hasText: 'Pfefferer'})).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator('#bar-editions')).toBeChecked();
+  await page.click('#bar-reset');
+  await expect(page.locator('#bar-editions')).not.toBeChecked();
+  await page.goto('/bar-menu/#baileys');
+  const block = page.locator('#bar-lesson .bar-allergens');
+  await expect(block).toContainText('молоко');
+  await expect(block.locator('a')).toHaveAttribute('href', /^https:\/\/www.baileys.com\//);
 });

@@ -5,13 +5,14 @@
       <input id="bar-search" class="search__input" type="search" placeholder="Например, Мартини или Martini" autocomplete="off">
     </label>
     <select id="bar-group" aria-label="Группа алкоголя"><option value="">Все группы</option>$options</select>
-    <button id="bar-favorites" type="button" aria-pressed="false">★ Избранное</button>
+    <button class="favorite-filter" id="bar-favorites" type="button" aria-pressed="false">Избранное</button>
     <span id="bar-count" role="status"></span>
     <button id="bar-reset" type="button" hidden>Сбросить</button>
     <details id="bar-filters">
       <summary>Фильтры <span></span></summary>
       <div class="bar-menu__filters">$filters</div>
-      <p>Фильтры учитывают только известные характеристики. Для купажей указаны основные сорта. Крепость конкретного выпуска проверь на этикетке.</p>
+      <p id="bar-strength-info"></p>
+      <label class="bar-menu__editions"><input type="checkbox" id="bar-editions"> Учитывать справочную крепость отдельных урожаев</label>
     </details>
     <div class="bar-menu__active" role="group" aria-label="Выбранные фильтры" hidden></div>
   </div>
@@ -19,7 +20,6 @@
   <p id="bar-empty" hidden>Ничего не найдено. Измени запрос или сбрось фильтры.</p>
   $sections
   <dialog id="bar-lesson" class="bar-menu__lesson" aria-labelledby="bar-name">
-    <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
     <div class="bar-menu__body"></div>
   </dialog>
 </div>

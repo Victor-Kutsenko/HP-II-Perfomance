@@ -158,6 +158,7 @@ function servingGrid(record, serving) {
   }
   ingredients.append(element('h3', serving.volume ? 'Состав на ' + serving.volume : 'Состав на одну порцию'), rows);
   const service = element('div', '', 'recipe__service');
+  if (serving.allergenNotice) service.append(detail('Аллергены', serving.allergenNotice));
   if (record.method) service.append(detail('Приготовление', record.method));
   if (serving.glass) service.append(detail('Посуда и подача', serving.glass));
   if (record.garnish) service.append(detail('Украшение', record.garnish, record.garnishPreparationId));
@@ -317,6 +318,7 @@ options.addEventListener('toggle', () => {
 input.addEventListener('input', () => update({query: input.value}));
 base.addEventListener('change', () => update({base: base.value}));
 taste.addEventListener('change', () => update({taste: taste.value}));
+window.addEventListener('favoriteschange', () => { if (favorites.checked) renderCatalog(); });
 favorites.addEventListener('change', () => update({favorites: favorites.checked}));
 for (const button of filters) {
   button.addEventListener('click', () => update({group: groupKey(button)}));

@@ -44,3 +44,13 @@ test('wine styles match whole words and recent includes products and calculators
   for (const key of ['bar:campari', 'premix:nut-fashion', 'bar:../unsafe']) bar.visit(key, key);
   assert.equal(bar.recent().map(x => x.key).join(','), 'premix:nut-fashion,bar:campari');
 });
+
+test('wine search keeps place names and grape names distinct', () => {
+  const {searchIndex, matches} = create();
+  assert.ok(!matches(searchIndex(['Frapin VS 1270 Grande Champagne']), 'шампанское'));
+  assert.ok(!matches(searchIndex(['Вальдеспино Valdespino']), 'Пино'));
+  assert.ok(matches(searchIndex(['Pinot Noir']), 'пино'));
+  assert.ok(matches(searchIndex(['Champagne Brut']), 'шампанское'));
+  assert.ok(!matches(searchIndex(['Frapin Grande Champagne']), 'champagne'));
+  assert.ok(matches(searchIndex(['Frapin Grande Champagne']), 'Grande Champagne'));
+});

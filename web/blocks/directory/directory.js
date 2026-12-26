@@ -142,10 +142,16 @@
     }
   }
 
+  function refreshFavorites() {
+    Bar.syncFavorites();
+    window.dispatchEvent(new Event('favoriteschange'));
+  }
   window.addEventListener('pageshow', event => {
-    if (event.persisted) Bar.syncFavorites();
+    if (event.persisted) refreshFavorites();
   });
-  window.addEventListener('storage', () => Bar.syncFavorites());
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key.startsWith('hp-perfomance-bar:favorite:')) refreshFavorites();
+  });
   setup(dialog, false);
   if (favorites) setup(favorites, true);
 

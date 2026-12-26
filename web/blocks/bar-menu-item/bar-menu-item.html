@@ -5,30 +5,39 @@
   </button>
   <template>
     <div class="bar-menu__title">
-      <p class="bar-menu__category">$details</p>
-      <h2 id="bar-name">$drink</h2>
-    </div>
-    <div class="bar-menu__profile">
-      <figure>
-        <img src="/$image" alt="Бутылка — $drink">
-        <figcaption>$caption</figcaption>
-      </figure>
       <div>
-        <dl class="bar-menu__facts">$facts</dl>
-        $reference
-        <section class="bar-menu__production"><h3>Особенности производства</h3><p>$production</p></section>
+        <p class="bar-menu__category">$details</p>
+        <h2 id="bar-name">$drink</h2>
       </div>
+      <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
     </div>
-    <div class="bar-menu__notes">
-      <section class="bar-menu__detail"><h3>Вкус и аромат</h3><p>$taste</p></section>
-      <section class="bar-menu__detail"><h3>Послевкусие</h3><p>$finish</p></section>
-      <section class="bar-menu__detail"><h3>Рекомендуемая подача</h3><p>$service</p></section>
-      <section class="bar-menu__detail"><h3>Гастрономические сочетания</h3><p>$pairing</p></section>
-      <section class="bar-menu__guest"><h3>Как рассказать гостю</h3><blockquote>«$guest»</blockquote></section>
-      <section class="bar-menu__cocktails"><h3>В каких коктейлях используется</h3>$recipes</section>
-      <details><summary>Что запомнить</summary><p>$about</p>$lesson</details>
-      $link
-      $topics
+    <div class="bar-menu__scroll" tabindex="0" role="region" aria-label="Сведения о напитке">
+      <div class="bar-menu__profile">
+        <figure>
+          <img src="/$image" alt="Бутылка — $drink">
+          <figcaption>$caption</figcaption>
+        </figure>
+        <div>
+          <dl class="bar-menu__facts">$facts</dl>
+          $reference
+        </div>
+      </div>
+      <div class="bar-menu__notes">
+        <section class="bar-menu__guest"><h3>Как рассказать гостю</h3><blockquote>«$guest»</blockquote></section>
+        <section class="bar-menu__detail"><h3>Вкус и аромат</h3><p>$taste</p></section>
+        <section class="bar-menu__detail"><h3>Послевкусие</h3><p>$finish</p></section>
+        <section class="bar-menu__detail"><h3>Рекомендуемая подача</h3><p>$service</p></section>
+        <section class="bar-menu__detail"><h3>Гастрономические сочетания</h3><p>$pairing</p></section>
+        <section class="bar-allergens"><h3>Аллергены</h3><p>$allergens</p>$allergenSource</section>
+        <section class="bar-menu__cocktails"><h3>В каких коктейлях используется</h3>$recipes</section>
+        <details><summary>Особенности производства</summary>
+          <p>$production</p>
+          <dl class="bar-menu__facts">$extra</dl>
+        </details>
+        <details><summary>Что запомнить</summary><p>$about</p>$lesson</details>
+        $link
+        $topics
+      </div>
     </div>
   </template>
 </li>

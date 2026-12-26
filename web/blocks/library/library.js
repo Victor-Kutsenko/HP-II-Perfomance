@@ -62,5 +62,6 @@ for (const button of buttons) {
     refresh();
   });
 }
+window.addEventListener('favoriteschange', refresh);
 window.addEventListener('pageshow', showRecent);
 refresh();

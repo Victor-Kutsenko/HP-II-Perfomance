@@ -1,0 +1,468 @@
+[
+  {
+    "id": "mare-grill",
+    "name": "Mare & Grill",
+    "aliases": "Маре Гриль винью верде vinho verde",
+    "about": "Белое из португальского региона Винью-Верде. Название региона часто переводят как «зелёное вино», хотя в бокале оно светло-соломенное.",
+    "taste": "Лёгкое, с цитрусовой кислинкой, зелёным яблоком и едва заметным покалыванием на языке.",
+    "service": "Подай хорошо охлаждённым в бокале для белого вина. Наливай понемногу, чтобы сохранить свежесть.",
+    "country": "Португалия",
+    "sweetness": "Полусухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "region": "Минью, Винью-Верде",
+    "producer": "Quinta das Arcas",
+    "materials": "Белый виноград",
+    "production": "Для лёгкого белого купажа используют местные португальские сорта. Лёгкое покалывание даёт растворённый углекислый газ.",
+    "finish": "Короткое, цитрусовое, с зелёным яблоком.",
+    "pairing": "Креветки на гриле, салат с огурцом, мидии.",
+    "guest": "Лёгкое полусухое белое с зелёным яблоком и едва заметным покалыванием. Хорошо освежает.",
+    "cocktailNote": "Предложи отдельно как лёгкий аперитив.",
+    "appellation": "Vinho Verde DOC",
+    "temperature": "8–10 °C",
+    "acidity": "Заметная, освежающая",
+    "tannins": "Почти неощутимые",
+    "grapes": [
+      "Тражадура",
+      "Аринту",
+      "Лоурейро"
+    ],
+    "strengthNote": "9,5 %",
+    "sources": {
+      "materials": [
+        "https://online.metro-cc.ru/products/075l-vino-mare-gril-vinya-verde-uayt-bl-psh",
+        "https://www.1nos.ru/item/mare-grill-vinho-verde.htm"
+      ],
+      "photo": "https://www.kluchik-vologda.ru/product/vino-mare-grill-branco-vinho-verde-doc-ordinarnoe-beloe-polusukhoe-95-075-l-portugaliya",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "crab-more-chardonnay",
+    "name": "Crab & More Chardonnay",
+    "aliases": "Краб энд мор шардоне калифорния",
+    "about": "Калифорнийское шардоне из линейки Crab & More. Здесь на первом плане спелые фрукты и мягкая текстура.",
+    "taste": "Зелёное яблоко, абрикос и тропические фрукты с цитрусовой свежестью.",
+    "service": "Используй бокал с широкой чашей. Дай вину чуть согреться в бокале, чтобы проявились спелые фрукты.",
+    "country": "США",
+    "sweetness": "Полусухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Шардоне"
+    ],
+    "region": "Калифорния",
+    "producer": "Bronco Wine Company",
+    "materials": "Белый виноград",
+    "production": "Виноградный сок сбраживают в стали при контролируемой температуре, чтобы сохранить фруктовый аромат.",
+    "finish": "Округлое, с абрикосом и цитрусовой свежестью.",
+    "pairing": "Белая рыба в сливочном соусе, краб, запечённая курица.",
+    "guest": "Это полусухое шардоне со спелым абрикосом и мягкой текстурой. Я бы предложил его к рыбе в сливочном соусе.",
+    "cocktailNote": "В «Кире» нужен сухой белый стиль. Это шардоне полусухое.",
+    "appellation": "California",
+    "temperature": "10–12 °C",
+    "acidity": "Средняя, мягкая",
+    "tannins": "Почти неощутимые",
+    "maturation": "Без бочковой выдержки",
+    "strengthNote": "12,5 %",
+    "sources": {
+      "materials": [
+        "https://www.alcoplaza.ru/Wine/bronco-wine-company-crab-more-chardonnay-california-ava-075-2025",
+        "https://simplewine.ru/catalog/product/crab_more_chardonnay_075_161079/"
+      ],
+      "photo": "https://vinotheque.ru/catalog/vino/beloe/vino_chardonnay_crab_more_2023_0_75_l/",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "nik-weis-urban-riesling",
+    "name": "Nik Weis Urban Riesling",
+    "aliases": "Ник Вайс Вейс Урбан рислинг мозель",
+    "about": "Тихий рислинг Nik Weis из долины Мозеля. В карте есть и игристая версия Urban, её отличает слово Sekt.",
+    "taste": "Сочное яблоко, персик и лёгкая сладость в сочетании с яркой кислотностью.",
+    "service": "Подай в бокале для рислинга с суженным краем. Уточни, что гость выбрал тихое вино, а не Sekt.",
+    "country": "Германия",
+    "sweetness": "Полусухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Рислинг"
+    ],
+    "region": "Мозель",
+    "producer": "Nik Weis · St. Urbans-Hof",
+    "materials": "Белый виноград",
+    "production": "Для тихого Urban берут рислинг с участков Мозеля. Брожение ведут так, чтобы сохранить фруктовый аромат и часть естественной сладости винограда.",
+    "finish": "Сочное, с долгой цитрусовой кислинкой.",
+    "pairing": "Острая азиатская закуска, креветки с чили, карри.",
+    "guest": "Это тихий рислинг. Небольшая сладость хорошо смягчает остроту блюда, а цитрусовая кислинка освежает.",
+    "cocktailNote": "Для коктейлей с сухим вином учитывай остаточную сладость Urban.",
+    "appellation": "Mosel",
+    "temperature": "8 °C",
+    "acidity": "Высокая, сочная",
+    "tannins": "Почти неощутимые",
+    "sources": {
+      "materials": [
+        "https://www.nikweis.com/wp-content/uploads/eng_Nik-Weis_Urban-Riesling.pdf#page=1"
+      ],
+      "photo": "https://tienda.cvne.com/es/productos/576-nikweis-urban-botella-75cl.html",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.nikweis.com/wp-content/uploads/eng_Nik-Weis_Urban-Riesling.pdf#page=1"
+    },
+    "strengthEdition": {
+      "value": 10.5,
+      "vintage": 2024,
+      "approximate": true
+    }
+  },
+  {
+    "id": "maximin-riesling",
+    "name": "Maximin Riesling",
+    "aliases": "Максимин рислинг мозель грюнхаус",
+    "about": "Немецкий рислинг Maximin Grünhaus с берегов Рувер, притока Мозеля. На этикетке можно встретить слово Feinherb, обозначающее мягкий вкус с остаточной сладостью.",
+    "taste": "Цитрус, яблоко и косточковые фрукты.",
+    "service": "Подай в бокале для белого вина, слегка суженном кверху. Сохраняй прохладу до следующего налива.",
+    "country": "Германия",
+    "sweetness": "Полусухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Рислинг"
+    ],
+    "region": "Мозель, долина Рувер",
+    "producer": "Maximin Grünhaus",
+    "materials": "Белый виноград",
+    "production": "В стиле Feinherb часть виноградного сахара сохраняют в вине. Она уравновешивает яркую кислотность прохладной долины Рувер.",
+    "finish": "Долгое, с яблоком и лимонной свежестью.",
+    "pairing": "Нежная рыба с фруктовым соусом, пряная свинина.",
+    "guest": "В этом рислинге сочетаются спелые косточковые фрукты и яркая свежесть. Сладость ощущается деликатно.",
+    "cocktailNote": "Лучше предложить отдельно к пряной еде.",
+    "appellation": "Mosel Qualitätswein",
+    "temperature": "9–12 °C",
+    "acidity": "Высокая, устойчивая",
+    "tannins": "Почти неощутимые",
+    "strengthNote": "10,5 % · 2025",
+    "lesson": "Предложи к рыбе с фруктовым соусом. Если гость хочет именно бокал рислинга, в карте есть Nik Weis Urban.",
+    "sources": {
+      "materials": [
+        "https://www.schlumberger.de/weingut-maximin-gruenhaus/maximin-riesling-2025/904016-2025"
+      ],
+      "photo": "https://www.vino.com/en/dettaglio/mosel-qba-maximin-riesling-maximin-grunhaus-2023.html",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://maximingruenhaus.de/en/wines/maximin"
+    }
+  },
+  {
+    "id": "colterenzio-pfefferer",
+    "name": "Colterenzio Pfefferer",
+    "aliases": "Кольтеренцио Кольтеренцо Пфефферер мускат",
+    "about": "Вино из Альто-Адидже на севере Италии. Местное название сорта золотой мускат — Pfefferer, от немецкого слова «перец».",
+    "taste": "Душистый виноград, цветы, спелый персик и лёгкая пряность.",
+    "service": "Выбери тюльпановидный бокал. Оставь место для раскрытия мускатного аромата.",
+    "country": "Италия",
+    "sweetness": "Полусухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Золотой мускат"
+    ],
+    "region": "Альто-Адидже",
+    "producer": "Colterenzio",
+    "materials": "Белый виноград",
+    "production": "Мускат сбраживают в стальных ёмкостях. Контакт с тонким осадком смягчает текстуру, сохраняя цветочный аромат.",
+    "finish": "Душистый виноград и лёгкая перечная пряность.",
+    "pairing": "Мягкий сыр, пряная азиатская кухня, креветки.",
+    "guest": "Аромат как у свежего муската с персиком и цветами. Вино тихое, полусухое и совсем немного пряное.",
+    "maturation": "Несколько месяцев на тонком осадке",
+    "cocktailNote": "Предложи отдельно, чтобы сохранить тонкий аромат сорта.",
+    "appellation": "Vigneti delle Dolomiti IGT",
+    "temperature": "10 °C",
+    "acidity": "Средняя, освежающая",
+    "tannins": "Почти неощутимые",
+    "sources": {
+      "materials": [
+        "https://vinopolis.mx/wp-content/uploads/2024/01/Colterenzio_Pfefferer_EN.pdf#page=1",
+        "https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/"
+      ],
+      "photo": "https://vinpiu.com/vini-bianchi/570-colterenzio-pfefferer-2025-8009219010123.html",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/"
+    },
+    "strengthEdition": {
+      "value": 12.5,
+      "vintage": 2025,
+      "approximate": false
+    }
+  },
+  {
+    "id": "tresors-de-loire-chenin",
+    "name": "Trésors de Loire Chenin",
+    "aliases": "Трезор де Луар шенен блан chenin blanc",
+    "about": "Белое из долины Луары из сорта шенен блан. В этой карте представлена сухая версия шенена.",
+    "taste": "Белые цветы, яблоко и груша. Во вкусе заметна освежающая кислотность.",
+    "service": "Подай охлаждённым в среднем бокале для белого. Дай гостю оценить аромат груши до первого глотка.",
+    "country": "Франция",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Шенен блан"
+    ],
+    "region": "Долина Луары",
+    "producer": "Joseph Verdier",
+    "materials": "Белый виноград",
+    "production": "Шенен блан винифицируют по белому способу, отделяя сок от кожицы перед брожением. Для этой версии выбран сухой стиль.",
+    "finish": "Чистое, с грушей и яблочной кислинкой.",
+    "pairing": "Козий сыр, судак, устрицы.",
+    "guest": "В аромате груша и белые цветы, а вкус сухой и свежий. Отлично подойдёт к козьему сыру.",
+    "recipeIdeas": [
+      "kir"
+    ],
+    "appellation": "Val de Loire IGP",
+    "temperature": "9–11 °C",
+    "acidity": "Выше средней, яблочная",
+    "tannins": "Почти неощутимые",
+    "strengthNote": "12 %",
+    "sources": {
+      "materials": [
+        "https://www.vino.com/en/dettaglio/val-de-loire-igp-chenin-tresors-de-loire-2024.html",
+        "https://megamarket.ru/catalog/details/joseph-verdier-tresors-de-loire-chenin-val-de-loire-igp-2020-100055915180/"
+      ],
+      "photo": "https://moivinoteki.ru/item/tresors-de-loire-chenin.htm",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "paddle-creek-sauvignon-blanc",
+    "name": "Lake Road Paddle Creek Sauvignon Blanc",
+    "aliases": "Лейк Роуд Паддл Крик совиньон блан марлборо",
+    "about": "Совиньон блан из Мальборо. В новозеландской версии этого сорта часто сочетаются тропические фрукты и зелёные травы.",
+    "taste": "Маракуйя, крыжовник и лайм с яркой кислотностью.",
+    "service": "Подай в охлаждённом бокале для белого с суженным краем, небольшими порциями.",
+    "country": "Новая Зеландия",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Совиньон блан"
+    ],
+    "region": "Мальборо",
+    "producer": "Lake Road Wines",
+    "materials": "Белый виноград",
+    "production": "Для свежего стиля совиньона сок отделяют от кожицы и сбраживают при невысокой температуре. Так сохраняют аромат зелени и тропических фруктов.",
+    "finish": "Яркое, с лаймом и крыжовником.",
+    "pairing": "Зелёный салат, севиче, козий сыр.",
+    "guest": "Если любите яркий аромат, попробуйте этот совиньон. В нём маракуйя и крыжовник, в конце свежий лайм.",
+    "recipeIdeas": [
+      "kir"
+    ],
+    "appellation": "Marlborough GI",
+    "temperature": "8–10 °C",
+    "acidity": "Высокая, цитрусовая",
+    "tannins": "Почти неощутимые",
+    "strengthNote": "12,5 % · 2024",
+    "sources": {
+      "materials": [
+        "https://www.marlsauv.com/product/wine-paddle-creek-sauvignon-blanc-2023/",
+        "https://winecantina.ru/catalog/vino/vino-paddle-creek-sauvignon-blanc-2024/"
+      ],
+      "photo": "https://www.trolley.co.uk/product/paddle-creek-sauvignon-blanc/ZKG639",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "priara-pinot-grigio",
+    "name": "Pradio Priara Pinot Grigio",
+    "aliases": "Прадио приара пино гриджо пино гри фриули",
+    "about": "Итальянский пино гриджо из Фриули. Priara — название вина хозяйства Pradio, а Pinot Grigio — сорт винограда.",
+    "taste": "Груша, дыня и розовый грейпфрут. Мягкая текстура.",
+    "service": "Подай в среднем бокале для белого. Перед розливом сверь название Priara на этикетке.",
+    "country": "Италия",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Пино гриджо"
+    ],
+    "region": "Фриули — Венеция-Джулия",
+    "producer": "Pradio",
+    "materials": "Виноград пино гриджо",
+    "production": "У пино гриджо серо-розовая кожица. Для белого стиля сок быстро отделяют от кожицы, ограничивая переход цвета и терпких веществ.",
+    "finish": "Свежая груша с горчинкой грейпфрута.",
+    "pairing": "Белая рыба, паста с моллюсками, салат с грушей.",
+    "guest": "Это мягкое сухое белое с грушей и лёгким грейпфрутом. Подойдёт к деликатной рыбе.",
+    "recipeIdeas": [
+      "kir"
+    ],
+    "appellation": "Friuli DOC",
+    "temperature": "9–11 °C",
+    "acidity": "Средняя, свежая",
+    "tannins": "Очень слабые",
+    "lesson": "Предложи к пасте с морепродуктами, если гость ищет сухое белое без ярких травяных нот.",
+    "sources": {
+      "materials": [
+        "https://www.tastings.com/Wine-Review/Pradio-2022-Priara-Pinot-Grigio-Friuli-DOC-Italy-12-18-2023.aspx"
+      ],
+      "photo": "https://strauchswein.de/Priara-Pinot-Grigio-Friuli-DOC/9783865283821",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://pradio.it/en/wines/"
+    },
+    "strength": 13
+  },
+  {
+    "id": "les-iles-blanches",
+    "name": "Les Îles Blanches",
+    "aliases": "Лез Иль Бланш вионье viognier",
+    "about": "Французское белое из сорта вионье. Его характерная черта — насыщенный цветочно-фруктовый аромат при сухом вкусе.",
+    "taste": "Спелый абрикос, груша и белые цветы. Во рту вино кажется округлым.",
+    "service": "Возьми бокал с широкой чашей. Избегай сильного охлаждения, чтобы не потерять аромат абрикоса.",
+    "country": "Франция",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Вионье"
+    ],
+    "producer": "Cellier des Chartreux",
+    "materials": "Белый виноград",
+    "production": "Вионье винифицируют в сухом стиле. Зрелость винограда даёт насыщенный аромат абрикоса даже при небольшом содержании сахара.",
+    "finish": "Округлое, с косточковыми фруктами и цветами.",
+    "pairing": "Курица в сливочном соусе, запечённая тыква, бри.",
+    "guest": "Пахнет спелыми абрикосами и цветами, но вино сухое. Вкус мягкий и объёмный.",
+    "region": "Окситания, Гар",
+    "cocktailNote": "Предложи самостоятельно, особенно к блюдам со сливочным соусом.",
+    "appellation": "Gard IGP",
+    "temperature": "10–12 °C",
+    "acidity": "Умеренная, мягкая",
+    "tannins": "Почти неощутимые",
+    "strengthNote": "13,5 %",
+    "sources": {
+      "materials": [
+        "https://somersetwinecompany.com/collections/all/products/viognier-cellier-des-chartreux"
+      ],
+      "photo": "https://www.caves-gayrel.fr/140-les-iles-blanches-viognier-igp-gard.html",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "nastl-gruner-veltliner",
+    "name": "Nastl Grüner Veltliner Klassik",
+    "aliases": "Настль Настл грюнер вельтлинер классик",
+    "about": "Австрийский грюнер вельтлинер в стиле Klassik. У этого сорта есть узнаваемая перечная нота.",
+    "taste": "Хрустящее зелёное яблоко и цитрус.",
+    "service": "Подай охлаждённым в тюльпановидном бокале для белого вина.",
+    "country": "Австрия",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Грюнер вельтлинер"
+    ],
+    "producer": "Weingut Nastl",
+    "materials": "Белый виноград",
+    "production": "В стиле Klassik сохраняют свежесть грюнера. Перечная нота характерна для самого винограда и появляется без добавления специй.",
+    "finish": "Зелёное яблоко и характерный белый перец.",
+    "pairing": "Спаржа, венский шницель, овощи на гриле.",
+    "guest": "Это сухое белое с зелёным яблоком. В конце можно уловить тонкий аромат белого перца.",
+    "region": "Нижняя Австрия",
+    "recipeIdeas": [
+      "kir"
+    ],
+    "appellation": "Niederösterreich · зону уточнить по этикетке",
+    "temperature": "9–11 °C",
+    "acidity": "Выше средней, освежающая",
+    "tannins": "Очень слабые",
+    "strengthNote": "12 % · 2024",
+    "sources": {
+      "materials": [
+        "https://iwsc.net/results/detail/165400/grner-veltliner-klassik-2024"
+      ],
+      "photo": "https://jeroboamstrade.co.uk/product/2024-gruner-veltliner-klassik-niederosterreich-weingut-nastl/",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "medusa-albarino",
+    "name": "Medusa Albariño",
+    "aliases": "Медуза альбариньо риас байшас",
+    "about": "Альбариньо из Риас-Байшас на атлантическом побережье Галисии. Сорт сохраняет заметную кислотность даже при спелом фруктовом аромате.",
+    "taste": "Лимонная цедра, белый персик и лёгкая солоноватость.",
+    "service": "Подай в небольшом бокале для белого вина. Оставь бутылку в ведёрке со льдом и водой.",
+    "country": "Испания",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Альбариньо"
+    ],
+    "region": "Галисия",
+    "producer": "Pagos del Rey",
+    "materials": "Белый виноград",
+    "production": "Сок альбариньо сбраживают при 16 °C в стальных ёмкостях. Так сохраняют свежесть и аромат белых фруктов.",
+    "finish": "Лимонная цедра и едва заметная солоноватость.",
+    "pairing": "Устрицы, гребешки, осьминог с паприкой.",
+    "guest": "Свежий испанский альбариньо с лимоном и белым персиком. Лёгкая солоноватость особенно хороша с морепродуктами.",
+    "cocktailNote": "Предложи чистым к морепродуктам.",
+    "appellation": "Rías Baixas DO",
+    "temperature": "8–10 °C",
+    "acidity": "Высокая, лимонная",
+    "tannins": "Почти неощутимые",
+    "strength": 12.5,
+    "sources": {
+      "materials": [
+        "https://felixsolisavantis.com/en/wine/medusa/"
+      ],
+      "photo": "https://secure.carrefour.com.br/vinho-espanhol-medusa-albarino-750ml-mp931983246/p",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://felixsolisavantis.com/en/wine/medusa/"
+    }
+  },
+  {
+    "id": "la-demoiselle-de-bourgeois",
+    "name": "Henri Bourgeois La Demoiselle de Bourgeois",
+    "aliases": "Анри Буржуа Henri Bourgeois ла демуазель де буржуа пуйи фюме совиньон блан sauvignon blanc Henri Borgeois La Demoiselle De Bourgeois",
+    "about": "La Demoiselle de Bourgeois — совиньон блан из Пуйи-Фюме в долине Луары. Слово Fumé на этикетке указывает на название аппелласьона.",
+    "taste": "Цитрус, белые цветы и тонкая дымно-минеральная нота.",
+    "service": "Дай вину раскрыться в достаточно широком бокале для белого, без сильного переохлаждения.",
+    "country": "Франция",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Белое",
+    "grapes": [
+      "Совиньон блан"
+    ],
+    "region": "Долина Луары, Пуйи-Фюме",
+    "producer": "Henri Bourgeois",
+    "materials": "Белый виноград",
+    "production": "Основную часть сусла сбраживают в стали, меньшую — в дубовых бочках. Выдержка на тонком осадке добавляет вину объёма.",
+    "finish": "Долгое, сухое, со свежим цитрусом и лёгкой дымной нотой.",
+    "pairing": "Морской окунь, гребешки, свежий козий сыр.",
+    "guest": "У этого совиньона из Луары тонкий цитрусовый аромат с лёгкой дымной нотой. Вкус сухой и долгий.",
+    "maturation": "7–8 месяцев на тонком осадке",
+    "cocktailNote": "Для знакомства со стилем Пуйи-Фюме предложи в чистом виде.",
+    "appellation": "Pouilly-Fumé AOP",
+    "temperature": "10–12 °C",
+    "acidity": "Высокая, цитрусовая",
+    "tannins": "Почти неощутимые",
+    "strengthNote": "13 % · 2019",
+    "sources": {
+      "materials": [
+        "https://famillebourgeois-sancerre.com/wp-content/uploads/2021/06/La-Demoiselle-de-Bourgeois-Pouilly-Fume-FR.pdf#page=1",
+        "https://www.falstaff.com/en/wines/domaine-henri-bourgeois-2019-henri-bourgeois-la-demoiselle-de-bourgeois"
+      ],
+      "photo": "https://winegroup.vn/ruou-vang-henri-bourgeois-la-demoiselle-de-bourgeois-pouilly-fume",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  }
+]

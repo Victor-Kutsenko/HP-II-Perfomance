@@ -71,3 +71,11 @@ class PriceTests(unittest.TestCase):
         self.assertEqual(wines, {'a': [(125, 790), (750, 4400)], 'b': [(None, 1080)]})
         with self.assertRaises(ValueError):
             extract([(108, 830, '390.-')], False)
+
+    def test_old_spellings_still_identify_the_same_products(self):
+        from scripts.check_menu import normalize
+        for old, new in [('Sarti Rose', 'Sarti Rosa'), ('Espolon Anejo', 'Espolòn Añejo'),
+                         ('The Macallan 12', 'The Macallan 12 Y.O.'),
+                         ('Henri Borgeois "La Demoiselle De Bourgeois"', 'Henri Bourgeois La Demoiselle de Bourgeois'),
+                         ('Geoffrey "Rose de Saignee"', 'Geoffroy Rosé de Saignée')]:
+            self.assertEqual(normalize(old), normalize(new))

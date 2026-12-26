@@ -1,0 +1,132 @@
+[
+  {
+    "id": "torres-10",
+    "name": "Torres 10",
+    "aliases": "Торрес 10",
+    "about": "Испанский виноградный бренди. Тёмный оттенок и древесный аромат связаны с выдержкой в дубе.",
+    "taste": "Сухофрукты, тёплые пряности и дуб.",
+    "service": "Подай после еды в бокале-тюльпане. Если гость просит коньяк, уточни, подойдёт ли испанский бренди.",
+    "type": "Бренди",
+    "country": "Испания",
+    "producer": "Torres Brandy",
+    "materials": "Виноградное вино",
+    "production": "В системе солера часть более зрелого бренди отбирают для розлива, а объём пополняют молодыми спиртами. Цифра 10 входит в название бренди.",
+    "finish": "Длительное, с дубом и сухими пряностями.",
+    "pairing": "Инжир, выдержанный манчего, горький шоколад.",
+    "guest": "Этот испанский бренди пахнет сухофруктами и дубом. Хорошо подходит к сыру после ужина.",
+    "region": "Каталония",
+    "strength": 38,
+    "maturation": "Солера, американский дуб",
+    "recipeIdeas": [
+      "brandy-crusta",
+      "suffering-bastard"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.torresbrandy.com/en/brandies/torres-10",
+        "https://www.torresbrandy.com/es/brandies/torres-10"
+      ],
+      "photo": "https://www.igldutyfree.com/index.php?product_id=90&route=product%2Fproduct",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "pere-magloire-vsop",
+    "name": "Père Magloire VSOP",
+    "aliases": "Пер Маглуар кальвадос",
+    "about": "Нормандский кальвадос. Сырьём для перегонки служит яблочный сидр. Маркировка VSOP означает минимум четыре года выдержки.",
+    "taste": "Спелое яблоко, печёные фрукты и ваниль от дуба.",
+    "service": "Подай после еды в небольшом тюльпане, без льда, чтобы сохранить аромат яблок.",
+    "type": "Кальвадос",
+    "country": "Франция",
+    "region": "Нормандия, Пеи-д’Ож",
+    "producer": "Père Magloire",
+    "materials": "Яблочный сидр",
+    "production": "Сидр перегоняют дважды в медных кубах. Затем дистиллят созревает в дубе, приобретая оттенки ванили.",
+    "finish": "Печёное яблоко, лесной орех и мягкий дуб.",
+    "pairing": "Камамбер, яблочный тарт, свинина с яблоками.",
+    "guest": "Представьте печёное яблоко с ванилью. Это кальвадос из Нормандии, его делают из яблочного сидра.",
+    "strength": 40,
+    "maturation": "Не менее 4 лет",
+    "recipeIdeas": [
+      "angel-face"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.calvados-pere-magloire.com/en/calvados-v-s-o-p/",
+        "https://iwsc.net/results/detail/162251/vsop-pays-dauge"
+      ],
+      "photo": "https://www.emporiabrands.com/our-portfolio/p/pere-magloire-fine-vsop-calvados-pw2ta",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "frapin-vs",
+    "name": "Frapin VS 1270 Grande Champagne",
+    "aliases": "Фрапен Фрапин ВС Гранд Шампань Frapin 1270",
+    "about": "Коньяк категории VS из Гранд-Шампани. Число 1270 на этикетке отсылает к началу истории семьи Фрапен в этом регионе.",
+    "taste": "Цветы винограда, липа и лёгкая дубовая ваниль.",
+    "service": "Подай в бокале-тюльпане при комнатной температуре. Не нагревай коньяк над пламенем.",
+    "type": "Коньяк",
+    "country": "Франция",
+    "producer": "Cognac Frapin",
+    "materials": "Виноград сорта уни блан",
+    "production": "Из винограда со своих участков в Гранд-Шампани дом Frapin делает вино, перегоняет его на осадке и выдерживает спирты в бочках из лимузенского дуба.",
+    "finish": "Липовый цвет и лёгкая ваниль.",
+    "pairing": "Белая птица, абрикосовый тарт.",
+    "guest": "У этого коньяка лёгкий цветочный аромат. Он подойдёт и в чистом виде, и в цитрусовом «Сайдкаре».",
+    "region": "Коньяк, Гранд-Шампань",
+    "maturation": "VS · не менее 2 лет",
+    "recipeIdeas": [
+      "sidecar",
+      "alexander",
+      "horses-neck"
+    ],
+    "strength": 40,
+    "sources": {
+      "materials": [
+        "https://www.cognac-frapin.com/en/cognacs/heritage-de-la-maison/frapin-1270",
+        "https://www.chamberswines.com/ca/producer/cognac-frapin/fra100/frapin-1270-cognac-grande-champagne"
+      ],
+      "photo": "https://www.conalco.de/Frapin-Cognac-1270-Grande-Champagne-0-7L-40-vol",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "frapin-vsop",
+    "name": "Frapin VSOP",
+    "aliases": "Фрапен Фрапин ВСОП",
+    "about": "Коньяк Гранд-Шампани. Дом Frapin перегоняет вино с осадком и выдерживает спирты в лимузенском дубе.",
+    "taste": "Апельсин, сухие цветы и деликатная ваниль.",
+    "service": "Предложи без льда, чтобы раскрыть аромат. Объясни, что VSOP указывает на более долгую минимальную выдержку, чем VS.",
+    "type": "Коньяк",
+    "country": "Франция",
+    "lesson": "Гранд-Шампань здесь означает зону производства коньяка. Дом выращивает виноград, перегоняет вино и выдерживает спирты в одном поместье.",
+    "producer": "Cognac Frapin",
+    "materials": "Виноград сорта уни блан",
+    "production": "Вино дважды перегоняют вместе с дрожжевым осадком. Для созревания спиртов используют бочки из лимузенского дуба.",
+    "finish": "Сушёный апельсин, цветы и ваниль.",
+    "pairing": "Утиный паштет, шоколад с апельсином.",
+    "guest": "Здесь аромат сушёного апельсина и цветов сочетается с мягкой ванилью дуба. Хороший дижестив.",
+    "region": "Коньяк, Гранд-Шампань",
+    "maturation": "VSOP · не менее 4 лет",
+    "recipeIdeas": [
+      "sidecar",
+      "french-connection",
+      "sazerac"
+    ],
+    "strength": 40,
+    "sources": {
+      "materials": [
+        "https://www.cognac-frapin.com/en/cognacs/heritage-de-la-maison/frapin-vsop",
+        "https://frapin.cognatheque.com/fr/cognac-frapin-online/1981-frapin-vsop.html"
+      ],
+      "photo": "https://whisky.nl/frapin-vsop-70cl.html",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  }
+]

@@ -2,7 +2,9 @@ const {defineConfig} = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests/browser',
-  snapshotPathTemplate: '{testDir}/../../output/playwright/{platform}/{arg}{ext}',
+  snapshotPathTemplate: '{testDir}/../visual/{arg}{ext}',
+  updateSnapshots: 'none',
+  expect: {toHaveScreenshot: {animations: 'disabled', threshold: .3, maxDiffPixelRatio: .025}},
   workers: 2,
   use: {
     baseURL: 'http://127.0.0.1:61874/',

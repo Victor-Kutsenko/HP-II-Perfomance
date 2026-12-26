@@ -1,0 +1,463 @@
+[
+  {
+    "id": "martini-asti",
+    "name": "Martini Asti DOCG",
+    "aliases": "Мартини Асти мускат Moscato сладкое Martini ASTI DOC",
+    "about": "Сладкое игристое вино из белого муската. Его производят в Пьемонте на севере Италии.",
+    "taste": "Свежий виноград, персик и цветы акации. Мягкие пузырьки и выраженная сладость.",
+    "service": "Подай в охлаждённом тюльпане для игристого. Наливай в два приёма, давая пене осесть.",
+    "country": "Италия",
+    "type": "Игристое вино",
+    "color": "Белое",
+    "sweetness": "Сладкое",
+    "grapes": [
+      "Белый мускат"
+    ],
+    "lesson": "Если гость выбирает между Martini Asti и Martini Prosecco, уточни, насколько сладкое вино он любит. Asti заметно слаще.",
+    "region": "Пьемонт",
+    "producer": "Martini & Rossi",
+    "materials": "Белый мускат",
+    "production": "Мускатное сусло сбраживают в закрытом резервуаре. Брожение останавливают охлаждением, сохраняя природный сахар винограда и пузырьки.",
+    "finish": "Сладкое, с персиком и цветами акации.",
+    "pairing": "Персиковый тарт, клубника, лёгкий бисквит.",
+    "guest": "Это сладкое итальянское игристое с ароматом винограда и персика. Попробуйте его с фруктовым десертом.",
+    "strength": 7,
+    "cocktailNote": "В «Беллини» используется просекко. С Asti персиковый коктейль будет заметно слаще.",
+    "appellation": "Asti DOCG",
+    "temperature": "6–8 °C",
+    "acidity": "Деликатная на фоне сладости",
+    "tannins": "Почти неощутимые",
+    "sources": {
+      "materials": [
+        "https://www.martini.com/products/martini-asti/",
+        "https://sainsburys.co.uk/groceries/product/martini-asti-italian-sparkling-wine-75cl",
+        "https://www.bacardilimited.com/nutrition/martini?brand_locale=en-GL"
+      ],
+      "photo": "https://saboresmas.blogspot.com/2012/12/nuevos-espumantes-de-martini.html",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
+    },
+    "allergenStatement": "В англоязычных данных Bacardi указаны сульфиты. Русская версия отличается. Уточни состав по маркировке конкретной бутылки.",
+    "strengthSource": "Данные Bacardi для России. Сверь с этикеткой."
+  },
+  {
+    "id": "martini-prosecco",
+    "name": "Martini Prosecco DOC",
+    "aliases": "Мартини просекко глера",
+    "about": "Итальянское просекко на основе сорта глера. Из трёх игристых Martini это вариант для гостя, которому нравится свежий фруктовый аромат.",
+    "taste": "Яблоко, груша и белые цветы. Во вкусе заметно меньше сладости, чем у Asti.",
+    "service": "Подай в тюльпане для игристого. При подаче маленькой бутылки открой её перед гостем.",
+    "country": "Италия",
+    "type": "Игристое вино",
+    "color": "Белое",
+    "grapes": [
+      "Глера"
+    ],
+    "producer": "Martini & Rossi",
+    "materials": "Белый виноград",
+    "production": "Повторное брожение проходит в закрытом резервуаре под давлением. Такой метод помогает сохранить яблочные и цветочные ароматы глеры.",
+    "finish": "Груша и свежая яблочная кислинка.",
+    "pairing": "Прошутто, гриссини, креветки.",
+    "guest": "Если хочется игристого легче и свежее, чем сладкое Asti, предложу просекко с ароматом груши и яблока.",
+    "region": "Северо-восток Италии",
+    "strength": 11.5,
+    "recipeIdeas": [
+      "spritz",
+      "bellini",
+      "mimosa"
+    ],
+    "appellation": "Prosecco DOC",
+    "temperature": "6–8 °C",
+    "acidity": "Средняя, освежающая",
+    "tannins": "Почти неощутимые",
+    "sweetness": "Экстра драй",
+    "sources": {
+      "materials": [
+        "https://www.martini.com/products/martini-prosecco/",
+        "https://www.diffordsguide.com/beer-wine-spirits/1908/martini-prosecco-doc",
+        "https://www.bacardilimited.com/nutrition/martini?brand_locale=en-GL"
+      ],
+      "photo": "https://bevasarlas.tesco.hu/groceries/hu-HU/products/121323085",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
+    },
+    "allergenStatement": "В англоязычных данных Bacardi указаны сульфиты. Русская версия отличается. Уточни состав по маркировке конкретной бутылки."
+  },
+  {
+    "id": "martini-brut",
+    "name": "Martini Brut",
+    "aliases": "Мартини брют сухое",
+    "about": "Сухое итальянское игристое Martini. Слово Brut указывает на уровень сахара, а не на сорт винограда.",
+    "taste": "Зелёное яблоко и цитрус с лёгкой цветочной нотой.",
+    "service": "Подай хорошо охлаждённым во флюте или тюльпане. Лей по стенке, чтобы сдержать пену.",
+    "country": "Италия",
+    "type": "Игристое вино",
+    "color": "Белое",
+    "sweetness": "Брют",
+    "producer": "Martini & Rossi",
+    "materials": "Белый виноград",
+    "production": "Базовые вина смешивают и проводят вторичное брожение в резервуаре. Категория Brut указывает на небольшое содержание сахара.",
+    "finish": "Сухое, с зелёным яблоком и лимоном.",
+    "pairing": "Солёный миндаль, кальмар, брускетта с рыбой.",
+    "guest": "Из игристых Martini это вариант для любителей сухого вкуса. Пахнет зелёным яблоком и цитрусами.",
+    "region": "Север Италии",
+    "strength": 11.5,
+    "cocktailNote": "Для вариаций с сухим игристым. В «Мимозе» нашего каталога указано просекко.",
+    "appellation": "Vino Spumante · без указания DOC",
+    "temperature": "6–8 °C",
+    "acidity": "Заметная, свежая",
+    "tannins": "Почти неощутимые",
+    "grapes": [
+      "Глера",
+      "Пино бьянко"
+    ],
+    "blend": "Глера, пино бьянко и другие белые сорта. Сверь выпуск.",
+    "sources": {
+      "materials": [
+        "https://www.martini.com/products/martini-brut/",
+        "https://nesco.ru/product/igristoe_vino_martini_bryut_beloe_sukhoe_0_75_l/",
+        "https://www.bacardilimited.com/nutrition/martini?brand_locale=uk-UA"
+      ],
+      "photo": "https://simplealcohol.com/products/martini-brut-sparkling-wine",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
+    },
+    "allergenStatement": "В англоязычных данных Bacardi указаны сульфиты. Русская версия отличается. Уточни состав по маркировке конкретной бутылки."
+  },
+  {
+    "id": "bruni-prosecco",
+    "name": "Bruni Prosecco Extra Dry",
+    "aliases": "Бруни просекко экстра драй глера",
+    "about": "Просекко в категории Extra Dry. На шкале сладости игристых Extra Dry обычно чуть слаще, чем Brut.",
+    "taste": "Спелая груша, яблоко, лимон и лёгкая сладость.",
+    "service": "Подай в узком тюльпане для игристого. Бутылку между подачами держи в холоде.",
+    "country": "Италия",
+    "type": "Игристое вино",
+    "color": "Белое",
+    "sweetness": "Экстра драй",
+    "grapes": [
+      "Глера"
+    ],
+    "producer": "Bruni",
+    "materials": "Белый виноград",
+    "production": "Вторичное брожение проводят в герметичном резервуаре по методу Шарма. В стиле Extra Dry сохраняется лёгкая сладость.",
+    "finish": "Мягкое, с грушей и лимонной свежестью.",
+    "pairing": "Брускетта с прошутто, морепродукты, дыня.",
+    "guest": "У этого просекко мягкий грушевый вкус. Extra Dry на этикетке означает, что оно чуть слаще брюта.",
+    "region": "Венето",
+    "strength": 11,
+    "recipeIdeas": [
+      "spritz",
+      "bellini",
+      "mimosa"
+    ],
+    "appellation": "Prosecco DOC",
+    "temperature": "6–8 °C",
+    "acidity": "Средняя, сочная",
+    "tannins": "Почти неощутимые",
+    "sources": {
+      "materials": [
+        "https://www.1nos.ru/bruni/",
+        "https://port-alliance.ru/catalog/igristye_vina/vino_igristoe_bruni_prosekko_ekstra_dray_v_p_u_11_0_75_l_beloe_bryut/"
+      ],
+      "photo": "https://winezone.ru/shampanskoe/bruni-prosekko-ekstra-dray",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "pradio-passaparola",
+    "name": "Pradio PassaParola Prosecco",
+    "aliases": "Прадио пассапарола пасса парола просекко глера",
+    "about": "Просекко хозяйства Pradio из северо-восточной Италии. PassaParola легко отличить от тихого Priara того же производителя по надписи Prosecco на этикетке.",
+    "taste": "Фруктово-цветочный аромат, тонкий дрожжевой оттенок и устойчивые пузырьки.",
+    "service": "Подай в бокале для игристого при рекомендованных хозяйством 8 °C.",
+    "country": "Италия",
+    "type": "Игристое вино",
+    "color": "Белое",
+    "grapes": [
+      "Глера"
+    ],
+    "strength": 11,
+    "lesson": "Pradio рекомендует подавать PassaParola при 8 °C. Предложи его к лёгкой закуске, рыбе или моллюскам.",
+    "producer": "Pradio",
+    "materials": "Белый виноград",
+    "production": "Pradio использует виноград собственных участков во Фриули. При повторном брожении образуются пузырьки, а в аромате появляется тонкая дрожжевая нота.",
+    "finish": "Стойкое, со свежим фруктовым оттенком.",
+    "pairing": "Мидии, белая рыба, лёгкие овощные закуски.",
+    "guest": "Это просекко из Фриули с цветочным ароматом и стойкими пузырьками. Хорошо подходит к моллюскам.",
+    "region": "Фриули — Венеция-Джулия",
+    "recipeIdeas": [
+      "spritz",
+      "bellini",
+      "mimosa"
+    ],
+    "appellation": "Prosecco DOC",
+    "temperature": "8 °C",
+    "acidity": "Освежающая, выше средней",
+    "tannins": "Почти неощутимые",
+    "sweetness": "Брют",
+    "sources": {
+      "materials": [
+        "https://www.pradio.it/en/13-wines-en/24-passaparola",
+        "https://www.gamberorosso.it/prodotti/vino/prosecco-brut-passaparola/"
+      ],
+      "photo": "https://www.kupi.cz/sleva/prosecco-passa-parola-doc-pradio",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://pradio.it/en/wines/"
+    }
+  },
+  {
+    "id": "sumarroca-brut-reserva",
+    "name": "Cava Sumarroca Brut Reserva",
+    "aliases": "Кава сумаррока сумарока брют резерва",
+    "about": "Испанская кава с повторным брожением в бутылке. Выдержка на дрожжевом осадке добавляет к свежим фруктам оттенки выпечки.",
+    "taste": "Яблоко, цитрус и хлебная корочка. Мелкие пузырьки.",
+    "service": "Выбери тюльпан для игристого с расширенной чашей, чтобы раскрылись ноты выпечки.",
+    "country": "Испания",
+    "type": "Игристое вино",
+    "color": "Белое",
+    "sweetness": "Брют",
+    "lesson": "Проверь год на этикетке. Способ выдержки и крепость выше приведены по разным выпускам.",
+    "producer": "Sumarroca",
+    "materials": "Белый виноград",
+    "production": "Вторичное брожение проходит в бутылке. За время контакта с дрожжевым осадком формируются мелкие пузырьки и ноты хлебной корочки.",
+    "finish": "Сухое, с лимоном и поджаренным хлебом.",
+    "pairing": "Крокеты, хамон, жареные кальмары.",
+    "guest": "Испанская кава с мелкими пузырьками и ароматом хлебной корочки. Я бы предложил её к хрустящим закускам.",
+    "region": "Каталония, Пенедес",
+    "maturation": "Не менее 20 месяцев по описанию линейки, 24 месяца для урожая 2023 года",
+    "cocktailNote": "Подойдёт для вариации «Френч 75» на каве. В классическом рецепте используется шампанское.",
+    "appellation": "Cava DO",
+    "temperature": "7–9 °C",
+    "acidity": "Выше средней, цитрусовая",
+    "tannins": "Почти неощутимые",
+    "blend": "Макабео, парельяда, шарелло и немного шардоне (2022 и 2023).",
+    "sources": {
+      "materials": [
+        "https://clubsumarroca.com/shop/en/cava/408-brut-reserva.html",
+        "https://clubsumarroca.com/shop/en/index.php?controller=attachment&id_attachment=135#page=1"
+      ],
+      "photo": "https://www.consum.es/guias/vino-espumoso/sumarroca-075l/",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://sumarroca.es/en/product/?pid=408"
+    },
+    "strength": 12,
+    "allergens": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "urban-riesling-sekt",
+    "name": "Urban Riesling Sekt",
+    "aliases": "Урбан рислинг зект сект Ник Вайс брют",
+    "about": "Игристый рислинг Nik Weis. На немецкой этикетке слово Sekt помогает отличить его от тихого Urban Riesling.",
+    "taste": "Цитрус, яблоко и белые цветы. Пузырьки подчёркивают кислотность рислинга.",
+    "service": "Подай в тюльпане для игристого. Убедись, что на бутылке есть обозначение Sekt.",
+    "country": "Германия",
+    "type": "Игристое вино",
+    "color": "Белое",
+    "grapes": [
+      "Рислинг"
+    ],
+    "producer": "Nik Weis · St. Urbans-Hof",
+    "materials": "Белый виноград",
+    "production": "Из рислинга делают базовое вино для игристого. Углекислый газ подчёркивает природную кислотность сорта и аромат зелёного яблока.",
+    "finish": "Цитрусовое, с сочной яблочной кислинкой.",
+    "pairing": "Канапе с рыбой, креветки в темпуре, лёгкие сыры.",
+    "guest": "Это игристая версия рислинга Urban. Пузырьки особенно подчёркивают его яблочную свежесть.",
+    "region": "Мозель",
+    "cocktailNote": "Как самостоятельный аперитив. Для «Спритца» по карте нужно просекко.",
+    "appellation": "Немецкий Sekt · зону проверить на бутылке",
+    "temperature": "7–9 °C",
+    "acidity": "Высокая, яркая",
+    "tannins": "Почти неощутимые",
+    "sweetness": "Брют",
+    "strengthNote": "12 %",
+    "sources": {
+      "materials": [
+        "https://moivinoteki.ru/item/urban-riesling-sekt.htm"
+      ],
+      "photo": "https://moivinoteki.ru/item/urban-riesling-sekt.htm",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "sumarroca-rose",
+    "name": "Cava Sumarroca Rosé",
+    "aliases": "Кава сумаррока сумарока розе розовое брют",
+    "about": "Розовая кава Sumarroca. Короткий контакт с кожицей красного винограда придаёт вину цвет и ягодный аромат.",
+    "taste": "Земляника, малина и освежающая кислотность. Вкус сухой, несмотря на аромат спелых ягод.",
+    "service": "Подай в прозрачном тюльпане для игристого, чтобы гость смог оценить розовый цвет.",
+    "country": "Испания",
+    "type": "Игристое вино",
+    "color": "Розовое",
+    "lesson": "Уточни год урожая перед описанием купажа. В Reserva Brut Rosé 2023 цвет даёт пино нуар. Уточни, ждёт ли гость сладости от розового игристого.",
+    "producer": "Sumarroca",
+    "materials": "Виноград · состав зависит от урожая",
+    "production": "Контакт с кожицей пино нуара придаёт вину розовый цвет. Повторное брожение проходит в бутылке.",
+    "finish": "Сухое, с малиной и свежей земляникой.",
+    "pairing": "Лосось, брускетта с томатами, тартар из тунца.",
+    "guest": "У розовой кавы аромат спелой земляники, при этом вкус сухой. Хорошее сочетание с лососем.",
+    "region": "Каталония, Пенедес",
+    "cocktailNote": "Для ягодной вариации игристого коктейля учитывай собственный аромат вина.",
+    "appellation": "Cava DO",
+    "temperature": "7–9 °C",
+    "acidity": "Выше средней, ягодная",
+    "tannins": "Очень деликатные",
+    "blend": "Для Reserva Brut Rosé 2023 — макабео и пино нуар.",
+    "sweetness": "Брют",
+    "maturation": "Около 14 месяцев в бутылке на осадке",
+    "sources": {
+      "materials": [
+        "https://clubsumarroca.com/shop/en/sparkling-wine/410-brut-rose.html",
+        "https://clubsumarroca.com/shop/en/index.php?controller=attachment&id_attachment=97#page=1",
+        "https://clubsumarroca.com/shop/es/index.php?controller=attachment&id_attachment=96#page=1"
+      ],
+      "photo": "https://somersetwinecompany.com/products/cava-rose-sumarroca",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://sumarroca.es/en/product/?pid=410"
+    },
+    "strength": 12,
+    "allergens": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "veuve-ambal-excellence",
+    "name": "Veuve Ambal Cuvée Excellence Blanc Brut",
+    "aliases": "Вёв Амбаль вев амбаль кюве экселанс блан брют креман бургундия",
+    "about": "Белый креман из Бургундии. Второе брожение проходит в бутылке, как у шампанского, но вино происходит из другого региона Франции.",
+    "taste": "Груша, цитрус и сливочные ноты.",
+    "service": "Используй тюльпановидный бокал для игристого. Дай вину минуту, чтобы раскрылись ореховые ноты.",
+    "country": "Франция",
+    "type": "Игристое вино",
+    "color": "Белое",
+    "sweetness": "Брют",
+    "region": "Бургундия",
+    "producer": "Veuve Ambal",
+    "materials": "Белый и красный виноград",
+    "production": "Креман делают традиционным методом с брожением в бутылке. Долгий контакт с дрожжевым осадком добавляет ореховые и сливочные ноты.",
+    "finish": "Фундук и тёплая сдоба.",
+    "pairing": "Мягкие сыры, тарталетки с грибами, гребешки.",
+    "guest": "Если нравится аромат свежей выпечки, попробуйте этот бургундский креман. У него тонкие пузырьки и ореховое послевкусие.",
+    "maturation": "Не менее 18 месяцев на осадке",
+    "cocktailNote": "Для вариации «Френч 75» на кремане. В исходной карте указано шампанское.",
+    "appellation": "Crémant de Bourgogne AOP",
+    "temperature": "7–8 °C",
+    "acidity": "Свежая, сбалансированная",
+    "tannins": "Почти неощутимые",
+    "grapes": [
+      "Пино нуар",
+      "Шардоне",
+      "Гаме"
+    ],
+    "strengthNote": "12 %",
+    "sources": {
+      "materials": [
+        "https://veuveambal.com/en/boutique/cuvee-excellence-blanc-brut/",
+        "https://www.bodeboca.fr/vin/veuve-ambal-cuvee-excellence-blanc-brut"
+      ],
+      "photo": "https://simplewine.ru/catalog/product/cuvee_excellence_blanc_brut_075_145205/",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://veuveambal.com/en/our-wines/cuvee-excellence-blanc-brut"
+    }
+  },
+  {
+    "id": "moet-brut-imperial",
+    "name": "Moët & Chandon Brut Impérial",
+    "aliases": "Моэт моет шандон брют империал шампанское",
+    "about": "Классическое шампанское дома Moët & Chandon. В купаже сочетаются пино нуар, менье и шардоне.",
+    "taste": "Зелёное яблоко и цитрус, затем бриошь и свежий орех.",
+    "service": "Покажи этикетку перед открытием. Подай в бокале-тюльпане для шампанского.",
+    "country": "Франция",
+    "type": "Игристое вино",
+    "color": "Белое",
+    "sweetness": "Брют",
+    "grapes": [
+      "Пино нуар",
+      "Менье",
+      "Шардоне"
+    ],
+    "region": "Шампань",
+    "producer": "Moët & Chandon",
+    "materials": "Белый и красный виноград",
+    "production": "Смешивают вина трёх сортов с добавлением резервных вин прошлых лет. Повторное брожение проходит в бутылке.",
+    "finish": "Сухое, с цитрусом, бриошью и свежим орехом.",
+    "pairing": "Устрицы, гребешки, тартар из лосося.",
+    "guest": "Классический брют из Шампани. Зелёное яблоко и цитрус переходят в мягкий аромат бриоши.",
+    "maturation": "На осадке в бутылке",
+    "recipeIdeas": [
+      "champagne-cocktail",
+      "french-75",
+      "old-cuban"
+    ],
+    "appellation": "Champagne AOC",
+    "temperature": "8–10 °C",
+    "acidity": "Высокая, живая",
+    "tannins": "Почти неощутимые",
+    "strengthNote": "12 или 12,5 % в зависимости от выпуска",
+    "sources": {
+      "materials": [
+        "https://www.moet.com/en-int/moet-imperial",
+        "https://www.sainsburys.co.uk/groceries/product/mo-t-chandon-brut-imperial-champagne-75cl",
+        "https://sainsburys.co.uk/groceries/product/mo-t-chandon-brut-imperial-champagne-37-5cl"
+      ],
+      "photo": "https://sarabibeach.com/products/moet-chandon-brut-imperial",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://shop-au.moet.com/products/imperial-champagne-75cl"
+    },
+    "allergens": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "geoffroy-rose-de-saignee",
+    "name": "Geoffroy Rosé de Saignée",
+    "aliases": "Жоффруа Жоффрой Geoffroy розе де сенье шампанское розовое Geoffrey Rose de Saignee",
+    "about": "У шампанского Geoffroy Rosé de Saignée цвет получают при контакте с кожицей пино нуара. Затем окрашенный сок отделяют от кожицы.",
+    "taste": "Роза, земляника и малина. Более насыщенный ягодный вкус, чем у белого брюта.",
+    "service": "Используй просторный тюльпан для шампанского. Дай ягодному аромату раскрыться в бокале.",
+    "country": "Франция",
+    "type": "Игристое вино",
+    "color": "Розовое",
+    "grapes": [
+      "Пино нуар"
+    ],
+    "region": "Шампань",
+    "producer": "Champagne René Geoffroy",
+    "materials": "Красный виноград",
+    "production": "Для метода saignée сок выдерживают на кожице пино нуара, затем сливают окрашенное сусло. Так получают насыщенный цвет и структуру.",
+    "finish": "Земляника, роза и лёгкая терпкость.",
+    "pairing": "Утиная грудка, тунец, ягодный соус.",
+    "guest": "У этого розового шампанского насыщенный вкус земляники. Цвет даёт кожица красного винограда.",
+    "maturation": "Для урожая 2019 года — 8 месяцев на тонком осадке и 48 месяцев в бутылке",
+    "cocktailNote": "Предложи отдельно, чтобы показать вкус розового шампанского метода saignée.",
+    "appellation": "Champagne AOC · Premier Cru",
+    "temperature": "9–11 °C",
+    "acidity": "Высокая, ягодная",
+    "tannins": "Лёгкие, ощутимые для игристого",
+    "sweetness": "Брют",
+    "strengthNote": "12,5 %",
+    "sources": {
+      "materials": [
+        "https://visite.champagne-geoffroy.com/en/featured_item/rose-de-saignee-gb/",
+        "https://www.saq.com/en/13699797"
+      ],
+      "photo": "https://sf.flatiron-wines.com/products/rene-geoffroy-champagne-brut-rose-de-saignee-nv-750ml",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.champagne-geoffroy.com/featured_item/rose-de-saignee/"
+    },
+    "lesson": "Для урожая 2019 года производитель указывает Extra Brut. Категорию конкретной бутылки сверь с этикеткой."
+  }
+]

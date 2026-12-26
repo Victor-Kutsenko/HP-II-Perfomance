@@ -1,0 +1,392 @@
+[
+  {
+    "id": "martini-fiero",
+    "name": "Martini Fiero",
+    "aliases": "Мартини Фиеро",
+    "about": "Итальянский аперитив на винной основе. Его легко узнать по красно-оранжевому цвету.",
+    "taste": "Спелый апельсин, цедра и лёгкая травяная горечь.",
+    "service": "Предложи с тоником и льдом, если гость хочет цитрусовый аперитив с более мягкой горечью, чем у Campari.",
+    "type": "Аперитив",
+    "country": "Италия",
+    "producer": "Martini & Rossi",
+    "materials": "Вино, апельсиновая цедра, травы",
+    "production": "Аромат горьких и сладких апельсинов соединяют с винной основой и настоем растений.",
+    "finish": "Горьковатая цедра и свежий цитрус.",
+    "pairing": "Оливки, креветки с лимоном, брускетта с томатами.",
+    "guest": "Если любите апельсин, предложу Fiero с тоником. Сначала чувствуется сочный фрукт, а в конце остаётся лёгкая горчинка.",
+    "region": "Пьемонт",
+    "strength": 15,
+    "cocktailNote": "Для Fiero & Tonic возьми тоник и лёд. В классическом «Спритце» нашего каталога указан Aperol.",
+    "sources": {
+      "materials": [
+        "https://www.martini.com/products/martini-fiero/",
+        "https://www.thespiritsbusiness.com/2019/03/martini-takes-on-aperol-with-new-fiero-vermouth/",
+        "https://www.bacardilimited.com/nutrition/martini?brand_locale=en-GL"
+      ],
+      "photo": "https://www.viinikauppa.com/catalog/martini-fiero-75cl",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
+    },
+    "allergenStatement": "В англоязычных данных Bacardi указаны сульфиты. Русская версия отличается. Уточни состав по маркировке конкретной бутылки.",
+    "strengthSource": "Данные Bacardi для России. Сверь с этикеткой."
+  },
+  {
+    "id": "martini-bianco",
+    "name": "Martini Bianco",
+    "aliases": "Мартини Бьянко",
+    "about": "Белый сладкий вермут из Италии. Светлый цвет здесь не означает сухость.",
+    "taste": "Ваниль, светлые цветы и душистые травы.",
+    "service": "Если гость выбирает между Bianco и Extra Dry, уточни, нужна ли сладость. Для мягкого сладкого вкуса подойдёт Bianco со льдом.",
+    "type": "Вермут",
+    "country": "Италия",
+    "producer": "Martini & Rossi",
+    "materials": "Белое вино, полынь, ароматические травы",
+    "production": "Белое вино ароматизируют растительными экстрактами. В купаже особенно заметны ванильные ноты.",
+    "finish": "Мягкая ваниль и лёгкая полынная горчинка.",
+    "pairing": "Мягкий сыр, груша, солёный миндаль.",
+    "guest": "Этот белый вермут мягкий и сладковатый, пахнет ванилью и цветами. Могу подать его со льдом.",
+    "region": "Пьемонт",
+    "strength": 14.9,
+    "cocktailNote": "Подойдёт для «Бьянко-тоника». Для «Драй Мартини» выбери сухой вермут.",
+    "sources": {
+      "materials": [
+        "https://www.martini.com/products/martini-bianco/",
+        "https://www.jonescaffe.it/martini-rinnova-bottiglia-ed-etichetta-torna-la-denominazione-vermouth/",
+        "https://www.bacardilimited.com/nutrition/martini?brand_locale=en-GL"
+      ],
+      "photo": "https://kd.com.pl/brands/bacardi-martini/",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
+    },
+    "allergenStatement": "В англоязычных данных Bacardi указаны сульфиты. Русская версия отличается. Уточни состав по маркировке конкретной бутылки.",
+    "strengthSource": "Данные Bacardi для России. Сверь с этикеткой."
+  },
+  {
+    "id": "martini-rosso",
+    "name": "Martini Rosso",
+    "aliases": "Мартини Россо",
+    "about": "Сладкий красный вермут из Турина. В классическом негрони он уравновешивает горечь Campari.",
+    "taste": "Пряные травы и карамель с лёгкой горчинкой.",
+    "service": "Для лёгкого аперитива предложи Rosso с содовой. Если хочется больше горечи, расскажи про американо с Campari.",
+    "type": "Вермут",
+    "country": "Италия",
+    "producer": "Martini & Rossi",
+    "materials": "Вино, полынь, пряные травы, карамель",
+    "production": "Винную основу смешивают с растительными экстрактами. Карамель придаёт вермуту глубокий янтарный цвет.",
+    "finish": "Пряная горчинка, напоминающая жжёный сахар.",
+    "pairing": "Вяленое мясо, пармезан, оливки.",
+    "guest": "Это сладкий красный вермут с пряностями и карамелью. В «Негрони» он смягчает горечь биттера.",
+    "region": "Пьемонт",
+    "strength": 15,
+    "recipeIdeas": [
+      "negroni",
+      "americano",
+      "manhattan",
+      "boulevardier"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.martini.com/products/martini-rosso/",
+        "https://www.jonescaffe.it/martini-rinnova-bottiglia-ed-etichetta-torna-la-denominazione-vermouth/",
+        "https://www.bacardilimited.com/nutrition/martini?brand_locale=en-GL"
+      ],
+      "photo": "https://www.masterofmalt.com/vermouth/martini/martini-rosso-vermouth/",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
+    },
+    "allergenStatement": "В англоязычных данных Bacardi указаны сульфиты. Русская версия отличается. Уточни состав по маркировке конкретной бутылки."
+  },
+  {
+    "id": "martini-extra-dry",
+    "name": "Martini Extra Dry",
+    "aliases": "Мартини Экстра Драй",
+    "about": "Сухой итальянский вермут. В коктейле Dry Martini он дополняет джин или водку.",
+    "taste": "Душистые травы и свежая лимонная цедра.",
+    "service": "Подай охлаждённым, с лимонной цедрой. Уточни, гость хочет вермут или коктейль Dry Martini.",
+    "type": "Вермут",
+    "country": "Италия",
+    "producer": "Martini & Rossi",
+    "materials": "Белое вино, полынь, цитрусовые, травы",
+    "production": "Для сухого вермута берут меньше сахара, чем для Bianco. Цитрусовые и травы поэтому ощущаются ярче.",
+    "finish": "Сухое, с лимонной и травяной нотой.",
+    "pairing": "Устрицы, зелёные оливки, тартар из белой рыбы.",
+    "guest": "Это сухой вермут со свежим ароматом трав. В паре с джином он подчёркивает можжевельник.",
+    "region": "Пьемонт",
+    "strength": 18,
+    "recipeIdeas": [
+      "dry-martini",
+      "cardinale",
+      "tuxedo"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.martini.com/products/martini-extra-dry/",
+        "https://www.jonescaffe.it/martini-rinnova-bottiglia-ed-etichetta-torna-la-denominazione-vermouth/",
+        "https://www.bacardilimited.com/nutrition/martini?brand_locale=en-GL"
+      ],
+      "photo": "https://operals.cl/products/martini-vermouth-extra-dry",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
+    },
+    "allergenStatement": "В англоязычных данных Bacardi указаны сульфиты. Русская версия отличается. Уточни состав по маркировке конкретной бутылки."
+  },
+  {
+    "id": "soju",
+    "name": "Jinro Grapefruit",
+    "aliases": "Soju Соджу Чинро Джинро Грейпфрут грейпфрутовый",
+    "about": "Корейский соджу со вкусом грейпфрута. На этикетке изображена половинка плода с розовой мякотью.",
+    "taste": "Сочный цитрус, кислинка и лёгкая горчинка цедры.",
+    "service": "Предложи охлаждённым, если гость любит цитрусы и хочет лёгкую горчинку.",
+    "type": "Соджу",
+    "country": "Южная Корея",
+    "strength": 13,
+    "producer": "HiteJinro",
+    "materials": "Вода, спирт, фруктовый ароматизатор (грейпфрут)",
+    "production": "Разбавленную основу ароматизируют грейпфрутом. Лёгкая горечь уравновешивает сладость.",
+    "finish": "Короткое, с горчинкой розового грейпфрута.",
+    "pairing": "Острые креветки, курица в кисло-сладкой глазури.",
+    "guest": "Освежающий соджу с розовым грейпфрутом. Во вкусе есть и сладость, и лёгкая горчинка цедры.",
+    "cocktailNote": "Идея для хайбола — соджу с содовой и долькой грейпфрута.",
+    "region": "Завод розлива по этикетке",
+    "sources": {
+      "materials": [
+        "https://www.jinro-soju.com/products"
+      ],
+      "photo": "https://www.jinro-soju.com/products",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.jinro-soju.com/products"
+    }
+  },
+  {
+    "id": "jinro-green-grape",
+    "name": "Jinro Green Grape",
+    "aliases": "Soju Соджу Чинро Джинро Зелёный виноград виноградный",
+    "about": "Фруктовый соджу со вкусом зелёного винограда. На этикетке ищи зелёную гроздь.",
+    "taste": "Сладкий виноград с лёгкой ягодной кислинкой.",
+    "service": "Предложи охлаждённым гостю, который выбирает между свежим виноградом и более мягким персиком.",
+    "type": "Соджу",
+    "country": "Южная Корея",
+    "strength": 13,
+    "producer": "HiteJinro",
+    "materials": "Вода, спирт, фруктовый ароматизатор (зелёный виноград)",
+    "production": "В готовую основу вводят виноградный вкус. Это ароматизированный соджу, поэтому сравнивать его по сладости с вином не стоит.",
+    "finish": "Сладковатое, с освежающей виноградной кислинкой.",
+    "pairing": "Спринг-роллы, огуречный салат с кунжутом.",
+    "guest": "Свежий зелёный виноград, немного сладости и лёгкая кислинка. Хорошо сочетается с хрустящими закусками.",
+    "cocktailNote": "Идея для хайбола — содовая, огурец и зелёный виноград.",
+    "region": "Завод розлива по этикетке",
+    "sources": {
+      "materials": [
+        "https://www.jinro-soju.com/products"
+      ],
+      "photo": "https://www.jinro-soju.com/products",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.jinro-soju.com/products"
+    }
+  },
+  {
+    "id": "jinro-plum",
+    "name": "Jinro Plum",
+    "aliases": "Soju Соджу Чинро Джинро Слива сливовый",
+    "about": "Соджу со вкусом сливы. У этой версии на этикетке тёмно-красные плоды.",
+    "taste": "Спелая слива с кислинкой кожицы.",
+    "service": "Если гость просит кисло-сладкий фруктовый вкус, предложи сливовый соджу охлаждённым.",
+    "type": "Соджу",
+    "country": "Южная Корея",
+    "strength": 13,
+    "producer": "HiteJinro",
+    "materials": "Вода, спирт, фруктовый ароматизатор (слива)",
+    "production": "Сливовый вкус добавляют при смешивании соджу. Аромат плода здесь важнее вкуса спиртовой основы.",
+    "finish": "Сладкая спелая слива и лёгкая терпкость кожицы.",
+    "pairing": "Утка, свинина с имбирём, бао с мясом.",
+    "guest": "Если хочется чего-то кисло-сладкого, попробуйте сливовый соджу. В конце он чуть терпкий.",
+    "cocktailNote": "Для сливового хайбола попробуй сочетание с имбирным элем.",
+    "region": "Завод розлива по этикетке",
+    "sources": {
+      "materials": [
+        "https://www.jinro-soju.com/products"
+      ],
+      "photo": "https://www.jinro-soju.com/products",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.jinro-soju.com/products"
+    }
+  },
+  {
+    "id": "jinro-strawberry",
+    "name": "Jinro Strawberry",
+    "aliases": "Soju Соджу Чинро Джинро Клубника клубничный",
+    "about": "Ягодная версия соджу Jinro. Отличить её от грейпфрутовой с такой же красной крышкой можно по клубнике на этикетке.",
+    "taste": "Выраженный аромат клубники и мягкая ягодная сладость.",
+    "service": "Предложи хорошо охлаждённым любителю сладких ягодных напитков.",
+    "type": "Соджу",
+    "country": "Южная Корея",
+    "strength": 13,
+    "producer": "HiteJinro",
+    "materials": "Вода, спирт, ягодный ароматизатор (клубника)",
+    "production": "Основу соджу разбавляют и придают ей клубничный аромат. На первом плане остаётся сладкая ягода.",
+    "finish": "Мягкое, с ароматом клубничного джема.",
+    "pairing": "Рисовые десерты, панна-котта, свежая клубника.",
+    "guest": "Это мягкий ягодный соджу, напоминающий спелую клубнику. Я бы предложил его к сливочному десерту.",
+    "cocktailNote": "Идея для хайбола — клубничный соджу, лёд, лайм и содовая.",
+    "region": "Завод розлива по этикетке",
+    "sources": {
+      "materials": [
+        "https://www.jinro-soju.com/products"
+      ],
+      "photo": "https://www.jinro-soju.com/products",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.jinro-soju.com/products"
+    }
+  },
+  {
+    "id": "jinro-peach",
+    "name": "Jinro Peach",
+    "aliases": "Soju Соджу Чинро Джинро Персик персиковый",
+    "about": "Соджу со вкусом персика. На бутылке розовая крышка и рисунок персика.",
+    "taste": "Мягкий аромат спелого персика и сладкая фруктовая мякоть.",
+    "service": "Подай охлаждённым. Если гость хочет больше кислинки, предложи сравнить со сливовым Jinro.",
+    "type": "Соджу",
+    "country": "Южная Корея",
+    "strength": 13,
+    "producer": "HiteJinro",
+    "materials": "Вода, спирт, фруктовый ароматизатор (персик)",
+    "production": "Персиковый аромат вводят в разбавленную основу. Фруктовый вкус получают при смешивании.",
+    "finish": "Округлое, с ароматом спелой мякоти персика.",
+    "pairing": "Курица терияки, свежие фрукты, миндальный десерт.",
+    "guest": "Этот соджу мягкий и персиковый. Если хочется больше кислинки, есть ещё сливовый.",
+    "cocktailNote": "Идея для длинного напитка — персиковый соджу с холодным жасминовым чаем.",
+    "region": "Завод розлива по этикетке",
+    "sources": {
+      "materials": [
+        "https://www.jinro-soju.com/products"
+      ],
+      "photo": "https://www.jinro-soju.com/products",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.jinro-soju.com/products"
+    }
+  },
+  {
+    "id": "campari",
+    "name": "Campari",
+    "aliases": "Кампари",
+    "about": "Красный итальянский биттер. Даёт узнаваемую горечь негрони и американо.",
+    "taste": "Горькая апельсиновая цедра, травы и пряные корни.",
+    "service": "Если гостю нравится выраженная горечь, предложи Campari с содовой. Более сладкая альтернатива — Aperol.",
+    "type": "Биттер",
+    "country": "Италия",
+    "lesson": "Уточни, какой вкус нужен гостю. В американо к Campari и сладкому вермуту добавляют содовую, в негрони — джин.",
+    "producer": "Davide Campari-Milano",
+    "materials": "Спирт, вода, травы и фрукты",
+    "production": "Травы и фрукты настаивают в смеси спирта и воды. Точный состав купажа производитель хранит в секрете.",
+    "finish": "Долгая суховатая горечь апельсиновой корки и трав.",
+    "pairing": "Оливки, зрелый пармезан, мясная нарезка.",
+    "guest": "У Campari яркая горечь и аромат апельсиновой корки. С апельсиновым соком вкус станет мягче, а в «Негрони» останется насыщенным.",
+    "region": "Ломбардия",
+    "strengthNote": "25 % в материалах Campari, встречается и 28,5 %",
+    "sources": {
+      "materials": [
+        "https://www.campari.com/en-gb/our-products/campari/",
+        "https://www.diffordsguide.com/beer-wine-spirits/7662/campari-bitter-285-alc-vol"
+      ],
+      "photo": "https://www.montrealdutyfree.ca/fr/products/58009",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.campari.com/wp-content/uploads/sites/16/2026/08/67872_Campari_Negroniology_Book_2022_LR.pdf#page=5"
+    }
+  },
+  {
+    "id": "aperol",
+    "name": "Aperol",
+    "aliases": "Апероль",
+    "about": "Оранжевый итальянский аперитив родом из Падуи. Основа классического Aperol Spritz.",
+    "taste": "Сладкий апельсин с мягкой горчинкой и травяными оттенками.",
+    "service": "Уточни, нужен ли чистый аперитив со льдом или «Спритц» с просекко, содовой и апельсином.",
+    "type": "Аперитив",
+    "country": "Италия",
+    "producer": "Campari Group",
+    "materials": "Апельсины, горечавка, ревень, травы",
+    "production": "Для аперитива смешивают настои цитрусовых, корней и трав. Сладкая апельсиновая нота смягчает горечь.",
+    "finish": "Свежий апельсин с деликатной травяной горчинкой.",
+    "pairing": "Прошутто с дыней, оливки, лёгкие брускетты.",
+    "guest": "Если хотите лёгкий аперитив с пузырьками и мягкой горчинкой, предложу «Спритц» с Aperol.",
+    "region": "Венето",
+    "strength": 11,
+    "sources": {
+      "materials": [
+        "https://www.aperol.com/our-products/aperol/",
+        "https://www.cambridgewine.com/shop/products/spirits/liqueurs-and-aperitifs/aperol-11-70cl.html"
+      ],
+      "photo": "https://fountainhallwines.co.uk/products/aperol",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.aperol.com/our-products/aperol/"
+    }
+  },
+  {
+    "id": "sarti-rose",
+    "name": "Sarti Rosa",
+    "aliases": "Сарти Розе Роза Sarti Rosa Sarti Rose",
+    "about": "Итальянский розовый аперитив Sarti Rosa с сицилийским красным апельсином.",
+    "taste": "На первом плане сочный цитрус, затем фруктовая сладость и лёгкая горчинка.",
+    "service": "Предложи в спритце, если гость ищет фруктовый вариант с менее выраженной горечью.",
+    "type": "Аперитив",
+    "country": "Италия",
+    "producer": "Campari Group",
+    "materials": "Красный апельсин, манго, маракуйя",
+    "production": "Сицилийский красный апельсин соединяют с тропическими фруктами в купаже розового аперитива.",
+    "finish": "Фруктовая сладость и кислинка маракуйи.",
+    "pairing": "Креветки, севиче, салат с манго.",
+    "guest": "Здесь апельсин сочетается с манго и маракуйей. С просекко получится яркий фруктовый аперитив.",
+    "strength": 14,
+    "cocktailNote": "Sarti Spritz — вариант с просекко и содовой. В рецепте классического «Спритца» в каталоге указан Aperol.",
+    "sources": {
+      "materials": [
+        "https://www.sartiaperitivo.com/en-us/our-products/sarti-rosa/",
+        "https://www.sartiaperitivo.com/faq/"
+      ],
+      "photo": "https://www.drinks.ch/de/sarti-rosa-aperitivo-70cl.html",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.sartiaperitivo.com/faq/"
+    },
+    "regionNote": "Дом Sarti основан в Болонье. Место производства уточни по этикетке.",
+    "allergenStatement": "По данным Sarti, в Sarti Rosa нет заявленных аллергенов. Перед подачей сверь этикетку конкретной бутылки."
+  },
+  {
+    "id": "carlo-alberto",
+    "name": "Carlo Alberto Riserva White",
+    "aliases": "Карло Альберто Ризерва Уайт Бьянко Riserva Carlo Alberto Bianco",
+    "about": "Белый вермут из Турина. В ароматической смеси 25 компонентов, среди них цветы, ягоды и пряности.",
+    "taste": "Цветочные и фруктовые ноты, мягкая сладость и травяная горчинка.",
+    "service": "Предложи со льдом и лимонной цедрой. Если гость просит сухой вермут, уточни выбор перед заказом.",
+    "type": "Вермут",
+    "country": "Италия",
+    "producer": "Riserva Carlo Alberto · Compagnia dei Caraibi",
+    "materials": "Белое вино, цветы, ягоды и пряности",
+    "production": "Для ароматизации вермута используют настой 25 растительных компонентов. В числе ароматов легко узнать жасмин и цитрус.",
+    "finish": "Медовая мягкость сменяется горчинкой трав.",
+    "pairing": "Козий сыр, миндаль, груша с мёдом.",
+    "guest": "Белый вермут из Турина, с ароматом цветов и цедры. Сладость лёгкая, а в конце остаётся приятная горчинка.",
+    "region": "Пьемонт",
+    "strength": 18,
+    "cocktailNote": "Для белого вермута с тоником добавь лимонную цедру. Учитывай сладость при выборе рецепта.",
+    "sources": {
+      "materials": [
+        "https://www.diffordsguide.com/beer-wine-spirits/4398/riserva-carlo-alberto-bianco",
+        "https://futureof.forbes.it/eccellenza/vermouth-riserva-carlo-alberto"
+      ],
+      "photo": "https://www.diffordsguide.com/beer-wine-spirits/4398/riserva-carlo-alberto-bianco",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  }
+]

@@ -4,6 +4,12 @@ const scope = self.registration.scope;
 const prefix = 'hp-bar:' + scope + ':';
 const version = prefix + '__VERSION__';
 const assets = __ASSETS__;
+const metadata = new URL('.offline-info', scope).href;
+
+async function info(cacheName) {
+  const response = await caches.match(metadata, {cacheName});
+  return response ? response.json() : null;
+}
 
 // Stage a complete release before offering it. A failed download never replaces
 // the active copy. Integrity also catches mixed releases during CDN propagation.
@@ -24,12 +30,21 @@ async function install() {
 self.addEventListener('install', event => event.waitUntil(install()));
 self.addEventListener('message', event => {
   if (event.data === 'activate') event.waitUntil(self.skipWaiting());
+  if (event.data === 'info' && event.ports[0]) {
+    event.waitUntil(info(version).then(value => event.ports[0].postMessage(value)));
+  }
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== version)
-      .map(key => caches.delete(key)));
+    const previous = (await caches.keys()).filter(key => key.startsWith(prefix) && key !== version);
+    const old = (await Promise.all(previous.map(info))).find(Boolean);
+    const now = Date.now();
+    const cache = await caches.open(version);
+    await cache.put(metadata, new Response(JSON.stringify({
+      release: '__RELEASE__', revision: version.slice(prefix.length, prefix.length + 8),
+      saved: old?.saved || now, updated: now
+    })));
+    await Promise.all(previous.map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });

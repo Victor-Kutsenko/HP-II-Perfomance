@@ -1,0 +1,321 @@
+[
+  {
+    "id": "dewars-white-label",
+    "name": "Dewar’s White Label",
+    "aliases": "Дюарс Дьюарс Уайт Лейбл",
+    "about": "Купаж солодовых и зерновых шотландских виски. Первая версия White Label появилась в 1899 году.",
+    "taste": "Медовые злаки, садовые фрукты, ваниль и лёгкий дым.",
+    "service": "Для простого хайболла с содовой. Если гость хочет более плотный ванильный вкус, сравни с Dewar’s 12.",
+    "country": "Шотландия",
+    "type": "Купажированный виски",
+    "strength": 40,
+    "lesson": "В купаже бывает до тридцати компонентов. Число компонентов и возраст виски обозначают разные вещи.",
+    "producer": "John Dewar & Sons",
+    "materials": "Солодовый ячмень и другие злаки",
+    "production": "Солодовые и зерновые виски смешивают так, чтобы сохранить медовые ноты и лёгкий дым. Важную роль в купаже играет Aberfeldy.",
+    "finish": "Лёгкий дым на фоне медовой сладости.",
+    "pairing": "Копчёный лосось, чеддер.",
+    "guest": "В этом купаже есть и мёд, и немного дыма. Для более лёгкой подачи могу добавить содовую.",
+    "region": "Шотландия, купаж регионов",
+    "maturation": "Без указания возраста",
+    "recipeIdeas": [
+      "rusty-nail",
+      "penicillin"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.dewars.com/dewars-whiskies/dewars-white-label-whisky/"
+      ],
+      "photo": "https://www.tesco.com/groceries/en-GB/products/325365900",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.bacardilimited.com/nutrition/dewars/"
+    }
+  },
+  {
+    "id": "dewars-8",
+    "name": "Dewar’s 8 Y.O. French Smooth",
+    "aliases": "Dewars Дюарс Дьюарс 8 лет Френч Смус Френч Смуз Calvados кальвадос",
+    "about": "Восьмилетний шотландский купаж. Виски завершает выдержку в бочках из-под кальвадоса, французского яблочного бренди.",
+    "taste": "Яблоко, цитрус и корица.",
+    "service": "Предложи в чистом виде или с кубиком льда. Объясни, откуда у виски яблочный аромат.",
+    "type": "Купажированный виски",
+    "country": "Шотландия",
+    "age": 8,
+    "producer": "John Dewar & Sons",
+    "materials": "Солодовый ячмень и другие злаки",
+    "production": "После основной выдержки купаж помещают в бочки из-под кальвадоса. Так у виски появляется выраженная яблочная нота.",
+    "finish": "Печёное яблоко и тёплая корица.",
+    "pairing": "Яблочный пирог, полутвёрдый сыр.",
+    "guest": "У этого шотландского виски яблочный аромат благодаря бочкам из-под французского кальвадоса.",
+    "region": "Шотландия, купаж регионов",
+    "strength": 40,
+    "recipeIdeas": [
+      "rusty-nail"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.dewars.com/dewars-whiskies/french-smooth/"
+      ],
+      "photo": "https://shopwinedirect.com/dewars-8-year-old-french-cask-smooth-apple-brandy-cask-finish-blended-scotch-whisky-750ml.html",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.bacardilimited.com/nutrition/dewars/"
+    }
+  },
+  {
+    "id": "chivas-regal-12",
+    "name": "Chivas Regal 12 Y.O.",
+    "aliases": "Чивас Ригал Регал 12 лет",
+    "about": "Шотландский купаж. Цифра 12 указывает возраст самого молодого виски в составе.",
+    "taste": "Вересковый мёд, спелое яблоко, мягкие сливочные и ореховые оттенки.",
+    "service": "Подай чистым в бокале-тюльпане или с крупным кубиком льда в роксе.",
+    "country": "Шотландия",
+    "type": "Купажированный виски",
+    "age": 12,
+    "producer": "Chivas Brothers",
+    "materials": "Солодовый ячмень и другие злаки",
+    "production": "Для купажа соединяют зерновые и солодовые виски. Один из ключевых компонентов — солодовый виски Strathisla из Спейсайда.",
+    "finish": "Мягкое, с медовой и ореховой нотой.",
+    "pairing": "Груша, выдержанный чеддер, грецкий орех.",
+    "guest": "Если вам нравится мягкий виски без яркого дыма, здесь есть мёд, яблоко и сливочные ноты.",
+    "region": "Шотландия, купаж регионов",
+    "strength": 40,
+    "recipeIdeas": [
+      "rusty-nail",
+      "penicillin"
+    ],
+    "lesson": "Предложи любителю округлого фруктового скотча, если выраженный торфяной дым нежелателен.",
+    "sources": {
+      "materials": [
+        "https://www.chivas.com/en/collection/chivas-12/",
+        "https://www.chivas.com/vi-vn/cau-chuyen/chivas-bao-nhieu-do/"
+      ],
+      "photo": "https://estancocaqueta.com/collections/whisky",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "dewars-12",
+    "name": "Dewar’s 12 Y.O.",
+    "aliases": "Дюарс Дьюарс 12 лет",
+    "about": "Купаж двенадцатилетних и более зрелых шотландских виски. После смешивания спирты снова выдерживают вместе.",
+    "taste": "Ваниль, цитрус и мягкая дубовая пряность.",
+    "service": "Начни с чистой подачи в тюльпане. Воду предложи отдельно, чтобы гость мог добавить её по вкусу.",
+    "country": "Шотландия",
+    "type": "Купажированный виски",
+    "age": 12,
+    "strength": 40,
+    "lesson": "Спроси, откуда у виски ноты ванили. После смешивания купаж доводят в бочках первого наполнения из-под бурбона. Сравни с White Label. В двенадцатилетнем купаже ярче ваниль и более округлое послевкусие.",
+    "producer": "John Dewar & Sons",
+    "materials": "Солодовый ячмень и другие злаки",
+    "production": "После смешивания выдержанных спиртов купаж снова отправляют в дубовые бочки. Этот этап производитель называет двойной выдержкой.",
+    "finish": "Цитрусовая свежесть сменяется мягкой пряностью дуба.",
+    "pairing": "Орехи пекан, запечённая груша, твёрдый сыр.",
+    "guest": "Двойная выдержка даёт мягкий, округлый вкус. В нём хорошо слышны ваниль и апельсиновая цедра.",
+    "region": "Шотландия, купаж регионов",
+    "recipeIdeas": [
+      "rusty-nail",
+      "penicillin"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.dewars.com/dewars-whiskies/dewars-12-year-old-whisky/"
+      ],
+      "photo": "https://www.ubuy.com.py/es/productjp/YOJ0J60Y-dewers-12-years-blending-whiskey-uk-23-7-fl-oz-700-ml-gift-box-included",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.bacardilimited.com/nutrition/dewars/"
+    }
+  },
+  {
+    "id": "observatory-20",
+    "name": "The Observatory 20 Y.O.",
+    "aliases": "Обсерватори Обсерватория 20 лет",
+    "about": "Шотландский зерновой виски одной винокурни. Версия Signature Series выдерживается 20 лет в бочках из-под бурбона.",
+    "taste": "Сливочная ваниль, поджаренный хлеб и тёмный шоколад.",
+    "service": "Подай в тюльпане без льда. Дай виски немного постоять в бокале, предложи воду отдельно.",
+    "country": "Шотландия",
+    "type": "Зерновой виски",
+    "age": 20,
+    "producer": "The Observatory · серия Signature",
+    "materials": "Зерновые, соложёный ячмень",
+    "production": "Для Signature Series берут зерновой виски одной винокурни и выдерживают в бочках из-под бурбона.",
+    "finish": "Ваниль сменяется поджаренным зерном и какао.",
+    "pairing": "Шоколадный трюфель, фундук, выдержанная гауда.",
+    "guest": "Это зерновой виски с двадцатилетней выдержкой. Попробуйте чистым, чтобы почувствовать ваниль и тёмный шоколад.",
+    "strength": 40,
+    "cocktailNote": "Предложи чистым. В «Пенициллине» по рецепту нужен купажированный скотч.",
+    "region": "Винокурня не раскрыта",
+    "lesson": "Обрати внимание гостя на слова Single Grain. Это хороший пример того, как долгая выдержка раскрывает зерновой виски.",
+    "sources": {
+      "materials": [
+        "https://www.masterofmalt.com/whiskies/the-obervatory/the-observatory-20-year-old-signature-series-whisky/"
+      ],
+      "photo": "https://thedrinksociety.com.au/products/the-observatory-20-year-old-single-grain-whisky-700ml",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "laphroaig-10",
+    "name": "Laphroaig 10 Y.O.",
+    "aliases": "Лафройг Лафроиг 10 лет",
+    "about": "Односолодовый скотч с острова Айла. Часть аромата появляется уже при сушке солода над торфяным дымом.",
+    "taste": "Мощный дым, морская соль и йодистые ноты.",
+    "service": "Сначала уточни, нравится ли гостю торфяной дым. Для первого знакомства предложи попробовать аромат без льда.",
+    "country": "Шотландия",
+    "type": "Односолодовый виски",
+    "age": 10,
+    "region": "Айла",
+    "producer": "Laphroaig",
+    "materials": "Ячменный солод, торф для сушки",
+    "production": "Солод сушат над торфяным дымом. Выдержка в бочках из-под бурбона добавляет сладкую ваниль к дымному характеру.",
+    "finish": "Долгий торфяной дым, соль и лёгкая сладость.",
+    "pairing": "Устрицы, копчёная рыба, голубой сыр.",
+    "guest": "Это ярко дымный виски с острова Айла. За торфом и морской солью появляется немного сладости.",
+    "cocktailNote": "Дымный акцент для авторского сауэра. В «Пенициллине» каталога указан Lagavulin 16.",
+    "strengthNote": "40 % у версии 700 мл на сайте Laphroaig. Для выпуска 43 % сверь маркировку.",
+    "sources": {
+      "materials": [
+        "https://www.laphroaig.com/whiskies/10-year-old",
+        "https://www.liquor.com/laphroaig-10-single-malt-whisky-review-8415440"
+      ],
+      "photo": "https://bottlehero.se/products/laphroaig-10-year-old-single-malt-scotch-whisky",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.laphroaig.com/whiskies/10-year-old"
+    }
+  },
+  {
+    "id": "macallan-12",
+    "name": "The Macallan 12 Y.O.",
+    "example": "Double Cask",
+    "aliases": "Макаллан Макэллан 12 лет",
+    "about": "Односолодовый виски из Спейсайда. У марки есть несколько двенадцатилетних выпусков с разными сочетаниями бочек.",
+    "taste": "В Double Cask американский и европейский дуб из-под хереса дают ваниль, сухофрукты и пряности.",
+    "service": "Уточни серию на этикетке. Подай в тюльпане без льда, воду предложи отдельно.",
+    "country": "Шотландия",
+    "age": 12,
+    "type": "Односолодовый виски",
+    "region": "Спейсайд",
+    "producer": "The Macallan",
+    "materials": "Ячменный солод",
+    "production": "В версии Double Cask используют американский и европейский дуб, подготовленный хересом. Для другого выпуска уточни сочетание бочек.",
+    "finish": "В Double Cask остаются сладкие специи, дуб и сухофрукты.",
+    "pairing": "Финики, шоколад с апельсином, орехи.",
+    "guest": "В версии Double Cask сочетаются ваниль, сухофрукты и тёплые пряности. Могу показать вам этикетку.",
+    "cocktailNote": "Для знакомства с бочковой выдержкой предложи чистым.",
+    "strengthNote": "40 % у Double Cask, сверь серию",
+    "lesson": "Сверь название серии на этикетке. Если на бутылке Sherry Oak, расскажи о более выраженных сухофруктах и дубе.",
+    "sources": {
+      "materials": [
+        "https://www.themacallan.com/en-us/single-malt-scotch-whisky/double-cask-12-years-old",
+        "https://www.masterofmalt.com/whiskies/the-macallan/the-macallan-12-year-old-double-cask-whisky/?sku=55069"
+      ],
+      "photo": "https://www.bodegaaurrera.com.mx/ip/licores-y-destilados/pack-de-6-whisky-the-macallan-single-malt-12-anos-double-cask-700-ml-the-macallan-single-malt-12-anos-double-cask/00080822751453",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.themacallan.com/en/single-malt-scotch-whisky/double-cask-12-years-old"
+    }
+  },
+  {
+    "id": "jameson",
+    "name": "Jameson",
+    "aliases": "Джеймсон Джемесон",
+    "about": "Ирландский купаж зернового виски и виски из перегонных кубов. Для Jameson характерна тройная дистилляция.",
+    "taste": "Цветочный аромат, ваниль, орехи и лёгкая пряность.",
+    "service": "Для мягкого хайболла предложи сочетание с имбирным элем и лаймом.",
+    "country": "Ирландия",
+    "type": "Купажированный виски",
+    "producer": "Midleton Distillery",
+    "materials": "Соложёный и несоложёный ячмень, кукуруза",
+    "production": "Купаж составляют из виски из перегонных кубов и зернового виски. Для Jameson характерна тройная дистилляция.",
+    "finish": "Лёгкое, с ванилью и мягкой пряностью.",
+    "pairing": "Молочный шоколад, ореховый кекс, копчёный лосось.",
+    "guest": "Мягкий ирландский виски с ванилью и пряностями. Хорошо раскрывается с кофе.",
+    "region": "Корк",
+    "strength": 40,
+    "maturation": "Не менее 3 лет",
+    "recipeIdeas": [
+      "irish-coffee",
+      "tipperary"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.jamesonwhiskey.com/en/our-whiskey/jameson-irish-whiskey",
+        "https://www.pernod-ricard.com/en/brands/jameson"
+      ],
+      "photo": "https://www.costco.is/Alcohol-Click-Collect/Jameson-Irish-Whiskey-50cl/p/562832",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "jim-beam",
+    "name": "Jim Beam",
+    "aliases": "Джим Бим бурбон",
+    "about": "Кентуккийский бурбон. В зерновой смеси преобладает кукуруза, а выдержка проходит в новых обожжённых дубовых бочках.",
+    "taste": "Карамель, ваниль, зерно и суховатый дуб.",
+    "service": "Хорошая основа для виски сауэра. Кислинка лимонного сока уравновешивает карамельные ноты.",
+    "country": "США",
+    "type": "Бурбон",
+    "region": "Кентукки",
+    "producer": "James B. Beam Distilling Co.",
+    "materials": "Кукуруза, рожь, ячменный солод",
+    "production": "В затор добавляют часть барды предыдущей перегонки. Бурбон созревает в новых обожжённых дубовых бочках.",
+    "finish": "Суховатый дуб и сладкая кукуруза.",
+    "pairing": "Рёбра барбекю, бургер, ореховый пирог.",
+    "guest": "У этого бурбона узнаваемые карамель и ваниль. Лимон в «Виски сауэре» хорошо их уравновесит.",
+    "strength": 40,
+    "maturation": "4 года для White Label",
+    "recipeIdeas": [
+      "old-fashioned",
+      "whiskey-sour",
+      "boulevardier",
+      "mint-julep"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.jimbeam.com/en-us/bourbons/jim-beam",
+        "https://www.bourbonandbones.com/selections/jim-beam-white-label-bourbon/"
+      ],
+      "photo": "https://vinsetcadeaux.fr/spiritueux/1993-jim-beam-bourbon-whiskey-verre-3053644201460.html",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "makers-mark",
+    "name": "Maker’s Mark",
+    "aliases": "Мэйкерс Мейкерс Марк бурбон",
+    "about": "Кентуккийский бурбон с красной озимой пшеницей вместо привычной для многих бурбонов ржи. Бутылку узнают по красному воску.",
+    "taste": "Вишня, ваниль, карамель и мягкие пряности.",
+    "service": "Для гостя, который ищет бурбон с мягкой текстурой. Предложи чистым или в олд фешен.",
+    "country": "США",
+    "type": "Бурбон",
+    "strength": 45,
+    "region": "Кентукки",
+    "producer": "Maker’s Mark Distillery",
+    "materials": "Кукуруза, красная озимая пшеница, ячменный солод",
+    "production": "Вместо ржи в зерновой смеси используют красную озимую пшеницу. Во время выдержки бочки перемещают между ярусами склада.",
+    "finish": "Карамель и мягкое тепло пряностей.",
+    "pairing": "Запечённая свинина, вишнёвый пирог.",
+    "guest": "Пшеница делает этот бурбон мягче. Во вкусе есть вишня и карамель, особенно хорошо они слышны в «Олд фешен».",
+    "maturation": "Готовность определяют по вкусу",
+    "recipeIdeas": [
+      "old-fashioned",
+      "whiskey-sour",
+      "paper-plane"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.makersmark.com/bourbons/makers-mark"
+      ],
+      "photo": "https://www.drinks.ch/de/maker-s-mark-bourbon-whisky-70cl.html?nosto=nosto-page-product1",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  }
+]

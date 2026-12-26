@@ -75,7 +75,7 @@ class StaticSite(unittest.TestCase):
             (440, ["LAB №38 " + flavor for flavor in ("Ваниль — Бобы тонка", "Чёрная смородина — Бузина", "Клюква — Мята")]),
             (540, ["Fernet Branca", "Branca Menta"]),
             (790, ["Carlo Alberto Riserva White"]),
-            (590, ["Dewar's 8 Y.O. French Smooth"]),
+            (590, ["Dewar’s 8 Y.O. French Smooth"]),
             (940, ["Gin Mare Capri", "Ginato Melograno", "Ginato Pompelmo"]),
             (1290, ["UKIYO Japanese Blossom Gin", "UKIYO Japanese Yuzu Gin"]),
             (1490, ["Frapin VS 1270 Grande Champagne"]),

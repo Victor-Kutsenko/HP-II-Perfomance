@@ -1,0 +1,332 @@
+[
+  {
+    "id": "conti-serristori-chianti",
+    "name": "Conti Serristori Chianti",
+    "aliases": "Конти Серристори кьянти санджовезе",
+    "about": "Тосканское кьянти на основе санджовезе. Кислотность и умеренная терпкость делают его удачным выбором к томатным соусам.",
+    "taste": "Вишня, лесная земляника и фиалка.",
+    "service": "Подай слегка прохладным в универсальном бокале для красного вина.",
+    "country": "Италия",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Красное",
+    "grapes": [
+      "Санджовезе"
+    ],
+    "region": "Тоскана",
+    "producer": "Conti Serristori",
+    "materials": "Красный виноград",
+    "production": "Сусло на основе санджовезе сбраживают с кожицей. Из неё переходят цвет и танины, а сорт даёт характерную вишнёвую кислинку.",
+    "finish": "Вишня и лёгкая миндальная горчинка.",
+    "pairing": "Паста с томатами, пицца, пекорино.",
+    "guest": "Это свежее красное с кислинкой вишни и лёгкой терпкостью. Особенно хорошо сочетается с томатным соусом.",
+    "recipeIdeas": [
+      "new-york-sour"
+    ],
+    "appellation": "Chianti DOCG",
+    "temperature": "16–18 °C",
+    "acidity": "Выше средней, вишнёвая",
+    "tannins": "Средние, заметные",
+    "strengthNote": "13 %",
+    "sources": {
+      "materials": [
+        "https://www.distillersdirect.com/products/conti-serristori-chianti-75cl",
+        "https://www.gruppoitalianovini.it/en/brand/conti-serristori/vini/le-selezioni-del-chianti/chianti-docg-67816-06"
+      ],
+      "photo": "https://www.perekrestok.ru/cat/2/p/vino-conti-serristori-chianti-docg-krasnoe-suhoe-13-750ml-3435887",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "tracer-pinot-noir",
+    "name": "Tracer Pinot Noir",
+    "aliases": "Трейсер Трасер пино нуар пфальц",
+    "about": "Немецкий пино нуар из Пфальца. На этикетках Германии этот сорт также называют шпетбургундером.",
+    "taste": "Красные ягоды, вишня и мягкие танины. Лёгкая сладость округляет вкус.",
+    "service": "Немного охлади перед подачей. Выбери бокал бургундской формы для аромата красных ягод.",
+    "country": "Германия",
+    "sweetness": "Полусухое",
+    "type": "Тихое вино",
+    "color": "Красное",
+    "grapes": [
+      "Пино нуар"
+    ],
+    "region": "Пфальц",
+    "producer": "Weinkellerei Hechtsheim",
+    "materials": "Красный виноград",
+    "production": "Сусло пино нуара сбраживают с кожицей. Небольшая остаточная сладость делает терпкость более мягкой.",
+    "finish": "Мягкая вишня со сладковатой ягодной нотой.",
+    "pairing": "Запечённая птица, паштет, брусничный соус.",
+    "guest": "Это лёгкое полусухое красное с мягкой терпкостью. Хороший вариант, если вам нравятся вишня и красные ягоды.",
+    "recipeIdeas": [
+      "new-york-sour"
+    ],
+    "appellation": "Pfalz",
+    "temperature": "14–16 °C",
+    "acidity": "Средняя, мягкая",
+    "tannins": "Слабые, округлые",
+    "strengthNote": "11,5 % · 2021",
+    "lesson": "Предложи к птице гостю, который хочет мягкое красное по бокалам. Для сухой версии сравни с Paddle Creek.",
+    "sources": {
+      "materials": [
+        "https://simplewine.ru/catalog/product/tracer_pinot_noir_2021_075_143552/"
+      ],
+      "photo": "https://gde-vino.ru/wine/les-grands-chais-de-france-tracer-pinot-noir-weinkellerei-hechtsheim-2024-104938/",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "crab-more-zinfandel",
+    "name": "Bronco Wine Company Crab & More Zinfandel",
+    "aliases": "Бронко Краб энд Мор зинфандель калифорния",
+    "about": "Калифорнийский красный зинфандель линейки Crab & More. В карте есть и белое Chardonnay с похожей этикеткой.",
+    "taste": "Спелые тёмные ягоды, слива и пряности. Вкус сочный и более плотный, чем у Tracer.",
+    "service": "Подай в просторном бокале для красного. Дай вину несколько минут раскрыться.",
+    "country": "США",
+    "sweetness": "Полусухое",
+    "type": "Тихое вино",
+    "color": "Красное",
+    "grapes": [
+      "Зинфандель"
+    ],
+    "region": "Калифорния",
+    "producer": "Bronco Wine Company",
+    "materials": "Красный виноград",
+    "production": "Виноград сбраживают с кожицей для насыщенного цвета и плотности. Спелые ягоды зинфанделя дают характерные сливовые и пряные оттенки.",
+    "finish": "Спелая слива и тёплые специи.",
+    "pairing": "Рёбра барбекю, бургер с карамелизированным луком.",
+    "guest": "Это сочное, плотное полусухое красное. Во вкусе тёмные ягоды и слива, в конце немного пряностей.",
+    "recipeIdeas": [
+      "new-york-sour"
+    ],
+    "appellation": "California",
+    "temperature": "16–18 °C",
+    "acidity": "Средняя",
+    "tannins": "Умеренные, мягкие",
+    "strengthNote": "13 % · 2024",
+    "sources": {
+      "materials": [
+        "https://vinnayagramota.ru/vino/vino-crab--more-zinfandel-2024"
+      ],
+      "photo": "https://simplewine.ru/catalog/product/crab_more_zinfandel_075_155253/",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "paddle-creek-pinot-noir",
+    "name": "Paddle Creek Pinot Noir",
+    "aliases": "Паддл Крик пино нуар новая зеландия",
+    "about": "Сухой пино нуар из Новой Зеландии. У Paddle Creek есть ещё белый совиньон блан, поэтому проверь название сорта под логотипом.",
+    "taste": "Красная вишня и малина, лёгкая пряность и деликатная терпкость.",
+    "service": "Подай в широком бургундском бокале. Сверь Pinot Noir на этикетке перед открытием.",
+    "country": "Новая Зеландия",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Красное",
+    "grapes": [
+      "Пино нуар"
+    ],
+    "producer": "Lake Road Wines",
+    "materials": "Красный виноград",
+    "production": "У пино нуара тонкая кожица. При красной винификации она даёт более лёгкий цвет и деликатную терпкость, чем у многих насыщенных сортов.",
+    "finish": "Сухое, с малиной и мягкой пряностью.",
+    "pairing": "Утка, ризотто с грибами, запечённый лосось.",
+    "guest": "Это сухое, лёгкое красное с ароматом малины и вишни. Терпкость очень деликатная.",
+    "region": "Мальборо",
+    "recipeIdeas": [
+      "new-york-sour"
+    ],
+    "appellation": "Marlborough GI",
+    "temperature": "16–18 °C",
+    "acidity": "Выше средней, ягодная",
+    "tannins": "Мягкие, тонкие",
+    "strengthNote": "13 %",
+    "maturation": "Краткая, в стальных ёмкостях",
+    "sources": {
+      "materials": [
+        "https://www.1nos.ru/item/paddle-creek-pinot-noir.htm"
+      ],
+      "photo": "https://decanter.ru/product/paddle-creek-pinot-noir-2022-id267363",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "domini-veneti-valpolicella",
+    "name": "Domini Veneti Valpolicella Classico",
+    "aliases": "Домини Венети вальполичелла классико корвина",
+    "about": "Красное из исторической зоны Вальполичеллы в Венето. Обозначение Classico связано с местом выращивания винограда.",
+    "taste": "Свежая вишня, красные ягоды и миндальная нота. Лёгкий, сочный вкус.",
+    "service": "Подай немного охлаждённым в среднем бокале. Лёгкий стиль хорошо раскрывается сразу после налива.",
+    "country": "Италия",
+    "sweetness": "Полусухое",
+    "type": "Тихое вино",
+    "color": "Красное",
+    "grapes": [
+      "Корвина",
+      "Корвиноне",
+      "Рондинелла"
+    ],
+    "region": "Венето",
+    "producer": "Cantina Valpolicella Negrar",
+    "materials": "Красный виноград",
+    "production": "Купаж местных сортов из исторической зоны Вальполичеллы делают в лёгком фруктовом стиле. Свежий виноград сохраняет сочную вишнёвую ноту.",
+    "finish": "Свежая вишня и тонкая миндальная горчинка.",
+    "pairing": "Салями, мясная нарезка, паста с рагу.",
+    "guest": "Это лёгкая Вальполичелла с сочной вишней и миндальной нотой. По плотности она заметно легче амароне.",
+    "recipeIdeas": [
+      "new-york-sour"
+    ],
+    "appellation": "Valpolicella DOC Classico",
+    "temperature": "14–16 °C",
+    "acidity": "Освежающая, выше средней",
+    "tannins": "Лёгкие, мягкие",
+    "strengthNote": "13 % · 2023",
+    "lesson": "В меню указано полусухое вино. В описании урожая 2023 года встречается сухой стиль. Перед рекомендацией проверь маркировку на бутылке.",
+    "sources": {
+      "materials": [
+        "https://shop.dominiveneti.it/product/valpolicella-doc-classico/",
+        "https://alivini.com/wp-content/uploads/product_pdf/B2400147-TS.pdf#page=1"
+      ],
+      "photo": "https://www.culinaria-shop.com/wein-prosecco/wein-aus-venetien/rotwein-venetien/24925/valpolicella-classico-doc-domini-veneti-0-75l-13-2023-negrar",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    }
+  },
+  {
+    "id": "luigi-bosca-malbec",
+    "name": "Luigi Bosca Malbec",
+    "aliases": "Луиджи Боска мальбек мендоса",
+    "about": "Мальбек из аргентинской Мендосы. Спелые красные фрукты в этом вине сочетаются с пряным ароматом и заметными танинами.",
+    "taste": "Вишня, слива и пряные травы. Плотная текстура с мягкой терпкостью.",
+    "service": "Выбери большой бокал бордоской формы. Перед декантацией попробуй вино и оцени, насколько оно раскрылось.",
+    "country": "Аргентина",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Красное",
+    "grapes": [
+      "Мальбек"
+    ],
+    "region": "Мендоса",
+    "producer": "Luigi Bosca",
+    "materials": "Красный виноград",
+    "production": "Сусло сбраживают с кожицей для насыщенного цвета. Французский дуб добавляет к спелым плодам пряные ноты и смягчает танины.",
+    "finish": "Продолжительное, с тёмной сливой и пряностями.",
+    "pairing": "Стейк, томлёная говядина, баранина.",
+    "guest": "Мальбек из Мендосы с плотным вкусом сливы и вишни. У него заметная, но мягкая терпкость, поэтому он хорошо подходит к стейку.",
+    "maturation": "Урожай 2025 года — 12 месяцев во французском дубе",
+    "recipeIdeas": [
+      "new-york-sour"
+    ],
+    "appellation": "Mendoza IG",
+    "temperature": "16–18 °C",
+    "acidity": "Средняя, сочная",
+    "tannins": "Выраженные, спелые",
+    "sources": {
+      "materials": [
+        "https://luigibosca.com/wp-content/uploads/2026/04/LB_Malbec-2025_EN.pdf#page=1"
+      ],
+      "photo": "https://www.viavinum.com.br/vinho-luigi-bosca-malbec-750ml",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://luigibosca.com/wp-content/uploads/2026/04/LB_Malbec-2025_ES.pdf#page=1"
+    },
+    "strengthEdition": {
+      "value": 13.4,
+      "vintage": 2025,
+      "approximate": false
+    }
+  },
+  {
+    "id": "two-hands-angels-share",
+    "name": "Two Hands Angels’ Share",
+    "aliases": "Ту Хэндс Энджелс Шер шираз shiraz сира",
+    "about": "Австралийский шираз из Макларен-Вейл. Название «Доля ангелов» отсылает к части вина, которая испаряется за время выдержки в бочке.",
+    "taste": "Ежевика, тёмная слива и пряности. Насыщенный вкус с шелковистыми танинами.",
+    "service": "Используй просторный бокал для красного. Предложи гостю сравнить аромат сразу после налива и спустя несколько минут.",
+    "country": "Австралия",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Красное",
+    "grapes": [
+      "Шираз"
+    ],
+    "region": "Южная Австралия, Макларен-Вейл",
+    "producer": "Two Hands Wines",
+    "materials": "Красный виноград",
+    "production": "Для созревания шираза сочетают новые и ранее использованные бочки. Древесные специи дополняют насыщенный аромат ежевики.",
+    "finish": "Долгое, с тёмной сливой, ежевикой и перцем.",
+    "pairing": "Пряная баранина, мясо на углях, выдержанный чеддер.",
+    "guest": "Это насыщенный австралийский шираз. В нём много тёмных ягод, немного перца и шелковистая терпкость.",
+    "maturation": "Урожай 2025 года — 14 месяцев во французском дубе",
+    "recipeIdeas": [
+      "new-york-sour"
+    ],
+    "appellation": "McLaren Vale GI",
+    "temperature": "16–18 °C",
+    "acidity": "Средняя, уравновешивает спелость",
+    "tannins": "Выраженные, шелковистые",
+    "sources": {
+      "materials": [
+        "https://twohandswines.com/collections/latest-releases/products/2025-angels-share-mclaren-vale-shiraz"
+      ],
+      "photo": "https://www.adegaonline.com.br/collections/promocoes/products/two-hands-angels-share-mclaren-vale-shiraz-1",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://twohandswines.com/collections/latest-releases/products/2025-angels-share-mclaren-vale-shiraz"
+    },
+    "strengthEdition": {
+      "value": 14.2,
+      "vintage": 2025,
+      "approximate": false
+    }
+  },
+  {
+    "id": "donnafugata-sul-vulcano",
+    "name": "Donnafugata Sul Vulcano",
+    "aliases": "Доннафугата Суль Вулкано Этна россо нерелло маскалезе",
+    "about": "Сицилийское красное со склонов Этны на основе нерелло маскалезе. Сорт даёт сравнительно светлый цвет при хорошо заметной структуре.",
+    "taste": "Кислая вишня, пряности и тонкая минеральная нота. Свежая кислотность и ощутимые танины.",
+    "service": "Подай в широком бокале для красного. Дай вину раскрыться и следи, чтобы оно не перегрелось.",
+    "country": "Италия",
+    "sweetness": "Сухое",
+    "type": "Тихое вино",
+    "color": "Красное",
+    "grapes": [
+      "Нерелло маскалезе"
+    ],
+    "region": "Сицилия, Этна",
+    "producer": "Donnafugata",
+    "materials": "Красный виноград",
+    "production": "Виноград растёт на северных склонах Этны. Часть вина созревает в ёмкостях, часть — в небольших дубовых бочках второго и третьего использования.",
+    "finish": "Долгое, с кислой вишней, пряностями и минеральной нотой.",
+    "pairing": "Баранина, баклажаны на гриле, рагу из грибов.",
+    "guest": "Это красное со склонов Этны. Цвет довольно светлый, а во вкусе яркая вишнёвая свежесть и ощутимая терпкость.",
+    "maturation": "Урожай 2022 года — около 18 месяцев в ёмкостях и дубовых бочках, затем не менее 18 месяцев в бутылке",
+    "cocktailNote": "Предложи отдельно, чтобы показать характер вин с Этны.",
+    "appellation": "Etna Rosso DOC",
+    "temperature": "16–18 °C",
+    "acidity": "Высокая, свежая",
+    "tannins": "Выраженные, тонкозернистые",
+    "sources": {
+      "materials": [
+        "https://www.donnafugata.it/en/product/sul-vulcano-rosso/"
+      ],
+      "photo": "https://www.saq.com/fr/13744586",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.donnafugata.it/en/product/sul-vulcano-rosso/"
+    },
+    "allergens": [
+      "сульфиты"
+    ],
+    "strengthEdition": {
+      "value": 14,
+      "vintage": 2022,
+      "approximate": false
+    }
+  }
+]

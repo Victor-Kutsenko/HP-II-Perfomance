@@ -25,3 +25,25 @@ test('saving is optional and covers unvisited pages, recipe photos and calculati
   await context.setOffline(false);
   await expect(page.locator('.offline__warning')).toBeHidden();
 });
+
+test('offline metadata survives navigation and deleting only this copy preserves favorites', async ({page}) => {
+  await page.goto('/bar-menu/');
+  const controls = page.locator('.offline__controls');
+  await page.locator('[data-favorite="bar:ginato"]').click();
+  await page.evaluate(() => caches.open('hp-bar:other:example').then(() => true));
+  await controls.getByRole('button', {name: /Сохранить/}).click();
+  const info = controls.locator('.offline__info');
+  await expect(info).toContainText('Обновлено', {timeout: 20000});
+  const first = await info.textContent();
+  expect(first).toContain('Версия ' + require('../../package.json').version);
+  await page.reload();
+  await expect(info).toHaveText(first);
+  page.once('dialog', dialog => dialog.accept());
+  await controls.getByRole('button', {name: /Удалить/}).click();
+  await expect(controls).toContainText('Офлайн-копия удалена');
+  await expect(controls.getByRole('button', {name:/Сохранить/})).toBeVisible();
+  expect(await page.evaluate(() => caches.keys())).toEqual(['hp-bar:other:example']);
+  await page.reload();
+  await expect(page.locator('[data-favorite="bar:ginato"]')).toHaveAttribute('aria-pressed','true');
+  expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
+});

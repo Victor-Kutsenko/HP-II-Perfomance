@@ -30,6 +30,10 @@ def worker(output):
         assets[resource_url(name, digest)] = "sha256-" + base64.b64encode(digest.digest()).decode("ascii")
 
     source = (BLOCK / "sw.js.in").read_text(encoding="utf-8")
+    release = json.loads((BLOCK.parents[2] / "package.json").read_text(encoding="utf-8"))["version"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", release):
+        raise ValueError("Invalid version")
+    source = source.replace("__RELEASE__", release)
     source = source.replace("__ASSETS__", json.dumps(assets, indent=2))
     version = hashlib.sha256(source.encode()).hexdigest()
     revision = os.environ.get("GITHUB_SHA") or version

@@ -1,0 +1,233 @@
+[
+  {
+    "id": "oakheart-spiced-gold",
+    "name": "Oakheart Original Spiced Gold",
+    "aliases": "Оакхарт Окхарт Спайсд Голд",
+    "about": "Пряный напиток на основе рома. На этикетке этой версии ищи Spiced Gold.",
+    "taste": "Ваниль и мёд, за ними корица и мускатный орех.",
+    "service": "Подай со льдом в роксе или предложи хайбол с колой и лаймом.",
+    "type": "Напиток на основе рома",
+    "producer": "Тульский винокуренный завод 1911",
+    "materials": "Ромовая основа, пряности",
+    "production": "Ромовую основу смешивают с пряными компонентами. У версии Gold ярко выражен аромат ванили и мёда.",
+    "finish": "Корица и мускатный орех на фоне сладкой ванили.",
+    "pairing": "Запечённый ананас, ореховый тарт.",
+    "guest": "Здесь мягкий вкус ванили и мёда, в конце чувствуется корица. Хороший вариант, если вам нравятся пряные напитки.",
+    "region": "Тульская область",
+    "strength": 35,
+    "cocktailNote": "Для пряного варианта ром-колы добавь лайм. В «Куба Либре» по рецепту нужен белый ром.",
+    "country": "Россия",
+    "sources": {
+      "materials": [
+        "https://lenta.com/product/koktejjl-original-spiced-gold-s-romom-alk35-rossiya-025l-714608/",
+        "https://www.globalalco.ru/item/Oakheart-Original-Spiced-Gold-0-7-68215"
+      ],
+      "photo": "https://rosal24.ru/catalog/rom_1/oakheart_oakkhart_1/",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "oakheart-black",
+    "name": "Oakheart Original Black",
+    "aliases": "Оакхарт Окхарт Блэк",
+    "about": "Тёмный напиток на основе рома из линейки Oakheart. Отличительный знак — надпись Black на чёрной этикетке.",
+    "taste": "Патока, тёмный шоколад и пряности.",
+    "service": "Для хайбола используй высокий бокал, лёд и имбирный эль. Для чистой подачи предложи рокс.",
+    "type": "Напиток на основе рома",
+    "producer": "Завод и адрес розлива требуют сверки",
+    "materials": "Тёмный ром, пряные компоненты",
+    "production": "Для Black используют тёмную ромовую основу. По цвету напитка нельзя определить срок выдержки.",
+    "finish": "Тёмная карамель с пряной горчинкой.",
+    "pairing": "Горький шоколад, копчёные рёбра.",
+    "guest": "У тёмной версии есть ноты патоки и шоколада. Если хотите напиток со специями, предложу его с имбирным элем.",
+    "strength": 35,
+    "cocktailNote": "Для хайбола подойдут имбирный эль и лайм. В Dark ’n’ Stormy указан другой ром.",
+    "country": "Россия",
+    "sources": {
+      "materials": [
+        "https://hhall.ru/product/rom-oakheart-original-black/",
+        "https://megamarket.ru/catalog/details/rom-oakheart-black-35-07-l-700009210187/"
+      ],
+      "photo": "https://magnumvino.ru/catalog/id/649629/",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    },
+    "regionNote": "Сверить по этикетке"
+  },
+  {
+    "id": "oakheart-white",
+    "name": "Oakheart Original White",
+    "aliases": "Оакхарт Окхарт Уайт",
+    "about": "Светлая версия Oakheart на основе белого рома. Сверь надпись White на этикетке.",
+    "taste": "Лёгкие тропические фрукты и сладость мелассы.",
+    "service": "Подай в высоком бокале со льдом, содовой и лаймом.",
+    "type": "Напиток на основе рома",
+    "producer": "Завод и адрес розлива требуют сверки",
+    "materials": "Белый ром, вода",
+    "production": "Основу готового напитка составляет белый ром. При расчёте коктейля учитывай крепость именно этой версии.",
+    "finish": "Лёгкое, с тропической сладостью.",
+    "pairing": "Кальмар на гриле, креветки с лаймом.",
+    "guest": "Светлая версия мягкая, с лёгкими тропическими нотами. Лайм хорошо освежит её вкус.",
+    "strength": 35,
+    "cocktailNote": "Для лёгкого хайбола попробуй сочетание с лаймом и содовой.",
+    "country": "Россия",
+    "lesson": "Для гостя, которому нужен лёгкий фруктовый микс без ярких специй Spiced Gold.",
+    "sources": {
+      "materials": [
+        "https://gradusi.net/catalog/product/oakkhart-oridzhinal-uayt-s-romo-kokteyl-35-0-7l-rossiya-51842-1dd68aca-a1f2-11f1-a6f7-00155d007f05",
+        "https://megamarket.ru/catalog/details/kokteyl-oakheart-original-white-na-osnove-roma-07-l-100075395832/"
+      ],
+      "photo": "https://magnumvino.ru/catalog/id/649630/",
+      "reviewed": "2026-12-26",
+      "status": "check-label"
+    },
+    "regionNote": "Сверить по этикетке"
+  },
+  {
+    "id": "angostura-tamboo",
+    "name": "Angostura Tamboo",
+    "aliases": "Ангостура Тамбу",
+    "about": "Пряный ром из Тринидада и Тобаго. Название Tamboo связано с карнавальной музыкой островов.",
+    "taste": "Ваниль и ириска с кардамоном и корицей.",
+    "service": "Подай со льдом в роксе. Уточни, что гость имеет в виду именно ром Tamboo. Биттер Angostura добавляют по каплям.",
+    "type": "Ром",
+    "country": "Тринидад и Тобаго",
+    "producer": "House of Angostura",
+    "materials": "Тростниковая меласса, пряности",
+    "production": "В тростниковый ром добавляют смесь специй. Характерный аромат дают кардамон и корица.",
+    "finish": "Сладкая ириска с перечной теплотой.",
+    "pairing": "Пряная курица, жареный банан.",
+    "guest": "У этого рома есть аромат ириски и кардамона. Попробуйте со льдом, чтобы лучше почувствовать пряности.",
+    "region": "Тринидад",
+    "strength": 40,
+    "cocktailNote": "Для пряного ромового пунша подойдут ананас и лайм.",
+    "sources": {
+      "materials": [
+        "https://angostura.com/brands/rums/flavoured-rums/angostura-tamboo/",
+        "https://www.thehouse.am/product/angostura-tamboo-spiced"
+      ],
+      "photo": "https://provino.ua/krepkie-napitki/rom/rom-angostura-tamboo-angostura-tambu-40-0-7l",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://angostura.com/brands/rums/flavoured-rums/angostura-tamboo/"
+    }
+  },
+  {
+    "id": "beach-house",
+    "name": "Beach House Gold Spiced",
+    "aliases": "Бич Хаус Бичхаус Спайсед Голд золотой",
+    "about": "Золотой пряный ром с Маврикия. У Gold на этикетке чёрный ромб с золотыми буквами.",
+    "taste": "Красный апельсин, засахаренный имбирь, мёд и корица.",
+    "service": "Предложи со льдом и апельсиновой цедрой, если гость хочет подчеркнуть пряный вкус рома.",
+    "type": "Ром",
+    "country": "Маврикий",
+    "producer": "Beach House",
+    "materials": "Тростниковая меласса, фрукты, специи",
+    "production": "Тростниковый спирт получают в колонне. Молодой ром ароматизируют фруктами и согревающими специями.",
+    "finish": "Мёд, корица и горчинка апельсиновой цедры.",
+    "pairing": "Утка с апельсином, ананас на гриле.",
+    "guest": "Это золотой ром с апельсином и пряностями. Если вам нравится имбирь, попробуйте его со льдом.",
+    "strength": 40,
+    "cocktailNote": "Идея для хайбола — золотой ром, тоник и апельсиновая цедра.",
+    "region": "Памплемус",
+    "sources": {
+      "materials": [
+        "https://www.beachhouserum.com/gold-spiced/",
+        "https://www.beachhouserum.com/nos-produits-beach-house-rum/"
+      ],
+      "photo": "https://www.mycellar.gr/el/beach-house-spiced-rum-ena-tropiko-loyloydato-kai-pikantiko-roymi-1",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.beachhouserum.com/gold-spiced/"
+    }
+  },
+  {
+    "id": "beach-house-pink",
+    "name": "Beach House Pink Spiced",
+    "aliases": "Бич Хаус Бичхаус Спайсед Пинк розовый гибискус",
+    "about": "Пряный ром с фруктовым ароматом. Pink легко узнать по розовой этикетке с тропическими цветами.",
+    "taste": "Розовый грейпфрут и гибискус в аромате, чёрная смородина и кокос во вкусе.",
+    "service": "Для длинного напитка предложи тоник и лёд. Уточни, нравится ли гостю грейпфрут.",
+    "type": "Ром",
+    "country": "Маврикий",
+    "producer": "Beach House",
+    "materials": "Тростниковая меласса, гибискус, чёрная смородина, грейпфрут, кокос",
+    "production": "Светлый ром ароматизируют гибискусом, ягодами и фруктами. Кокос смягчает цитрусовую горчинку.",
+    "finish": "Кислинка смородины и мягкая кокосовая сладость.",
+    "pairing": "Креветки с кокосом, ягодный сорбет.",
+    "guest": "Розовый ром пахнет грейпфрутом и цветами. Дальше раскрываются смородина и кокос.",
+    "strength": 40,
+    "cocktailNote": "В розовом ром-тонике подчеркни цитрус долькой грейпфрута.",
+    "region": "Памплемус",
+    "sources": {
+      "materials": [
+        "https://www.beachhouserum.com/pink-spiced/",
+        "https://www.beachhouserum.com/nos-produits-beach-house-rum/"
+      ],
+      "photo": "https://drinks2cash.com/rum-beach-house-pink-spiced-40-700-ml",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.beachhouserum.com/pink-spiced/"
+    }
+  },
+  {
+    "id": "beach-house-white",
+    "name": "Beach House White Spiced",
+    "aliases": "Бич Хаус Бичхаус Спайсед Уайт белый имбирь чили личи маракуйя",
+    "about": "Белый пряный ром с Маврикия. За фруктовым ароматом у White раскрывается перечная острота.",
+    "taste": "Личи, маракуйя, цедра лайма и засахаренный имбирь.",
+    "service": "Предложи со льдом и лаймом. Предупреди о перечном послевкусии, если гость предпочитает мягкие напитки.",
+    "type": "Ром",
+    "country": "Маврикий",
+    "producer": "Beach House",
+    "materials": "Тростниковая меласса, тропические фрукты, специи",
+    "production": "Молодому рому придают аромат личи, грейпфрута, лайма и маракуйи. Пряная часть особенно заметна после глотка.",
+    "finish": "Имбирь и лёгкое жжение чили.",
+    "pairing": "Севиче из белой рыбы, салат с манго.",
+    "guest": "Сначала вы почувствуете личи и маракуйю, а в конце появится лёгкая острота имбиря.",
+    "strength": 40,
+    "cocktailNote": "Для тропического хайбола попробуй ананасовый сок и лайм.",
+    "region": "Памплемус",
+    "sources": {
+      "materials": [
+        "https://www.beachhouserum.com/white-spiced/",
+        "https://www.beachhouserum.com/nos-produits-beach-house-rum/"
+      ],
+      "photo": "https://www.masterofmalt.com/rum/spiribam/beach-house-white-spiced-rum/",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.beachhouserum.com/white-spiced/"
+    }
+  },
+  {
+    "id": "diplomatico-reserva-exclusiva",
+    "name": "Diplomático Reserva Exclusiva",
+    "aliases": "Дипломатико Резерва Эксклюзива",
+    "about": "Венесуэльский купаж выдержанных ромов. Ищи зелёную бутылку с портретом и надписью Reserva Exclusiva.",
+    "taste": "Апельсиновая цедра, тягучая ириска и лакрица.",
+    "service": "Для любителя мягкого десертного рома предложи чистую подачу, чтобы сохранить аромат цедры.",
+    "type": "Ром",
+    "country": "Венесуэла",
+    "strength": 40,
+    "producer": "Destilerías Unidas",
+    "materials": "Тростниковый мёд и меласса",
+    "production": "В купаже преобладают насыщенные ромовые спирты из перегонных кубов. Более лёгкие спирты уравновешивают их плотность.",
+    "finish": "Долгая ириска с апельсиновой цедрой.",
+    "pairing": "Шоколадный тарт, выдержанный сыр, карамелизированный банан.",
+    "guest": "Это густой, мягкий ром с ириской и апельсиновой цедрой. Я бы предложил попробовать его чистым.",
+    "region": "Лара",
+    "maturation": "Отдельные спирты до 12 лет",
+    "recipeIdeas": [
+      "old-cuban"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.rondiplomatico.com/product/reserva-exclusiva/"
+      ],
+      "photo": "https://wine.qantas.com/p/diplomatico-diplomatico-reserva-exclusiva-rum-700ml/SPDIPLRESRUM700",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  }
+]

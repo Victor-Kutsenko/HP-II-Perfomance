@@ -10,12 +10,15 @@
   const panel = document.querySelector('#bar-filters');
   const chips = document.querySelector('.bar-menu__active');
   const filters = [...panel.querySelectorAll('select')];
+  const editions = document.querySelector('#bar-editions');
+  const strengthInfo = document.querySelector('#bar-strength-info');
   const controls = [search, category, ...filters];
   const saved = Bar.read('bar-menu', {});
   for (const control of controls) {
     control.value = saved[control.id] || '';
     if (control.selectedIndex === -1) control.value = '';
   }
+  editions.checked = saved.editions === true;
   panel.open = saved.open === true;
   favorites.setAttribute('aria-pressed', String(saved.favorites === true));
 
@@ -55,11 +58,11 @@
     }
     const {card, key, label} = entry;
     body.replaceChildren(card.querySelector('template').content.cloneNode(true));
-    body.querySelector('h2').before(Bar.favoriteButton(key, label, filterMenu));
+    body.querySelector('form').before(Bar.favoriteButton(key, label, filterMenu));
     Bar.visit(key, label);
     Bar.zoom(body.querySelector('img'));
     if (!lesson.open) lesson.showModal();
-    lesson.scrollTop = 0;
+    body.querySelector('.bar-menu__scroll').scrollTop = 0;
   }
 
   window.addEventListener('hashchange', syncLesson);
@@ -73,7 +76,7 @@
     else history.replaceState(history.state, '', location.pathname + location.search);
   }
   lesson.addEventListener('cancel', closeLesson);
-  lesson.querySelector('form').addEventListener('submit', closeLesson);
+  lesson.addEventListener('submit', closeLesson);
   lesson.addEventListener('click', event => {
     if (event.target !== lesson) return;
     const rect = lesson.getBoundingClientRect();
@@ -84,19 +87,53 @@
   function saveMenu() {
     const values = Object.fromEntries(controls.map(control => [control.id, control.value]));
     Bar.save('bar-menu', {...values, favorites: favorites.getAttribute('aria-pressed') === 'true',
-      open: panel.open, scroll: window.scrollY});
+      editions: editions.checked, open: panel.open, scroll: window.scrollY});
   }
 
   function inCategory({section, group}) {
     return ['', section.dataset.section, group.dataset.group].includes(category.value);
   }
 
-  function matchesFilter(data, [size, cost], control) {
-    const field = control.dataset.filter;
-    if (field === 'serving') return size === control.value;
-    if (field === 'price') return cost === Number(control.value);
-    if (field === 'grape') return data.grape.includes(control.value);
-    return String(data[field]) === control.value;
+  function fieldValues(data, [size, cost], field) {
+    if (field === 'serving') return [size];
+    if (field === 'price') return [String(cost)];
+    if (field === 'grape') return data.grape;
+    if (field === 'strength' && editions.checked && data.edition) return [String(data.edition)];
+    return data[field] == null ? [] : [String(data[field])];
+  }
+
+  function matchesFilter(data, serving, control) {
+    return fieldValues(data, serving, control.dataset.filter).includes(control.value);
+  }
+
+  // Derive options from the other facets, never from free text or favorites.
+  function availableFilters(active) {
+    const cards = groups.filter(inCategory).flatMap(group => group.cards);
+    const known = cards.filter(({data}) => data.strength != null).length;
+    const editionsCount = cards.filter(({data}) => data.edition).length;
+    strengthInfo.textContent = 'Крепость указана для ' + known + ' из ' + cards.length +
+      ' позиций. Сверь выпуск с этикеткой.';
+    editions.parentElement.hidden = !editionsCount;
+    if (editionsCount && editions.checked) {
+      strengthInfo.textContent += ' Справочные значения по урожаям — ещё ' + editionsCount + '.';
+    }
+    for (const control of filters) {
+      const field = control.dataset.filter;
+      const values = new Set();
+        for (const {data} of cards) {
+        for (const serving of data.servings) {
+          const candidates = fieldValues(data, serving, field);
+          if (!candidates.length) continue;
+          if (active.every(other => other === control || matchesFilter(data, serving, other))) {
+            for (const value of candidates) values.add(value);
+          }
+        }
+      }
+      control.labels[0].hidden = !values.size && !control.value;
+      for (const option of control.options) {
+        option.disabled = Boolean(option.value && !values.has(option.value));
+      }
+    }
   }
 
   function keepCompatibleFilters() {
@@ -139,6 +176,7 @@
 
   function filterMenu() {
     const active = filters.filter(control => control.value);
+    availableFilters(active);
     showFilters(active);
     const onlyFavorites = favorites.getAttribute('aria-pressed') === 'true';
     panel.querySelector('summary span').textContent = active.length ? '(' + active.length + ')' : '';
@@ -162,13 +200,18 @@
       found += visible;
     }
     count.textContent = found + ' из ' + total;
-    reset.hidden = !onlyFavorites && !controls.some(control => control.value);
+    reset.hidden = !onlyFavorites && !editions.checked && !controls.some(control => control.value);
     empty.hidden = found !== 0;
     saveMenu();
   }
 
   search.addEventListener('input', filterMenu);
   category.addEventListener('change', () => {
+    if (!groups.filter(inCategory).some(group => group.cards.some(c => c.data.edition))) editions.checked = false;
+    keepCompatibleFilters();
+    filterMenu();
+  });
+  editions.addEventListener('change', () => {
     keepCompatibleFilters();
     filterMenu();
   });
@@ -180,12 +223,14 @@
   });
   reset.addEventListener('click', () => {
     for (const control of controls) control.value = '';
+    editions.checked = false;
     favorites.setAttribute('aria-pressed', 'false');
     filterMenu();
     search.focus();
   });
+  window.addEventListener('favoriteschange', filterMenu);
   window.addEventListener('pagehide', saveMenu);
-  if (category.value) keepCompatibleFilters();
+  keepCompatibleFilters();
   filterMenu();
   if (saved.scroll > 0) window.scrollTo(0, saved.scroll);
   syncLesson();

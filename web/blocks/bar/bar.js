@@ -30,7 +30,7 @@ const Bar = (() => {
     'текила tequila', 'мескаль mezcal', 'бренди brandy', 'коньяк cognac',
     'вермут vermouth', 'ликер liqueur', 'биттер bitter', 'вино wine',
     'писко pisco', 'кашаса cachaca', 'граппа grappa', 'агуардьенте aguardiente',
-    'просекко prosecco', 'шампанское champagne', 'кампари campari', 'бурбон bourbon',
+    'пино pinot', 'просекко prosecco', 'шампанское champagne', 'кампари campari', 'бурбон bourbon',
     'сироп syrup', 'сок фреш juice', 'лимон лимона лимонный lemon',
     'лайм лайма лаймовый lime', 'апельсин апельсина апельсиновый orange',
     'ананас ананаса ананасовый pineapple', 'грейпфрут грейпфрута грейпфрутовый grapefruit',
@@ -41,7 +41,7 @@ const Bar = (() => {
     const options = group.split(' ');
     for (const word of options) synonyms.set(word, options);
   }
-  const exact = new Set('джин gin ром rum rhum водка vodka виски текила мескаль бренди вермут ликер биттер вино писко кашаса агуардьенте граппа сухое сладкое сухой сладкий сухая сладкая'.split(' '));
+  const exact = new Set('джин gin ром rum rhum водка vodka виски текила мескаль бренди вермут ликер биттер вино писко кашаса агуардьенте граппа сухое сладкое сухой сладкий сухая сладкая пино pinot champagne шампанское'.split(' '));
 
   function tokens(text) {
     return text.toLowerCase().replaceAll('ё', 'е').normalize('NFD').replaceAll('и\u0306', 'й')
@@ -50,15 +50,27 @@ const Bar = (() => {
 
   function searchIndex(fields) {
     const words = tokens(fields.join(' '));
-    const indexed = new Set(words);
-    for (const word of words) {
+    const indexed = new Set();
+    for (const [i, word] of words.entries()) {
+      // Grande/Petite Champagne are cognac crus, not sparkling wine.
+      if (word === 'champagne' && ['grande', 'petite'].includes(words[i - 1])) {
+        indexed.add(words[i - 1] + 'champagne');
+        continue;
+      }
+      indexed.add(word);
       for (const alias of synonyms.get(word) || []) indexed.add(alias);
     }
     return ' ' + [...indexed].join(' ') + ' ';
   }
 
   function matches(index, query) {
-    return tokens(query).every(word => index.includes(exact.has(word) ? ' ' + word + ' ' : word));
+    const terms = tokens(query);
+    return terms.every((word, i) => {
+      if (word === 'champagne' && ['grande', 'petite'].includes(terms[i - 1])) {
+        return index.includes(terms[i - 1] + 'champagne');
+      }
+      return index.includes(exact.has(word) ? ' ' + word + ' ' : word);
+    });
   }
 
   async function load(url) {

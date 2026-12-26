@@ -9,9 +9,11 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 if __package__:
+    from .bar_catalog import load_products
     from .offline import resource_url, worker
     from .site_security import HEADERS, static_headers
 else:
+    from bar_catalog import load_products
     from offline import resource_url, worker
     from site_security import HEADERS, static_headers
 
@@ -40,8 +42,8 @@ def expected_files():
     names = PUBLIC_FILES.copy()
     for group in records("topics"):
         names.update(f"topics/{topic['slug']}/index.html" for topic in group["topics"])
-    for catalog, folder in (("bar-products", "bottles"), ("cocktails", "cocktail-photos")):
-        names.update(f"{folder}/{item['id']}.webp" for item in records(catalog))
+    names.update(f"bottles/{item['id']}.webp" for item in load_products(WEB / "data"))
+    names.update(f"cocktail-photos/{item['id']}.webp" for item in records("cocktails"))
     return names
 
 

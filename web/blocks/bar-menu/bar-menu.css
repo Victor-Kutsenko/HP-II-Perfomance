@@ -20,7 +20,7 @@
   padding-inline: .75rem;
 }
 
-.bar-menu__controls button {
+.bar-menu__controls button:not(.favorite-filter) {
   background: transparent;
   border: none;
   padding: 0;
@@ -83,11 +83,20 @@
   outline-offset: 3px;
 }
 
-.bar-menu__controls [aria-pressed="true"] {
-  padding: 0 .75rem;
-  color: #ffca88;
-  background: var(--warm);
-  border-radius: .32rem;
+.bar-menu__editions {
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+  font-size: .94rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.bar-menu__editions input {
+  accent-color: var(--accent);
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
 }
 
 .bar-menu__verified, .bar-menu__controls details p {
@@ -135,6 +144,7 @@ body:has(.bar-menu__lesson[open]) {
   padding: 0;
   width: min(55rem, 94vw);
   max-height: 90dvh;
+  overflow: hidden;
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line);
@@ -147,13 +157,8 @@ body:has(.bar-menu__lesson[open]) {
 }
 
 .bar-menu__lesson form {
-  position: sticky;
-  z-index: 1;
-  top: .4rem;
-  height: 0;
+  margin: 0;
   display: flex;
-  justify-content: flex-end;
-  padding-right: .4rem;
 }
 
 .bar-menu__lesson form button {
@@ -168,6 +173,9 @@ body:has(.bar-menu__lesson[open]) {
 }
 
 .bar-menu__body {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(90dvh - 2px);
   --inset: clamp(1rem, 3vw, 2rem);
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -178,15 +186,24 @@ body:has(.bar-menu__lesson[open]) {
 }
 
 .bar-menu__title {
-  padding: 1.4rem 6.7rem 1.25rem var(--inset);
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  padding: 1rem var(--inset);
   border-bottom: 1px solid var(--line);
+  flex: none;
+  max-height: 38dvh;
+  overflow: auto;
 }
 
-.bar-menu__title .favorite {
-  position: absolute;
-  top: .4rem;
-  right: 3.35rem;
+.bar-menu__scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+
+.bar-menu__scroll:focus-visible {
+  outline-offset: -3px;
 }
 
 .bar-menu__body h2 {
@@ -205,15 +222,13 @@ body:has(.bar-menu__lesson[open]) {
 
 .bar-menu__profile {
   display: grid;
-  grid-template-columns: 29% minmax(0, 1fr);
+  grid-template-columns: 23% minmax(0, 1fr);
   gap: var(--inset);
   margin: var(--inset);
   align-items: start;
 }
 
 .bar-menu__body figure {
-  position: sticky;
-  top: 1rem;
   padding: 1rem;
   background: white;
   border-radius: .45rem;
@@ -222,7 +237,7 @@ body:has(.bar-menu__lesson[open]) {
 .bar-menu__body img {
   display: block;
   width: 100%;
-  height: clamp(13rem, 32dvh, 19rem);
+  height: clamp(9rem, 22dvh, 14rem);
   object-fit: contain;
 }
 
@@ -270,10 +285,8 @@ body:has(.bar-menu__lesson[open]) {
   font-size: .83rem;
 }
 
-.bar-menu__production {
-  margin-top: 1.2rem;
-  border-top: 1px solid var(--line);
-  padding-top: 1.2rem;
+.bar-menu__notes .bar-menu__facts {
+  margin-top: 1rem;
 }
 
 .bar-menu__notes > .bar-menu__detail {
@@ -285,7 +298,7 @@ body:has(.bar-menu__lesson[open]) {
   margin-bottom: .35rem;
 }
 
-.bar-menu__production p, .bar-menu__notes p {
+.bar-menu__notes p {
   color: var(--sub);
 }
 
@@ -345,7 +358,7 @@ body:has(.bar-menu__lesson[open]) {
 }
 
 @media (max-width: 680px) {
-  .bar-menu__group ul, .bar-menu__profile, .bar-menu__notes {
+  .bar-menu__group ul, .bar-menu__notes {
     grid-template-columns: 1fr;
   }
 
@@ -374,22 +387,33 @@ body:has(.bar-menu__lesson[open]) {
   }
 
   .bar-menu__title {
-    padding: 1rem;
+    padding: .8rem .5rem .8rem 1rem;
+  }
+
+  .bar-menu__body h2 {
+    font-size: 1.55rem;
+  }
+
+  .bar-menu__profile {
+    grid-template-columns: 31% minmax(0, 1fr);
+    gap: .9rem;
+  }
+
+  .bar-menu__profile .bar-menu__facts {
+    grid-template-columns: 1fr;
+    gap: .42rem;
   }
 
   .bar-menu__category {
-    padding-right: 5.2rem;
-    min-height: 2.25rem;
     font-size: .85rem;
   }
 
   .bar-menu__body figure {
-    position: static;
-    padding: .65rem;
+    padding: .4rem;
   }
 
   .bar-menu__body img {
-    height: clamp(8rem, 23dvh, 13rem);
+    height: clamp(7rem, 21dvh, 10.5rem);
   }
 
   .bar-menu__facts {

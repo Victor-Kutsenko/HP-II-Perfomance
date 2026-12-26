@@ -1,0 +1,127 @@
+[
+  {
+    "id": "espolon-blanco",
+    "name": "Espolòn Blanco",
+    "aliases": "Эсполон Бланко",
+    "about": "Невыдержанная мексиканская текила из голубой агавы. В этой версии лучше всего заметен вкус самого сырья.",
+    "taste": "Сладкая агава, цедра лимона, тропические фрукты и лёгкий перец.",
+    "service": "Предложи для маргариты или паломы. Для ванильных тонов от бочки подойдёт Reposado.",
+    "type": "Текила",
+    "country": "Мексика",
+    "producer": "Destilería San Nicolás",
+    "materials": "Голубая агава Вебера",
+    "production": "Сердцевины агавы запекают, извлекают сладкий сок и сбраживают. Текилу разливают без выдержки в бочках, сохраняя чистый вкус агавы.",
+    "finish": "Лимонная цедра и щепотка перца.",
+    "pairing": "Севиче, тако с креветками, гуакамоле.",
+    "guest": "Свежая текила с ароматом агавы и лимона. В «Маргарите» хорошо слышен её перечный оттенок.",
+    "region": "Халиско, Лос-Альтос",
+    "maturation": "Без бочковой выдержки",
+    "recipeIdeas": [
+      "margarita",
+      "paloma",
+      "tommys-margarita"
+    ],
+    "strength": 40,
+    "sources": {
+      "materials": [
+        "https://www.espolontequila.com/our-tequilas/tequila-blanco/",
+        "https://www.espolontequila.com/en-us/our-tequilas/tequila-blanco/"
+      ],
+      "photo": "https://www.heinemann-shop.com/en/global/espolon/espolon-tequila-blanco-40vol-1l/p/000000000001215772/",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "espolon-reposado",
+    "name": "Espolòn Reposado",
+    "aliases": "Эсполон Репосадо",
+    "about": "Текила из голубой агавы, выдержанная в американском дубе не менее двух месяцев.",
+    "taste": "Печёная агава, ваниль, карамель и тёплые специи.",
+    "service": "Подай чистой в узком бокале или предложи «Палому», если хочется цитрусовой свежести.",
+    "type": "Текила",
+    "country": "Мексика",
+    "producer": "Destilería San Nicolás",
+    "materials": "Голубая агава Вебера",
+    "production": "Короткая выдержка в бочках из американского дуба добавляет к печёной агаве ваниль и пряности.",
+    "finish": "Карамельная сладость и тёплые специи.",
+    "pairing": "Тако со свининой, кукуруза на гриле.",
+    "guest": "Мягче и прянее, чем Blanco. Вкус агавы сохраняется, но к нему добавляется ваниль от дуба.",
+    "region": "Халиско, Лос-Альтос",
+    "maturation": "Не менее 2 месяцев",
+    "recipeIdeas": [
+      "tommys-margarita",
+      "paloma"
+    ],
+    "strength": 40,
+    "lesson": "Удобный выбор между свежестью Blanco и выраженным дубом Añejo. Хорошо сочетается с грейпфрутом.",
+    "sources": {
+      "materials": [
+        "https://www.espolontequila.com/en-us/our-tequilas/tequila-reposado/",
+        "https://www.espolontequila.com/es-mx/nuestros-tequilas/tequila-reposado/"
+      ],
+      "photo": "https://curiada.com/products/espolon-reposado-tequila",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "espolon-anejo",
+    "name": "Espolòn Añejo",
+    "aliases": "Эсполон Аньехо",
+    "about": "Выдержанная текила. После десяти месяцев в американском дубе Espolòn Añejo проводит ещё минимум два месяца в бочках из-под бурбона.",
+    "taste": "Запечённая агава, ириска и древесные ноты.",
+    "service": "Предложи чистой любителю бурбона. Знакомые дубовые оттенки здесь сочетаются со вкусом агавы.",
+    "type": "Текила",
+    "country": "Мексика",
+    "producer": "Destilería San Nicolás",
+    "materials": "Голубая агава Вебера",
+    "production": "Сначала текила выдерживается в американском дубе. Завершающий этап проходит в бочках из-под бурбона.",
+    "finish": "Долгая ириска с пряным дубом.",
+    "pairing": "Говядина на гриле, шоколад с чили.",
+    "guest": "В этой текиле чувствуются ириска и древесные специи. Рекомендую начать с небольшого глотка в чистом виде.",
+    "region": "Халиско, Лос-Альтос",
+    "maturation": "Не менее 12 месяцев",
+    "cocktailNote": "Для вариации «Олд фешен» на текиле используй выдержанный стиль. Классическая версия готовится на виски.",
+    "strength": 40,
+    "sources": {
+      "materials": [
+        "https://www.espolontequila.com/our-tequilas/tequila-anejo/",
+        "https://www.espolontequila.com/our-craft/"
+      ],
+      "photo": "https://www.atambah.com/products/espolon-anejo-tequila-750ml",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "espolon-cristalino",
+    "name": "Espolòn Cristalino",
+    "aliases": "Эсполон Кристалино",
+    "about": "Купаж Añejo и Extra Añejo проходит угольную фильтрацию. Она убирает цвет, сохраняя характер выдержанной текилы.",
+    "taste": "Карамелизированная агава, мёд, фрукты и дуб.",
+    "service": "Подай чистой в тюльпане или предложи один крупный кубик льда. Уточни, что это выдержанная текила.",
+    "type": "Текила",
+    "country": "Мексика",
+    "producer": "Destilería San Nicolás",
+    "materials": "Голубая агава Вебера",
+    "production": "Угольная фильтрация осветляет купаж уже выдержанных спиртов. Несмотря на прозрачность, в нём остаются ноты дуба.",
+    "finish": "Мёд, карамелизированная агава и мягкие специи.",
+    "pairing": "Тунец на гриле, запечённая груша.",
+    "guest": "Текила прозрачная, но выдержанная. Если прислушаться ко вкусу, заметны мёд и мягкий дуб.",
+    "region": "Халиско, Лос-Альтос",
+    "strength": 40,
+    "maturation": "Купаж Añejo и Extra Añejo",
+    "cocktailNote": "Предложи чистой, чтобы показать разницу с Blanco.",
+    "lesson": "Если гость сравнивает две прозрачные текилы, объясни разницу в выдержке между Cristalino и Blanco.",
+    "sources": {
+      "materials": [
+        "https://www.espolontequila.com/our-tequilas/tequila-cristalino/",
+        "https://www.espolontequila.com/our-craft/"
+      ],
+      "photo": "https://www.foodsco.net/p/espolon-tequila-cristalino/0066480400059",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  }
+]

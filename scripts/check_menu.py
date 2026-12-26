@@ -1,6 +1,7 @@
 """Read-only comparison with the restaurant's Tilda menu or its saved HTML."""
 import argparse
 import re
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import urlopen
@@ -50,6 +51,13 @@ class MenuParser(HTMLParser):
 
 
 MENU_ALIASES = {
+    'sartirose': 'sartirosa',
+    'geoffreyrosedesaignee': 'geoffroyrosedesaignee',
+    'henriborgeoislademoiselledebourgeois': 'henribourgeoislademoiselledebourgeois',
+    'chivasregal12': 'chivasregal12yo',
+    'theobservatory20': 'theobservatory20yo',
+    'laphroaig10': 'laphroaig10yo',
+    'themacallan12': 'themacallan12yo',
     'martiniastidoc': 'martiniastidocg',
     'kopkeporto': 'kopkefinerubyporto',
     'kopkefinerubiporto': 'kopkefinerubyporto',
@@ -73,7 +81,8 @@ MENU_RANGES = {
 
 
 def normalize(name):
-    key = re.sub(r'\W+', '', name.casefold().replace('ё', 'е').replace('ximénez', 'ximenez'))
+    name = unicodedata.normalize("NFD", name.casefold()).replace("и\u0306", "й")
+    key = re.sub(r'\W+', '', name)
     return MENU_ALIASES.get(key, key)
 
 

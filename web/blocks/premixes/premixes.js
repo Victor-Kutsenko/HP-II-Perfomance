@@ -28,6 +28,7 @@ function updatePremix() {
     premixStatus.textContent = 'Введи нужный выход положительным числом.';
     return;
   }
+  document.querySelector("#premix-allergens").textContent = "Аллергены. " + recipe.allergenNotice;
   const total = calculator.sum(recipe.ingredients.map(item => item.ml));
   const fragment = document.createDocumentFragment();
   const amounts = recipe.ingredients.map(ingredient =>

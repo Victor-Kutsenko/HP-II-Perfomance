@@ -1,0 +1,150 @@
+[
+  {
+    "id": "lab-40",
+    "name": "LAB №40",
+    "aliases": "Лаб 40 лаборатория",
+    "about": "Классическая водка LAB №40. В составе спирт и вода, на матовой бутылке крупное число 40.",
+    "taste": "Нейтральный аромат и мягкий зерновой оттенок.",
+    "service": "Подай охлаждённой в небольшой рюмке. Для вкусовых вариантов предложи LAB №38.",
+    "type": "Водка",
+    "producer": "Niva Distillery",
+    "materials": "Ректификованный спирт, вода",
+    "production": "Спирт смешивают с подготовленной водой и фильтруют. В классическом выпуске нет ароматических добавок.",
+    "finish": "Чистое, с лёгким зерновым оттенком.",
+    "pairing": "Солёные огурцы, сельдь, ржаной хлеб.",
+    "guest": "Классическая водка с чистым вкусом. Подойдёт и к солёным закускам, и в коктейль с имбирём.",
+    "region": "Санкт-Петербург",
+    "strength": 40,
+    "recipeIdeas": [
+      "moscow-mule",
+      "bloody-mary",
+      "black-russian"
+    ],
+    "country": "Россия",
+    "sources": {
+      "materials": [
+        "https://www.joia.ru/product/vodka_lab_40_0_7l/"
+      ],
+      "photo": "https://gal-vin.ru/skidki/tproduct/672158260-618624334132-vodka-lab40",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "lab-38",
+    "name": "LAB №38 Ваниль — Бобы тонка",
+    "aliases": "Лаб 38 Лаб38 LAB38 лаборатория Vanilla Tonka Beans",
+    "about": "Вкусовая водка с ароматными спиртами ванили и бобов тонка. На светлой бутылке жёлтый рисунок.",
+    "taste": "Мягкая ваниль и пряный аромат бобов тонка.",
+    "service": "Предложи охлаждённой гостю, который ищет десертный аромат без ягодной кислинки.",
+    "type": "Водка",
+    "country": "Россия",
+    "producer": "Niva Distillery",
+    "materials": "Спирт, вода, ваниль, бобы тонка",
+    "production": "Купажируют ароматные спирты из стручков ванили и бобов тонка. Тонка даёт древесный оттенок.",
+    "finish": "Ваниль и мягкая пряность с древесной нотой.",
+    "pairing": "Крем-брюле, миндальное печенье.",
+    "guest": "В аромате отчётливо слышна ваниль. Бобы тонка добавляют тёплую пряную ноту.",
+    "region": "Санкт-Петербург",
+    "strength": 38,
+    "cocktailNote": "Вариант для «Эспрессо Мартини» с ванилью. Тонка заметно изменит аромат классического рецепта.",
+    "sources": {
+      "materials": [
+        "https://joia.ru/product/vkusovaya_vodka_lab_38_vanil_boby_tonka_0_7l/",
+        "https://www.globalalco.ru/item/LAB-38-Vanilla-Tonka-Beans-0-7-71392"
+      ],
+      "photo": "https://joia.ru/product/vkusovaya_vodka_lab_38_vanil_boby_tonka_0_7l/",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "lab-38-currant",
+    "name": "LAB №38 Чёрная смородина — Бузина",
+    "aliases": "Лаб 38 Лаб38 LAB38 лаборатория Blackcurrant Black Currant Elderflower Цветы бузины",
+    "about": "Вкусовая водка с чёрной смородиной и цветами бузины. Эту версию отличает сиреневая бутылка.",
+    "taste": "Насыщенная чёрная смородина и лёгкий цветочный аромат бузины.",
+    "service": "Предложи охлаждённой. Если гостю важна мятная свежесть, покажи вариант с клюквой.",
+    "type": "Водка",
+    "country": "Россия",
+    "producer": "Niva Distillery",
+    "materials": "Спирт, вода, чёрная смородина, цветы бузины",
+    "production": "В купаже сочетают ягодные компоненты смородины с цветочным ароматом бузины.",
+    "finish": "Свежая ягодная кислинка и нежный цветочный шлейф.",
+    "pairing": "Утиный паштет, мягкий козий сыр.",
+    "guest": "Чёрная смородина здесь яркая, как свежая ягода, а бузина добавляет лёгкий цветочный аромат.",
+    "region": "Санкт-Петербург",
+    "strength": 38,
+    "cocktailNote": "Идея для хайбола — смородиновая водка с тоником и лимоном.",
+    "sources": {
+      "materials": [
+        "https://sabonis.ru/productDetail/vkusovaia-vodka-lab-no38-chernaia-smorodina-tsvety-buziny",
+        "https://vinoteki.ru/product/vodka-lab-%E2%84%9638-blackcurrant-elderflower-07l/"
+      ],
+      "photo": "https://wine-city.ru/product/9926/nastoyka-lab-38-chernaya-smorodina-buzina-lab-38-blackcurrant-elderflower-gorkaya-0-7l-38/",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "lab-38-cranberry",
+    "name": "LAB №38 Клюква — Мята",
+    "aliases": "Лаб 38 Лаб38 LAB38 лаборатория Cranberry Mint",
+    "about": "Вкусовая водка с клюквой и яблочной мятой. На розовой бутылке изображены красные ягоды.",
+    "taste": "Клюквенная кислинка и свежий аромат мяты.",
+    "service": "Предложи охлаждённой, если гость выбирает ягодный вкус с освежающей мятой.",
+    "type": "Водка",
+    "country": "Россия",
+    "producer": "Niva Distillery",
+    "materials": "Спирт, вода, клюква, брусника, яблочная мята",
+    "production": "Ягодные ароматные спирты соединяют с настоями и экстрактами яблочной мяты.",
+    "finish": "Прохладная мята и кислинка лесных ягод.",
+    "pairing": "Индейка с ягодным соусом, бри.",
+    "guest": "Клюква даёт кислинку, а после глотка остаётся прохладная мята. Хороший выбор для свежего ягодного напитка.",
+    "region": "Санкт-Петербург",
+    "strength": 38,
+    "cocktailNote": "Для вариации «Московского мула» учти дополнительную кислоту клюквы и мяту.",
+    "sources": {
+      "materials": [
+        "https://joia.ru/product/vkusovaya_vodka_lab_38_klyukva_myata_0_7l/",
+        "https://www.alcoplaza.ru/Vodka/vodka-lab-38-klyukva-myata-07"
+      ],
+      "photo": "https://joia.ru/product/vkusovaya_vodka_lab_38_klyukva_myata_0_7l/",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "grey-goose",
+    "name": "Grey Goose Original",
+    "aliases": "Грей Гус Грейгус",
+    "about": "Французская водка из мягкой озимой пшеницы Пикардии. Original — базовая версия марки.",
+    "taste": "Деликатная зерновая сладость, оттенки миндаля, яблока и цитруса.",
+    "service": "Предложи охлаждённой или в водочном мартини, если гость хочет мягкую пшеничную основу.",
+    "type": "Водка",
+    "country": "Франция",
+    "producer": "Grey Goose",
+    "materials": "Мягкая озимая пшеница, родниковая вода",
+    "production": "Пшеницу из Пикардии перерабатывают в спирт непрерывной дистилляцией. Для купажа берут воду из региона Коньяк.",
+    "finish": "Чистое, с деликатной миндальной сладостью.",
+    "pairing": "Устрицы, слабосолёный лосось, икра.",
+    "guest": "У французской пшеничной водки мягкая текстура и тонкий миндальный оттенок. Попробуйте её слегка охлаждённой.",
+    "region": "Пикардия и Коньяк",
+    "strength": 40,
+    "recipeIdeas": [
+      "espresso-martini",
+      "moscow-mule",
+      "vesper",
+      "sea-breeze"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.greygoose.com/en-ca/stories/entertaining/how-to-taste-vodka.html"
+      ],
+      "photo": "https://www.tannico.it/products/vodka-original-grey-goose",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.greygoose.com/en-ca/stories/entertaining/how-to-taste-vodka.html"
+    }
+  }
+]

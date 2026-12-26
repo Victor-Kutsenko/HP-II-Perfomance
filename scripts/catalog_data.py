@@ -214,9 +214,58 @@ def resolve_ingredients(parts, preps, key):
         require(text(part.get("name")), "ingredient name")
 
 
-def add_reviews(serving, preps, garnish=None):
+# Only explicit ingredients from the recipe. A flavour name does not prove composition.
+DECLARED = {
+    "Молоко": "молоко", "Сливки": "молоко", "Охлаждённые сливки": "молоко",
+    "Яичный белок": "яйцо", "Яичный желток": "яйцо",
+    "Яичный белок, по желанию": "яйцо при добавлении белка",
+    "Грецкий орех": "грецкий орех", "Ядра грецкого ореха": "грецкий орех",
+    "Табаско, сельдерейная соль и перец": "сельдерей",
+}
+CHECK_LABEL = {
+    "Миндальный оршад": "миндаль", "Миндальный сироп": "миндаль",
+    "Соевый соус": "соя и пшеница", "Банановое молоко": "молоко или растительная основа",
+    "Имбирное печенье": "злаки, молоко и яйцо", "Шоколадная глазурь": "молоко и соя",
+    "Ароматизатор «Орех и карамель»": "орехи",
+    "Вустерширский соус": "рыба",
+    "Белый шоколадный велюр на бокале": "молоко и соя",
+    "Шоколад с грецким орехом": "молоко и соя",
+}
+WINE_INGREDIENTS = {
+    "Игристое вино", "Красное вино", "Охлаждённое шампанское", "Портвейн Tawny",
+    "Просекко", "Сладкий вермут", "Сладкий красный вермут", "Сухое белое вино",
+    "Сухой вермут", "Херес амонтильядо", "Херес пало кортадо", "Шампанское",
+    "Шампанское, отдельно",
+}
+
+
+def allergen_notice(parts):
+    declared, check = [], []
+    for part in parts:
+        name = part["name"]
+        if name in DECLARED:
+            declared.append(DECLARED[name])
+        if name in CHECK_LABEL:
+            check.append(f"{name} ({CHECK_LABEL[name]})")
+        if name in WINE_INGREDIENTS:
+            check.append(f"{name} (сульфиты)")
+    notes = []
+    if declared:
+        notes.append("По рецепту — " + ", ".join(dict.fromkeys(declared)) + ".")
+    if check:
+        notes.append("Сверь состав по этикетке — " + ", ".join(dict.fromkeys(check)) + ".")
+    if not notes:
+        notes.append("Нет подтверждённых данных.")
+    notes.append("Проверь все компоненты, украшение и риск перекрёстного контакта.")
+    return " ".join(notes)
+
+
+def add_reviews(serving, preps, garnish=None, garnish_name=None):
     """Keep warnings scoped to the components in this serving or batch."""
     reviews = []
+    components = list(serving["ingredients"])
+    if garnish_name:
+        components.append({"name": garnish_name})
     seen = set()
     direct = {part.get("preparationId") for part in serving["ingredients"]} | {garnish}
 
@@ -225,6 +274,7 @@ def add_reviews(serving, preps, garnish=None):
             return
         seen.add(ref)
         prep = preps[ref]
+        components.extend(prep["ingredients"])
         # A yield-only measurement matters when scaling this component.
         # Actual recipe discrepancies still propagate through nested preparations.
         if prep.get("note") or (prep.get("measure") and ref in direct):
@@ -240,6 +290,7 @@ def add_reviews(serving, preps, garnish=None):
     for item in serving["ingredients"]:
         visit(item.get("preparationId"))
     visit(garnish)
+    serving["allergenNotice"] = allergen_notice(components)
     if reviews:
         serving["reviews"] = reviews
 
@@ -288,9 +339,9 @@ def resolve_catalogs(source):
         names = [row["name"].casefold().strip() for row in data[catalog]]
         require(len(set(names)) == len(names), f"{catalog}: повтор названия")
         for row in data[catalog]:
-            add_reviews(row, preps, row.get("garnishPreparationId"))
+            add_reviews(row, preps, row.get("garnishPreparationId"), row.get("garnish"))
             if "pitcher" in row:
-                add_reviews(row["pitcher"], preps, row.get("garnishPreparationId"))
+                add_reviews(row["pitcher"], preps, row.get("garnishPreparationId"), row.get("garnish"))
     urls = [row["sourceUrl"] for row in data["cocktails"]]
     require(len(set(urls)) == len(urls), "Повтор ссылки IBA")
     return data

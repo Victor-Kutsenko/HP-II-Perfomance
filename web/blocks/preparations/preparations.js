@@ -61,6 +61,10 @@ function makeCard(recipe) {
   else if (recipe.recipeOnly) source.remove();
   else source.textContent = 'В ТТК не указан выход готовой заготовки.';
   find('.preparations__method').textContent = recipe.method;
+  const allergens = document.createElement('p');
+  allergens.className = 'bar-allergens';
+  allergens.textContent = 'Аллергены. ' + recipe.allergenNotice;
+  find('.preparations__storage').after(allergens);
   const storage = recipe.storage ? `Хранение по ТТК: ${recipe.storage}. ` : 'Условия хранения в ТТК не указаны. ';
   find('.preparations__storage').textContent = storage + (recipe.life
     ? `Срок хранения по ТТК: ${recipe.life}.`
@@ -302,6 +306,7 @@ async function loadCatalog() {
       }
     });
     search.addEventListener('input', updateFilters);
+    window.addEventListener('favoriteschange', () => { if (favorites.checked) updateFilters(); });
     favorites.addEventListener('change', updateFilters);
     // Keep any search typed while the recipes were loading.
     restore(saved || {});

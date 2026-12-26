@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.bar_catalog import DATA, load_bar_menu, rubles
+from scripts.bar_catalog import DATA, load_bar_menu, load_products, rubles
 
 
 class BarCatalogTests(unittest.TestCase):
@@ -13,13 +13,14 @@ class BarCatalogTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.folder = Path(temp.name)
         self.menu = json.loads((DATA / "bar-menu.json").read_text(encoding="utf-8"))
-        self.products = json.loads((DATA / "bar-products.json").read_text(encoding="utf-8"))
+        self.products = load_products()
+        (self.folder / "bar-products").mkdir()
         self.item = self.menu[0]["items"][0]
-        self.product = self.products[0]
+        self.product = next(row for row in self.products if row["id"] == self.item["id"])
         (self.folder / "preparation-recipes.json").write_bytes((DATA / "preparation-recipes.json").read_bytes())
 
     def load(self):
-        for name, rows in (("bar-menu", self.menu), ("bar-products", self.products)):
+        for name, rows in (("bar-menu", self.menu), ("bar-products/test", self.products)):
             (self.folder / f"{name}.json").write_text(json.dumps(rows), encoding="utf-8")
         return load_bar_menu(self.folder)
 
@@ -73,4 +74,37 @@ class BarCatalogTests(unittest.TestCase):
         del self.product['strengthNote']
         self.product['recipeIdeas'] = ['spritz', 'spritz']
         with self.assertRaisesRegex(ValueError, 'duplicate recipe'):
+            self.load()
+
+    def test_require_documented_product_sources(self):
+        for field in ('photo', 'status', 'reviewed', 'materials'):
+            with self.subTest(field=field):
+                old = self.product['sources'].pop(field)
+                with self.assertRaises(ValueError):
+                    self.load()
+                self.product['sources'][field] = old
+
+    def test_allergens_need_manufacturer_reference(self):
+        row = next(item for item in self.products if 'manufacturer' not in item['sources'])
+        for field, value in [('allergens', ['Молоко']), ('allergenStatement', 'Сверь этикетку')]:
+            with self.subTest(field=field):
+                row[field] = value
+                with self.assertRaisesRegex(ValueError, 'invalid source URL'):
+                    self.load()
+                del row[field]
+
+    def test_allergen_statement_and_list_are_mutually_exclusive(self):
+        row = next(item for item in self.products if 'allergenStatement' in item)
+        row['allergens'] = ['Молоко']
+        with self.assertRaisesRegex(ValueError, 'allergenStatement'):
+            self.load()
+
+    def test_numeric_and_vintage_strength_must_not_overlap(self):
+        wine = next(row for row in self.products if 'strengthEdition' in row)
+        wine['strength'] = 12.5
+        with self.assertRaisesRegex(ValueError, 'strengthEdition'):
+            self.load()
+        del wine['strength']
+        wine['strengthEdition']['value'] = 120
+        with self.assertRaisesRegex(ValueError, 'strengthEdition'):
             self.load()

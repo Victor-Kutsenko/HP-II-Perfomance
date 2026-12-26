@@ -99,3 +99,38 @@ test('global search ranks names and aliases before ingredients and lessons, igno
   await field.fill('…');
   await expect(links).toHaveCount(0);
 });
+
+test('global wine search distinguishes grape names and cognac crus', async ({page}) => {
+  await page.goto('/');
+  await page.click('.header__search');
+  const results = page.locator('.directory__items a[href*="bar-menu/"]');
+  for (const word of ['шампанское','Champagne']) {
+    await page.fill('.directory input', word);
+    await expect(results.filter({hasText: 'Moët'})).toHaveCount(1);
+    await expect(results.filter({hasText: 'Frapin'})).toHaveCount(0);
+  }
+  await page.fill('.directory input', 'Пино');
+  await expect(results.filter({hasText: 'Priara'})).toHaveCount(1);
+  await expect(results.filter({hasText: 'Valdespino'})).toHaveCount(0);
+  await page.fill('.directory input', 'Grande Champagne');
+  await expect(results.filter({hasText: 'Frapin VS 1270'})).toHaveCount(1);
+});
+
+for (const [path, filter] of [
+  ['/cocktails/', '#cocktail-favorites'],
+  ['/signature-cocktails/', '#cocktail-favorites'],
+  ['/tools/preparations/', '#prep-favorites']
+]) {
+  test('favorites update between open tabs on ' + path, async ({page, context}) => {
+    const other = await context.newPage();
+    await Promise.all([page.goto(path), other.goto(path)]);
+    const first = page.locator('main [data-favorite]').first();
+    await first.click();
+    const key = await first.getAttribute('data-favorite');
+    await page.check(filter);
+    const star = '[data-favorite="' + key + '"]';
+    await expect(page.locator(star).first()).toBeVisible();
+    await other.locator(star).first().click();
+    await expect(page.locator(star).first()).toBeHidden();
+  });
+}

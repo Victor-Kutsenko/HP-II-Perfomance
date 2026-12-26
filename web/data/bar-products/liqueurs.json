@@ -1,0 +1,186 @@
+[
+  {
+    "id": "fruko-schulz",
+    "name": "Fruko Schulz",
+    "assorted": true,
+    "example": "Fruko Schulz Cream",
+    "aliases": "Фруко Шульц",
+    "about": "Чешская линейка ликёров Fruko Schulz. Название марки объединяет фруктовые, кофейные, сливочные и другие варианты.",
+    "taste": "Вкус определяет вторая часть названия. У Coffee ведущая нота кофейная, у Cream — мягкая сливочная.",
+    "service": "Сверь название выпуска. Для Cream предложи рокс со льдом, для Coffee — небольшую ликёрную рюмку.",
+    "type": "Ликёр",
+    "country": "Чехия",
+    "producer": "Fruko-Schulz",
+    "materials": "Спирт, сахар и вкусовая основа выбранного ликёра",
+    "production": "Сырьё и способ смешивания зависят от выпуска. Перед приготовлением проверь вторую часть названия и наличие сливок.",
+    "finish": "У Coffee — обжаренное кофейное зерно, у Cream — сливочная сладость.",
+    "pairing": "Кофейный ликёр подойдёт к тирамису, сливочный — к ягодам.",
+    "guest": "У этой марки разные ликёры. Вам ближе кофейный аромат или мягкий сливочный вкус?",
+    "region": "Южная Чехия",
+    "cocktailNote": "«Чёрный русский» требует кофейного ликёра. Проверь, что на бутылке указано Coffee.",
+    "strengthNote": "17 % у Cream",
+    "lesson": "Назови вкусы в наличии. Для сливочной версии сверь молочные ингредиенты, если гость уточняет состав.",
+    "sources": {
+      "materials": [
+        "https://exporters.czechtrade.gov.cz/fruko-schulz-s-r-o",
+        "https://www.frukoshop.cz/fruko-schulz-kremovy-liker-17-0-7-l/"
+      ],
+      "photo": "https://wineshop.ba/proizvod/fruko-schulz-cream-liqueur/",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://www.frukoshop.cz/fruko-schulz-kremovy-liker-17-0-7-l/"
+    },
+    "allergens": [
+      "молочный белок и соевый лецитин в версии Cream"
+    ]
+  },
+  {
+    "id": "baileys",
+    "name": "Baileys",
+    "aliases": "Бейлис Бейлиз Бэйлис",
+    "about": "Ирландский сливочный ликёр. В Original Irish Cream соединяют молочные сливки, ирландский виски и другие спирты.",
+    "taste": "Густая сливочная текстура, какао и ваниль.",
+    "service": "Предложи со льдом или к кофе. В составе есть молочные продукты, а кислый сок может свернуть сливки.",
+    "type": "Ликёр",
+    "country": "Ирландия",
+    "strength": 17,
+    "lesson": "Если гость спрашивает о составе, предупреди, что Original содержит молоко и лактозу. Для другой версии сверь этикетку.",
+    "producer": "R. A. Bailey & Co.",
+    "materials": "Молочные сливки, ирландский виски, другие спирты, какао",
+    "production": "Сливки и спиртовую основу смешивают до устойчивой однородной эмульсии. Сильная кислота может вызвать свёртывание сливок.",
+    "finish": "Сливочное, с шоколадом и ванилью.",
+    "pairing": "Шоколадный фондан, ванильное мороженое.",
+    "guest": "Это густой ирландский ликёр с настоящими сливками, шоколадом и ванилью. Можно подать со льдом или к кофе.",
+    "region": "Дублин",
+    "cocktailNote": "Подходит для сливочного слоя в «Б-52». Уточни наличие кофейного и апельсинового ликёров.",
+    "sources": {
+      "materials": [
+        "https://www.baileys.com/en/our-products/baileys-original-irish-cream"
+      ],
+      "photo": "https://flaskfinewines.com/products/baileys-irish-cream-375ml",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.baileys.com/en-ie/products/baileys-original-irish-cream"
+    },
+    "allergens": [
+      "молоко и молочные продукты, включая лактозу (Original Irish Cream)"
+    ]
+  },
+  {
+    "id": "jagermeister",
+    "name": "Jägermeister",
+    "aliases": "Егермейстер Ягермайстер Егермайстер",
+    "about": "Немецкий травяной ликёр. В классическом Jägermeister сочетаются экстракты 56 растительных компонентов.",
+    "taste": "Цитрусовая кожура, имбирь, бадьян, гвоздика и лакрица.",
+    "service": "Для классической подачи предложи сильно охлаждённую порцию. Предупреди о заметной сладости и анисовом оттенке.",
+    "type": "Ликёр",
+    "country": "Германия",
+    "producer": "Mast-Jägermeister",
+    "materials": "56 растительных компонентов, спирт, вода, сахар",
+    "production": "Растения измельчают и настаивают в спиртоводной смеси. Экстракт фильтруют и выдерживают в дубовых бочках.",
+    "finish": "Пряная сладость с лакрицей и горечью трав.",
+    "pairing": "Копчёное мясо, тёмный шоколад с апельсином.",
+    "guest": "Этот травяной ликёр пахнет специями и цитрусовой кожурой. При глубоком охлаждении он становится густым.",
+    "region": "Нижняя Саксония, Вольфенбюттель",
+    "strength": 35,
+    "maturation": "Около года в дубе",
+    "cocktailNote": "Для длинной подачи попробуй Jägermeister с имбирным пивом и лаймом.",
+    "sources": {
+      "materials": [
+        "https://presskit.mast-jaegermeister.com/taste/",
+        "https://de.jagermeister.com/shop/jaegermeister/jaegermeister"
+      ],
+      "photo": "https://www.donsliquorsandwine.com/products/jagermeister-herbal-liqueur",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "becherovka",
+    "name": "Becherovka",
+    "aliases": "Бехеровка",
+    "about": "Чешский травяной ликёр из Карловых Вар. У Becherovka Original золотистый цвет и выраженный пряный характер.",
+    "taste": "Гвоздика и корица на фоне сладковато-горьких трав.",
+    "service": "Предложи охлаждённой или с тоником. Сочетание Becherovka и тоника называется «Бетон».",
+    "type": "Ликёр",
+    "country": "Чехия",
+    "lesson": "В Original около двадцати трав и пряностей. Попробуй описать, как от гвоздики и корицы вкус переходит к горькому апельсину.",
+    "producer": "Jan Becher",
+    "materials": "Спирт, вода, сахар, травы и специи",
+    "production": "Травы и специи настаивают на спирте. После смешивания с водой и сахаром вкус округляется при созревании.",
+    "finish": "Гвоздика, корица и горьковатые травы.",
+    "pairing": "Яблочный штрудель, запечённая свинина.",
+    "guest": "Это пряный чешский ликёр с корицей и гвоздикой. С тоником он становится легче и свежее.",
+    "region": "Карловы Вары",
+    "strength": 38,
+    "cocktailNote": "«Бетон» — Becherovka с тоником, льдом и лимоном.",
+    "maturation": "Созревание в дубовых бочках",
+    "sources": {
+      "materials": [
+        "https://www.becherovka.com/en/products/becherovka-original/",
+        "https://www.becherovka.com/nutricni-informace/"
+      ],
+      "photo": "https://bottlery.eu/produktas/becherovka-original/",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "fernet-branca",
+    "name": "Fernet Branca",
+    "aliases": "Фернет Бранка Fernet-Branca",
+    "about": "Итальянский травяной биттер из Милана. В классическом Fernet Branca на первом плане горечь кореньев и трав.",
+    "taste": "Интенсивная травяная горечь, пряности и ментол.",
+    "service": "Предложи после еды в чистом виде. Если гость предпочитает более выраженную мяту, предложи Branca Menta.",
+    "type": "Биттер",
+    "country": "Италия",
+    "producer": "Fratelli Branca Distillerie",
+    "materials": "Травы, корни, кора, специи",
+    "production": "Растительные компоненты экстрагируют отдельно. После смешивания и выдержки горькие ноты кореньев соединяются с ароматом специй.",
+    "finish": "Долгая горечь трав с ментоловой прохладой.",
+    "pairing": "Горький шоколад, выдержанный твёрдый сыр.",
+    "guest": "Это интенсивный итальянский биттер с долгой травяной горечью. Можно пить чистым или смягчить вкус колой.",
+    "region": "Ломбардия, Милан",
+    "maturation": "Год в дубовых бочках",
+    "strength": 39,
+    "sources": {
+      "materials": [
+        "https://brancainternational.com/wp-content/uploads/2025/11/FLLI-BRANCA_BDS-24_folder_EN.pdf#page=14",
+        "https://www.brancadistillerie.com/en/product/fernet-branca-2/",
+        "https://sazerac.co.uk/wp-content/uploads/2025/08/Sazerac-UK-2025-Portfolio-1.pdf#page=9"
+      ],
+      "photo": "https://shop.klauss.de/products/fernet-branca-1-liter",
+      "reviewed": "2026-12-26",
+      "status": "reference"
+    }
+  },
+  {
+    "id": "branca-menta",
+    "name": "Branca Menta",
+    "aliases": "Brancamenta Бранка Мента Бранкамента мята мятный",
+    "about": "Итальянский биттер с эфирным маслом перечной мяты. На этикетке название написано слитно — Brancamenta.",
+    "taste": "Яркая мята, травяная горечь и лёгкая сладость.",
+    "service": "Предложи охлаждённым или со льдом гостю, который любит мятные дижестивы.",
+    "type": "Биттер",
+    "country": "Италия",
+    "producer": "Fratelli Branca Distillerie",
+    "materials": "Травы, пряности, масло перечной мяты",
+    "production": "К смеси трав и специй добавляют эфирное масло пьемонтской перечной мяты. Оно и даёт выраженную прохладу.",
+    "finish": "Стойкая перечная мята и сладковатая горчинка.",
+    "pairing": "Тёмный шоколад, мятный десерт, пломбир.",
+    "guest": "Вы почувствуете мяту сразу и ещё долго после глотка. Этот вариант мягче классического Fernet Branca.",
+    "region": "Ломбардия, Милан",
+    "strength": 28,
+    "cocktailNote": "Mintonic — сочетание Branca Menta с тоником и лаймом. В «Фернандито» идёт классический Fernet Branca.",
+    "sources": {
+      "materials": [
+        "https://www.brancadistillerie.com/product/brancamenta/",
+        "https://www.stocchettibevande.it/wp-content/uploads/2023/07/Brancamenta-amaro.pdf#page=1"
+      ],
+      "photo": "https://www.cdasb.com/product-page/brancamenta-mint-bitter-28",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://www.brancadistillerie.com/product/brancamenta/"
+    }
+  }
+]

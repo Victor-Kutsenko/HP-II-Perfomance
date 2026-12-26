@@ -1,0 +1,201 @@
+[
+  {
+    "id": "bombay-sapphire",
+    "name": "Bombay Sapphire",
+    "aliases": "Бомбей Сапфир Бомбэй",
+    "about": "Лондонский сухой джин. Спиртовой пар проходит через корзины с десятью растительными компонентами.",
+    "taste": "Можжевельник, цитрусовая цедра и тонкие пряности.",
+    "service": "Для классического джин-тоника предложи дольку лайма. Синий цвет у стекла бутылки, сам джин прозрачный.",
+    "type": "Джин",
+    "producer": "Bombay Sapphire Distillery",
+    "materials": "Зерновой спирт, можжевельник, цедра, специи",
+    "production": "Спиртовые пары проходят через корзины с десятью растительными компонентами. Так джин приобретает аромат без варки всей смеси в кубе.",
+    "finish": "Сухой можжевельник и лимонная цедра.",
+    "pairing": "Малосольный лосось, оливки, креветки.",
+    "guest": "У этого джина хорошо сбалансированы можжевельник и цитрус. Попробуйте его с тоником или в сухом мартини.",
+    "region": "Хэмпшир, Лейверсток",
+    "recipeIdeas": [
+      "dry-martini",
+      "negroni",
+      "gin-fizz",
+      "clover-club"
+    ],
+    "country": "Великобритания",
+    "strengthNote": "40 % в каталоге Великобритании, 47 % в каталоге Индии",
+    "sources": {
+      "materials": [
+        "https://www.primavine.com/spirits/gin/bombay-sapphire/",
+        "https://shop.bombaysapphire.com/collections/all-gin/products/bombay-sapphire",
+        "https://kwv.co.za/wp-content/uploads/2025/10/BombaySapphire_FS_2025.pptx.pdf#page=1",
+        "https://www.bacardilimited.com/nutrition/bombay-sapphire?brand_locale=en-IN"
+      ],
+      "photo": "https://thewinebox.biz/product/bombay-sapphire-gin-1l-2/",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://shop.bombaysapphire.com/collections/gin/products/bombay-sapphire"
+    }
+  },
+  {
+    "id": "gin-mare",
+    "name": "Gin Mare Capri",
+    "aliases": "Джин Маре Капри лимон бергамот",
+    "about": "Испанский джин. В версии Capri к средиземноморским травам добавлены цитрусовые ноты лимона и бергамота.",
+    "taste": "Лимонная цедра, бергамот и пряные травы на фоне можжевельника.",
+    "service": "Предложи с нейтральным тоником, льдом и лимонной цедрой, чтобы подчеркнуть аромат Capri.",
+    "type": "Джин",
+    "country": "Испания",
+    "strength": 42.7,
+    "producer": "Gin Mare",
+    "materials": "Можжевельник, оливки, травы, лимон, бергамот",
+    "production": "К средиземноморской композиции из оливок, базилика, розмарина и тимьяна в Capri добавляют лимон и бергамот.",
+    "finish": "Свежая цедра и пряные травы.",
+    "pairing": "Оливки, буррата с базиликом, морепродукты.",
+    "guest": "У Capri свежий аромат лимона и бергамота, а за ним раскрываются средиземноморские травы.",
+    "region": "Каталония",
+    "recipeIdeas": [
+      "gin-basil-smash",
+      "gin-fizz"
+    ],
+    "sources": {
+      "materials": [
+        "https://bdg.ro/en/gin-mare-2/"
+      ],
+      "photo": "https://www.bittersandbottles.com/products/gin-mare-capri-gin",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://nutrition.brown-forman.com/en-us/gin_mare"
+    }
+  },
+  {
+    "id": "ginato",
+    "name": "Ginato Melograno",
+    "aliases": "Джинато Мелограно гранат гранатовый pomegranate",
+    "about": "Итальянский джин с гранатом. Melograno по-итальянски означает «гранат».",
+    "taste": "В аромате спелый гранат и лёгкие цветочные ноты. Во вкусе кисло-сладкие фрукты и можжевельник.",
+    "service": "Предложи с сухим тоником и крупным льдом. Для украшения добавь несколько зёрен граната.",
+    "type": "Джин",
+    "country": "Италия",
+    "producer": "Ginato",
+    "materials": "Можжевельник, виноград, гранат",
+    "production": "В Равенне для этого выпуска соединяют виноградную основу с можжевельником и гранатом. Гранат даёт характерную терпкость.",
+    "finish": "Лёгкая гранатовая терпкость и сухая хвойная нота.",
+    "pairing": "Утка с ягодным соусом, салат с мягким сыром и гранатом.",
+    "guest": "Если любите сочные ягоды с кислинкой, попробуйте джин с гранатом. В конце у него остаётся лёгкая терпкость.",
+    "cocktailNote": "В ягодных коктейлях гранат подчеркнёт кислинку малины или ежевики.",
+    "region": "Эмилия-Романья, Равенна",
+    "strength": 43,
+    "recipeIdeas": [
+      "clover-club",
+      "bramble"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.distillersdirect.com/products/ginato-melograno-gin-70cl",
+        "https://kirkergreer.com/products/ginato-gin"
+      ],
+      "photo": "https://www.hancocks.co.nz/pdf/69103.pdf",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://kirkergreer.com/products/ginato-gin"
+    },
+    "lesson": "Сорт винограда сверь по этикетке конкретной бутылки. Описания поставщиков различаются."
+  },
+  {
+    "id": "ginato-pompelmo",
+    "name": "Ginato Pompelmo",
+    "aliases": "Джинато Помпельмо Помпелмо розовый грейпфрут грейпфрутовый pink grapefruit",
+    "about": "Итальянский джин с розовым грейпфрутом. Pompelmo в названии указывает на главный цитрус этого выпуска.",
+    "taste": "Сначала чувствуется свежая грейпфрутовая цедра, затем можжевельник и лёгкая фруктовая сладость.",
+    "service": "Подай с тоником на льду. Выжми масла из полоски грейпфрутовой цедры над бокалом.",
+    "type": "Джин",
+    "country": "Италия",
+    "producer": "Ginato",
+    "materials": "Можжевельник, виноград, цедра розового грейпфрута",
+    "production": "К виноградной основе и можжевельнику добавляют цедру сицилийского розового грейпфрута. Аромат цитруса дают эфирные масла кожуры.",
+    "finish": "Грейпфрутовая горчинка и свежая хвоя.",
+    "pairing": "Креветки на гриле, салат с фенхелем и апельсином.",
+    "guest": "Это джин с розовым грейпфрутом. В аромате много свежей цедры, а в конце остаётся приятная горчинка.",
+    "cocktailNote": "В «Джин-физе» содовая помогает раскрыть аромат грейпфрута.",
+    "region": "Эмилия-Романья, Равенна",
+    "strength": 43,
+    "recipeIdeas": [
+      "gin-fizz",
+      "gin-basil-smash"
+    ],
+    "sources": {
+      "materials": [
+        "https://www.masterofmalt.com/gin/ginato/ginato-pompelmo-43-gin/",
+        "https://kirkergreer.com/products/ginato-gin"
+      ],
+      "photo": "https://www.hancocks.co.nz/pdf/69101.pdf",
+      "reviewed": "2026-12-26",
+      "status": "check-label",
+      "manufacturer": "https://kirkergreer.com/products/ginato-gin"
+    },
+    "lesson": "Сорт винограда сверь по этикетке конкретной бутылки. Описания поставщиков различаются."
+  },
+  {
+    "id": "ukiyo",
+    "name": "UKIYO Japanese Blossom Gin",
+    "aliases": "Укиё Укио Юкио Укийо японский Блоссом Блосом сакура цветы вишни cherry blossom",
+    "about": "Цветочный японский джин с сакурой. Его аромат напоминает весеннее цветение вишни.",
+    "taste": "Нежный аромат цветов сакуры, мандариновая цедра и можжевельник. Во вкусе мягкая сладость и пряности.",
+    "service": "Подай с нейтральным тоником на крупном льду. Сильные травы и обилие цедры могут перебить цветочный аромат.",
+    "type": "Джин",
+    "country": "Япония",
+    "producer": "Ukiyo Spirits",
+    "materials": "Рисовый спирт, можжевельник, цветки и листья сакуры, мандарин",
+    "production": "В Тибе спирт из местного риса перегоняют с одиннадцатью растительными компонентами. Среди них цветки и листья японской вишни.",
+    "finish": "Тонкие цветочные ноты и тёплая древесная пряность.",
+    "pairing": "Сашими из гребешка, овощи в темпуре.",
+    "guest": "В этом джине чувствуется цветущая сакура. Если хочется лёгкого цветочного джин-тоника, я бы предложил его.",
+    "cocktailNote": "В «Авиации» цветочные ноты сакуры сочетаются с фиалковым ликёром.",
+    "region": "Тиба",
+    "strength": 40,
+    "recipeIdeas": [
+      "aviation",
+      "white-lady"
+    ],
+    "sources": {
+      "materials": [
+        "https://ukiyospirits.com/products/ukiyo-blossom-gin"
+      ],
+      "photo": "https://www.hancocks.co.nz/pdf/69220.pdf",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://ukiyospirits.com/products/ukiyo-blossom-gin"
+    }
+  },
+  {
+    "id": "ukiyo-yuzu",
+    "name": "UKIYO Japanese Yuzu Gin",
+    "aliases": "Укиё Укио Юкио Укийо японский Юдзу Юзу Yuzu Citrus Gin",
+    "about": "Японский джин с юдзу. Этот цитрус узнают по яркому аромату цедры с оттенками лимона и мандарина.",
+    "taste": "Юдзу и горький апельсин на фоне можжевельника. Во вкусе заметны свежие травы и зелёный чай.",
+    "service": "Предложи с содовой на льду. Для аромата добавь тонкую полоску лимонной цедры.",
+    "type": "Джин",
+    "country": "Япония",
+    "producer": "Ukiyo Spirits",
+    "materials": "Ячменный сётю, юдзу, можжевельник, чай матча, кориандр",
+    "production": "На острове Кюсю ячменный дистиллят сётю перегоняют с растительными компонентами. Ведущий аромат даёт кожура юдзу.",
+    "finish": "Свежая цитрусовая горчинка с лёгкой чайной нотой.",
+    "pairing": "Сашими из лосося, креветки в темпуре, белая рыба на гриле.",
+    "guest": "Здесь главный аромат даёт японский цитрус юдзу. Он напоминает лимон и мандарин, а в конце чувствуется лёгкая горчинка.",
+    "cocktailNote": "В Bee’s Knees мёд смягчает горчинку юдзу.",
+    "region": "Кюсю, Кагосима",
+    "strength": 40,
+    "recipeIdeas": [
+      "gin-fizz",
+      "bees-knees"
+    ],
+    "sources": {
+      "materials": [
+        "https://ukiyospirits.com/products/ukiyo-yuzu-citrus-gin-1"
+      ],
+      "photo": "https://www.hancocks.co.nz/pdf/69221.pdf",
+      "reviewed": "2026-12-26",
+      "status": "manufacturer",
+      "manufacturer": "https://ukiyospirits.com/products/ukiyo-yuzu-citrus-gin-1"
+    }
+  }
+]
