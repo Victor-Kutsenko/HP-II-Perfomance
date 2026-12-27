@@ -1,0 +1,417 @@
+{
+  "dishes": {
+    "tuna-tartare": "Тартар из тунца",
+    "chicken-quesadilla": "Кесадилья с курицей",
+    "tuna-carpaccio": "Карпаччо из тунца",
+    "stracciatella": "Страчателла с томатами",
+    "crispy-shrimp": "Хрустящие креветки с соусом «Апельсиновый чили»",
+    "wings": "Куриные крылья",
+    "eggplant": "Хрустящие баклажаны",
+    "beef-tartare": "Тартар из говядины",
+    "burrito": "Буррито с рваной говядиной",
+    "salmon-pizza": "Римская пицца с лососем",
+    "julienne-pizza": "Римская пицца «Жульен»",
+    "mortadella-pizza": "Римская пицца с мортаделлой",
+    "pepperoni-pizza": "Римская пицца с пепперони",
+    "shrimp-caesar": "Цезарь с креветками",
+    "greek": "Греческий салат",
+    "tuna-salad": "Салат с тунцом",
+    "turkey-salad": "Салат с индейкой",
+    "chicken-caesar": "Цезарь с курицей",
+    "tom-yum": "Том-ям",
+    "potato-soup": "Картофельный крем-суп с пармской ветчиной",
+    "tuna-fettuccine": "Феттучини с тунцом",
+    "carbonara": "Паста карбонара",
+    "chicken-fettuccine": "Феттучини с курицей и грибами",
+    "chicken-rice": "Азиатский рис с курицей",
+    "glass-noodles": "Фунчоза с курицей и овощами",
+    "shrimp-rice": "Азиатский рис с креветкой",
+    "chicken-burger": "Бургер с курицей",
+    "beef-burger": "Бургер с говядиной",
+    "salmon": "Стейк из лосося с зелёной гречей и пармезановой эспумой",
+    "meatballs": "Митболы с картофельным пюре",
+    "fondant": "Шоколадный фондан",
+    "cheesecake": "Чизкейк «Сан-Себастьян» с солёной карамелью",
+    "pumpkin-pie": "Тыквенный пирог с цукатами и мороженым"
+  },
+  "drinks": {
+    "martini-fiero": [
+      {"dish": "crispy-shrimp", "note": "с тоником"},
+      {"dish": "stracciatella", "note": "со льдом и содовой"}
+    ],
+    "martini-bianco": [
+      {"dish": "turkey-salad"},
+      {"dish": "stracciatella", "note": "со льдом"}
+    ],
+    "martini-rosso": [
+      {"dish": "mortadella-pizza"},
+      {"dish": "stracciatella", "note": "с содовой"}
+    ],
+    "martini-extra-dry": [
+      {"dish": "greek"},
+      {"dish": "tuna-carpaccio"}
+    ],
+    "soju": [
+      {"dish": "crispy-shrimp"},
+      {"dish": "wings"}
+    ],
+    "jinro-green-grape": [
+      {"dish": "shrimp-rice"},
+      {"dish": "glass-noodles", "note": "с охлаждённым соджу"}
+    ],
+    "jinro-plum": [
+      {"dish": "wings"},
+      {"dish": "chicken-rice"}
+    ],
+    "jinro-strawberry": [
+      {"dish": "fondant", "note": "с охлаждённым соджу"}
+    ],
+    "jinro-peach": [
+      {"dish": "wings", "note": "с охлаждённым соджу"},
+      {"dish": "pumpkin-pie", "note": "с охлаждённым соджу"}
+    ],
+    "campari": [
+      {"dish": "mortadella-pizza", "note": "с содовой"},
+      {"dish": "greek", "note": "с содовой, для любителей горечи"}
+    ],
+    "aperol": [
+      {"dish": "mortadella-pizza", "note": "в составе коктейля «Апероль Спритц»"},
+      {"dish": "stracciatella", "note": "в составе коктейля «Апероль Спритц»"}
+    ],
+    "sarti-rose": [
+      {"dish": "tuna-carpaccio", "note": "в формате лёгкого спритца"},
+      {"dish": "shrimp-caesar", "note": "в формате спритца"}
+    ],
+    "carlo-alberto": [
+      {"dish": "stracciatella"},
+      {"dish": "turkey-salad"}
+    ],
+    "oakheart-spiced-gold": [
+      {"dish": "pumpkin-pie", "note": "со льдом"},
+      {"dish": "wings", "note": "в формате хайбола с лаймом и содовой"}
+    ],
+    "oakheart-black": [
+      {"dish": "fondant", "note": "со льдом"},
+      {"dish": "wings", "note": "в формате хайбола с имбирным элем"}
+    ],
+    "oakheart-white": [
+      {"dish": "crispy-shrimp", "note": "в формате хайбола с лаймом и содовой"},
+      {"dish": "shrimp-rice", "note": "в формате хайбола с лаймом и содовой"}
+    ],
+    "angostura-tamboo": [
+      {"dish": "pumpkin-pie"},
+      {"dish": "wings", "note": "в формате хайбола с содовой"}
+    ],
+    "beach-house": [
+      {"dish": "pumpkin-pie"},
+      {"dish": "wings", "note": "в формате хайбола с содовой и апельсиновой цедрой"}
+    ],
+    "beach-house-pink": [
+      {"dish": "crispy-shrimp", "note": "с тоником"},
+      {"dish": "shrimp-rice", "note": "с нейтральным тоником"}
+    ],
+    "beach-house-white": [
+      {"dish": "shrimp-rice", "note": "в формате хайбола с лаймом и содовой"},
+      {"dish": "tuna-tartare", "note": "в формате хайбола с лаймом и содовой"}
+    ],
+    "diplomatico-reserva-exclusiva": [
+      {"dish": "fondant"},
+      {"dish": "cheesecake"}
+    ],
+    "lab-40": [
+      {"dish": "potato-soup"},
+      {"dish": "beef-tartare", "note": "с охлаждённой водкой"}
+    ],
+    "lab-38": [
+      {"dish": "cheesecake", "note": "с охлаждённой водкой"},
+      {"dish": "pumpkin-pie"}
+    ],
+    "lab-38-currant": [
+      {"dish": "turkey-salad"}
+    ],
+    "lab-38-cranberry": [
+      {"dish": "turkey-salad", "note": "с охлаждённой водкой"},
+      {"dish": "cheesecake", "note": "с охлаждённой водкой"}
+    ],
+    "grey-goose": [
+      {"dish": "tuna-carpaccio", "note": "с охлаждённой водкой"},
+      {"dish": "salmon-pizza"}
+    ],
+    "dewars-white-label": [
+      {"dish": "salmon-pizza", "note": "в формате хайбола с содовой"},
+      {"dish": "chicken-burger", "note": "в формате хайбола с содовой"}
+    ],
+    "dewars-8": [
+      {"dish": "pumpkin-pie"},
+      {"dish": "cheesecake"}
+    ],
+    "chivas-regal-12": [
+      {"dish": "pumpkin-pie"},
+      {"dish": "salmon-pizza", "note": "в формате хайбола с содовой"}
+    ],
+    "dewars-12": [
+      {"dish": "carbonara", "note": "в формате хайбола с содовой"},
+      {"dish": "potato-soup", "note": "в формате хайбола с содовой"}
+    ],
+    "observatory-20": [
+      {"dish": "fondant"}
+    ],
+    "laphroaig-10": [
+      {"dish": "beef-burger"},
+      {"dish": "salmon", "note": "с добавлением нескольких капель воды"}
+    ],
+    "macallan-12": [
+      {"dish": "pumpkin-pie"},
+      {"dish": "fondant"}
+    ],
+    "jameson": [
+      {"dish": "salmon-pizza", "note": "в формате лёгкого хайбола с содовой"},
+      {"dish": "chicken-burger", "note": "в формате хайбола с имбирным элем"}
+    ],
+    "jim-beam": [
+      {"dish": "beef-burger"},
+      {"dish": "wings", "note": "в составе коктейля «Виски сауэр»"}
+    ],
+    "makers-mark": [
+      {"dish": "beef-burger"},
+      {"dish": "turkey-salad", "note": "в формате хайбола с содовой"}
+    ],
+    "torres-10": [
+      {"dish": "fondant"}
+    ],
+    "pere-magloire-vsop": [
+      {"dish": "pumpkin-pie"},
+      {"dish": "mortadella-pizza", "note": "в формате хайбола с содовой"}
+    ],
+    "frapin-vs": [
+      {"dish": "pumpkin-pie"},
+      {"dish": "chicken-fettuccine", "note": "с коньяком в чистом виде"}
+    ],
+    "frapin-vsop": [
+      {"dish": "fondant"},
+      {"dish": "pumpkin-pie"}
+    ],
+    "espolon-blanco": [
+      {"dish": "crispy-shrimp", "note": "в составе коктейля «Маргарита»"},
+      {"dish": "tuna-carpaccio", "note": "в составе коктейля «Палома»"}
+    ],
+    "espolon-reposado": [
+      {"dish": "burrito"},
+      {"dish": "chicken-quesadilla", "note": "в составе коктейля «Палома»"}
+    ],
+    "espolon-anejo": [
+      {"dish": "beef-burger"}
+    ],
+    "espolon-cristalino": [
+      {"dish": "chicken-quesadilla", "note": "в составе коктейля «Палома»"},
+      {"dish": "tuna-salad", "note": "с крупным кубиком льда"}
+    ],
+    "bombay-sapphire": [
+      {"dish": "salmon-pizza", "note": "с тоником"},
+      {"dish": "shrimp-caesar", "note": "с сухим тоником"}
+    ],
+    "gin-mare": [
+      {"dish": "stracciatella", "note": "с нейтральным тоником"},
+      {"dish": "greek", "note": "с тоником и лимонной цедрой"}
+    ],
+    "ginato": [
+      {"dish": "turkey-salad", "note": "с сухим тоником"},
+      {"dish": "stracciatella", "note": "с сухим тоником"}
+    ],
+    "ginato-pompelmo": [
+      {"dish": "crispy-shrimp", "note": "с тоником"},
+      {"dish": "tuna-salad", "note": "с тоником"}
+    ],
+    "ukiyo": [
+      {"dish": "tuna-carpaccio", "note": "с нейтральным тоником"},
+      {"dish": "tuna-salad", "note": "с нейтральным тоником"}
+    ],
+    "ukiyo-yuzu": [
+      {"dish": "tuna-tartare", "note": "с содовой"},
+      {"dish": "crispy-shrimp", "note": "с содовой"}
+    ],
+    "fruko-schulz": [
+      {"dish": "fondant"}
+    ],
+    "fruko-schulz-blue-curacao": [
+      {"dish": "fondant", "note": "с ликёром на льду без лимонного сока"}
+    ],
+    "fruko-schulz-coffee": [
+      {"dish": "cheesecake"},
+      {"dish": "fondant"}
+    ],
+    "fruko-schulz-triple-sec": [
+      {"dish": "fondant"}
+    ],
+    "fruko-schulz-white-cacao": [
+      {"dish": "pumpkin-pie", "note": "со льдом"},
+      {"dish": "cheesecake", "note": "с ликёром в чистом виде"}
+    ],
+    "fruko-schulz-brown-cacao": [
+      {"dish": "cheesecake"}
+    ],
+    "fruko-schulz-creme-de-cassis": [
+      {"dish": "cheesecake"},
+      {"dish": "fondant"}
+    ],
+    "fruko-schulz-green-mint": [
+      {"dish": "fondant"}
+    ],
+    "fruko-schulz-cherry-brandy": [
+      {"dish": "fondant"}
+    ],
+    "fruko-schulz-peach": [
+      {"dish": "cheesecake", "note": "с ликёром на льду без лимона"}
+    ],
+    "fruko-schulz-apricot-brandy": [
+      {"dish": "pumpkin-pie"}
+    ],
+    "baileys": [
+      {"dish": "fondant", "note": "со льдом"},
+      {"dish": "pumpkin-pie"}
+    ],
+    "jagermeister": [
+      {"dish": "fondant", "note": "для любителей пряных биттеров"}
+    ],
+    "becherovka": [
+      {"dish": "pumpkin-pie"},
+      {"dish": "cheesecake", "note": "с охлаждённым ликёром без тоника"}
+    ],
+    "fernet-branca": [
+      {"dish": "fondant", "note": "для любителей выраженной горечи"}
+    ],
+    "branca-menta": [
+      {"dish": "fondant"}
+    ],
+    "kopke-porto": [
+      {"dish": "fondant"},
+      {"dish": "cheesecake"}
+    ],
+    "pedro-ximenez": [
+      {"dish": "fondant"},
+      {"dish": "pumpkin-pie"}
+    ],
+    "mare-grill": [
+      {"dish": "shrimp-caesar"},
+      {"dish": "greek"}
+    ],
+    "crab-more-chardonnay": [
+      {"dish": "salmon"},
+      {"dish": "chicken-fettuccine"}
+    ],
+    "nik-weis-urban-riesling": [
+      {"dish": "tom-yum"},
+      {"dish": "crispy-shrimp"}
+    ],
+    "maximin-riesling": [
+      {"dish": "shrimp-rice"},
+      {"dish": "glass-noodles"}
+    ],
+    "colterenzio-pfefferer": [
+      {"dish": "crispy-shrimp"},
+      {"dish": "stracciatella"}
+    ],
+    "tresors-de-loire-chenin": [
+      {"dish": "tuna-carpaccio"},
+      {"dish": "greek"}
+    ],
+    "paddle-creek-sauvignon-blanc": [
+      {"dish": "greek"},
+      {"dish": "tuna-carpaccio"}
+    ],
+    "priara-pinot-grigio": [
+      {"dish": "tuna-fettuccine"},
+      {"dish": "shrimp-caesar"}
+    ],
+    "les-iles-blanches": [
+      {"dish": "chicken-fettuccine"},
+      {"dish": "carbonara"}
+    ],
+    "nastl-gruner-veltliner": [
+      {"dish": "chicken-caesar"},
+      {"dish": "chicken-burger"}
+    ],
+    "medusa-albarino": [
+      {"dish": "tuna-carpaccio"},
+      {"dish": "shrimp-caesar"}
+    ],
+    "la-demoiselle-de-bourgeois": [
+      {"dish": "greek"},
+      {"dish": "tuna-carpaccio"}
+    ],
+    "martini-asti": [
+      {"dish": "pumpkin-pie"}
+    ],
+    "martini-prosecco": [
+      {"dish": "mortadella-pizza"},
+      {"dish": "salmon-pizza"}
+    ],
+    "martini-brut": [
+      {"dish": "salmon-pizza"},
+      {"dish": "shrimp-caesar"}
+    ],
+    "bruni-prosecco": [
+      {"dish": "mortadella-pizza"},
+      {"dish": "tuna-salad"}
+    ],
+    "pradio-passaparola": [
+      {"dish": "tuna-carpaccio"},
+      {"dish": "greek"}
+    ],
+    "sumarroca-brut-reserva": [
+      {"dish": "potato-soup"},
+      {"dish": "chicken-burger"}
+    ],
+    "urban-riesling-sekt": [
+      {"dish": "stracciatella"},
+      {"dish": "salmon-pizza"}
+    ],
+    "sumarroca-rose": [
+      {"dish": "salmon-pizza"},
+      {"dish": "tuna-tartare"}
+    ],
+    "veuve-ambal-excellence": [
+      {"dish": "julienne-pizza"},
+      {"dish": "stracciatella"}
+    ],
+    "moet-brut-imperial": [
+      {"dish": "salmon"},
+      {"dish": "tuna-tartare"}
+    ],
+    "geoffroy-rose-de-saignee": [
+      {"dish": "tuna-fettuccine"},
+      {"dish": "salmon"}
+    ],
+    "conti-serristori-chianti": [
+      {"dish": "meatballs"},
+      {"dish": "pepperoni-pizza"}
+    ],
+    "tracer-pinot-noir": [
+      {"dish": "turkey-salad"},
+      {"dish": "chicken-burger"}
+    ],
+    "crab-more-zinfandel": [
+      {"dish": "beef-burger"},
+      {"dish": "pepperoni-pizza"}
+    ],
+    "paddle-creek-pinot-noir": [
+      {"dish": "julienne-pizza"},
+      {"dish": "salmon"}
+    ],
+    "domini-veneti-valpolicella": [
+      {"dish": "mortadella-pizza"},
+      {"dish": "pepperoni-pizza"}
+    ],
+    "luigi-bosca-malbec": [
+      {"dish": "meatballs"},
+      {"dish": "beef-burger"}
+    ],
+    "two-hands-angels-share": [
+      {"dish": "beef-burger"}
+    ],
+    "donnafugata-sul-vulcano": [
+      {"dish": "chicken-fettuccine"},
+      {"dish": "julienne-pizza"}
+    ]
+  }
+}

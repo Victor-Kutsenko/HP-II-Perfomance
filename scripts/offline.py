@@ -5,10 +5,13 @@ import json
 import os
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 BLOCK = Path(__file__).resolve().parents[1] / "web/blocks/offline"
 SIZE = re.compile(r'(<span class="offline__size">)\d+,\d(</span>)')
+VERSION = r"[0-9]+\.[0-9]+\.[0-9]+"
+RELEASE_SUBJECT = re.compile(rf"v\.?\s*({VERSION})(?:\s+[-–—]\s+.*)?", re.I)
 
 
 def resource_url(name, digest):
@@ -44,14 +47,27 @@ def write_size(output):
             return
 
 
-def release_version():
-    release = json.loads((BLOCK.parents[2] / "package.json").read_text(encoding="utf-8"))["version"]
-    if not re.fullmatch(r"\d+\.\d+\.\d+", release):
+def release_version(root=BLOCK.parents[2]):
+    """Keep the last release on this branch across unnumbered commits."""
+    if (root / ".git").exists():
+        try:
+            subjects = subprocess.check_output(
+                ["git", "log", "--first-parent", "--format=%s"], cwd=root,
+                encoding="utf-8", errors="replace", stderr=subprocess.DEVNULL)
+        except (FileNotFoundError, subprocess.CalledProcessError):
+            subjects = ""
+        for subject in subjects.split("\n"):
+            match = RELEASE_SUBJECT.fullmatch(subject.strip())
+            if match:
+                return match.group(1)
+
+    release = json.loads((root / "package.json").read_text(encoding="utf-8"))["version"]
+    if not re.fullmatch(VERSION, release):
         raise ValueError("Invalid version")
     return release
 
 
-def worker(output):
+def worker(output, release=None):
     # Match the exact URLs built by build_assets, including photo versions.
     assets = {}
     for path in cached_files(output):
@@ -60,7 +76,7 @@ def worker(output):
         assets[resource_url(name, digest)] = "sha256-" + base64.b64encode(digest.digest()).decode("ascii")
 
     source = (BLOCK / "sw.js.in").read_text(encoding="utf-8")
-    source = source.replace("__RELEASE__", release_version())
+    source = source.replace("__RELEASE__", release if release is not None else release_version())
     source = source.replace("__ASSETS__", json.dumps(assets, indent=2))
     version = hashlib.sha256(source.encode()).hexdigest()
     revision = os.environ.get("GITHUB_SHA") or version
@@ -69,10 +85,10 @@ def worker(output):
     return source.replace("__VERSION__", version), revision + "\n"
 
 
-def generate(output):
+def generate(output, release=None):
     for filename in ("manifest.webmanifest", "icon-192.png", "icon-512.png"):
         shutil.copyfile(BLOCK / filename, output / filename)
     write_size(output)
-    source, revision = worker(output)
+    source, revision = worker(output, release)
     (output / "sw.js").write_text(source, encoding="utf-8")
     (output / "revision.txt").write_text(revision, encoding="utf-8")

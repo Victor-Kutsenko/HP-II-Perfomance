@@ -3,15 +3,34 @@ import base64
 import hashlib
 import json
 import re
+import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.offline import generate, worker
+from scripts.offline import generate, release_version, worker
 from scripts.verify_pages import SITE, check_output
 
 
 class OfflineTests(unittest.TestCase):
+    def test_release_follows_versioned_commit_subjects_only(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "package.json").write_text('{"version":"1.0.0"}')
+            self.assertEqual(release_version(root), "1.0.0")
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            for subject, expected in [
+                ("Initial commit", "1.0.0"),
+                ("v1.1.0 — Обновление меню", "1.1.0"),
+                ("v. 1.2.3", "1.2.3"),
+                ("Update dependency to v9.9.9", "1.2.3"),
+                ("v. 1.2.4-rc1", "1.2.3"),
+                ("Правка описания\n\nv. 2.0.0", "1.2.3"),
+            ]:
+                subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                                "commit", "-q", "--allow-empty", "-m", subject], cwd=root, check=True)
+                self.assertEqual(release_version(root), expected, subject)
+
     def test_scoped_manifest_icons_and_page_integration(self):
         manifest = json.loads((SITE / "manifest.webmanifest").read_text())
         self.assertEqual(manifest["scope"], "./")

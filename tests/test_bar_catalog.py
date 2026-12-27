@@ -14,15 +14,52 @@ class BarCatalogTests(unittest.TestCase):
         self.folder = Path(temp.name)
         self.menu = json.loads((DATA / "bar-menu.json").read_text(encoding="utf-8"))
         self.products = load_products()
+        self.pairings = json.loads((DATA / "menu-pairings.json").read_text(encoding="utf-8"))
         (self.folder / "bar-products").mkdir()
         self.item = self.menu[0]["items"][0]
         self.product = next(row for row in self.products if row["id"] == self.item["id"])
         (self.folder / "preparation-recipes.json").write_bytes((DATA / "preparation-recipes.json").read_bytes())
 
     def load(self):
-        for name, rows in (("bar-menu", self.menu), ("bar-products/test", self.products)):
+        for name, rows in (("bar-menu", self.menu), ("bar-products/test", self.products),
+                           ("menu-pairings", self.pairings)):
             (self.folder / f"{name}.json").write_text(json.dumps(rows), encoding="utf-8")
         return load_bar_menu(self.folder)
+
+    def test_menu_pairings_are_distinct_from_general_advice(self):
+        item = self.load()[0]["items"][0]
+        self.assertEqual(item["pairing"], self.product["pairing"])
+        self.assertEqual(item["menuPairing"], [
+            "Хрустящие креветки с соусом «Апельсиновый чили» — с тоником",
+            "Страчателла с томатами — со льдом и содовой",
+        ])
+        for invalid in ([], [{"dish": "missing"}], [{"dish": "stracciatella", "note": " "}],
+                        [{"dish": "stracciatella"}, {"dish": "stracciatella", "note": "со льдом"}],
+                        [{"dish": key} for key in ("wings", "cheesecake", "salmon", "greek")]):
+            self.pairings["drinks"][self.item["id"]] = invalid
+            with self.assertRaisesRegex(ValueError, self.item["id"]):
+                self.load()
+        del self.pairings["drinks"][self.item["id"]]
+        with self.assertRaisesRegex(ValueError, "menu-pairings"):
+            self.load()
+
+    def test_pairing_order_and_optional_notes(self):
+        self.pairings["drinks"][self.item["id"]] = [
+            {"dish": "salmon-pizza"}, {"dish": "greek", "note": "с содовой"}, {"dish": "wings"}
+        ]
+        self.assertEqual(self.load()[0]["items"][0]["menuPairing"], [
+            "Римская пицца с лососем", "Греческий салат — с содовой", "Куриные крылья"
+        ])
+
+    def test_pairings_use_standard_dishes_and_describe_the_drink(self):
+        items = {item["id"]: item["menuPairing"] for group in self.load() for item in group["items"]}
+        self.assertIn("Паста карбонара — в формате хайбола с содовой", items["dewars-12"])
+        self.assertIn("Карпаччо из тунца — с охлаждённой водкой", items["grey-goose"])
+        self.assertIn("Тыквенный пирог с цукатами и мороженым — с охлаждённым соджу",
+                      items["jinro-peach"])
+        for key, entries in self.pairings["drinks"].items():
+            for entry in entries:
+                self.assertNotRegex(entry.get("note", ""), r"^(?:немного |если )|с мягкой сальсой", key)
 
     def test_join_by_id_and_preserve_menu_order(self):
         self.products.reverse()

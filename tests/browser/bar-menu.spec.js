@@ -166,7 +166,8 @@ test('all bottle lessons have a profile and serving guide, including fortified w
     const labels = selector => [...node.content.querySelectorAll(selector)].map(el => el.textContent.trim());
     return {
       name: labels('h2')[0], facts: labels('dt'), values: labels('dd'), sections: labels('h3'),
-      guest: labels('blockquote')[0], drinks: labels('.bar-menu__cocktails p')[0]
+      guest: labels('blockquote')[0], drinks: labels('.bar-menu__cocktails p')[0],
+      dishes: labels('.bar-menu__dishes li')
     };
   }));
   expect(lessons).toHaveLength(99);
@@ -178,8 +179,11 @@ test('all bottle lessons have a profile and serving guide, including fortified w
     expect(lesson.values, lesson.name).not.toContain('');
     expect(lesson.sections, lesson.name).toEqual([
       'Как рассказать гостю', 'Вкус и аромат', 'Послевкусие', 'Рекомендуемая подача',
-      'Гастрономические сочетания', 'Аллергены', 'В каких коктейлях используется'
+      'Гастрономические сочетания', 'Сочетания с нашим меню', 'Аллергены', 'В каких коктейлях используется'
     ]);
+    expect(lesson.dishes.length, lesson.name).toBeGreaterThan(0);
+    expect(lesson.dishes.length, lesson.name).toBeLessThanOrEqual(3);
+    expect(lesson.dishes, lesson.name).not.toContain('');
     expect(lesson.guest).toMatch(/^«.+»$/);
     expect(lesson.drinks).toBeTruthy();
     if (lesson.facts.includes('Танины')) {
@@ -188,6 +192,17 @@ test('all bottle lessons have a profile and serving guide, including fortified w
       ]));
     }
   }
+});
+
+test('menu suggestions distinguish the drink serving from the sauce', async ({page}) => {
+  await page.goto('/bar-menu/#bombay-sapphire');
+  const dishes = page.locator('#bar-lesson .bar-menu__dishes li');
+  await expect(dishes).toHaveText([
+    'Римская пицца с лососем — с тоником',
+    'Цезарь с креветками — с сухим тоником'
+  ]);
+  await page.goto('/bar-menu/#nik-weis-urban-riesling');
+  await expect(dishes).toHaveText(['Том-ям', 'Хрустящие креветки с соусом «Апельсиновый чили»']);
 });
 
 test('producer search and cocktail suggestions work even when the directory is offline', async ({page}) => {

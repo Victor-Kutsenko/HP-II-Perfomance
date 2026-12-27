@@ -5,7 +5,7 @@ test('saving is optional and covers unvisited pages, recipe photos and calculati
   const controls = page.locator('.offline__controls');
   await expect(controls).toBeVisible();
   expect(await page.evaluate(() => navigator.serviceWorker.getRegistrations().then(all => all.length))).toBe(0);
-  await expect(controls.locator('.offline__save')).toContainText('v' + require('../../package.json').version);
+  await expect(controls.locator('.offline__save')).toContainText(/v\d+\.\d+\.\d+ ·/);
   const progress = controls.locator('.offline__progress');
   await progress.evaluate(label => {
     window.samples = [];
@@ -106,11 +106,13 @@ test('offline metadata survives navigation and deleting only this copy preserves
   const controls = page.locator('.offline__controls');
   await page.locator('[data-favorite="bar:ginato"]').click();
   await page.evaluate(() => caches.open('hp-bar:other:example').then(() => true));
+  const details = await controls.locator('.offline__details').textContent();
+  const release = details.match(/^v(\d+\.\d+\.\d+) ·/)[1];
   await controls.getByRole('button', {name: /Сохранить/}).click();
   const info = controls.locator('.offline__info');
   await expect(info).toContainText('Обновлено', {timeout: 20000});
   const first = await info.textContent();
-  expect(first).toContain('Версия ' + require('../../package.json').version);
+  expect(first).toContain('Версия ' + release + ' ·');
   await page.reload();
   await expect(info).toHaveText(first);
   page.once('dialog', dialog => dialog.accept());

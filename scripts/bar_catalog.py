@@ -79,14 +79,37 @@ def validate_sources(row):
                 and not any(c in url for c in " <>\n|"), f"{key}: invalid source URL")
 
 
+def menu_pairing(key, entries, dishes):
+    require(isinstance(entries, list) and 1 <= len(entries) <= 3, f"{key}: expected 1–3 dishes")
+    seen = set()
+    result = []
+    for entry in entries:
+        require(isinstance(entry, dict) and set(entry) <= {"dish", "note"}, f"{key}: invalid pairing")
+        dish = entry.get("dish")
+        require(text(dish) and dish in dishes, f"{key}: unknown dish {dish}")
+        name = dishes[dish]
+        require(name not in seen, f"{key}: duplicate dish {dish}")
+        seen.add(name)
+        if "note" in entry:
+            require(text(entry["note"]), f"{key}: empty pairing note")
+            name += " — " + entry["note"].strip()
+        result.append(name)
+    return result
+
+
 def load_bar_menu(data_dir=DATA):
     def read(name):
         return json.loads((data_dir / f"{name}.json").read_text(encoding="utf-8"))
 
     products = index(load_products(data_dir), "id", "bar-products")
+    pairings = read("menu-pairings")
+    dishes, drinks = pairings["dishes"], pairings["drinks"]
+    require(isinstance(dishes, dict) and dishes and all(map(text, dishes.values())), "menu-pairings: dishes")
+    require(isinstance(drinks, dict) and drinks.keys() == products.keys(), "menu-pairings: drink IDs")
     groups = read("bar-menu")
     require(isinstance(groups, list) and groups, "bar-menu")
     for key, row in products.items():
+        row["menuPairing"] = menu_pairing(key, drinks[key], dishes)
         validate_vintages(row)
         validate_sources(row)
         require(not {"servings", "price", "ml", "section", "title"} & row.keys(), f"{key}: menu data in product")
@@ -301,6 +324,7 @@ def render_item(item, assets, block, entries):
                  recipes=recipes, topics=topics, vintages=render_vintages(item),
                  production=escape(item["production"]), finish=escape(item["finish"]),
                  pairing=escape(item["pairing"]), guest=escape(item["guest"]),
+                 dishes="".join(f"<li>{escape(name)}</li>" for name in item["menuPairing"]),
                  taste=escape(item["taste"]), service=escape(item["service"]), link=link)
 
 

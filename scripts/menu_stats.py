@@ -19,10 +19,9 @@ def summary():
     data = load_catalogs(folder)
     topics = json.loads((folder / "topics.json").read_text(encoding="utf-8"))
     menu = json.loads((folder / "bar-menu.json").read_text(encoding="utf-8"))
-    version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
     drinks = Counter(row["menuGroup"] for row in data["signature-cocktails"])
     sections = Counter(group["section"] for group in menu for item in group["items"])
-    return f"""### Состав справочника · v{version}
+    return f"""### Состав справочника
 
 | Раздел | Количество |
 | --- | ---: |

@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts.bar_catalog import load_bar_menu
 from scripts.bar_sources import DOC, MARKER, render
 from scripts.catalog_data import load_catalogs, resolve_catalogs
+from scripts.offline import release_version
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -15,11 +16,12 @@ class StaffTests(unittest.TestCase):
         lock = json.loads((ROOT / "package-lock.json").read_text())
         self.assertEqual(package["version"], lock["version"])
         self.assertEqual(package["version"], lock["packages"][""]["version"])
-        self.assertIn("release: '" + package["version"] + "'", (ROOT / "_site/sw.js").read_text())
+        release = release_version()
+        self.assertIn("release: '" + release + "'", (ROOT / "_site/sw.js").read_text())
 
         for path in (ROOT / "_site").rglob("*.html"):
             button = path.read_text().split('class="offline__button offline__save"')[1].split("</button>")[0]
-            self.assertIn("v" + package["version"], button, path)
+            self.assertIn(f"v{release} ·", button, path)
 
     def test_readme_matches_catalogs(self):
         from scripts.menu_stats import update

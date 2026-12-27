@@ -298,7 +298,14 @@ body:has(.bar-menu__lesson[open]) {
   margin-bottom: .35rem;
 }
 
-.bar-menu__notes p {
+.bar-menu__dishes {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  list-style: disc;
+}
+
+.bar-menu__notes p,
+.bar-menu__dishes {
   color: var(--sub);
 }
 

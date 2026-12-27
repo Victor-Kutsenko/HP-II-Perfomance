@@ -86,6 +86,7 @@ class DeliveryTests(unittest.TestCase):
         self.assertIn('permissions:\n  contents: read', workflow)
         self.assertEqual(workflow.count('pages: write'), 1)
         self.assertEqual(workflow.count('persist-credentials: false'), workflow.count('uses: actions/checkout@'))
+        self.assertEqual(workflow.count('fetch-depth: 0'), workflow.count('uses: actions/checkout@'))
         self.assertIn('node --check "$script"', workflow)
         self.assertLess(workflow.index("node --test"), workflow.index("actions/upload-pages-artifact"))
         self.assertIn("python3 -m unittest", workflow)

@@ -57,7 +57,7 @@ def page(assets, route, title, description, script, content, *, error_root=None)
     scripts.append("offline")
     tags = [f'<script src="/{assets[name + ".js"]}" defer></script>' for name in scripts]
     html = block("page", header=header, footer=footer, content=content,
-                 offline=block("offline", version=release_version()), directory=block("directory", index=assets["directory.json"]),
+                 offline=block("offline", version=assets["release"]), directory=block("directory", index=assets["directory.json"]),
                  csp=CSP, referrer=HEADERS["Referrer-Policy"],
                  stylesheet=assets["style.css"], scripts="\n  ".join(tags),
                  title=f"{escape(title)} · {BRAND}" if title else BRAND, description=escape(description))
@@ -253,6 +253,7 @@ def build():
         catalogs = resolve_catalogs(load_catalogs(WEB / "data"))
         catalogs["directory"] = directory(WEB, catalogs, menu)
         assets = build_assets(output, catalogs)
+        assets["release"] = release_version()
         (output / "_headers").write_text(static_headers(), encoding="utf-8")
         for route, html in pages(assets, menu, catalogs["directory"]):
             target = output / route / "index.html"
@@ -264,7 +265,7 @@ def build():
         shutil.copyfile(WEB / "images/common/mark.svg", output / "mark.svg")
         shutil.copytree(WEB / "fonts", output / "fonts", ignore=shutil.ignore_patterns(".*"))
         shutil.copyfile(ROOT / "LICENSE", output / "LICENSE.txt")
-        generate(output)
+        generate(output, assets["release"])
         install_output(output, SITE)
     print(f"Built {len(list(SITE.rglob('index.html')))} pages in {SITE}")
 
