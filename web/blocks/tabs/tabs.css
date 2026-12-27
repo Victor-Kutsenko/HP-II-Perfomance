@@ -1,3 +1,8 @@
+/* Keep the same alignment when switching to a short or empty favorites list. */
+html:has(.tabs) {
+  scrollbar-gutter: stable;
+}
+
 .tabs {
   display: flex;
   flex-wrap: wrap;

@@ -56,7 +56,9 @@ test('a narrow screen fits the Russian premix name beside the star and keeps Eng
     const style = getComputedStyle(select);
     const context = document.createElement('canvas').getContext('2d');
     context.font = style.font;
-    const width = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 20;
+    // The custom arrow sits inside padding-right. Only native selects need extra space.
+    const arrow = style.appearance === 'none' ? 0 : 20;
+    const width = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - arrow;
     return context.measureText(select.selectedOptions[0].textContent).width <= width
       && document.documentElement.scrollWidth <= window.innerWidth;
   })).toBe(true);

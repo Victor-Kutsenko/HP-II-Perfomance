@@ -1,5 +1,39 @@
 const {test, expect} = require('@playwright/test');
 
+test('tool tabs and panels share the banner edges and calculator controls align', async ({page}) => {
+  for (const width of [1440, 768, 390, 320]) {
+    await page.setViewportSize({width, height: 850});
+    let firstTabs;
+    for (const [tool, panel] of [
+      ['premixes', '.premixes'], ['preparations', '.preparations__entry'], ['favorites', '.favorites']
+    ]) {
+      await page.goto('/tools/' + tool + '/');
+      await page.locator(panel).first().waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      const {x, width: contentWidth} = await page.locator('.banner .wrap').boundingBox();
+      const tabs = await page.locator('.tabs').boundingBox();
+      firstTabs ??= tabs;
+      expect(tabs).toEqual(firstTabs);
+      for (const box of [tabs, await page.locator(panel).first().boundingBox()]) {
+        expect(box).toMatchObject({x, width: contentWidth});
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      if (tool === 'favorites') continue;
+      if (tool === 'preparations') await page.click('#sugar-syrup summary');
+      const fields = tool === 'premixes' ? '#premix-volume, #premix-unit' :
+        '#sugar-syrup .preparations__target, #sugar-syrup .preparations__unit';
+      const [amount, unit] = await page.locator(fields).evaluateAll(nodes =>
+        nodes.map(node => ({top: node.getBoundingClientRect().top, height: node.offsetHeight})));
+      expect(unit).toEqual(amount);
+      if (tool === 'premixes' && width >= 768) {
+        const recipe = await page.locator('#premix-recipe').boundingBox();
+        expect(recipe.y).toBeCloseTo(amount.top, 0);
+        expect(recipe.height).toBe(amount.height);
+      }
+    }
+  }
+});
+
 test('search, zoom and keyboard navigation on a small display', async ({page}) => {
   await page.setViewportSize({width: 375, height: 610});
   await page.goto('/');

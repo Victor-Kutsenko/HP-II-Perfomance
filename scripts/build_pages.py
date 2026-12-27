@@ -167,8 +167,7 @@ def pages(assets, menu, entries):
         else:
             source = "premix-recipes.json" if name == "premixes" else "preparation-recipes.json"
             panel = block(name, source=assets[source])
-        layout = "catalog" + (" catalog_narrow" if name == "preparations" else "")
-        content = (banner("Рабочие инструменты" if tabs else title) + f'<section class="wrap {layout}" aria-label="{title}">\n'
+        content = (banner("Рабочие инструменты" if tabs else title) + f'<section class="wrap catalog" aria-label="{title}">\n'
                    f'{tabs}\n{panel}\n</section>')
         html = page(assets, route, title, intro or title, None if name == "favorites" else name, content)
         yield route, html

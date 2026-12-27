@@ -7,9 +7,14 @@
 }
 
 .search.preparations__search {
-  width: min(100%, 30rem);
+  flex: 1 1 20rem;
+  min-width: 0;
 }
 
+.preparations__filters .favorite-filter {
+  min-height: 3rem;
+  border-radius: .32rem;
+}
 
 .preparations__copy, .preparations__link {
   font: inherit;
@@ -152,8 +157,6 @@
 }
 
 .preparations__fields {
-  display: grid;
-  gap: .65rem;
   max-width: 34rem;
 }
 
@@ -162,29 +165,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(5rem, 6.5rem);
   gap: .65rem;
   align-items: end;
-}
-
-.preparations__fields label {
-  min-width: 0;
-  font-weight: 700;
-}
-
-.preparations__fields :is(input, select) {
-  display: block;
-  margin-top: .3rem;
-  padding: .5rem .65rem;
-  min-height: 2.75rem;
-  width: 100%;
-  font: inherit;
-  background: var(--paper);
-  color: var(--text);
-  border: 1px solid var(--control-line);
-  border-radius: .3rem;
-}
-
-.preparations__fields select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
 }
 
 .preparations__feedback {
