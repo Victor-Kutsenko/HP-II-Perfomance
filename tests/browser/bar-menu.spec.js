@@ -273,7 +273,7 @@ test('vintage strengths are opt-in and allergen information has a source', async
   await page.goto('/bar-menu/#baileys');
   const block = page.locator('#bar-lesson .bar-allergens');
   await expect(block).toContainText('молоко');
-  await expect(block.locator('a')).toHaveAttribute('href', /^https:\/\/www.baileys.com\//);
+  await expect(block.locator('a')).toHaveAttribute('href', /^https:\/\/www\.baileys\.com\//);
 });
 
 test('Fruko flavors and the confirmed Macallan strength are searchable', async ({page}) => {
