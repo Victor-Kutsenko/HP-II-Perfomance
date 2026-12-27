@@ -8,8 +8,13 @@
   </div>
 </div>
 <div class="wrap offline__controls" hidden>
-  <button class="offline__button" type="button">Сохранить для работы без сети (≈ 7 МБ)</button>
+  <button class="offline__button offline__save" type="button">Сохранить для работы без сети (≈&nbsp;<span class="offline__size">0,0</span>&nbsp;МБ)</button>
   <span role="status"></span>
+  <label class="offline__progress" hidden>
+    <progress></progress>
+    <span></span>
+  </label>
   <span class="offline__info" hidden></span>
   <button class="offline__button offline__remove" type="button" hidden>Удалить офлайн-копию</button>
+  <button class="offline__button offline__clear" type="button">Очистить все данные справочника</button>
 </div>

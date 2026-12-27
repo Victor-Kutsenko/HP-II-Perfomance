@@ -75,3 +75,22 @@ label.favorite-filter, button.favorite-filter {
 .favorite-filter:is(:has(:checked), [aria-pressed="true"])::before {
   content: "★";
 }
+
+.bar-allergens[data-allergen] {
+  border-inline-start: .2rem solid var(--control-line);
+  background: var(--dark);
+}
+.bar-allergens[data-allergen="declared"] {
+  border-inline-start-color: #ffc286;
+  background: #34271f;
+}
+.bar-allergens[data-allergen="check"] {
+  border-inline-start-color: #9dc9e1;
+  background: #202a32;
+}
+.missing-link {
+  border-left: .2rem solid var(--accent);
+  padding: .8rem 1rem;
+  background: var(--selected);
+}
+.missing-link a { color: var(--accent); }

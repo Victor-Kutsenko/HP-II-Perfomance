@@ -7,6 +7,33 @@
     topic: 'Обучение', bar: 'Меню бара', classic: 'Классические коктейли',
     signature: 'Авторское меню', prep: 'Заготовки', premix: 'Премиксы'
   };
+  const symbols = {
+    topic: 'M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+    bar: 'M10 3h4v6l3 4v8H7v-8l3-4zM7 15h10',
+    classic: 'M3 4h18l-9 10zM12 14v6m-5 0h10',
+    signature: 'M5 8h14l-2 13H7zM12 15l4-12h5M6 13h12',
+    prep: 'M6 4h12v4H6zM7 8l-2 4v8h14v-8l-2-4M5 13h14',
+    premix: 'M5 3h14v18H5zM8 7h8M9 12h1m4 0h1m-6 4h1m4 0h1'
+  };
+  function resultLabel(kind) {
+    const label = element('small');
+    label.dataset.kind = kind;
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('width', '16');
+    icon.setAttribute('height', '16');
+    icon.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(icon.namespaceURI, 'path');
+    path.setAttribute('d', symbols[kind]);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.8');
+    path.setAttribute('stroke-linejoin', 'round');
+    icon.append(path);
+    label.append(icon, categories[kind]);
+    return label;
+  }
+
   let pending;
 
   Bar.path = key => {
@@ -90,15 +117,15 @@
         rows = await index();
       } catch {
         if (revision !== current) return;
-        status.textContent = 'Не удалось загрузить справочник. Повторите поиск.';
+        status.textContent = 'Не удалось загрузить справочник. Повтори поиск.';
         return;
       }
       if (revision !== current) return;
       if (saved) rows = rows.filter(row => Bar.isFavorite(row.key));
       const matches = rows.filter(row => Bar.matches(row.search, query));
       status.textContent = matches.length ? 'Найдено материалов: ' + matches.length
-        : rows.length ? 'Ничего не найдено. Попробуйте другое название.'
-        : 'Нажмите звёздочку рядом с нужным материалом, чтобы сохранить его на этом устройстве.';
+        : rows.length ? 'Ничего не найдено. Попробуй другое название.'
+        : 'Нажми звёздочку рядом с нужным материалом, чтобы сохранить его на этом устройстве.';
       list.replaceChildren();
       list.scrollTop = 0;
       for (const [label, group] of resultGroups(matches, query, saved)) {
@@ -109,7 +136,7 @@
         for (const row of group) {
           const item = element('li');
           item.append(link(row));
-          if (!saved) item.append(element('small', categories[row.kind]));
+          if (!saved) item.append(resultLabel(row.kind));
           if (saved) item.append(Bar.favoriteButton(row.key, row.title, () => {
             render();
             field.focus({preventScroll: true});
@@ -126,9 +153,18 @@
       window.addEventListener('pageshow', render);
       render();
     } else {
+      // Mobile keyboards shrink the visual viewport even when dvh stays unchanged.
+      const fitViewport = () => {
+        if (!dialog.open || !window.visualViewport) return;
+        dialog.style.setProperty('--visible-height', window.visualViewport.height + 'px');
+        dialog.style.setProperty('--visible-top', window.visualViewport.offsetTop + 'px');
+      };
+      window.visualViewport?.addEventListener('resize', fitViewport);
+      window.visualViewport?.addEventListener('scroll', fitViewport);
       open.hidden = false;
       open.addEventListener('click', () => {
         dialog.showModal();
+        fitViewport();
         field.select();
         render();
       });

@@ -5,8 +5,24 @@ test('saving is optional and covers unvisited pages, recipe photos and calculati
   const controls = page.locator('.offline__controls');
   await expect(controls).toBeVisible();
   expect(await page.evaluate(() => navigator.serviceWorker.getRegistrations().then(all => all.length))).toBe(0);
-  await controls.getByRole('button').click();
+  const progress = controls.locator('.offline__progress');
+  await progress.evaluate(label => {
+    window.samples = [];
+    new MutationObserver(() => {
+      if (label.hidden) return;
+      const {value, max} = label.querySelector('progress');
+      window.samples.push({value, max, text: label.textContent});
+    }).observe(label, {childList: true, subtree: true});
+  });
+  await controls.getByRole('button', {name: /Сохранить для работы без сети.*\d+,\d\sМБ/}).click();
   await expect(controls).toContainText('Справочник сохранён', {timeout: 20000});
+  const samples = await page.evaluate(() => window.samples);
+  expect(samples.length).toBeGreaterThan(1);
+  for (const {value, max, text} of samples) {
+    expect(text).toContain(value + ' из ' + max + ' · ' + Math.floor(100 * value / max) + '%');
+  }
+  expect(samples[0].value).toBeLessThan(samples[0].max);
+  await expect(progress).toBeHidden();
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await expect(page.locator('.offline')).toBeHidden();
   await context.setOffline(true);
@@ -29,6 +45,57 @@ test('saving is optional and covers unvisited pages, recipe photos and calculati
   await expect(page.locator('.offline__warning')).toBeHidden();
 });
 
+test('full reset requires confirmation and only clears this app across open tabs', async ({page, context}) => {
+  await page.goto('/bar-menu/');
+  await page.locator('[data-favorite="bar:ginato"]').click();
+  await page.fill('#bar-search', 'ginato');
+  await page.evaluate(async () => {
+    localStorage.setItem('hp-perfomance-bar:recent', '[]');
+    localStorage.setItem('other:favorite', 'keep');
+    sessionStorage.setItem('other:filters', 'keep');
+    await caches.open('hp-bar:other:example');
+  });
+  const controls = page.locator('.offline__controls');
+  await controls.getByRole('button', {name: /Сохранить/}).click();
+  await expect(controls).toContainText('Обновлено', {timeout: 20000});
+  const second = await context.newPage();
+  await second.goto('/tools/premixes/');
+  await second.fill('#premix-volume', '750');
+  const clear = controls.getByRole('button', {name: 'Очистить все данные справочника'});
+  page.once('dialog', dialog => dialog.dismiss());
+  await clear.click();
+  await expect(page.locator('[data-favorite="bar:ginato"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(controls).toContainText('Обновлено');
+
+  await context.setOffline(true);
+  page.once('dialog', dialog => dialog.accept());
+  await clear.click();
+  for (const tab of [page, second]) {
+    await expect(tab.getByRole('heading', {name: 'Данные справочника удалены'})).toBeVisible();
+    expect(await tab.evaluate(() => Object.keys(sessionStorage).filter(key => key.startsWith('hp-perfomance-bar:')))).toEqual([]);
+  }
+  expect(await page.evaluate(() => ({local: {...localStorage}, session: {...sessionStorage}}))).toEqual({
+    local: {'other:favorite': 'keep'}, session: {'other:filters': 'keep'}
+  });
+  expect(await page.evaluate(() => caches.keys())).toEqual(['hp-bar:other:example']);
+  expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
+  await context.setOffline(false);
+  await page.getByRole('link', {name: 'Открыть справочник'}).click();
+  await expect(page.locator('#query')).toBeVisible();
+  await page.goto('/bar-menu/');
+  await expect(page.locator('#bar-search')).toHaveValue('');
+  await expect(page.locator('[data-favorite="bar:ginato"]')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('full reset is available before a copy has been installed', async ({page}) => {
+  await page.goto('/bar-menu/');
+  await page.locator('[data-favorite="bar:ginato"]').click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', {name: 'Очистить все данные справочника'}).click();
+  await expect(page.getByRole('heading', {name: 'Данные справочника удалены'})).toBeVisible();
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+});
+
 test('offline metadata survives navigation and deleting only this copy preserves favorites', async ({page}) => {
   await page.goto('/bar-menu/');
   const controls = page.locator('.offline__controls');
@@ -49,4 +116,19 @@ test('offline metadata survives navigation and deleting only this copy preserves
   await page.reload();
   await expect(page.locator('[data-favorite="bar:ginato"]')).toHaveAttribute('aria-pressed','true');
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
+});
+
+test('a failed storage lookup leaves a visible retry and permits a later save', async ({page}) => {
+  await page.addInitScript(() => {
+    const workers = navigator.serviceWorker;
+    workers.getRegistration = async () => {
+      delete workers.getRegistration;
+      throw new Error('Temporary storage failure');
+    };
+  });
+  await page.goto('/bar-menu/');
+  const controls = page.locator('.offline__controls');
+  await expect(controls).toContainText('Не удалось проверить', {timeout: 2000});
+  await controls.getByRole('button', {name: /Сохранить/}).click();
+  await expect(controls).toContainText('Обновлено', {timeout: 20000});
 });

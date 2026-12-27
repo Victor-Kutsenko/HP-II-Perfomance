@@ -64,6 +64,7 @@ function makeCard(recipe) {
   const allergens = document.createElement('p');
   allergens.className = 'bar-allergens';
   allergens.textContent = 'Аллергены. ' + recipe.allergenNotice;
+  allergens.dataset.allergen = recipe.allergenStatus;
   find('.preparations__storage').after(allergens);
   const storage = recipe.storage ? `Хранение по ТТК: ${recipe.storage}. ` : 'Условия хранения в ТТК не указаны. ';
   find('.preparations__storage').textContent = storage + (recipe.life
@@ -112,7 +113,8 @@ function makeCard(recipe) {
   const feedback = find('.preparations__feedback');
   const doseNote = find('[data-fractional]');
   const scalable = recipe.ingredients.filter(item => !item.byEye);
-  unit.append(new Option(recipe.unit, '1'), new Option(recipe.unit === 'мл' ? 'л' : 'кг', '1000'));
+  const largeUnit = recipe.unit === 'мл' ? 'л' : 'кг';
+  unit.append(new Option(recipe.unit, '1'), new Option(largeUnit, '1000'));
   calculator.bindUnit(target, unit);
   if (recipe.measure) {
     const field = find('.preparations__measure-field');
@@ -140,6 +142,9 @@ function makeCard(recipe) {
     result.querySelector('h4').textContent = `На ${calculator.format(targetQty)} ${unit.selectedOptions[0].textContent} готовой заготовки`;
     renderIngredients(result.querySelector('dl'), scalable, amounts);
     result.querySelector('.calculator__total strong').textContent = calculator.totals(amounts);
+    const range = calculator.outsideRange(targetQty, unit.value, 50, 10000)
+      ? `Обычно готовят от 50 ${recipe.unit} до 10 ${largeUnit}. Проверь выход и единицу измерения.` : '';
+    result.querySelector('.calculator__warning').textContent = calculator.warning(range, amounts);
     doseNote.hidden = !scalable.some((item, index) =>
       !proportionalUnits.has(item.unit) && amounts[index].fractional);
     result.hidden = false;
@@ -177,13 +182,19 @@ async function loadCatalog() {
     }
 
     function setFragment(id) {
+      const missing = missingLink();
       const url = new URL(location.href);
       url.hash = id;
       history.replaceState({...history.state, preparations: remember(url.hash)}, '', url);
+      if (missing) filterCatalog();
     }
 
     function current() {
       return entries.get(location.hash.slice(1));
+    }
+
+    function missingLink() {
+      return location.hash && location.hash !== '#main' && !current();
     }
 
     function filterCatalog() {
@@ -195,13 +206,14 @@ async function loadCatalog() {
         section.hidden = cards.every(({wrapper}) => wrapper.hidden);
         visible ||= !section.hidden;
       }
-      status.textContent = visible ? '' : favorites.checked
+      status.textContent = missingLink() ? 'Заготовка по этой ссылке не найдена. Найди её по названию или ингредиенту.'
+        : visible ? '' : favorites.checked
         ? 'В избранном нет подходящих заготовок.' : 'Подходящих заготовок не найдено.';
     }
 
     function updateFilters() {
       filterCatalog();
-      if (current()?.wrapper.hidden) setFragment('');
+      if (missingLink() || current()?.wrapper.hidden) setFragment('');
       else remember();
     }
 
@@ -269,6 +281,13 @@ async function loadCatalog() {
 
     function openLinkedRecipe() {
       const entry = current();
+      if (missingLink()) {
+        search.value = '';
+        favorites.checked = false;
+        restore({});
+        return;
+      }
+      filterCatalog();
       if (!entry) return;
       const { card, wrapper, key, recipe } = entry;
       if (wrapper.hidden) {

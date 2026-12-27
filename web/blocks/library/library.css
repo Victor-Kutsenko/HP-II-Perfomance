@@ -138,3 +138,17 @@
 .library__recent a {
   color: var(--accent);
 }
+
+.library__quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(.65rem, 3vw, 1.5rem);
+  margin: -.6rem 0 1rem;
+}
+.library__quick a {
+  color: var(--accent);
+  font-size: clamp(.875rem, 3.8vw, 1rem);
+  padding-block: .6rem;
+  text-underline-offset: .25em;
+}

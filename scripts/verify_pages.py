@@ -1,7 +1,6 @@
 """Check the publish directory and optionally compare a live release to it."""
 import argparse
 import hashlib
-import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -9,10 +8,12 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 if __package__:
+    from .catalog_data import read_catalog
     from .bar_catalog import load_products
     from .offline import resource_url, worker
     from .site_security import HEADERS, static_headers
 else:
+    from catalog_data import read_catalog
     from bar_catalog import load_products
     from offline import resource_url, worker
     from site_security import HEADERS, static_headers
@@ -37,7 +38,7 @@ PUBLIC_FILES = set("""
 def expected_files():
     """Derive dynamic paths from source records, never from the output under test."""
     def records(name):
-        return json.loads((WEB / "data" / (name + ".json")).read_text(encoding="utf-8"))
+        return read_catalog(WEB / "data", name)
 
     names = PUBLIC_FILES.copy()
     for group in records("topics"):

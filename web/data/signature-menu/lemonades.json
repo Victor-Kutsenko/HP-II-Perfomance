@@ -1,0 +1,310 @@
+[
+  {
+    "id": "lemonade-sea-buckthorn-passion-fruit",
+    "menuGroup": "lemonades",
+    "name": "Sea Buckthorn & Passion Fruit Lemonade",
+    "russian": "Лимонад «Облепиха — Маракуйя»",
+    "aliases": [
+      "Лимонады"
+    ],
+    "volume": "350 мл",
+    "ingredients": [
+      {
+        "ingredientId": "pyure-marakuyi",
+        "amount": "40 мл"
+      },
+      {
+        "ingredientId": "oblepikhovyy-sirop",
+        "amount": "30 мл"
+      },
+      {
+        "preparationId": "lemon-fresh",
+        "amount": "20 мл"
+      },
+      {
+        "ingredientId": "list-bambuka",
+        "amount": "1 шт."
+      },
+      {
+        "ingredientId": "sodovaya",
+        "amount": "доверху"
+      }
+    ],
+    "glass": "Банка",
+    "method": "Собери лимонад прямо в посуде для подачи. Долей содовую доверху.",
+    "pitcher": {
+      "volume": "1 л",
+      "glass": "Графин",
+      "ingredients": [
+        {
+          "ingredientId": "pyure-marakuyi",
+          "amount": "120 мл"
+        },
+        {
+          "ingredientId": "oblepikhovyy-sirop",
+          "amount": "60 мл"
+        },
+        {
+          "preparationId": "lemon-fresh",
+          "amount": "80 мл"
+        },
+        {
+          "ingredientId": "sodovaya",
+          "amount": "доверху"
+        }
+      ]
+    },
+    "profile": "Кисло-сладкий",
+    "description": "Яркая кислинка облепихи и тропические ноты маракуйи.",
+    "source": "ТТК Б/А и Обучалка",
+    "tastingNotes": [
+      "Ягодный",
+      "Фруктовый"
+    ],
+    "bases": [
+      "Без алкоголя"
+    ],
+    "tastes": [
+      "Ягодный",
+      "Фруктовый",
+      "Кислый",
+      "Сладкий"
+    ],
+    "garnishIngredientId": "list-bambuka"
+  },
+  {
+    "id": "lemonade-peach-cherry",
+    "menuGroup": "lemonades",
+    "name": "Peach & Cherry Lemonade",
+    "russian": "Лимонад «Персик — Вишня»",
+    "aliases": [
+      "Лимонады"
+    ],
+    "volume": "350 мл",
+    "ingredients": [
+      {
+        "ingredientId": "persikovoe-pyure",
+        "amount": "40 мл"
+      },
+      {
+        "ingredientId": "vishnyovyy-sirop",
+        "amount": "20 мл"
+      },
+      {
+        "preparationId": "lemon-fresh",
+        "amount": "30 мл"
+      },
+      {
+        "ingredientId": "list-bambuka",
+        "amount": "1 шт."
+      },
+      {
+        "ingredientId": "sodovaya",
+        "amount": "доверху"
+      }
+    ],
+    "glass": "Банка",
+    "method": "Собери лимонад прямо в посуде для подачи. Долей содовую доверху.",
+    "pitcher": {
+      "volume": "1 л",
+      "glass": "Графин",
+      "ingredients": [
+        {
+          "ingredientId": "persikovoe-pyure",
+          "amount": "120 мл"
+        },
+        {
+          "ingredientId": "vishnyovyy-sirop",
+          "amount": "60 мл"
+        },
+        {
+          "preparationId": "lemon-fresh",
+          "amount": "80 мл"
+        },
+        {
+          "ingredientId": "sodovaya",
+          "amount": "доверху"
+        }
+      ]
+    },
+    "profile": "Кисло-сладкий",
+    "description": "Мягкий вкус спелого персика с яркой вишнёвой кислинкой.",
+    "source": "ТТК Б/А и Обучалка",
+    "tastingNotes": [
+      "Фруктовый",
+      "Ягодный"
+    ],
+    "bases": [
+      "Без алкоголя"
+    ],
+    "tastes": [
+      "Фруктовый",
+      "Ягодный",
+      "Кислый",
+      "Сладкий"
+    ],
+    "garnishIngredientId": "list-bambuka"
+  },
+  {
+    "id": "lemonade-mandarin-pineapple",
+    "menuGroup": "lemonades",
+    "name": "Mandarin & Pineapple Lemonade",
+    "russian": "Лимонад «Мандарин — Ананас»",
+    "aliases": [
+      "Лимонады"
+    ],
+    "volume": "350 мл",
+    "ingredients": [
+      {
+        "ingredientId": "mandarinovoe-pyure",
+        "amount": "40 мл"
+      },
+      {
+        "ingredientId": "ananasovyy-sirop",
+        "amount": "20 мл"
+      },
+      {
+        "preparationId": "lemon-fresh",
+        "amount": "30 мл"
+      },
+      {
+        "ingredientId": "svezhiy-limon",
+        "amount": "10 г"
+      },
+      {
+        "ingredientId": "list-bambuka",
+        "amount": "1 шт."
+      },
+      {
+        "ingredientId": "sodovaya",
+        "amount": "доверху"
+      }
+    ],
+    "glass": "Банка",
+    "method": "Собери лимонад прямо в посуде для подачи. Долей содовую доверху.",
+    "pitcher": {
+      "volume": "1 л",
+      "glass": "Графин",
+      "ingredients": [
+        {
+          "ingredientId": "mandarinovoe-pyure",
+          "amount": "120 мл"
+        },
+        {
+          "ingredientId": "ananasovyy-sirop",
+          "amount": "60 мл"
+        },
+        {
+          "preparationId": "lemon-fresh",
+          "amount": "80 мл"
+        },
+        {
+          "ingredientId": "svezhiy-apel-sin",
+          "amount": "30 г"
+        },
+        {
+          "ingredientId": "sodovaya",
+          "amount": "доверху"
+        }
+      ]
+    },
+    "profile": "Кисло-сладкий",
+    "description": "Яркий ананас и сладкий мандарин со свежей цитрусовой кислинкой.",
+    "source": "ТТК Б/А и Обучалка",
+    "tastingNotes": [
+      "Цитрусовый",
+      "Фруктовый"
+    ],
+    "bases": [
+      "Без алкоголя"
+    ],
+    "tastes": [
+      "Цитрусовый",
+      "Фруктовый",
+      "Кислый",
+      "Сладкий"
+    ],
+    "garnishIngredientId": "list-bambuka"
+  },
+  {
+    "id": "lemonade-pear-kiwi",
+    "menuGroup": "lemonades",
+    "name": "Pear & Kiwi Lemonade",
+    "russian": "Лимонад «Груша — Киви»",
+    "aliases": [
+      "Лимонады"
+    ],
+    "volume": "350 мл",
+    "ingredients": [
+      {
+        "ingredientId": "grushevoe-pyure",
+        "amount": "40 мл"
+      },
+      {
+        "ingredientId": "sirop-kivi",
+        "amount": "20 мл"
+      },
+      {
+        "preparationId": "lemon-fresh",
+        "amount": "30 мл"
+      },
+      {
+        "ingredientId": "svezhaya-myata",
+        "amount": "3 г"
+      },
+      {
+        "ingredientId": "list-bambuka",
+        "amount": "1 шт."
+      },
+      {
+        "ingredientId": "sodovaya",
+        "amount": "доверху"
+      }
+    ],
+    "glass": "Банка",
+    "method": "Собери лимонад прямо в посуде для подачи. Долей содовую доверху.",
+    "garnish": "Свежая мята и лист бамбука",
+    "pitcher": {
+      "volume": "1 л",
+      "glass": "Графин",
+      "ingredients": [
+        {
+          "ingredientId": "grushevoe-pyure",
+          "amount": "120 мл"
+        },
+        {
+          "ingredientId": "sirop-kivi",
+          "amount": "90 мл"
+        },
+        {
+          "preparationId": "lemon-fresh",
+          "amount": "60 мл"
+        },
+        {
+          "ingredientId": "svezhaya-myata",
+          "amount": "12 г"
+        },
+        {
+          "ingredientId": "sodovaya",
+          "amount": "доверху"
+        }
+      ]
+    },
+    "profile": "Кисло-сладкий",
+    "description": "Сладость спелой груши, сочный киви и свежая мята.",
+    "source": "ТТК Б/А и Обучалка",
+    "tastingNotes": [
+      "Фруктовый",
+      "Освежающий"
+    ],
+    "bases": [
+      "Без алкоголя"
+    ],
+    "tastes": [
+      "Фруктовый",
+      "Освежающий",
+      "Кислый",
+      "Сладкий"
+    ]
+  }
+]

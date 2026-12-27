@@ -5,18 +5,18 @@
     "russian": "Александр",
     "ingredients": [
       {
-        "name": "Коньяк",
+        "ingredientId": "kon-yak",
         "amount": "30 мл"
       },
       {
-        "name": "Тёмный какао-ликёр",
+        "ingredientId": "tyomnyy-kakao-likyor",
         "amount": "30 мл",
         "aliases": [
           "Темный какао ликер"
         ]
       },
       {
-        "name": "Сливки",
+        "ingredientId": "slivki",
         "amount": "30 мл"
       }
     ],
@@ -48,18 +48,18 @@
     "russian": "Американо",
     "ingredients": [
       {
-        "name": "Кампари",
+        "ingredientId": "kampari",
         "amount": "30 мл"
       },
       {
-        "name": "Сладкий красный вермут",
+        "ingredientId": "sladkiy-krasnyy-vermut",
         "amount": "30 мл",
         "aliases": [
           "Красный сладкий вермут"
         ]
       },
       {
-        "name": "Содовая",
+        "ingredientId": "sodovaya",
         "amount": "немного"
       }
     ],
@@ -93,18 +93,18 @@
     "russian": "Лицо ангела",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "30 мл"
       },
       {
-        "name": "Абрикосовый ликёр",
+        "ingredientId": "abrikosovyy-likyor",
         "amount": "30 мл",
         "aliases": [
           "Абрикосовый ликер"
         ]
       },
       {
-        "name": "Кальвадос",
+        "ingredientId": "kal-vados",
         "amount": "30 мл"
       }
     ],
@@ -139,25 +139,25 @@
     "russian": "Авиация",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "45 мл"
       },
       {
-        "name": "Ликёр мараскино",
+        "ingredientId": "likyor-maraskino",
         "amount": "15 мл",
         "aliases": [
           "Ликер мараскино"
         ]
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Фиалковый ликёр",
+        "ingredientId": "fialkovyy-likyor",
         "amount": "5 мл",
         "aliases": [
           "Фиалковый ликер"
@@ -193,22 +193,22 @@
     "russian": "Между простынями",
     "ingredients": [
       {
-        "name": "Белый ром",
+        "ingredientId": "belyy-rom",
         "amount": "30 мл"
       },
       {
-        "name": "Коньяк",
+        "ingredientId": "kon-yak",
         "amount": "30 мл"
       },
       {
-        "name": "Апельсиновый ликёр",
+        "ingredientId": "apel-sinovyy-likyor",
         "amount": "30 мл",
         "aliases": [
           "Апельсиновый ликер"
         ]
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "20 мл",
         "aliases": [
           "Сок лимона"
@@ -247,18 +247,18 @@
     "russian": "Бульвардье",
     "ingredients": [
       {
-        "name": "Бурбон или ржаной виски",
+        "ingredientId": "burbon-ili-rzhanoy-viski",
         "amount": "45 мл",
         "aliases": [
           "Бурбон / Ржаной виски"
         ]
       },
       {
-        "name": "Кампари",
+        "ingredientId": "kampari",
         "amount": "30 мл"
       },
       {
-        "name": "Сладкий красный вермут",
+        "ingredientId": "sladkiy-krasnyy-vermut",
         "amount": "30 мл",
         "aliases": [
           "Красный сладкий вермут"
@@ -294,33 +294,33 @@
     "russian": "Бренди краста",
     "ingredients": [
       {
-        "name": "Бренди",
+        "ingredientId": "brendi",
         "amount": "50 мл"
       },
       {
-        "name": "Луксардо Мараскино",
+        "ingredientId": "luksardo-maraskino",
         "amount": "8 мл",
         "aliases": [
           "Мараскино Луксардо"
         ]
       },
       {
-        "name": "Драй Орандж",
+        "ingredientId": "dray-orandzh",
         "amount": "5 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "5 мл"
       },
       {
-        "name": "Биттер Пейшо",
+        "ingredientId": "bitter-peysho",
         "amount": "2 дэша"
       }
     ],
@@ -352,25 +352,25 @@
     "russian": "Казино",
     "ingredients": [
       {
-        "name": "Джин Old Tom",
+        "ingredientId": "dzhin-old-tom",
         "amount": "40 мл"
       },
       {
-        "name": "Ликёр мараскино",
+        "ingredientId": "likyor-maraskino",
         "amount": "10 мл",
         "aliases": [
           "Мараскино"
         ]
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "10 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Апельсиновый биттер",
+        "ingredientId": "apel-sinovyy-bitter",
         "amount": "2 дэша"
       }
     ],
@@ -402,25 +402,25 @@
     "russian": "Кловер Клаб",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "45 мл"
       },
       {
-        "name": "Малиновый сироп",
+        "ingredientId": "malinovyy-sirop",
         "amount": "15 мл",
         "aliases": [
           "Сироп малины"
         ]
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Яичный белок",
+        "ingredientId": "yaichnyy-belok",
         "amount": "1 шт."
       }
     ],
@@ -455,18 +455,18 @@
     "russian": "Дайкири",
     "ingredients": [
       {
-        "name": "Белый кубинский ром",
+        "ingredientId": "belyy-kubinskiy-rom",
         "amount": "60 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "20 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Сахар",
+        "ingredientId": "sakhar",
         "amount": "2 барные ложки"
       }
     ],
@@ -499,11 +499,11 @@
     "russian": "Сухой Мартини",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "60 мл"
       },
       {
-        "name": "Сухой вермут",
+        "ingredientId": "sukhoy-vermut",
         "amount": "10 мл"
       }
     ],
@@ -537,19 +537,19 @@
     "russian": "Джин-физ",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "45 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "30 мл"
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "10 мл"
       },
       {
-        "name": "Содовая",
+        "ingredientId": "sodovaya",
         "amount": "80 мл"
       }
     ],
@@ -586,18 +586,18 @@
     "russian": "Фокус-покус",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "45 мл"
       },
       {
-        "name": "Сладкий красный вермут",
+        "ingredientId": "sladkiy-krasnyy-vermut",
         "amount": "45 мл",
         "aliases": [
           "Красный сладкий вермут"
         ]
       },
       {
-        "name": "Фернет-Бранка",
+        "ingredientId": "fernet-branka",
         "amount": "7,5 мл",
         "aliases": [
           "Фернет Бранка"
@@ -605,7 +605,6 @@
       }
     ],
     "glass": "Охлаждённая коктейльная рюмка",
-    "garnish": "Апельсиновая цедра",
     "method": "Перемешай ингредиенты со льдом в смесительном стакане и процеди в бокал для подачи.",
     "source": "Учебник",
     "sourceUrl": "https://iba-world.com/iba-cocktail/hanky-panky/",
@@ -629,7 +628,8 @@
     "tastes": [
       "Травяной",
       "Горький"
-    ]
+    ],
+    "garnishIngredientId": "apel-sinovaya-tsedra"
   },
   {
     "id": "john-collins",
@@ -637,22 +637,22 @@
     "russian": "Джон Коллинз",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "45 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "30 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "15 мл"
       },
       {
-        "name": "Содовая",
+        "ingredientId": "sodovaya",
         "amount": "60 мл"
       }
     ],
@@ -685,25 +685,25 @@
     "russian": "Последнее слово",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "22,5 мл"
       },
       {
-        "name": "Зелёный Шартрез",
+        "ingredientId": "zelyonyy-shartrez",
         "amount": "22,5 мл",
         "aliases": [
           "Зеленый шартрез"
         ]
       },
       {
-        "name": "Луксардо Мараскино",
+        "ingredientId": "luksardo-maraskino",
         "amount": "22,5 мл",
         "aliases": [
           "Мараскино Люксардо"
         ]
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок лайма"
@@ -743,18 +743,18 @@
     "russian": "Манхэттен",
     "ingredients": [
       {
-        "name": "Ржаной виски",
+        "ingredientId": "rzhanoy-viski",
         "amount": "50 мл"
       },
       {
-        "name": "Сладкий красный вермут",
+        "ingredientId": "sladkiy-krasnyy-vermut",
         "amount": "20 мл",
         "aliases": [
           "Красный сладкий вермут"
         ]
       },
       {
-        "name": "Ангостура",
+        "ingredientId": "angostura",
         "amount": "1 дэш",
         "aliases": [
           "Ангостура биттер"
@@ -791,30 +791,29 @@
     "russian": "Мартинес",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "45 мл"
       },
       {
-        "name": "Сладкий красный вермут",
+        "ingredientId": "sladkiy-krasnyy-vermut",
         "amount": "45 мл",
         "aliases": [
           "Красный сладкий вермут"
         ]
       },
       {
-        "name": "Ликёр мараскино",
+        "ingredientId": "likyor-maraskino",
         "amount": "1 барная ложка",
         "aliases": [
           "Ликер мараскино"
         ]
       },
       {
-        "name": "Апельсиновый биттер",
+        "ingredientId": "apel-sinovyy-bitter",
         "amount": "2 дэша"
       }
     ],
     "glass": "Охлаждённая коктейльная рюмка",
-    "garnish": "Лимонная цедра",
     "method": "Перемешай ингредиенты со льдом в смесительном стакане и процеди в бокал для подачи.",
     "source": "Учебник",
     "sourceUrl": "https://iba-world.com/iba-cocktail/martinez/",
@@ -835,7 +834,8 @@
       "Травяной",
       "Сладкий",
       "Пряный"
-    ]
+    ],
+    "garnishIngredientId": "limonnaya-tsedra"
   },
   {
     "id": "mary-pickford",
@@ -843,22 +843,22 @@
     "russian": "Мэри Пикфорд",
     "ingredients": [
       {
-        "name": "Белый ром",
+        "ingredientId": "belyy-rom",
         "amount": "45 мл"
       },
       {
-        "name": "Ананасовый сок",
+        "ingredientId": "ananasovyy-sok",
         "amount": "45 мл"
       },
       {
-        "name": "Луксардо Мараскино",
+        "ingredientId": "luksardo-maraskino",
         "amount": "7,5 мл",
         "aliases": [
           "Мараскино Люксардо"
         ]
       },
       {
-        "name": "Гренадин",
+        "ingredientId": "grenadin",
         "amount": "5 мл",
         "aliases": [
           "Сироп гренадин"
@@ -893,22 +893,22 @@
     "russian": "Обезьяньи гланды",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "45 мл"
       },
       {
-        "name": "Апельсиновый сок",
+        "ingredientId": "apel-sinovyy-sok",
         "amount": "45 мл",
         "aliases": [
           "Сок апельсина"
         ]
       },
       {
-        "name": "Абсент",
+        "ingredientId": "absent",
         "amount": "1 барная ложка"
       },
       {
-        "name": "Гренадин",
+        "ingredientId": "grenadin",
         "amount": "1 барная ложка",
         "aliases": [
           "Сироп гренадин"
@@ -947,18 +947,18 @@
     "russian": "Негрони",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "30 мл"
       },
       {
-        "name": "Кампари",
+        "ingredientId": "kampari",
         "amount": "30 мл",
         "aliases": [
           "Биттер Кампари"
         ]
       },
       {
-        "name": "Сладкий красный вермут",
+        "ingredientId": "sladkiy-krasnyy-vermut",
         "amount": "30 мл",
         "aliases": [
           "Сладкий красный Вермут"
@@ -996,25 +996,25 @@
     "russian": "Олд Фэшен",
     "ingredients": [
       {
-        "name": "Бурбон или ржаной виски",
+        "ingredientId": "burbon-ili-rzhanoy-viski",
         "amount": "45 мл",
         "aliases": [
           "Бурбон / Ржаной виски"
         ]
       },
       {
-        "name": "Кубик сахара",
+        "ingredientId": "kubik-sakhara",
         "amount": "1 шт"
       },
       {
-        "name": "Ангостура",
+        "ingredientId": "angostura",
         "amount": "3 дэша",
         "aliases": [
           "Ангостура биттер"
         ]
       },
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "amount": "3 дэша"
       }
     ],
@@ -1051,18 +1051,18 @@
     "russian": "Парадайз",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "30 мл"
       },
       {
-        "name": "Абрикосовый ликёр",
+        "ingredientId": "abrikosovyy-likyor",
         "amount": "20 мл",
         "aliases": [
           "Абрикосовый ликер"
         ]
       },
       {
-        "name": "Апельсиновый сок",
+        "ingredientId": "apel-sinovyy-sok",
         "amount": "15 мл"
       }
     ],
@@ -1095,23 +1095,22 @@
     "russian": "Пунш плантатора",
     "ingredients": [
       {
-        "name": "Ямайский ром",
+        "ingredientId": "yamayskiy-rom",
         "amount": "45 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Сок сахарного тростника",
+        "ingredientId": "sok-sakharnogo-trostnika",
         "amount": "30 мл"
       }
     ],
     "glass": "Невысокий стакан или терракотовый бокал",
-    "garnish": "Апельсиновая цедра",
     "method": "Собери прямо в бокале. Отрегулируй разведение по вкусу водой, льдом или свежим соком.",
     "source": "Учебник",
     "sourceUrl": "https://iba-world.com/iba-cocktail/planters-punch/",
@@ -1135,7 +1134,8 @@
       "Цитрусовый",
       "Кислый",
       "Сладкий"
-    ]
+    ],
+    "garnishIngredientId": "apel-sinovaya-tsedra"
   },
   {
     "id": "porto-flip",
@@ -1143,15 +1143,15 @@
     "russian": "Порто Флип",
     "ingredients": [
       {
-        "name": "Бренди",
+        "ingredientId": "brendi",
         "amount": "15 мл"
       },
       {
-        "name": "Портвейн Tawny",
+        "ingredientId": "portveyn-tawny",
         "amount": "45 мл"
       },
       {
-        "name": "Яичный желток",
+        "ingredientId": "yaichnyy-zheltok",
         "amount": "10 мл"
       }
     ],
@@ -1184,51 +1184,51 @@
     "russian": "Рамос джин-физ",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "45 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "30 мл"
       },
       {
-        "name": "Сливки",
+        "ingredientId": "slivki",
         "amount": "60 мл"
       },
       {
-        "name": "Яичный белок",
+        "ingredientId": "yaichnyy-belok",
         "amount": "30 мл"
       },
       {
-        "name": "Вода из цветков апельсина",
+        "ingredientId": "voda-iz-tsvetkov-apel-sina",
         "amount": "3 капли",
         "aliases": [
           "воды с цветами апельсина"
         ]
       },
       {
-        "name": "Экстракт ванили",
+        "ingredientId": "ekstrakt-vanili",
         "amount": "2 капли",
         "aliases": [
           "экстракта ванили"
         ]
       },
       {
-        "name": "Содовая",
+        "ingredientId": "sodovaya",
         "amount": "доверху"
       }
     ],
@@ -1266,27 +1266,26 @@
     "russian": "Помни Мэн",
     "ingredients": [
       {
-        "name": "Ржаной виски",
+        "ingredientId": "rzhanoy-viski",
         "amount": "60 мл"
       },
       {
-        "name": "Сладкий вермут",
+        "ingredientId": "sladkiy-vermut",
         "amount": "22,5 мл"
       },
       {
-        "name": "Черри-бренди",
+        "ingredientId": "cherri-brendi",
         "amount": "15 мл",
         "aliases": [
           "Черри бренди"
         ]
       },
       {
-        "name": "Абсент",
+        "ingredientId": "absent",
         "amount": "7,5 мл"
       }
     ],
     "glass": "Коктейльная чаша",
-    "garnish": "Лимонная цедра",
     "method": "Ополосни чашу абсентом и слей излишек. Перемешай остальные ингредиенты в смесительном стакане со льдом и процеди в чашу.",
     "source": "Учебник",
     "sourceUrl": "https://iba-world.com/iba-cocktail/remember-the-maine/",
@@ -1306,7 +1305,8 @@
       "Ягодный",
       "Пряный",
       "Травяной"
-    ]
+    ],
+    "garnishIngredientId": "limonnaya-tsedra"
   },
   {
     "id": "rusty-nail",
@@ -1314,16 +1314,15 @@
     "russian": "Ржавый гвоздь",
     "ingredients": [
       {
-        "name": "Шотландский виски",
+        "ingredientId": "shotlandskiy-viski",
         "amount": "45 мл"
       },
       {
-        "name": "Драмбуи",
+        "ingredientId": "drambui",
         "amount": "25 мл"
       }
     ],
     "glass": "Охлаждённый рокс со льдом",
-    "garnish": "Лимонная цедра",
     "method": "Перемешай виски и Драмбуи со льдом, затем процеди на свежий лёд.",
     "source": "Учебник",
     "sourceUrl": "https://iba-world.com/iba-cocktail/rusty-nail/",
@@ -1344,7 +1343,8 @@
     "tastes": [
       "Сладкий",
       "Пряный"
-    ]
+    ],
+    "garnishIngredientId": "limonnaya-tsedra"
   },
   {
     "id": "sazerac",
@@ -1352,19 +1352,19 @@
     "russian": "Сазерак",
     "ingredients": [
       {
-        "name": "Коньяк",
+        "ingredientId": "kon-yak",
         "amount": "50 мл"
       },
       {
-        "name": "Абсент",
+        "ingredientId": "absent",
         "amount": "10 мл"
       },
       {
-        "name": "Сахар",
+        "ingredientId": "sakhar",
         "amount": "1 кубик"
       },
       {
-        "name": "Биттер Пейшо",
+        "ingredientId": "bitter-peysho",
         "amount": "2 дэша",
         "aliases": [
           "Биттер Peychaud's"
@@ -1372,7 +1372,6 @@
       }
     ],
     "glass": "Охлаждённый рокс, безо льда при подаче",
-    "garnish": "Лимонная цедра",
     "method": "Ополосни рокс абсентом и охлади дроблёным льдом. Перемешай остальные компоненты со льдом. Удали лёд и излишек абсента из рокса, процеди в него смесь.",
     "source": "Учебник",
     "sourceUrl": "https://iba-world.com/iba-cocktail/sazerac/",
@@ -1391,7 +1390,8 @@
     "tastes": [
       "Пряный",
       "Травяной"
-    ]
+    ],
+    "garnishIngredientId": "limonnaya-tsedra"
   },
   {
     "id": "sidecar",
@@ -1399,18 +1399,18 @@
     "russian": "Сайдкар",
     "ingredients": [
       {
-        "name": "Коньяк",
+        "ingredientId": "kon-yak",
         "amount": "50 мл"
       },
       {
-        "name": "Трипл-сек",
+        "ingredientId": "tripl-sek",
         "amount": "20 мл",
         "aliases": [
           "Трипл Сек"
         ]
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "20 мл",
         "aliases": [
           "Сок лимона"
@@ -1445,11 +1445,11 @@
     "russian": "Стингер",
     "ingredients": [
       {
-        "name": "Коньяк",
+        "ingredientId": "kon-yak",
         "amount": "50 мл"
       },
       {
-        "name": "Светлый мятный ликёр",
+        "ingredientId": "svetlyy-myatnyy-likyor",
         "amount": "20 мл",
         "aliases": [
           "Светлый мятный ликер"
@@ -1483,26 +1483,26 @@
     "russian": "Смокинг",
     "ingredients": [
       {
-        "name": "Джин Old Tom",
+        "ingredientId": "dzhin-old-tom",
         "amount": "30 мл",
         "aliases": [
           "Олд Том Джин"
         ]
       },
       {
-        "name": "Сухой вермут",
+        "ingredientId": "sukhoy-vermut",
         "amount": "30 мл"
       },
       {
-        "name": "Луксардо Мараскино",
+        "ingredientId": "luksardo-maraskino",
         "amount": "2 мл"
       },
       {
-        "name": "Абсент",
+        "ingredientId": "absent",
         "amount": "2 мл"
       },
       {
-        "name": "Апельсиновый биттер",
+        "ingredientId": "apel-sinovyy-bitter",
         "amount": "3 дэша"
       }
     ],
@@ -1535,26 +1535,26 @@
     "russian": "Старая площадь",
     "ingredients": [
       {
-        "name": "Ржаной виски",
+        "ingredientId": "rzhanoy-viski",
         "amount": "30 мл"
       },
       {
-        "name": "Коньяк",
+        "ingredientId": "kon-yak",
         "amount": "30 мл"
       },
       {
-        "name": "Сладкий красный вермут",
+        "ingredientId": "sladkiy-krasnyy-vermut",
         "amount": "30 мл",
         "aliases": [
           "Красный сладкий вермут"
         ]
       },
       {
-        "name": "Бенедиктин",
+        "ingredientId": "benediktin",
         "amount": "4 мл"
       },
       {
-        "name": "Биттер Пейшо",
+        "ingredientId": "bitter-peysho",
         "amount": "2 дэша"
       }
     ],
@@ -1593,19 +1593,19 @@
     "russian": "Виски-сауэр",
     "ingredients": [
       {
-        "name": "Бурбон",
+        "ingredientId": "burbon",
         "amount": "45 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "25 мл"
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "20 мл"
       },
       {
-        "name": "Яичный белок",
+        "ingredientId": "yaichnyy-belok",
         "amount": "20 мл"
       }
     ],
@@ -1642,18 +1642,18 @@
     "russian": "Белая леди",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "40 мл"
       },
       {
-        "name": "Трипл-сек",
+        "ingredientId": "tripl-sek",
         "amount": "30 мл",
         "aliases": [
           "Трипл Сек"
         ]
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "20 мл",
         "aliases": [
           "Сок лимона"
@@ -1691,22 +1691,22 @@
     "russian": "Би’с Низ",
     "ingredients": [
       {
-        "name": "Сухой джин",
+        "ingredientId": "sukhoy-dzhin",
         "amount": "52,5 мл"
       },
       {
-        "name": "Медовый сироп",
+        "ingredientId": "medovyy-sirop",
         "amount": "2 ч. л."
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Апельсиновый сок",
+        "ingredientId": "apel-sinovyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок апельсина"
@@ -1746,11 +1746,11 @@
     "russian": "Беллини",
     "ingredients": [
       {
-        "name": "Просекко",
+        "ingredientId": "prosekko",
         "amount": "100 мл"
       },
       {
-        "name": "Пюре из белого персика",
+        "ingredientId": "pyure-iz-belogo-persika",
         "amount": "50 мл",
         "aliases": [
           "Пюре белого персика"
@@ -1784,11 +1784,11 @@
     "russian": "Чёрный русский",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "50 мл"
       },
       {
-        "name": "Кофейный ликёр",
+        "ingredientId": "kofeynyy-likyor",
         "amount": "20 мл"
       }
     ],
@@ -1822,26 +1822,26 @@
     "russian": "Кровавая Мэри",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "45 мл"
       },
       {
-        "name": "Томатный сок",
+        "ingredientId": "tomatnyy-sok",
         "amount": "90 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Вустерширский соус",
+        "ingredientId": "vustershirskiy-sous",
         "amount": "2 дэша"
       },
       {
-        "name": "Табаско, сельдерейная соль и перец",
+        "ingredientId": "tabasko-sel-dereynaya-sol-i-perets",
         "amount": "по вкусу"
       }
     ],
@@ -1873,22 +1873,22 @@
     "russian": "Брамбл",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "50 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "25 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "12,5 мл"
       },
       {
-        "name": "Ежевичный ликёр crème de mûre",
+        "ingredientId": "ezhevichnyy-likyor-cr-me-de-m-re",
         "amount": "15 мл"
       }
     ],
@@ -1921,15 +1921,15 @@
     "russian": "Кайпиринья",
     "ingredients": [
       {
-        "name": "Кашаса",
+        "ingredientId": "kashasa",
         "amount": "60 мл"
       },
       {
-        "name": "Лайм дольками",
+        "ingredientId": "laym-dol-kami",
         "amount": "1 шт."
       },
       {
-        "name": "Белый тростниковый сахар",
+        "ingredientId": "belyy-trostnikovyy-sakhar",
         "amount": "4 ч. л."
       }
     ],
@@ -1965,22 +1965,22 @@
     "russian": "Канчанчара",
     "ingredients": [
       {
-        "name": "Кубинский агуардьенте",
+        "ingredientId": "kubinskiy-aguard-ente",
         "amount": "60 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Мёд",
+        "ingredientId": "myod",
         "amount": "15 мл"
       },
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "amount": "50 мл"
       }
     ],
@@ -2013,20 +2013,19 @@
     "russian": "Кардинале",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "40 мл"
       },
       {
-        "name": "Сухой вермут",
+        "ingredientId": "sukhoy-vermut",
         "amount": "20 мл"
       },
       {
-        "name": "Кампари",
+        "ingredientId": "kampari",
         "amount": "10 мл"
       }
     ],
     "glass": "Охлаждённая коктейльная рюмка",
-    "garnish": "Лимонная цедра",
     "method": "Перемешай ингредиенты со льдом в смесительном стакане и процеди в бокал для подачи.",
     "source": "IBA",
     "sourceUrl": "https://iba-world.com/iba-cocktail/cardinale/",
@@ -2046,7 +2045,8 @@
       "Сухой",
       "Горький",
       "Травяной"
-    ]
+    ],
+    "garnishIngredientId": "limonnaya-tsedra"
   },
   {
     "id": "champagne-cocktail",
@@ -2054,23 +2054,23 @@
     "russian": "Коктейль с шампанским",
     "ingredients": [
       {
-        "name": "Охлаждённое шампанское",
+        "ingredientId": "okhlazhdyonnoe-shampanskoe",
         "amount": "90 мл"
       },
       {
-        "name": "Коньяк",
+        "ingredientId": "kon-yak",
         "amount": "10 мл"
       },
       {
-        "name": "Ангостура",
+        "ingredientId": "angostura",
         "amount": "2 дэша"
       },
       {
-        "name": "Гран Марнье, по желанию",
+        "ingredientId": "gran-marn-e-po-zhelaniyu",
         "amount": "несколько капель"
       },
       {
-        "name": "Кубик сахара",
+        "ingredientId": "kubik-sakhara",
         "amount": "1 шт."
       }
     ],
@@ -2104,22 +2104,22 @@
     "russian": "Шартрез Свизл",
     "ingredients": [
       {
-        "name": "Зелёный Шартрез",
+        "ingredientId": "zelyonyy-shartrez",
         "amount": "45 мл"
       },
       {
-        "name": "Ананасовый сок",
+        "ingredientId": "ananasovyy-sok",
         "amount": "30 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Фалернум",
+        "ingredientId": "falernum",
         "amount": "15 мл"
       }
     ],
@@ -2152,31 +2152,30 @@
     "russian": "Корпс Ревайвер № 2",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "30 мл"
       },
       {
-        "name": "Куантро",
+        "ingredientId": "kuantro",
         "amount": "30 мл"
       },
       {
-        "name": "Лилле Блан",
+        "ingredientId": "lille-blan",
         "amount": "30 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "30 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Абсент",
+        "ingredientId": "absent",
         "amount": "1 дэш"
       }
     ],
     "glass": "Охлаждённая коктейльная рюмка",
-    "garnish": "Апельсиновая цедра",
     "method": "Взбей ингредиенты со льдом в шейкере и процеди в бокал для подачи.",
     "source": "IBA",
     "sourceUrl": "https://iba-world.com/iba-cocktail/corpse-reviver-2/",
@@ -2199,7 +2198,8 @@
       "Цитрусовый",
       "Кислый",
       "Травяной"
-    ]
+    ],
+    "garnishIngredientId": "apel-sinovaya-tsedra"
   },
   {
     "id": "cosmopolitan",
@@ -2207,27 +2207,26 @@
     "russian": "Космополитен",
     "ingredients": [
       {
-        "name": "Цитрусовая водка",
+        "ingredientId": "tsitrusovaya-vodka",
         "amount": "40 мл"
       },
       {
-        "name": "Куантро",
+        "ingredientId": "kuantro",
         "amount": "15 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Клюквенный сок",
+        "ingredientId": "klyukvennyy-sok",
         "amount": "30 мл"
       }
     ],
     "glass": "Большая коктейльная рюмка",
-    "garnish": "Лимонная цедра",
     "method": "Взбей ингредиенты со льдом в шейкере и процеди в бокал для подачи.",
     "source": "IBA",
     "sourceUrl": "https://iba-world.com/iba-cocktail/cosmopolitan/",
@@ -2247,7 +2246,8 @@
       "Цитрусовый",
       "Ягодный",
       "Кислый"
-    ]
+    ],
+    "garnishIngredientId": "limonnaya-tsedra"
   },
   {
     "id": "cuba-libre",
@@ -2255,15 +2255,15 @@
     "russian": "Куба Либре",
     "ingredients": [
       {
-        "name": "Белый ром",
+        "ingredientId": "belyy-rom",
         "amount": "50 мл"
       },
       {
-        "name": "Кола",
+        "ingredientId": "kola",
         "amount": "120 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "10 мл",
         "aliases": [
           "Сок лайма"
@@ -2299,11 +2299,11 @@
     "russian": "Дарк энд Сторми",
     "ingredients": [
       {
-        "name": "Ром Goslings",
+        "ingredientId": "rom-goslings",
         "amount": "60 мл"
       },
       {
-        "name": "Имбирное пиво",
+        "ingredientId": "imbirnoe-pivo",
         "amount": "100 мл"
       }
     ],
@@ -2339,26 +2339,26 @@
     "russian": "Особый дайкири Дона",
     "ingredients": [
       {
-        "name": "Золотой ямайский ром",
+        "ingredientId": "zolotoy-yamayskiy-rom",
         "amount": "30 мл"
       },
       {
-        "name": "Кубинский ром",
+        "ingredientId": "kubinskiy-rom",
         "amount": "15 мл"
       },
       {
-        "name": "Сироп маракуйи",
+        "ingredientId": "sirop-marakuyi",
         "amount": "15 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Медовый сироп",
+        "ingredientId": "medovyy-sirop",
         "amount": "15 мл"
       }
     ],
@@ -2391,19 +2391,19 @@
     "russian": "Эспрессо Мартини",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "50 мл"
       },
       {
-        "name": "Калуа",
+        "ingredientId": "kalua",
         "amount": "30 мл"
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "10 мл"
       },
       {
-        "name": "Крепкий эспрессо",
+        "ingredientId": "krepkiy-espresso",
         "amount": "1 порция"
       }
     ],
@@ -2436,11 +2436,11 @@
     "russian": "Фернандито",
     "ingredients": [
       {
-        "name": "Фернет-Бранка",
+        "ingredientId": "fernet-branka",
         "amount": "50 мл"
       },
       {
-        "name": "Кола",
+        "ingredientId": "kola",
         "amount": "доверху"
       }
     ],
@@ -2472,22 +2472,22 @@
     "russian": "Френч 75",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "30 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "15 мл"
       },
       {
-        "name": "Шампанское",
+        "ingredientId": "shampanskoe",
         "amount": "60 мл"
       }
     ],
@@ -2524,11 +2524,11 @@
     "russian": "Французский связной",
     "ingredients": [
       {
-        "name": "Коньяк",
+        "ingredientId": "kon-yak",
         "amount": "35 мл"
       },
       {
-        "name": "Амаретто",
+        "ingredientId": "amaretto",
         "amount": "35 мл"
       }
     ],
@@ -2562,15 +2562,15 @@
     "russian": "Французский Мартини",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "45 мл"
       },
       {
-        "name": "Малиновый ликёр",
+        "ingredientId": "malinovyy-likyor",
         "amount": "15 мл"
       },
       {
-        "name": "Ананасовый сок",
+        "ingredientId": "ananasovyy-sok",
         "amount": "15 мл"
       }
     ],
@@ -2603,11 +2603,11 @@
     "russian": "Гарибальди",
     "ingredients": [
       {
-        "name": "Кампари",
+        "ingredientId": "kampari",
         "amount": "45 мл"
       },
       {
-        "name": "Свежий апельсиновый сок",
+        "ingredientId": "svezhiy-apel-sinovyy-sok",
         "amount": "120 мл"
       }
     ],
@@ -2639,22 +2639,22 @@
     "russian": "Джин Базил Смэш",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "60 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "22,5 мл"
       },
       {
-        "name": "Листья базилика",
+        "ingredientId": "list-ya-bazilika",
         "amount": "10 шт."
       }
     ],
@@ -2690,15 +2690,15 @@
     "russian": "Гранд Маргарита",
     "ingredients": [
       {
-        "name": "Текила 100% агавы",
+        "ingredientId": "tekila-100-agavy",
         "amount": "45 мл"
       },
       {
-        "name": "Гран Марнье",
+        "ingredientId": "gran-marn-e",
         "amount": "30 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
@@ -2733,15 +2733,15 @@
     "russian": "Кузнечик",
     "ingredients": [
       {
-        "name": "Белый какао-ликёр",
+        "ingredientId": "belyy-kakao-likyor",
         "amount": "20 мл"
       },
       {
-        "name": "Зелёный мятный ликёр",
+        "ingredientId": "zelyonyy-myatnyy-likyor",
         "amount": "20 мл"
       },
       {
-        "name": "Сливки",
+        "ingredientId": "slivki",
         "amount": "20 мл"
       }
     ],
@@ -2776,22 +2776,22 @@
     "russian": "Хемингуэй Спешл",
     "ingredients": [
       {
-        "name": "Ром",
+        "ingredientId": "rom",
         "amount": "60 мл"
       },
       {
-        "name": "Грейпфрутовый сок",
+        "ingredientId": "greypfrutovyy-sok",
         "amount": "40 мл"
       },
       {
-        "name": "Ликёр мараскино",
+        "ingredientId": "likyor-maraskino",
         "amount": "15 мл",
         "aliases": [
           "Мараскино"
         ]
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
@@ -2827,15 +2827,15 @@
     "russian": "Лошадиная шея",
     "ingredients": [
       {
-        "name": "Коньяк",
+        "ingredientId": "kon-yak",
         "amount": "40 мл"
       },
       {
-        "name": "Имбирный эль",
+        "ingredientId": "imbirnyy-el",
         "amount": "120 мл"
       },
       {
-        "name": "Ангостура, по желанию",
+        "ingredientId": "angostura-po-zhelaniyu",
         "amount": "1 дэш"
       }
     ],
@@ -2866,48 +2866,48 @@
     "russian": "Тики IBA",
     "ingredients": [
       {
-        "name": "Havana Club Profundo",
+        "ingredientId": "havana-club-profundo",
         "amount": "30 мл"
       },
       {
-        "name": "Havana Club Smoky",
+        "ingredientId": "havana-club-smoky",
         "amount": "30 мл"
       },
       {
-        "name": "Амаретто",
+        "ingredientId": "amaretto",
         "amount": "15 мл"
       },
       {
-        "name": "Франжелико",
+        "ingredientId": "franzheliko",
         "amount": "5 мл"
       },
       {
-        "name": "Ликёр мараскино",
+        "ingredientId": "likyor-maraskino",
         "amount": "5 капель",
         "aliases": [
           "Мараскино"
         ]
       },
       {
-        "name": "Пюре из маракуйи",
+        "ingredientId": "pyure-iz-marakuyi",
         "amount": "30 мл",
         "aliases": [
           "Пюре маракуйи"
         ]
       },
       {
-        "name": "Ананасовый сок",
+        "ingredientId": "ananasovyy-sok",
         "amount": "90 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "30 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Имбирь",
+        "ingredientId": "imbir",
         "amount": "1 ломтик"
       }
     ],
@@ -2940,37 +2940,37 @@
     "russian": "Иллигал",
     "ingredients": [
       {
-        "name": "Мескаль Espadín",
+        "ingredientId": "meskal-espad-n",
         "amount": "30 мл"
       },
       {
-        "name": "Крепкий белый ямайский ром",
+        "ingredientId": "krepkiy-belyy-yamayskiy-rom",
         "amount": "15 мл"
       },
       {
-        "name": "Фалернум",
+        "ingredientId": "falernum",
         "amount": "15 мл"
       },
       {
-        "name": "Ликёр мараскино",
+        "ingredientId": "likyor-maraskino",
         "amount": "1 барная ложка",
         "aliases": [
           "Мараскино"
         ]
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "15 мл"
       },
       {
-        "name": "Яичный белок, по желанию",
+        "ingredientId": "yaichnyy-belok-po-zhelaniyu",
         "amount": "несколько капель"
       }
     ],
@@ -3004,19 +3004,19 @@
     "russian": "Айриш-кофе",
     "ingredients": [
       {
-        "name": "Ирландский виски",
+        "ingredientId": "irlandskiy-viski",
         "amount": "50 мл"
       },
       {
-        "name": "Горячий кофе",
+        "ingredientId": "goryachiy-kofe",
         "amount": "120 мл"
       },
       {
-        "name": "Охлаждённые сливки",
+        "ingredientId": "okhlazhdyonnye-slivki",
         "amount": "50 мл"
       },
       {
-        "name": "Сахар",
+        "ingredientId": "sakhar",
         "amount": "1 ч. л."
       }
     ],
@@ -3051,26 +3051,26 @@
     "russian": "Джангл Бёрд",
     "ingredients": [
       {
-        "name": "Ром Blackstrap",
+        "ingredientId": "rom-blackstrap",
         "amount": "45 мл"
       },
       {
-        "name": "Кампари",
+        "ingredientId": "kampari",
         "amount": "22,5 мл"
       },
       {
-        "name": "Ананасовый сок",
+        "ingredientId": "ananasovyy-sok",
         "amount": "45 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Сироп демерара",
+        "ingredientId": "sirop-demerara",
         "amount": "15 мл"
       }
     ],
@@ -3103,11 +3103,11 @@
     "russian": "Кир",
     "ingredients": [
       {
-        "name": "Сухое белое вино",
+        "ingredientId": "sukhoe-beloe-vino",
         "amount": "90 мл"
       },
       {
-        "name": "Смородиновый ликёр crème de cassis",
+        "ingredientId": "smorodinovyy-likyor-cr-me-de-cassis",
         "amount": "10 мл"
       }
     ],
@@ -3138,15 +3138,15 @@
     "russian": "Лемон Дроп Мартини",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "30 мл"
       },
       {
-        "name": "Трипл-сек",
+        "ingredientId": "tripl-sek",
         "amount": "20 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лимона"
@@ -3182,38 +3182,38 @@
     "russian": "Лонг Айленд Айс Ти",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "15 мл"
       },
       {
-        "name": "Текила",
+        "ingredientId": "tekila",
         "amount": "15 мл"
       },
       {
-        "name": "Белый ром",
+        "ingredientId": "belyy-rom",
         "amount": "15 мл"
       },
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "15 мл"
       },
       {
-        "name": "Куантро",
+        "ingredientId": "kuantro",
         "amount": "15 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "25 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "30 мл"
       },
       {
-        "name": "Кола",
+        "ingredientId": "kola",
         "amount": "доверху"
       }
     ],
@@ -3253,30 +3253,30 @@
     "russian": "Май Тай",
     "ingredients": [
       {
-        "name": "Ямайский янтарный ром",
+        "ingredientId": "yamayskiy-yantarnyy-rom",
         "amount": "30 мл"
       },
       {
-        "name": "Мартиникский ром из мелассы",
+        "ingredientId": "martinikskiy-rom-iz-melassy",
         "amount": "30 мл"
       },
       {
-        "name": "Апельсиновый кюрасао",
+        "ingredientId": "apel-sinovyy-kyurasao",
         "amount": "15 мл"
       },
       {
-        "name": "Миндальный оршад",
+        "ingredientId": "mindal-nyy-orshad",
         "amount": "15 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "30 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "7,5 мл"
       }
     ],
@@ -3309,15 +3309,15 @@
     "russian": "Маргарита",
     "ingredients": [
       {
-        "name": "Текила 100% агавы",
+        "ingredientId": "tekila-100-agavy",
         "amount": "50 мл"
       },
       {
-        "name": "Трипл-сек",
+        "ingredientId": "tripl-sek",
         "amount": "20 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
@@ -3352,11 +3352,11 @@
     "russian": "Мимоза",
     "ingredients": [
       {
-        "name": "Свежий апельсиновый сок",
+        "ingredientId": "svezhiy-apel-sinovyy-sok",
         "amount": "75 мл"
       },
       {
-        "name": "Просекко",
+        "ingredientId": "prosekko",
         "amount": "75 мл"
       }
     ],
@@ -3387,19 +3387,19 @@
     "russian": "Мятный джулеп",
     "ingredients": [
       {
-        "name": "Бурбон",
+        "ingredientId": "burbon",
         "amount": "60 мл"
       },
       {
-        "name": "Свежая мята",
+        "ingredientId": "svezhaya-myata",
         "amount": "4 веточки"
       },
       {
-        "name": "Сахарная пудра",
+        "ingredientId": "sakharnaya-pudra",
         "amount": "1 ч. л."
       },
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "amount": "2 ч. л."
       }
     ],
@@ -3434,30 +3434,30 @@
     "russian": "Падение миссионера",
     "ingredients": [
       {
-        "name": "Белый ром",
+        "ingredientId": "belyy-rom",
         "amount": "30 мл"
       },
       {
-        "name": "Персиковый бренди",
+        "ingredientId": "persikovyy-brendi",
         "amount": "15 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Медовая смесь",
+        "ingredientId": "medovaya-smes",
         "amount": "30 мл"
       },
       {
-        "name": "Листья мяты",
+        "ingredientId": "list-ya-myaty",
         "amount": "10 шт."
       },
       {
-        "name": "Кусочки ананаса",
+        "ingredientId": "kusochki-ananasa",
         "amount": "3–4 шт."
       }
     ],
@@ -3490,26 +3490,26 @@
     "russian": "Мохито",
     "ingredients": [
       {
-        "name": "Белый кубинский ром",
+        "ingredientId": "belyy-kubinskiy-rom",
         "amount": "45 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "20 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Мята",
+        "ingredientId": "myata",
         "amount": "6 веточек"
       },
       {
-        "name": "Белый тростниковый сахар",
+        "ingredientId": "belyy-trostnikovyy-sakhar",
         "amount": "2 ч. л."
       },
       {
-        "name": "Содовая",
+        "ingredientId": "sodovaya",
         "amount": "доверху"
       }
     ],
@@ -3542,15 +3542,15 @@
     "russian": "Московский мул",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "45 мл"
       },
       {
-        "name": "Имбирное пиво",
+        "ingredientId": "imbirnoe-pivo",
         "amount": "120 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "10 мл",
         "aliases": [
           "Сок лайма"
@@ -3589,19 +3589,19 @@
     "russian": "Голый и знаменитый",
     "ingredients": [
       {
-        "name": "Мескаль",
+        "ingredientId": "meskal",
         "amount": "22,5 мл"
       },
       {
-        "name": "Жёлтый Шартрез",
+        "ingredientId": "zhyoltyy-shartrez",
         "amount": "22,5 мл"
       },
       {
-        "name": "Апероль",
+        "ingredientId": "aperol",
         "amount": "22,5 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок лайма"
@@ -3642,26 +3642,26 @@
     "russian": "Нью-Йорк Сауэр",
     "ingredients": [
       {
-        "name": "Ржаной виски или бурбон",
+        "ingredientId": "rzhanoy-viski-ili-burbon",
         "amount": "60 мл"
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "22,5 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "30 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Яичный белок",
+        "ingredientId": "yaichnyy-belok",
         "amount": "несколько капель"
       },
       {
-        "name": "Красное вино",
+        "ingredientId": "krasnoe-vino",
         "amount": "15 мл"
       }
     ],
@@ -3694,30 +3694,30 @@
     "russian": "Олд Кубан",
     "ingredients": [
       {
-        "name": "Листья мяты",
+        "ingredientId": "list-ya-myaty",
         "amount": "6–8 шт."
       },
       {
-        "name": "Выдержанный ром",
+        "ingredientId": "vyderzhannyy-rom",
         "amount": "45 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "30 мл"
       },
       {
-        "name": "Ангостура",
+        "ingredientId": "angostura",
         "amount": "2 дэша"
       },
       {
-        "name": "Брют Champagne или Prosecco",
+        "ingredientId": "bryut-champagne-ili-prosecco",
         "amount": "60 мл"
       }
     ],
@@ -3753,22 +3753,22 @@
     "russian": "Палома",
     "ingredients": [
       {
-        "name": "Текила 100% агавы",
+        "ingredientId": "tekila-100-agavy",
         "amount": "50 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "5 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Соль",
+        "ingredientId": "sol",
         "amount": "1 щепотка"
       },
       {
-        "name": "Розовая грейпфрутовая содовая",
+        "ingredientId": "rozovaya-greypfrutovaya-sodovaya",
         "amount": "100 мл"
       }
     ],
@@ -3801,19 +3801,19 @@
     "russian": "Бумажный самолётик",
     "ingredients": [
       {
-        "name": "Бурбон",
+        "ingredientId": "burbon",
         "amount": "30 мл"
       },
       {
-        "name": "Амаро Нонино",
+        "ingredientId": "amaro-nonino",
         "amount": "30 мл"
       },
       {
-        "name": "Апероль",
+        "ingredientId": "aperol",
         "amount": "30 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "30 мл",
         "aliases": [
           "Сок лимона"
@@ -3853,26 +3853,26 @@
     "russian": "Пенициллин",
     "ingredients": [
       {
-        "name": "Купажированный шотландский виски",
+        "ingredientId": "kupazhirovannyy-shotlandskiy-viski",
         "amount": "60 мл"
       },
       {
-        "name": "Lagavulin 16",
+        "ingredientId": "lagavulin-16",
         "amount": "7,5 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Медовый сироп",
+        "ingredientId": "medovyy-sirop",
         "amount": "22,5 мл"
       },
       {
-        "name": "Свежий имбирь",
+        "ingredientId": "svezhiy-imbir",
         "amount": "2–3 ломтика"
       }
     ],
@@ -3905,15 +3905,15 @@
     "russian": "Пина Колада",
     "ingredients": [
       {
-        "name": "Белый ром",
+        "ingredientId": "belyy-rom",
         "amount": "50 мл"
       },
       {
-        "name": "Кокосовые сливки",
+        "ingredientId": "kokosovye-slivki",
         "amount": "30 мл"
       },
       {
-        "name": "Ананасовый сок",
+        "ingredientId": "ananasovyy-sok",
         "amount": "50 мл"
       }
     ],
@@ -3950,30 +3950,30 @@
     "russian": "Писко Пунш",
     "ingredients": [
       {
-        "name": "Писко",
+        "ingredientId": "pisko",
         "amount": "60 мл"
       },
       {
-        "name": "Ананасовый сок",
+        "ingredientId": "ananasovyy-sok",
         "amount": "22,5 мл"
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "15 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Сухое белое вино",
+        "ingredientId": "sukhoe-beloe-vino",
         "amount": "30 мл"
       },
       {
-        "name": "Гвоздика",
+        "ingredientId": "gvozdika",
         "amount": "3 шт."
       }
     ],
@@ -4006,22 +4006,22 @@
     "russian": "Писко-сауэр",
     "ingredients": [
       {
-        "name": "Писко",
+        "ingredientId": "pisko",
         "amount": "60 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "30 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "20 мл"
       },
       {
-        "name": "Яичный белок",
+        "ingredientId": "yaichnyy-belok",
         "amount": "1 шт."
       }
     ],
@@ -4056,26 +4056,26 @@
     "russian": "Порн Стар Мартини",
     "ingredients": [
       {
-        "name": "Ванильная водка",
+        "ingredientId": "vanil-naya-vodka",
         "amount": "50 мл"
       },
       {
-        "name": "Ликёр маракуйи",
+        "ingredientId": "likyor-marakuyi",
         "amount": "20 мл"
       },
       {
-        "name": "Пюре из маракуйи",
+        "ingredientId": "pyure-iz-marakuyi",
         "amount": "50 мл",
         "aliases": [
           "Пюре маракуйи"
         ]
       },
       {
-        "name": "Ванильный сахар",
+        "ingredientId": "vanil-nyy-sakhar",
         "amount": "2 барные ложки"
       },
       {
-        "name": "Шампанское, отдельно",
+        "ingredientId": "shampanskoe-otdel-no",
         "amount": "50 мл"
       }
     ],
@@ -4107,24 +4107,23 @@
     "russian": "Рабу де Галу",
     "ingredients": [
       {
-        "name": "Кашаса",
+        "ingredientId": "kashasa",
         "amount": "60 мл"
       },
       {
-        "name": "Сладкий красный вермут",
+        "ingredientId": "sladkiy-krasnyy-vermut",
         "amount": "20 мл"
       },
       {
-        "name": "Чинар",
+        "ingredientId": "chinar",
         "amount": "15 мл"
       },
       {
-        "name": "Ангостура, по желанию",
+        "ingredientId": "angostura-po-zhelaniyu",
         "amount": "2 капли"
       }
     ],
     "glass": "Рокс со льдом",
-    "garnish": "Апельсиновая цедра",
     "method": "Собери в бокале и коротко перемешай со льдом.",
     "source": "IBA",
     "sourceUrl": "https://iba-world.com/iba-cocktail/rabo-de-galo/",
@@ -4143,7 +4142,8 @@
     "tastes": [
       "Горький",
       "Травяной"
-    ]
+    ],
+    "garnishIngredientId": "apel-sinovaya-tsedra"
   },
   {
     "id": "russian-spring-punch",
@@ -4151,26 +4151,26 @@
     "russian": "Русский весенний пунш",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "25 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "25 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Смородиновый ликёр crème de cassis",
+        "ingredientId": "smorodinovyy-likyor-cr-me-de-cassis",
         "amount": "15 мл"
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "10 мл"
       },
       {
-        "name": "Игристое вино",
+        "ingredientId": "igristoe-vino",
         "amount": "доверху"
       }
     ],
@@ -4204,15 +4204,15 @@
     "russian": "Си Бриз",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "40 мл"
       },
       {
-        "name": "Клюквенный сок",
+        "ingredientId": "klyukvennyy-sok",
         "amount": "120 мл"
       },
       {
-        "name": "Грейпфрутовый сок",
+        "ingredientId": "greypfrutovyy-sok",
         "amount": "30 мл"
       }
     ],
@@ -4245,19 +4245,19 @@
     "russian": "Секс на пляже",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "40 мл"
       },
       {
-        "name": "Персиковый шнапс",
+        "ingredientId": "persikovyy-shnaps",
         "amount": "20 мл"
       },
       {
-        "name": "Апельсиновый сок",
+        "ingredientId": "apel-sinovyy-sok",
         "amount": "40 мл"
       },
       {
-        "name": "Клюквенный сок",
+        "ingredientId": "klyukvennyy-sok",
         "amount": "40 мл"
       }
     ],
@@ -4290,23 +4290,23 @@
     "russian": "Хересный коблер",
     "ingredients": [
       {
-        "name": "Херес амонтильядо",
+        "ingredientId": "kheres-amontil-yado",
         "amount": "45 мл"
       },
       {
-        "name": "Херес пало кортадо",
+        "ingredientId": "kheres-palo-kortado",
         "amount": "45 мл"
       },
       {
-        "name": "Сахар",
+        "ingredientId": "sakhar",
         "amount": "1 ч. л."
       },
       {
-        "name": "Апельсин",
+        "ingredientId": "apel-sin",
         "amount": "½ кружка"
       },
       {
-        "name": "Лимон",
+        "ingredientId": "limon",
         "amount": "½ кружка"
       }
     ],
@@ -4342,38 +4342,38 @@
     "russian": "Сингапурский слинг",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "30 мл"
       },
       {
-        "name": "Вишнёвый ликёр Sangue Morlacco",
+        "ingredientId": "vishnyovyy-likyor-sangue-morlacco",
         "amount": "15 мл"
       },
       {
-        "name": "Куантро",
+        "ingredientId": "kuantro",
         "amount": "7,5 мл"
       },
       {
-        "name": "Бенедиктин",
+        "ingredientId": "benediktin",
         "amount": "7,5 мл"
       },
       {
-        "name": "Ананасовый сок",
+        "ingredientId": "ananasovyy-sok",
         "amount": "120 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Гренадин",
+        "ingredientId": "grenadin",
         "amount": "10 мл"
       },
       {
-        "name": "Ангостура",
+        "ingredientId": "angostura",
         "amount": "1 дэш"
       }
     ],
@@ -4406,26 +4406,26 @@
     "russian": "Саут Сайд",
     "ingredients": [
       {
-        "name": "Джин London Dry",
+        "ingredientId": "dzhin-london-dry",
         "amount": "60 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "30 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Сахарный сироп",
+        "ingredientId": "sakharnyy-sirop",
         "amount": "15 мл"
       },
       {
-        "name": "Листья мяты",
+        "ingredientId": "list-ya-myaty",
         "amount": "5–6 шт."
       },
       {
-        "name": "Яичный белок, по желанию",
+        "ingredientId": "yaichnyy-belok-po-zhelaniyu",
         "amount": "несколько капель"
       }
     ],
@@ -4458,26 +4458,26 @@
     "russian": "Спайси Фифти",
     "ingredients": [
       {
-        "name": "Ванильная водка",
+        "ingredientId": "vanil-naya-vodka",
         "amount": "50 мл"
       },
       {
-        "name": "Кордиал бузины",
+        "ingredientId": "kordial-buziny",
         "amount": "15 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Медовый сироп",
+        "ingredientId": "medovyy-sirop",
         "amount": "10 мл"
       },
       {
-        "name": "Красный перец чили",
+        "ingredientId": "krasnyy-perets-chili",
         "amount": "2 тонких ломтика",
         "aliases": [
           "Красный чили"
@@ -4485,7 +4485,6 @@
       }
     ],
     "glass": "Охлаждённая коктейльная рюмка",
-    "garnish": "Красный перец чили",
     "method": "Взбей со льдом и дважды процеди.",
     "source": "IBA",
     "sourceUrl": "https://iba-world.com/iba-cocktail/spicy-fifty/",
@@ -4505,7 +4504,8 @@
       "Острый",
       "Цветочный",
       "Кислый"
-    ]
+    ],
+    "garnishIngredientId": "krasnyy-perets-chili"
   },
   {
     "id": "spritz",
@@ -4513,15 +4513,15 @@
     "russian": "Апероль Шприц",
     "ingredients": [
       {
-        "name": "Просекко",
+        "ingredientId": "prosekko",
         "amount": "90 мл"
       },
       {
-        "name": "Апероль",
+        "ingredientId": "aperol",
         "amount": "60 мл"
       },
       {
-        "name": "Содовая",
+        "ingredientId": "sodovaya",
         "amount": "немного"
       }
     ],
@@ -4561,26 +4561,26 @@
     "russian": "Сафферинг Бастард",
     "ingredients": [
       {
-        "name": "Коньяк или бренди",
+        "ingredientId": "kon-yak-ili-brendi",
         "amount": "30 мл"
       },
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "30 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Ангостура",
+        "ingredientId": "angostura",
         "amount": "2 дэша"
       },
       {
-        "name": "Имбирное пиво",
+        "ingredientId": "imbirnoe-pivo",
         "amount": "доверху"
       }
     ],
@@ -4614,15 +4614,15 @@
     "russian": "Текила Санрайз",
     "ingredients": [
       {
-        "name": "Текила",
+        "ingredientId": "tekila",
         "amount": "45 мл"
       },
       {
-        "name": "Апельсиновый сок",
+        "ingredientId": "apel-sinovyy-sok",
         "amount": "90 мл"
       },
       {
-        "name": "Гренадин",
+        "ingredientId": "grenadin",
         "amount": "15 мл"
       }
     ],
@@ -4655,38 +4655,38 @@
     "russian": "Три точки и тире",
     "ingredients": [
       {
-        "name": "Мартиникский rhum agricole",
+        "ingredientId": "martinikskiy-rhum-agricole",
         "amount": "45 мл"
       },
       {
-        "name": "Выдержанный купажированный ром",
+        "ingredientId": "vyderzhannyy-kupazhirovannyy-rom",
         "amount": "15 мл"
       },
       {
-        "name": "Фалернум",
+        "ingredientId": "falernum",
         "amount": "7,5 мл"
       },
       {
-        "name": "Ликёр из душистого перца",
+        "ingredientId": "likyor-iz-dushistogo-pertsa",
         "amount": "7,5 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "15 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Апельсиновый сок",
+        "ingredientId": "apel-sinovyy-sok",
         "amount": "15 мл"
       },
       {
-        "name": "Медовый сироп",
+        "ingredientId": "medovyy-sirop",
         "amount": "15 мл"
       },
       {
-        "name": "Ангостура",
+        "ingredientId": "angostura",
         "amount": "2 дэша"
       }
     ],
@@ -4719,22 +4719,22 @@
     "russian": "Типперэри",
     "ingredients": [
       {
-        "name": "Ирландский виски",
+        "ingredientId": "irlandskiy-viski",
         "amount": "50 мл"
       },
       {
-        "name": "Сладкий красный вермут",
+        "ingredientId": "sladkiy-krasnyy-vermut",
         "amount": "25 мл",
         "aliases": [
           "Красный сладкий вермут"
         ]
       },
       {
-        "name": "Зелёный Шартрез",
+        "ingredientId": "zelyonyy-shartrez",
         "amount": "15 мл"
       },
       {
-        "name": "Ангостура",
+        "ingredientId": "angostura",
         "amount": "2 дэша"
       }
     ],
@@ -4766,18 +4766,18 @@
     "russian": "Маргарита Томми",
     "ingredients": [
       {
-        "name": "Текила 100% агавы",
+        "ingredientId": "tekila-100-agavy",
         "amount": "60 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "30 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Нектар агавы",
+        "ingredientId": "nektar-agavy",
         "amount": "30 мл"
       }
     ],
@@ -4810,22 +4810,22 @@
     "russian": "Тринидад Сауэр",
     "ingredients": [
       {
-        "name": "Ангостура",
+        "ingredientId": "angostura",
         "amount": "45 мл"
       },
       {
-        "name": "Миндальный оршад",
+        "ingredientId": "mindal-nyy-orshad",
         "amount": "30 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Ржаной виски",
+        "ingredientId": "rzhanoy-viski",
         "amount": "15 мл"
       }
     ],
@@ -4860,26 +4860,26 @@
     "russian": "Венто",
     "ingredients": [
       {
-        "name": "Белая граппа",
+        "ingredientId": "belaya-grappa",
         "amount": "45 мл"
       },
       {
-        "name": "Лимонный сок",
+        "ingredientId": "limonnyy-sok",
         "amount": "22,5 мл",
         "aliases": [
           "Сок лимона"
         ]
       },
       {
-        "name": "Медовая смесь",
+        "ingredientId": "medovaya-smes",
         "amount": "15 мл"
       },
       {
-        "name": "Ромашковый кордиал",
+        "ingredientId": "romashkovyy-kordial",
         "amount": "15 мл"
       },
       {
-        "name": "Яичный белок, по желанию",
+        "ingredientId": "yaichnyy-belok-po-zhelaniyu",
         "amount": "несколько капель"
       }
     ],
@@ -4915,20 +4915,19 @@
     "russian": "Веспер",
     "ingredients": [
       {
-        "name": "Джин",
+        "ingredientId": "dzhin",
         "amount": "45 мл"
       },
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "amount": "15 мл"
       },
       {
-        "name": "Лилле Блан",
+        "ingredientId": "lille-blan",
         "amount": "7,5 мл"
       }
     ],
     "glass": "Охлаждённая коктейльная рюмка",
-    "garnish": "Лимонная цедра",
     "method": "Взбей ингредиенты со льдом в шейкере и процеди в бокал для подачи.",
     "source": "IBA",
     "sourceUrl": "https://iba-world.com/iba-cocktail/vesper/",
@@ -4948,7 +4947,8 @@
     "tastes": [
       "Сухой",
       "Травяной"
-    ]
+    ],
+    "garnishIngredientId": "limonnaya-tsedra"
   },
   {
     "id": "zombie",
@@ -4956,47 +4956,46 @@
     "russian": "Зомби",
     "ingredients": [
       {
-        "name": "Тёмный ямайский ром",
+        "ingredientId": "tyomnyy-yamayskiy-rom",
         "amount": "45 мл"
       },
       {
-        "name": "Золотой пуэрториканский ром",
+        "ingredientId": "zolotoy-puertorikanskiy-rom",
         "amount": "45 мл"
       },
       {
-        "name": "Ром демерара",
+        "ingredientId": "rom-demerara",
         "amount": "30 мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "amount": "20 мл",
         "aliases": [
           "Сок лайма"
         ]
       },
       {
-        "name": "Фалернум",
+        "ingredientId": "falernum",
         "amount": "15 мл"
       },
       {
-        "name": "Donn’s Mix",
+        "ingredientId": "donn-s-mix",
         "amount": "15 мл"
       },
       {
-        "name": "Гренадин",
+        "ingredientId": "grenadin",
         "amount": "1 ч. л."
       },
       {
-        "name": "Ангостура",
+        "ingredientId": "angostura",
         "amount": "1 дэш"
       },
       {
-        "name": "Перно",
+        "ingredientId": "perno",
         "amount": "6 капель"
       }
     ],
     "glass": "Высокий тумблер",
-    "garnish": "Листья мяты",
     "method": "Коротко взбей в блендере со 170 г колотого льда. Для Donn’s Mix смешай две части сока жёлтого грейпфрута и одну часть сиропа корицы.",
     "source": "IBA",
     "sourceUrl": "https://iba-world.com/iba-cocktail/zombie/",
@@ -5016,6 +5015,7 @@
       "Фруктовый",
       "Пряный",
       "Цитрусовый"
-    ]
+    ],
+    "garnishIngredientId": "list-ya-myaty"
   }
 ]

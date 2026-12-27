@@ -2,12 +2,14 @@
 
 # Разработка, сборка и тестирование
 
-Для работы с исходниками нужен Python 3.9 или новее. Для тестов JavaScript нужен Node.js 24. Для браузерных тестов используется Playwright с Chromium. Все команды выполняйте из корня репозитория.
+Для работы с исходниками нужен Python 3.9 или новее. Для тестов JavaScript нужен Node.js 24. Для браузерных тестов используется Playwright с Chromium, Firefox и WebKit. Все команды выполняйте из корня репозитория.
 
 ## Сборка и запуск
 
 ```sh
 python3 scripts/check_repository.py
+python3 scripts/menu_stats.py --check
+python3 scripts/bar_sources.py --check
 python3 scripts/build_pages.py
 python3 scripts/verify_pages.py
 python3 -m unittest discover -s tests
@@ -15,7 +17,7 @@ for script in _site/*.js; do node --check "$script" || break; done
 node --test tests/*.test.js
 npm ci --ignore-scripts
 npm audit --audit-level=high
-npx playwright install --only-shell chromium
+npx playwright install --only-shell chromium firefox webkit
 npm run test:browser
 python3 scripts/preview.py
 ```
@@ -35,6 +37,8 @@ python3 -m unittest discover -s tests -v
 ```
 
 При ошибке сначала убедитесь, что последняя сборка завершилась успешно. Для изменений в интерфейсе дополнительно проверьте поведение в браузере.
+
+В Chromium запускается весь набор, включая [проверки доступности](../tests/browser/accessibility.spec.js) с axe-core. В Firefox и WebKit дополнительно проверяются [поиск, увеличение фото, офлайн-рецепты и выбор порции](../tests/browser/engines.spec.js).
 
 [Тесты данных](../tests/test_catalog.py) проверяют ссылки, переименование и некорректные рецепты. [Тесты публикации](../tests/test_delivery.py) проверяют настройки безопасности и GitHub Actions. Node.js запускает [проверки калькулятора](../tests/calculator.test.js) и [поиска с фильтрами](../tests/catalog.test.js), включая ввод до загрузки данных.
 

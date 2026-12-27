@@ -52,6 +52,9 @@
   function syncLesson() {
     const id = location.hash.slice(1);
     const entry = entries.get(id);
+    const warning = document.querySelector('.missing-link');
+    warning.hidden = Boolean(entry) || !id || Boolean(document.getElementById(id));
+    if (!warning.hidden) warning.scrollIntoView({block: 'center'});
     if (!entry) {
       lesson.close();
       return;

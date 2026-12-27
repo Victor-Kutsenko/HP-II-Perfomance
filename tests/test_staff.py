@@ -17,6 +17,11 @@ class StaffTests(unittest.TestCase):
         self.assertEqual(package["version"], lock["packages"][""]["version"])
         self.assertIn("release: '" + package["version"] + "'", (ROOT / "_site/sw.js").read_text())
 
+    def test_readme_matches_catalogs(self):
+        from scripts.menu_stats import update
+        content = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(update(content), content)
+
     def test_sources_current(self):
         self.assertEqual(MARKER + DOC.read_text().split(MARKER)[1], render(load_bar_menu()))
 

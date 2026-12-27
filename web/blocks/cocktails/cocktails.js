@@ -158,7 +158,12 @@ function servingGrid(record, serving) {
   }
   ingredients.append(element('h3', serving.volume ? 'Состав на ' + serving.volume : 'Состав на одну порцию'), rows);
   const service = element('div', '', 'recipe__service');
-  if (serving.allergenNotice) service.append(detail('Аллергены', serving.allergenNotice));
+  if (serving.allergenNotice) {
+    const warning = detail('Аллергены', serving.allergenNotice);
+    warning.classList.add('bar-allergens');
+    warning.dataset.allergen = serving.allergenStatus;
+    service.append(warning);
+  }
   if (record.method) service.append(detail('Приготовление', record.method));
   if (serving.glass) service.append(detail('Посуда и подача', serving.glass));
   if (record.garnish) service.append(detail('Украшение', record.garnish, record.garnishPreparationId));
@@ -215,8 +220,15 @@ function servingOptions(record, container) {
     sizes.append(button);
   }
   restoreVolume = () => {
-    const volume = new URL(location.href).searchParams.get('volume');
-    show(options.find(option => volumeMl(option) === volume) || selectedServing(record));
+    const volumes = new URL(location.href).searchParams.getAll('volume');
+    const option = volumes.length ? options.find(item => volumeMl(item) === volumes[0]) : selectedServing(record);
+    if (!option || volumes.length > 1) {
+      for (const button of sizes.children) button.setAttribute('aria-pressed', 'false');
+      container.replaceChildren(element('p', 'Нет такой порции. Выбери объём выше.', 'missing-link'));
+      history.replaceState({...history.state, drinkId: record.id}, '', location.href);
+      return;
+    }
+    show(option);
   };
   restoreVolume();
   return sizes;
@@ -279,6 +291,8 @@ function route(initial = false) {
   const id = location.hash.slice(1);
   const record = recipesById.get(id);
   restoreVolume = null;
+  const warning = document.querySelector('.missing-link');
+  warning.hidden = Boolean(record) || !id || id === 'catalog' || id === 'main';
   // Hash links inherit the query. Only an explicit link or history entry owns its size.
   if (kind === 'signature' && (!record?.pitcher || (!initial && history.state?.drinkId !== id))) {
     const url = new URL(location.href);
@@ -299,6 +313,7 @@ function route(initial = false) {
       window.scrollTo(0, state.scroll);
     }
     displayedId = null;
+    if (!warning.hidden) warning.scrollIntoView({block: 'center'});
     return;
   }
   if (!initial) rememberPosition();
@@ -343,7 +358,7 @@ reset.addEventListener('click', () => {
   input.focus();
 });
 window.addEventListener('hashchange', () => {
-  if ((recipesById.get(location.hash.slice(1))?.id || null) !== displayedId) route();
+  if (location.hash.slice(1) !== displayedId) route();
 });
 window.addEventListener('popstate', () => {
   // Back can change both query and fragment without dispatching hashchange.

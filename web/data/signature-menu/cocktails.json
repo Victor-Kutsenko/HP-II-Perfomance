@@ -1,0 +1,428 @@
+[
+  {
+    "id": "clove-punch",
+    "name": "Clove Punch",
+    "russian": "Клоув Панч",
+    "ingredients": [
+      {
+        "amount": "40 мл",
+        "preparationId": "gin-clove-linden"
+      },
+      {
+        "amount": "50 мл",
+        "preparationId": "cordial-pear"
+      },
+      {
+        "ingredientId": "vinogradnye-dzhusboly",
+        "amount": "5 г"
+      }
+    ],
+    "aliases": [],
+    "method": "Перемешай джин и грушевый кордиал со льдом. Процеди через файн-стрейнер.",
+    "glass": "Ник и Нора",
+    "profile": "кисло-сладкий",
+    "description": "Пряный грушевый гимлет. В первом глотке ярко чувствуются специи, а в послевкусии остаётся груша.",
+    "source": "ТТК Коктейли и Обучалка",
+    "abv": "17%",
+    "tastingNotes": [
+      "Пряный",
+      "Фруктовый"
+    ],
+    "bases": [
+      "Джин"
+    ],
+    "tastes": [
+      "Пряный",
+      "Фруктовый",
+      "Кислый",
+      "Сладкий"
+    ],
+    "menuGroup": "cocktails",
+    "garnishIngredientId": "vinogradnye-dzhusboly"
+  },
+  {
+    "id": "tarragon-smash",
+    "name": "Tarragon Smash",
+    "russian": "Таррагон Смэш",
+    "ingredients": [
+      {
+        "ingredientId": "hoppers-mandarin-rosemary",
+        "amount": "40 мл",
+        "aliases": [
+          "Хопперс Мандарин-Розмарин"
+        ]
+      },
+      {
+        "amount": "50 мл",
+        "preparationId": "cordial-tarragon"
+      },
+      {
+        "ingredientId": "sakharnaya-vata",
+        "amount": "2 г"
+      }
+    ],
+    "aliases": [],
+    "method": "Перемешай джин и кордиал «Эстрагон» со льдом. Процеди через файн-стрейнер на куб льда.",
+    "glass": "Олд фешн с кубом льда",
+    "garnish": "Сахарная вата на шпажке",
+    "profile": "кислый",
+    "description": "Свежий мандарин, розмарин и эстрагон. В травяном послевкусии заметен можжевельник.",
+    "source": "ТТК Коктейли и Обучалка",
+    "abv": "14%",
+    "tastingNotes": [
+      "Цитрусовый",
+      "Травяной"
+    ],
+    "bases": [
+      "Джин"
+    ],
+    "tastes": [
+      "Цитрусовый",
+      "Травяной",
+      "Кислый"
+    ],
+    "menuGroup": "cocktails"
+  },
+  {
+    "id": "cherry-sherry",
+    "name": "Cherry Sherry",
+    "russian": "Черри Шерри",
+    "ingredients": [
+      {
+        "amount": "40 мл",
+        "preparationId": "whisky-rooibos"
+      },
+      {
+        "amount": "40 мл",
+        "preparationId": "cordial-cherry"
+      },
+      {
+        "ingredientId": "mastika-sakharnaya",
+        "amount": "8 г"
+      }
+    ],
+    "aliases": [],
+    "method": "Перемешай виски и вишнёвый кордиал со льдом. Процеди через файн-стрейнер на куб льда.",
+    "glass": "Олд фешн с кубом льда",
+    "garnish": "Коин из мастики в форме логотипа HP",
+    "profile": "кисло-сладкий, больше в сладкую сторону",
+    "description": "Карамельные ноты виски, ванильный аромат ройбуша и послевкусие вишнёвой косточки.",
+    "source": "ТТК Коктейли и Обучалка",
+    "abv": "16%",
+    "tastingNotes": [
+      "Вишнёвый",
+      "Карамельный"
+    ],
+    "bases": [
+      "Виски"
+    ],
+    "tastes": [
+      "Ягодный",
+      "Кислый",
+      "Сладкий"
+    ],
+    "garnishPreparationId": "fondant-coin",
+    "menuGroup": "cocktails"
+  },
+  {
+    "id": "nut-fashion",
+    "name": "Nut Fashion",
+    "russian": "Нат Фэшн",
+    "ingredients": [
+      {
+        "amount": "50 мл",
+        "preparationId": "whisky-walnut"
+      },
+      {
+        "amount": "40 мл",
+        "preparationId": "cordial-banana"
+      },
+      {
+        "amount": "8 г",
+        "preparationId": "walnut-chocolate"
+      }
+    ],
+    "aliases": [
+      "Нат Фешн"
+    ],
+    "method": "Перемешай виски и банановый кордиал со льдом. Процеди через файн-стрейнер.",
+    "glass": "Олд фешн",
+    "profile": "кисло-сладкий, больше в сладкую сторону",
+    "description": "Лёгкая горчинка и терпкость грецкого ореха. Затем раскрывается сладкое банановое послевкусие.",
+    "source": "ТТК Коктейли и Обучалка",
+    "abv": "17%",
+    "tastingNotes": [
+      "Ореховый",
+      "Банановый"
+    ],
+    "bases": [
+      "Виски"
+    ],
+    "tastes": [
+      "Ореховый",
+      "Фруктовый",
+      "Кислый",
+      "Сладкий"
+    ],
+    "menuGroup": "cocktails",
+    "garnishIngredientId": "shokolad-s-gretskim-orekhom"
+  },
+  {
+    "id": "spicy-daisy",
+    "name": "Spicy Daisy",
+    "russian": "Спайси Дейзи",
+    "ingredients": [
+      {
+        "ingredientId": "vodka",
+        "amount": "40 мл"
+      },
+      {
+        "amount": "50 мл",
+        "preparationId": "cordial-palo-santo"
+      },
+      {
+        "amount": "60 мл",
+        "preparationId": "foam-banana-vanilla"
+      },
+      {
+        "ingredientId": "sublimirovannaya-pitakhayya",
+        "amount": "2 г"
+      }
+    ],
+    "aliases": [],
+    "method": "Взбей водку и кордиал «Пало Санто» со льдом. Процеди через файн-стрейнер. Сверху уложи банановую пену и добавь питахайю.",
+    "glass": "Шале",
+    "garnish": "Банановая пена с ванилью и сублимированная питахайя",
+    "profile": "сладкий",
+    "description": "Ванильно-медовые ноты и вкус спелого банана. Сверху мягкая банановая пена.",
+    "source": "ТТК Коктейли и Обучалка",
+    "abv": "11%",
+    "tastingNotes": [
+      "Ванильный",
+      "Медовый"
+    ],
+    "bases": [
+      "Водка"
+    ],
+    "tastes": [
+      "Сладкий",
+      "Фруктовый"
+    ],
+    "menuGroup": "cocktails"
+  },
+  {
+    "id": "pepper-gimlet",
+    "name": "Pepper Gimlet",
+    "russian": "Пеппер Гимлет",
+    "ingredients": [
+      {
+        "amount": "40 мл",
+        "preparationId": "gin-pepper"
+      },
+      {
+        "amount": "50 мл",
+        "preparationId": "cordial-plum"
+      }
+    ],
+    "aliases": [],
+    "method": "Перемешай джин и сливовый кордиал со льдом. Процеди через файн-стрейнер в бокал с белым шоколадным велюром.",
+    "glass": "Ник и Нора",
+    "profile": "кислый",
+    "description": "Спелая садовая слива и травянистый аромат. Розовый перец оставляет пряное, слегка цветочное послевкусие.",
+    "source": "ТТК Коктейли и Обучалка",
+    "abv": "17%",
+    "tastingNotes": [
+      "Сливовый",
+      "Пряный"
+    ],
+    "bases": [
+      "Джин"
+    ],
+    "tastes": [
+      "Пряный",
+      "Фруктовый",
+      "Кислый"
+    ],
+    "menuGroup": "cocktails",
+    "garnishIngredientId": "belyy-shokoladnyy-velyur-na-bokale"
+  },
+  {
+    "id": "toasted-highball",
+    "name": "Toasted Highball",
+    "russian": "Тоустед Хайболл",
+    "ingredients": [
+      {
+        "amount": "40 мл",
+        "preparationId": "rum-toasted-coconut"
+      },
+      {
+        "amount": "40 мл",
+        "preparationId": "cordial-pineapple"
+      },
+      {
+        "ingredientId": "sodovaya",
+        "amount": "60 мл"
+      },
+      {
+        "amount": "2 г",
+        "preparationId": "chip-pineapple"
+      }
+    ],
+    "aliases": [
+      "Тостед Хайболл",
+      "Тоустед Хайбол"
+    ],
+    "method": "Соедини ром, ананасовый кордиал и содовую прямо в хайболе с пикой льда.",
+    "glass": "Хайбол с пикой льда",
+    "garnish": "Чипс из ананаса",
+    "profile": "сладкий",
+    "description": "Переосмысление пина-колады. Сочный ананас сочетается с ароматом обжаренного кокоса.",
+    "source": "ТТК Коктейли и Обучалка",
+    "abv": "11%",
+    "tastingNotes": [
+      "Ананасовый",
+      "Кокосовый"
+    ],
+    "bases": [
+      "Ром"
+    ],
+    "tastes": [
+      "Фруктовый",
+      "Сладкий"
+    ],
+    "menuGroup": "cocktails"
+  },
+  {
+    "id": "sage-sour",
+    "name": "Sage Sour",
+    "russian": "Сейдж Сауэр",
+    "ingredients": [
+      {
+        "amount": "40 мл",
+        "preparationId": "vodka-sage"
+      },
+      {
+        "amount": "50 мл",
+        "preparationId": "cordial-apple"
+      },
+      {
+        "amount": "3 капли",
+        "preparationId": "soapwort"
+      },
+      {
+        "amount": "2 г",
+        "preparationId": "chip-kiwi"
+      }
+    ],
+    "aliases": [
+      "Сэйдж Сауэр"
+    ],
+    "method": "Взбей водку, яблочный кордиал и мыльный корень со льдом. Удали лёд, взбей повторно безо льда и процеди через файн-стрейнер.",
+    "glass": "Ник и Нора",
+    "garnish": "Чипс из киви",
+    "profile": "кисло-сладкий",
+    "description": "Травянистый шалфей в аромате и свежая кислинка зелёного яблока во вкусе.",
+    "source": "ТТК Коктейли и Обучалка",
+    "abv": "11%",
+    "tastingNotes": [
+      "Травяной",
+      "Яблочный"
+    ],
+    "bases": [
+      "Водка"
+    ],
+    "tastes": [
+      "Травяной",
+      "Фруктовый",
+      "Кислый",
+      "Сладкий"
+    ],
+    "menuGroup": "cocktails"
+  },
+  {
+    "id": "almond-rocks",
+    "name": "Almond Rocks",
+    "russian": "Алмонд Рокс",
+    "ingredients": [
+      {
+        "amount": "50 мл",
+        "preparationId": "whisky-cinnamon-orange"
+      },
+      {
+        "amount": "40 мл",
+        "preparationId": "cordial-almond"
+      },
+      {
+        "ingredientId": "imbirnoe-pechen-e",
+        "amount": "1 шт."
+      }
+    ],
+    "aliases": [],
+    "method": "Перемешай виски и миндальный кордиал со льдом. Процеди через файн-стрейнер и добавь печенье сверху.",
+    "glass": "Олд фешн",
+    "profile": "кисло-сладкий, больше в сладкую сторону",
+    "description": "Яркая корица с лёгкой остринкой. Затем раскрывается вкус виски. В послевкусии остаётся мягкий миндаль.",
+    "source": "ТТК Коктейли и Обучалка",
+    "abv": "17%",
+    "tastingNotes": [
+      "Пряный",
+      "Миндальный"
+    ],
+    "bases": [
+      "Виски"
+    ],
+    "tastes": [
+      "Пряный",
+      "Ореховый",
+      "Кислый",
+      "Сладкий"
+    ],
+    "menuGroup": "cocktails",
+    "garnishIngredientId": "imbirnoe-pechen-e"
+  },
+  {
+    "id": "blossom-spritz",
+    "name": "Blossom Spritz",
+    "russian": "Блоссом Спритц",
+    "ingredients": [
+      {
+        "amount": "40 мл",
+        "preparationId": "vodka-osmanthus"
+      },
+      {
+        "amount": "50 мл",
+        "preparationId": "cordial-peach"
+      },
+      {
+        "ingredientId": "sodovaya",
+        "amount": "30 мл"
+      },
+      {
+        "amount": "7 г",
+        "preparationId": "peach-marmalade"
+      }
+    ],
+    "aliases": [],
+    "method": "Перемешай водку с персиковым кордиалом и перелей в бокал. Долей содовую и аккуратно перемешай.",
+    "glass": "Малый винный бокал",
+    "garnish": "Персиковый мармелад",
+    "profile": "кисло-сладкий",
+    "description": "Мягкий цветочный аромат османтуса и вкус спелого белого персика.",
+    "source": "ТТК Коктейли и Обучалка",
+    "abv": "13%",
+    "tastingNotes": [
+      "Цветочный",
+      "Персиковый"
+    ],
+    "bases": [
+      "Водка"
+    ],
+    "tastes": [
+      "Цветочный",
+      "Фруктовый",
+      "Кислый",
+      "Сладкий"
+    ],
+    "menuGroup": "cocktails"
+  }
+]

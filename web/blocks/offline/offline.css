@@ -16,6 +16,35 @@
   border-top: 1px solid var(--line);
 }
 
+@media (max-width: 81rem) {
+  .offline__controls {
+    /* Leave room for the fixed back-to-top button at the bottom of the page. */
+    padding-inline-end: calc(3.5rem + env(safe-area-inset-right));
+  }
+}
+
+.offline__progress {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+}
+
+.offline__progress progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.offline__cleared {
+  padding-block: 4rem;
+}
+
+.offline__cleared h1 {
+  font: 400 clamp(2rem, 6vw, 3.5rem)/1.1 var(--heading);
+}
+
+.offline__cleared a {
+  color: var(--accent);
+}
+
 .offline__button {
   background: transparent;
   color: var(--accent);
@@ -24,12 +53,16 @@
   padding: .5rem .85rem;
   min-height: 2.75rem;
   font: inherit;
+  text-wrap: balance;
   cursor: pointer;
 }
 
-.offline__button:disabled {
+.offline__clear, .offline__button:disabled {
   color: var(--sub);
   border-color: var(--control-line);
+}
+
+.offline__button:disabled {
   cursor: default;
 }
 

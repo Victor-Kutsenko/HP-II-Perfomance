@@ -168,7 +168,7 @@ def pages(assets, menu, entries):
             source = "premix-recipes.json" if name == "premixes" else "preparation-recipes.json"
             panel = block(name, source=assets[source])
         layout = "catalog" + (" catalog_narrow" if name == "preparations" else "")
-        content = (banner("Рабочие инструменты" if tabs else title, intro) + f'<section class="wrap {layout}" aria-label="{title}">\n'
+        content = (banner("Рабочие инструменты" if tabs else title) + f'<section class="wrap {layout}" aria-label="{title}">\n'
                    f'{tabs}\n{panel}\n</section>')
         html = page(assets, route, title, intro or title, None if name == "favorites" else name, content)
         yield route, html
@@ -191,10 +191,14 @@ def build_assets(output, catalogs):
     (output / "style.css").write_text(css, encoding="utf-8")
     for script in BLOCKS.glob("*/*.js"):
         shutil.copyfile(script, output / script.name)
-    for folder in ("bottles", "cocktail-photos"):
-        (output / folder).mkdir()
-        for photo in (WEB / folder).glob("*.webp"):
+    for folder, source in (("bottles", "bottles"), ("cocktail-photos", "cocktails/classic"),
+                           ("cocktail-photos", "cocktails/signature"), ("cocktail-photos", "lemonades"),
+                           ("cocktail-photos", "tea")):
+        (output / folder).mkdir(exist_ok=True)
+        for photo in (WEB / "images" / source).glob("*.webp"):
             target = output / folder / photo.name
+            if target.exists():
+                raise ValueError(f"Duplicate photo: {photo.name}")
             shutil.copyfile(photo, target)
             register(target)
     for name, records in catalogs.items():
@@ -260,7 +264,7 @@ def build():
                      None, block("not-found"), error_root=error_root())
         (output / "404.html").write_text(error, encoding="utf-8")
         for name in ("mark.svg", "hero.webp"):
-            shutil.copyfile(WEB / name, output / name)
+            shutil.copyfile(WEB / "images/common" / name, output / name)
         shutil.copytree(WEB / "fonts", output / "fonts", ignore=shutil.ignore_patterns(".*"))
         shutil.copyfile(ROOT / "LICENSE", output / "LICENSE.txt")
         generate(output)

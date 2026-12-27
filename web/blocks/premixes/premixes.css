@@ -105,6 +105,7 @@
   margin: .75rem 0 0;
   font-size: .9rem;
   color: var(--sub);
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 44rem) {
@@ -131,4 +132,20 @@
 
 .premixes__choice select {
   min-width: 0;
+}
+
+.premixes__english {
+  grid-column: 1 / -1;
+  margin-top: .2rem;
+  font-size: .9rem;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+
+.premixes__english:empty {
+  display: none;
+}
+
+.premixes__fields > label {
+  align-self: start;
 }

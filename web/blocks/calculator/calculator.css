@@ -14,3 +14,14 @@
   text-align: right;
   overflow-wrap: anywhere;
 }
+
+.calculator__warning {
+  margin: .6rem 0;
+  padding: .6rem .8rem;
+  border-left: 3px solid var(--accent-border);
+  background: var(--selected);
+}
+
+.calculator__warning:empty {
+  display: none;
+}

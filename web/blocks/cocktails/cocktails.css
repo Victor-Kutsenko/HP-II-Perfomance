@@ -295,3 +295,10 @@
     max-width: none;
   }
 }
+
+@media (max-width: 620px) {
+  .catalog:has(.cocktails) { padding-top: .9rem; }
+  .cocktails__filters { margin-bottom: .85rem; }
+  .cocktails__controls { row-gap: .35rem; }
+  .cocktails .catalog-filters { margin-bottom: .25rem; }
+}

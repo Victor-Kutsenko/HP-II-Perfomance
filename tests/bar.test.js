@@ -54,3 +54,30 @@ test('wine search keeps place names and grape names distinct', () => {
   assert.ok(!matches(searchIndex(['Frapin Grande Champagne']), 'champagne'));
   assert.ok(matches(searchIndex(['Frapin Grande Champagne']), 'Grande Champagne'));
 });
+
+test('common spelling variants match without losing exact ingredient boundaries', () => {
+  const {searchIndex, matches} = create();
+  for (const [label, q] of [['Спайси Дейзи','спайзи дейзи'], ['Мандариновое пюре','мандарины'],
+      ['Мандарин','mandarin'], ['Вишня','вишни'], ['Сейдж Сауэр','сэйдж сауэр']]) {
+    assert.ok(matches(searchIndex([label]), q), q);
+  }
+  assert.ok(!matches(searchIndex(['ромашка']), 'ром'));
+});
+
+test('app reset preserves neighboring projects and prevents pagehide writes', () => {
+  const storage = () => {
+    const data = new Map([['another-project', 'kept']]);
+    return {get length(){return data.size},key:i=>[...data.keys()][i],removeItem:k=>data.delete(k),
+      getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+  };
+  const env = {localStorage:storage(),sessionStorage:storage(),document:{querySelectorAll:()=>[]}};
+  const bar = create(env);
+  bar.visit('classic:foo','Foo');
+  bar.save('filter','saved');
+  bar.clearData();
+  bar.save('filter','stale');
+  for(const s of [env.localStorage,env.sessionStorage]) {
+    assert.equal(s.length,1);
+    assert.equal(s.getItem('another-project'),'kept');
+  }
+});

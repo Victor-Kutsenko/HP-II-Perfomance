@@ -1,5 +1,56 @@
 import unittest
-from scripts.check_menu import differences, expand_ranges, extract
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
+
+from scripts.check_menu import GIN, TEQUILA, TINCTURES, compare, differences, expand_ranges, extract
+
+
+class ExternalMenuTests(unittest.TestCase):
+    def compare_rows(self, sections, catalog=()):
+        html = []
+        for record, names in sections.items():
+            html.append(f'<div class="t-rec" id="{record}">')
+            for y, name in enumerate(names, 1):
+                for x, text in ((300, name), (700, '40 мл'), (830, '340.-')):
+                    html.append(f'<div data-elem-type="text" data-field-top-value="{y * 100}" '
+                                f'data-field-left-value="{x}">{text}</div>')
+            html.append('</div>')
+        items = [{'name': name, 'id': name, 'servings': [{'ml': ml, 'price': price}]}
+                 for name, ml, price in catalog]
+        output = StringIO()
+        with patch('scripts.check_menu.RECORDS', tuple(sections)), redirect_stdout(output), \
+                patch('scripts.check_menu.load_bar_menu', return_value=[{'items': items}]):
+            diff = compare(''.join(html))
+        return diff, output.getvalue()
+
+    def test_only_the_six_agreed_rows_are_reported_as_exceptions(self):
+        sections = {TEQUILA: ['Tier', 'Arette Reposado'], GIN: ['Bosford Gin'],
+                    TINCTURES: ['Сливовая', 'Смородиновая', 'Сливочная лимончелло']}
+        diff, report = self.compare_rows(sections)
+        self.assertEqual(diff, [])
+        self.assertIn('Согласованные исключения во внешнем меню — 6', report)
+        for names in sections.values():
+            for name in names:
+                self.assertIn(f'{name} — 40 мл, 340 ₽', report)
+
+    def test_other_rows_and_real_changes_remain_differences(self):
+        diff, report = self.compare_rows(
+            {TINCTURES: ['Сливовая', 'Вишнёвая'], GIN: ['Tier', 'Bosford Gin Pink', 'Gin A', 'Gin B']},
+            [('Gin A', 40, 390), ('Gin B', 50, 340), ('Gin C', 40, 340)])
+        self.assertEqual({line.split()[0] for line in diff}, {'вишневая', 'tier', 'bosfordginpink', 'gina', 'ginb', 'ginc'})
+        self.assertIn('Сливовая', report)
+        self.assertNotIn('Смородиновая', report)
+
+    def test_returning_to_the_catalog_restores_price_checks(self):
+        diff, report = self.compare_rows({TEQUILA: ['Tier']}, [('Tier', 40, 940)])
+        self.assertEqual(len(diff), 1)
+        self.assertIn('940', diff[0])
+        self.assertNotIn('исключения', report)
+
+    def test_duplicate_exceptions_still_fail_validation(self):
+        with self.assertRaisesRegex(ValueError, 'Повтор названия'):
+            self.compare_rows({TEQUILA: ['Tier'], GIN: ['Tier']})
 
 
 class PriceTests(unittest.TestCase):

@@ -125,8 +125,8 @@ class StaticSite(unittest.TestCase):
     def test_complete_recipe_data_and_unique_ids(self):
         for name in ("cocktails", "signature-cocktails", "premix-recipes", "preparation-recipes"):
             source = WEB / "data" / f"{name}.json"
-            self.assertTrue(source.is_file(), name)
-            count = len(json.loads(source.read_text(encoding="utf-8")))
+            sources = list((WEB / "data/signature-menu").glob("*.json")) if name == "signature-cocktails" else [source]
+            count = sum(len(json.loads(path.read_text(encoding="utf-8"))) for path in sources)
             self.assertGreater(count, 0)
             recipes = json.loads((SITE / source.name).read_text(encoding="utf-8"))
             self.assertEqual(len(recipes), count)

@@ -36,6 +36,28 @@ const calculator = (() => {
     return decimalText(total, scale);
   }
 
+  function outsideRange(target, multiplier, min, max) {
+    const { digits, scale } = decimal(target);
+    const amount = digits * BigInt(multiplier);
+    return amount < BigInt(min) * scale || amount > BigInt(max) * scale;
+  }
+
+  // Only for premixes, where every component contributes to the requested volume.
+  function shortfall(target, multiplier, amounts) {
+    if (amounts.some(dose => dose.below)) return null;
+    const requested = decimal(target);
+    const displayed = decimal(sum(amounts.map(dose => dose.value)));
+    const difference = requested.digits * BigInt(multiplier) * displayed.scale
+      - displayed.digits * requested.scale;
+    return format(decimalText(difference, requested.scale * displayed.scale));
+  }
+
+  function warning(range, amounts) {
+    const small = amounts.some(dose => dose.below)
+      ? 'Знак «<» означает, что доза слишком мала для точного отображения. Попробуй увеличить партию.' : '';
+    return [range, small].filter(Boolean).join(' ');
+  }
+
   function countText(numerator, denominator) {
     const whole = numerator / denominator;
     const remainder = numerator % denominator;
@@ -112,5 +134,5 @@ const calculator = (() => {
     unit.addEventListener('change', convert);
   }
 
-  return { parse, read, format, scale, sum, totals, bindUnit };
+  return { parse, read, format, scale, sum, totals, bindUnit, outsideRange, shortfall, warning };
 })();

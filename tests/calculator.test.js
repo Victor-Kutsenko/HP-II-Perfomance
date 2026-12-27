@@ -3,7 +3,32 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(__dirname + '/../web/blocks/calculator/calculator.js', 'utf8');
-const { parse, scale, format, sum, totals, bindUnit } = vm.runInNewContext(source + '\ncalculator');
+const { parse, scale, format, sum, totals, bindUnit, outsideRange, shortfall } =
+  vm.runInNewContext(source + '\ncalculator');
+
+test('batch ranges use inclusive limits and exact decimals in either unit', () => {
+  for (const [min, max] of [[100, 5000], [50, 10000]]) {
+    for (const unit of ['1', '1000']) {
+      assert.equal(outsideRange(min / unit, unit, min, max), false);
+      assert.equal(outsideRange(max / unit, unit, min, max), false);
+      assert.equal(outsideRange((min - 1) / unit, unit, min, max), true);
+      assert.equal(outsideRange((max + 1) / unit, unit, min, max), true);
+    }
+  }
+  assert.equal(outsideRange('0.09999999999999999999', '1000', 100, 5000), true);
+  assert.equal(outsideRange('10.00000000000000000001', '1000', 50, 10000), true);
+});
+
+test('premix shortfall compares exact millilitres with displayed amounts, excluding upper bounds', () => {
+  function difference(target, unit) {
+    return shortfall(target, unit, [4, 5].map(q => scale(q, target, 9, unit)));
+  }
+  assert.equal(difference('750', '1'), '0,1');
+  assert.equal(difference('0.75', '1000'), '0,1');
+  assert.equal(difference('0.90000000000000000001', '1000'), '0,00000000000000001');
+  assert.equal(difference('900', '1'), '0');
+  assert.equal(difference('0.2', '1'), null);
+});
 
 test('totals use displayed doses, separate units and retain small-dose upper bounds', () => {
   assert.equal(totals([scale(5, 750, 9), scale(4, 750, 9)]), '749,9 мл');

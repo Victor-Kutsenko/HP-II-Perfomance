@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const barSource = fs.readFileSync(__dirname + '/../web/blocks/bar/bar.js', 'utf8');
 const source = fs.readFileSync(__dirname + '/../web/blocks/cocktails/cocktails.js', 'utf8');
-const classics = require('../web/data/cocktails.json');
+const classics = require('../_site/cocktails.json');
 
 const sample = {
   id: 'sample', russian: 'Образец', name: 'Sample', aliases: [],

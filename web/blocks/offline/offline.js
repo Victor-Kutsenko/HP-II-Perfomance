@@ -3,7 +3,10 @@
   const warning = banner.querySelector('.offline__warning');
   const update = banner.querySelector('.offline__update');
   const controls = document.querySelector('.offline__controls');
-  const save = controls.querySelector('button');
+  const save = controls.querySelector('.offline__save');
+  const clear = controls.querySelector('.offline__clear');
+  const progress = controls.querySelector('.offline__progress');
+  const meter = progress.querySelector('progress');
   const status = controls.querySelector('[role="status"]');
   const scope = new URL('./', document.currentScript.src);
   const workers = navigator.serviceWorker;
@@ -11,6 +14,7 @@
   const info = controls.querySelector('.offline__info');
   const channel = 'BroadcastChannel' in window ? new BroadcastChannel('hp-bar:' + scope.href) : null;
   let removing = false;
+  let saving = false;
   let registration;
   let refreshing = false;
   let outdated = false;
@@ -38,8 +42,10 @@
       : 'Нет сети. Цены и рецепты могут устареть.';
     update.hidden = !outdated && !registration?.waiting;
     banner.hidden = warning.hidden && update.hidden;
-    save.disabled = removing || !navigator.onLine || Boolean(registration?.installing);
-    remove.disabled = removing || Boolean(registration?.installing);
+    const busy = removing || saving || Boolean(registration?.installing);
+    save.disabled = busy || !navigator.onLine;
+    remove.disabled = clear.disabled = busy;
+    if (!registration?.installing) progress.hidden = true;
   }
   window.addEventListener('offline', render);
   window.addEventListener('online', () => {
@@ -47,12 +53,15 @@
     checkVersion();
   });
   render();
-  if (!workers) return;
-
   document.querySelector('.footer').append(controls);
   function failed() {
-    if (registration?.active) updateFailed = true;
-    else status.textContent = 'Не удалось сохранить справочник. Проверьте подключение и свободное место.';
+    progress.hidden = true;
+    if (registration?.active) {
+      updateFailed = true;
+      status.textContent = 'На устройстве осталась предыдущая версия.';
+    } else {
+      status.textContent = 'Не удалось сохранить справочник. Проверь подключение и свободное место.';
+    }
     render();
   }
 
@@ -63,8 +72,8 @@
     if (active) readInfo(active);
     save.hidden = Boolean(active);
     updateFailed = false;
-    status.textContent = active ? 'Справочник сохранён на устройстве' :
-      registration.installing ? 'Сохраняем справочник…' : '';
+    status.textContent = registration.installing ? (active ? 'Обновляем справочник…' : 'Сохраняем справочник…') :
+      active ? 'Справочник сохранён на устройстве' : '';
     render();
   }
 
@@ -90,8 +99,16 @@
   }
 
   // Other tabs may be mid-calculation. Only reload the tab that requested it.
-  const initialController = workers.controller;
-  workers.addEventListener('controllerchange', () => {
+  const initialController = workers?.controller;
+  workers?.addEventListener('message', ({source, data}) => {
+    if (!source || source !== registration?.installing || data?.type !== 'progress') return;
+    meter.max = data.total;
+    meter.value = data.done;
+    const percent = Math.floor(100 * data.done / data.total);
+    progress.querySelector('span').textContent = 'Файлов: ' + data.done + ' из ' + data.total + ' · ' + percent + '%';
+    progress.hidden = false;
+  });
+  workers?.addEventListener('controllerchange', () => {
     if (removing || !registration) return;
     showState();
     if (refreshing) location.reload();
@@ -106,45 +123,84 @@
     registration.waiting.postMessage('activate');
   });
   function resetCopy() {
-    registration?.removeEventListener("updatefound", observe);
+    registration?.removeEventListener('updatefound', observe);
     registration = null;
     outdated = updateFailed = refreshing = false;
     info.hidden = remove.hidden = true;
-    save.hidden = false;
+    save.hidden = !workers;
     status.textContent = 'Офлайн-копия удалена. Избранное сохранено.';
     render();
   }
 
-  channel?.addEventListener('message', event => {
-    if (event.data === 'removed') resetCopy();
+  function clearData() {
+    Bar.clearData();
+    // Drop open forms even when the device is offline and cannot reload.
+    const panel = document.createElement('main');
+    panel.className = 'wrap offline__cleared';
+    const heading = document.createElement('h1');
+    heading.textContent = document.title = 'Данные справочника удалены';
+    heading.tabIndex = -1;
+    const note = document.createElement('p');
+    note.textContent = 'Для следующего открытия понадобится интернет.';
+    const home = document.createElement('a');
+    home.href = scope.href;
+    home.textContent = 'Открыть справочник';
+    panel.append(heading, note, home);
+    history.replaceState(null, '', scope.href);
+    document.body.replaceChildren(panel);
+    heading.focus();
+  }
+
+  channel?.addEventListener('message', ({data}) => {
+    if (data === 'removed' || data === 'cleared') resetCopy();
+    if (data === 'cleared') clearData();
   });
-  remove.addEventListener('click', async () => {
-    if (registration?.scope !== scope.href || removing ||
-        !confirm('Удалить копию с устройства? Для следующего открытия понадобится интернет. Избранное останется.')) return;
+
+  async function deleteCopy(all) {
+    const prompt = all
+      ? 'Очистить все данные справочника в этом браузере? Удалятся избранное, история просмотров, фильтры, расчёты и офлайн-копия. Для следующего открытия понадобится интернет.'
+      : 'Удалить копию с устройства? Для следующего открытия понадобится интернет. Избранное останется.';
+    if (removing || !confirm(prompt)) return;
     removing = true;
     render();
     try {
-      await registration.unregister();
-      const names = await caches.keys();
+      // Another tab may have installed the copy since this page opened.
+      const current = await workers?.getRegistration(scope.href);
+      if (current?.scope === scope.href) await current.unregister();
+      const names = await window.caches?.keys() || [];
       await Promise.all(names.filter(name => name.startsWith('hp-bar:' + scope.href + ':'))
         .map(name => caches.delete(name)));
       resetCopy();
-      channel?.postMessage('removed');
+      if (all) clearData();
+      channel?.postMessage(all ? 'cleared' : 'removed');
     } catch {
-      status.textContent = 'Не удалось полностью удалить копию. Повтори попытку.';
+      status.textContent = all ? 'Не удалось очистить все данные. Повтори попытку.' :
+        'Не удалось полностью удалить копию. Повтори попытку.';
     } finally {
       removing = false;
       render();
     }
-  });
+  }
+  remove.addEventListener('click', () => deleteCopy(false));
+  clear.addEventListener('click', () => deleteCopy(true));
+
+  if (!workers) {
+    save.hidden = true;
+    controls.hidden = false;
+    return;
+  }
 
   save.addEventListener('click', async () => {
-    save.disabled = true;
+    saving = true;
+    render();
     status.textContent = 'Сохраняем справочник…';
     try {
       track(await workers.register(new URL('sw.js', scope), {scope: scope.href, updateViaCache: 'none'}));
     } catch {
       failed();
+    } finally {
+      saving = false;
+      render();
     }
   });
 
@@ -153,8 +209,9 @@
       track(existing);
       checkVersion();
     }
-    controls.hidden = false;
   }).catch(() => {
-    // Storage disabled. Leave the regular online site available.
+    status.textContent = 'Не удалось проверить офлайн-копию. Попробуй сохранить её ещё раз.';
+  }).finally(() => {
+    controls.hidden = false;
   });
 })();

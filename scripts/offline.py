@@ -8,6 +8,7 @@ import shutil
 from pathlib import Path
 
 BLOCK = Path(__file__).resolve().parents[1] / "web/blocks/offline"
+SIZE = re.compile(r'(<span class="offline__size">)\d+,\d(</span>)')
 
 
 def resource_url(name, digest):
@@ -19,12 +20,34 @@ def resource_url(name, digest):
     return name
 
 
+def cached_files(output):
+    for path in sorted(output.rglob("*")):
+        if path.is_file() and path.name not in {"_headers", "sw.js", "revision.txt"}:
+            yield path
+
+
+def write_size(output):
+    # The label itself is cached. Recheck rounding if its byte length changes.
+    paths = list(cached_files(output))
+    pages = [path for path in paths if path.suffix == ".html"]
+    total = sum(path.stat().st_size for path in paths)
+    while True:
+        size = f"{total / 1_000_000:.1f}".replace(".", ",")
+        previous = total
+        for path in pages:
+            html = path.read_text(encoding="utf-8")
+            updated = SIZE.sub(rf"\g<1>{size}\g<2>", html)
+            if updated != html:
+                total += len(updated) - len(html)  # Only ASCII digits change.
+                path.write_text(updated, encoding="utf-8")
+        if total == previous:
+            return
+
+
 def worker(output):
     # Match the exact URLs built by build_assets, including photo versions.
     assets = {}
-    for path in sorted(output.rglob("*")):
-        if not path.is_file() or path.name in {"_headers", "sw.js", "revision.txt"}:
-            continue
+    for path in cached_files(output):
         name = path.relative_to(output).as_posix()
         digest = hashlib.sha256(path.read_bytes())
         assets[resource_url(name, digest)] = "sha256-" + base64.b64encode(digest.digest()).decode("ascii")
@@ -45,6 +68,7 @@ def worker(output):
 def generate(output):
     for filename in ("manifest.webmanifest", "icon-192.png", "icon-512.png"):
         shutil.copyfile(BLOCK / filename, output / filename)
+    write_size(output)
     source, revision = worker(output)
     (output / "sw.js").write_text(source, encoding="utf-8")
     (output / "revision.txt").write_text(revision, encoding="utf-8")

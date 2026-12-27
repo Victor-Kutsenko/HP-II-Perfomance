@@ -280,21 +280,24 @@ def render_item(item, assets, block, entries):
         prices.append(f'<span class="bar-menu-item__volume">{volume}</span><b>{price}</b>')
         details.append(f'<span>{volume} · {price}</span>')
     facts, extra = product_facts(item)
+    status = "unknown"
     warning = "Полный состав не подтверждён. Сверь этикетку и документацию поставщика."
     source = ""
     if item.get("allergens") or item.get("allergenStatement"):
+        status = "declared" if item.get("allergens") else "check"
         warning = item.get("allergenStatement") or (
             "По данным производителя — " + ", ".join(item["allergens"]) + ". Сверь конкретный выпуск.")
         url = item.get("allergenSource", item["sources"]["manufacturer"])
         label = "Состав по данным продавца" if "allergenSource" in item else "Данные производителя"
         source = f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{label}</a>'
     elif item["type"] in WINE_TYPES:
+        status = "check"
         warning = "Проверь сульфиты и другие аллергены по этикетке конкретного урожая."
     return block("bar-menu-item", key=item["id"], drink=escape(item["name"]), prices="".join(prices),
                  filters=escape(json.dumps(filters, ensure_ascii=False, separators=(",", ":"))),
                  meta=escape(" · ".join(meta)), details=" · ".join(details), aliases=escape(item["aliases"]),
                  image=assets["bottles/" + item["id"] + ".webp"], caption=caption, lesson=note,
-                 facts=facts, extra=extra, allergens=escape(warning), allergenSource=source, reference=reference, about=escape(item["about"]),
+                 facts=facts, extra=extra, allergenStatus=status, allergens=escape(warning), allergenSource=source, reference=reference, about=escape(item["about"]),
                  recipes=recipes, topics=topics, vintages=render_vintages(item),
                  production=escape(item["production"]), finish=escape(item["finish"]),
                  pairing=escape(item["pairing"]), guest=escape(item["guest"]),

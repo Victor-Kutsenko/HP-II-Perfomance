@@ -1,0 +1,1126 @@
+[
+  {
+    "id": "abrikosovyy-likyor",
+    "name": "Абрикосовый ликёр"
+  },
+  {
+    "id": "absent",
+    "name": "Абсент"
+  },
+  {
+    "id": "al-bumin",
+    "name": "Альбумин"
+  },
+  {
+    "id": "amaretto",
+    "name": "Амаретто"
+  },
+  {
+    "id": "amaro-nonino",
+    "name": "Амаро Нонино"
+  },
+  {
+    "id": "ananasovyy-sirop",
+    "name": "Ананасовый сироп"
+  },
+  {
+    "id": "ananasovyy-sok",
+    "name": "Ананасовый сок"
+  },
+  {
+    "id": "angostura",
+    "name": "Ангостура"
+  },
+  {
+    "id": "angostura-po-zhelaniyu",
+    "name": "Ангостура, по желанию"
+  },
+  {
+    "id": "apel-sin",
+    "name": "Апельсин"
+  },
+  {
+    "id": "apel-sinovaya-tsedra",
+    "name": "Апельсиновая цедра"
+  },
+  {
+    "id": "apel-sinovyy-bitter",
+    "name": "Апельсиновый биттер"
+  },
+  {
+    "id": "apel-sinovyy-kyurasao",
+    "name": "Апельсиновый кюрасао"
+  },
+  {
+    "id": "apel-sinovyy-likyor",
+    "name": "Апельсиновый ликёр"
+  },
+  {
+    "id": "apel-sinovyy-sok",
+    "name": "Апельсиновый сок"
+  },
+  {
+    "id": "aperol",
+    "name": "Апероль"
+  },
+  {
+    "id": "aromatizator-dyushes",
+    "name": "Ароматизатор «Дюшес»"
+  },
+  {
+    "id": "aromatizator-orekh-i-karamel",
+    "name": "Ароматизатор «Орех и карамель»",
+    "check": [
+      "орехи"
+    ]
+  },
+  {
+    "id": "aromatizator-pina-kolada",
+    "name": "Ароматизатор «Пина-колада»"
+  },
+  {
+    "id": "aromatizator-tarkhun",
+    "name": "Ароматизатор «Тархун»"
+  },
+  {
+    "id": "aromatizator-v-assortimente",
+    "name": "Ароматизатор в ассортименте"
+  },
+  {
+    "id": "aromatizator-vishnya",
+    "name": "Ароматизатор «Вишня»"
+  },
+  {
+    "id": "aromatizator-yabloko",
+    "name": "Ароматизатор «Яблоко»"
+  },
+  {
+    "id": "askorbinovaya-kislota",
+    "name": "Аскорбиновая кислота"
+  },
+  {
+    "id": "bad-yan",
+    "name": "Бадьян"
+  },
+  {
+    "id": "bananovoe-moloko",
+    "name": "Банановое молоко",
+    "check": [
+      "молоко или растительная основа"
+    ]
+  },
+  {
+    "id": "bananovyy-sirop",
+    "name": "Банановый сироп"
+  },
+  {
+    "id": "barrister-47",
+    "name": "Барристер 47"
+  },
+  {
+    "id": "belaya-grappa",
+    "name": "Белая граппа"
+  },
+  {
+    "id": "belyy-kakao-likyor",
+    "name": "Белый какао-ликёр"
+  },
+  {
+    "id": "belyy-kubinskiy-rom",
+    "name": "Белый кубинский ром"
+  },
+  {
+    "id": "belyy-rom",
+    "name": "Белый ром"
+  },
+  {
+    "id": "belyy-shokoladnyy-velyur-na-bokale",
+    "name": "Белый шоколадный велюр на бокале",
+    "check": [
+      "молоко и соя"
+    ]
+  },
+  {
+    "id": "belyy-trostnikovyy-sakhar",
+    "name": "Белый тростниковый сахар"
+  },
+  {
+    "id": "benediktin",
+    "name": "Бенедиктин"
+  },
+  {
+    "id": "bitter-peysho",
+    "name": "Биттер Пейшо"
+  },
+  {
+    "id": "blek-king-oak",
+    "name": "Блэк Кинг Оак"
+  },
+  {
+    "id": "brendi",
+    "name": "Бренди"
+  },
+  {
+    "id": "bryut-champagne-ili-prosecco",
+    "name": "Брют Champagne или Prosecco"
+  },
+  {
+    "id": "burbon",
+    "name": "Бурбон"
+  },
+  {
+    "id": "burbon-ili-rzhanoy-viski",
+    "name": "Бурбон или ржаной виски"
+  },
+  {
+    "id": "cherri-brendi",
+    "name": "Черри-бренди"
+  },
+  {
+    "id": "chinar",
+    "name": "Чинар"
+  },
+  {
+    "id": "chyornyy-perets",
+    "name": "Чёрный перец"
+  },
+  {
+    "id": "donn-s-mix",
+    "name": "Donn’s Mix"
+  },
+  {
+    "id": "drambui",
+    "name": "Драмбуи"
+  },
+  {
+    "id": "dray-orandzh",
+    "name": "Драй Орандж"
+  },
+  {
+    "id": "dyuars-uayt-leybl",
+    "name": "Дюарс Уайт Лэйбл"
+  },
+  {
+    "id": "dzhin",
+    "name": "Джин"
+  },
+  {
+    "id": "dzhin-london-dry",
+    "name": "Джин London Dry"
+  },
+  {
+    "id": "dzhin-old-tom",
+    "name": "Джин Old Tom"
+  },
+  {
+    "id": "ekstrakt-vanili",
+    "name": "Экстракт ванили"
+  },
+  {
+    "id": "ezhevichnyy-likyor-cr-me-de-m-re",
+    "name": "Ежевичный ликёр crème de mûre"
+  },
+  {
+    "id": "falernum",
+    "name": "Фалернум"
+  },
+  {
+    "id": "fernet-branka",
+    "name": "Фернет-Бранка"
+  },
+  {
+    "id": "fialkovyy-likyor",
+    "name": "Фиалковый ликёр"
+  },
+  {
+    "id": "franzheliko",
+    "name": "Франжелико"
+  },
+  {
+    "id": "goryachiy-kofe",
+    "name": "Горячий кофе"
+  },
+  {
+    "id": "gran-marn-e",
+    "name": "Гран Марнье"
+  },
+  {
+    "id": "gran-marn-e-po-zhelaniyu",
+    "name": "Гран Марнье, по желанию"
+  },
+  {
+    "id": "grenadin",
+    "name": "Гренадин"
+  },
+  {
+    "id": "gretskiy-orekh",
+    "name": "Грецкий орех",
+    "declared": [
+      "грецкий орех"
+    ]
+  },
+  {
+    "id": "greypfrutovyy-sok",
+    "name": "Грейпфрутовый сок"
+  },
+  {
+    "id": "grushevoe-pyure",
+    "name": "Грушевое пюре"
+  },
+  {
+    "id": "gvozdika",
+    "name": "Гвоздика"
+  },
+  {
+    "id": "havana-club-profundo",
+    "name": "Havana Club Profundo"
+  },
+  {
+    "id": "havana-club-smoky",
+    "name": "Havana Club Smoky"
+  },
+  {
+    "id": "hoppers-mandarin-rosemary",
+    "name": "Хопперс «Мандарин-розмарин»"
+  },
+  {
+    "id": "igristoe-vino",
+    "name": "Игристое вино",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "imbir",
+    "name": "Имбирь"
+  },
+  {
+    "id": "imbirnoe-pechen-e",
+    "name": "Имбирное печенье",
+    "check": [
+      "злаки, молоко и яйцо"
+    ]
+  },
+  {
+    "id": "imbirnoe-pivo",
+    "name": "Имбирное пиво"
+  },
+  {
+    "id": "imbirnyy-el",
+    "name": "Имбирный эль"
+  },
+  {
+    "id": "irlandskiy-viski",
+    "name": "Ирландский виски"
+  },
+  {
+    "id": "kal-vados",
+    "name": "Кальвадос"
+  },
+  {
+    "id": "kalua",
+    "name": "Калуа"
+  },
+  {
+    "id": "kampari",
+    "name": "Кампари"
+  },
+  {
+    "id": "kandurin",
+    "name": "Кандурин"
+  },
+  {
+    "id": "karamel-nyy-sirop",
+    "name": "Карамельный сироп"
+  },
+  {
+    "id": "kardamon",
+    "name": "Кардамон"
+  },
+  {
+    "id": "kashasa",
+    "name": "Кашаса"
+  },
+  {
+    "id": "kheres-amontil-yado",
+    "name": "Херес амонтильядо",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "kheres-palo-kortado",
+    "name": "Херес пало кортадо",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "klyukvennyy-sok",
+    "name": "Клюквенный сок"
+  },
+  {
+    "id": "kofeynyy-likyor",
+    "name": "Кофейный ликёр"
+  },
+  {
+    "id": "kokosovaya-struzhka",
+    "name": "Кокосовая стружка"
+  },
+  {
+    "id": "kokosovye-slivki",
+    "name": "Кокосовые сливки"
+  },
+  {
+    "id": "kola",
+    "name": "Кола"
+  },
+  {
+    "id": "kon-yak",
+    "name": "Коньяк"
+  },
+  {
+    "id": "kon-yak-ili-brendi",
+    "name": "Коньяк или бренди"
+  },
+  {
+    "id": "kordial-buziny",
+    "name": "Кордиал бузины"
+  },
+  {
+    "id": "koriandr",
+    "name": "Кориандр"
+  },
+  {
+    "id": "koritsa",
+    "name": "Корица"
+  },
+  {
+    "id": "krasnoe-vino",
+    "name": "Красное вино",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "krasnyy-krasitel",
+    "name": "Красный краситель"
+  },
+  {
+    "id": "krasnyy-perets-chili",
+    "name": "Красный перец чили"
+  },
+  {
+    "id": "krepkiy-belyy-yamayskiy-rom",
+    "name": "Крепкий белый ямайский ром"
+  },
+  {
+    "id": "krepkiy-espresso",
+    "name": "Крепкий эспрессо"
+  },
+  {
+    "id": "ksantan",
+    "name": "Ксантан"
+  },
+  {
+    "id": "kuantro",
+    "name": "Куантро"
+  },
+  {
+    "id": "kubik-sakhara",
+    "name": "Кубик сахара"
+  },
+  {
+    "id": "kubinskiy-aguard-ente",
+    "name": "Кубинский агуардьенте"
+  },
+  {
+    "id": "kubinskiy-rom",
+    "name": "Кубинский ром"
+  },
+  {
+    "id": "kupazhirovannyy-shotlandskiy-viski",
+    "name": "Купажированный шотландский виски"
+  },
+  {
+    "id": "kusochki-ananasa",
+    "name": "Кусочки ананаса"
+  },
+  {
+    "id": "lagavulin-16",
+    "name": "Lagavulin 16"
+  },
+  {
+    "id": "laym-dol-kami",
+    "name": "Лайм дольками"
+  },
+  {
+    "id": "laymovyy-sok",
+    "name": "Лаймовый сок"
+  },
+  {
+    "id": "likyor-iz-dushistogo-pertsa",
+    "name": "Ликёр из душистого перца"
+  },
+  {
+    "id": "likyor-marakuyi",
+    "name": "Ликёр маракуйи"
+  },
+  {
+    "id": "likyor-maraskino",
+    "name": "Ликёр мараскино"
+  },
+  {
+    "id": "lille-blan",
+    "name": "Лилле Блан"
+  },
+  {
+    "id": "limon",
+    "name": "Лимон"
+  },
+  {
+    "id": "limonnaya-kislota",
+    "name": "Лимонная кислота"
+  },
+  {
+    "id": "limonnaya-tsedra",
+    "name": "Лимонная цедра"
+  },
+  {
+    "id": "limonnyy-sok",
+    "name": "Лимонный сок"
+  },
+  {
+    "id": "lipa",
+    "name": "Липа"
+  },
+  {
+    "id": "list-bambuka",
+    "name": "Лист бамбука"
+  },
+  {
+    "id": "list-ya-bazilika",
+    "name": "Листья базилика"
+  },
+  {
+    "id": "list-ya-myaty",
+    "name": "Листья мяты"
+  },
+  {
+    "id": "luksardo-maraskino",
+    "name": "Луксардо Мараскино"
+  },
+  {
+    "id": "malinovyy-likyor",
+    "name": "Малиновый ликёр"
+  },
+  {
+    "id": "malinovyy-sirop",
+    "name": "Малиновый сироп"
+  },
+  {
+    "id": "mandarinovoe-pyure",
+    "name": "Мандариновое пюре"
+  },
+  {
+    "id": "martinikskiy-rhum-agricole",
+    "name": "Мартиникский rhum agricole"
+  },
+  {
+    "id": "martinikskiy-rom-iz-melassy",
+    "name": "Мартиникский ром из мелассы"
+  },
+  {
+    "id": "mastika",
+    "name": "Мастика"
+  },
+  {
+    "id": "mastika-sakharnaya",
+    "name": "Мастика сахарная"
+  },
+  {
+    "id": "medovaya-smes",
+    "name": "Медовая смесь"
+  },
+  {
+    "id": "medovyy-sirop",
+    "name": "Медовый сироп"
+  },
+  {
+    "id": "meskal",
+    "name": "Мескаль"
+  },
+  {
+    "id": "meskal-espad-n",
+    "name": "Мескаль Espadín"
+  },
+  {
+    "id": "mindal-nyy-orshad",
+    "name": "Миндальный оршад",
+    "check": [
+      "миндаль"
+    ]
+  },
+  {
+    "id": "mindal-nyy-sirop",
+    "name": "Миндальный сироп",
+    "check": [
+      "миндаль"
+    ]
+  },
+  {
+    "id": "molochnaya-kislota",
+    "name": "Молочная кислота"
+  },
+  {
+    "id": "moloko",
+    "name": "Молоко",
+    "declared": [
+      "молоко"
+    ]
+  },
+  {
+    "id": "morskaya-sol",
+    "name": "Морская соль"
+  },
+  {
+    "id": "myata",
+    "name": "Мята"
+  },
+  {
+    "id": "myl-nyy-koren",
+    "name": "Мыльный корень"
+  },
+  {
+    "id": "myod",
+    "name": "Мёд"
+  },
+  {
+    "id": "nektar-agavy",
+    "name": "Нектар агавы"
+  },
+  {
+    "id": "oblepikhovyy-sirop",
+    "name": "Облепиховый сироп"
+  },
+  {
+    "id": "okhlazhdyonnoe-shampanskoe",
+    "name": "Охлаждённое шампанское",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "okhlazhdyonnye-slivki",
+    "name": "Охлаждённые сливки",
+    "declared": [
+      "молоко"
+    ]
+  },
+  {
+    "id": "osmantus",
+    "name": "Османтус"
+  },
+  {
+    "id": "palochka-koritsy",
+    "name": "Палочка корицы"
+  },
+  {
+    "id": "perno",
+    "name": "Перно"
+  },
+  {
+    "id": "persikovoe-pyure",
+    "name": "Персиковое пюре"
+  },
+  {
+    "id": "persikovyy-brendi",
+    "name": "Персиковый бренди"
+  },
+  {
+    "id": "persikovyy-shnaps",
+    "name": "Персиковый шнапс"
+  },
+  {
+    "id": "persikovyy-sirop",
+    "name": "Персиковый сироп"
+  },
+  {
+    "id": "pisko",
+    "name": "Писко"
+  },
+  {
+    "id": "portveyn-tawny",
+    "name": "Портвейн Tawny",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "prosekko",
+    "name": "Просекко",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "pyure-iz-belogo-persika",
+    "name": "Пюре из белого персика"
+  },
+  {
+    "id": "pyure-iz-marakuyi",
+    "name": "Пюре из маракуйи"
+  },
+  {
+    "id": "pyure-marakuyi",
+    "name": "Пюре маракуйи"
+  },
+  {
+    "id": "rassol-iz-pod-khalapen-o-ogurechnyy-rassol",
+    "name": "Рассол из-под халапеньо / огуречный рассол"
+  },
+  {
+    "id": "rom",
+    "name": "Ром"
+  },
+  {
+    "id": "rom-blackstrap",
+    "name": "Ром Blackstrap"
+  },
+  {
+    "id": "rom-demerara",
+    "name": "Ром демерара"
+  },
+  {
+    "id": "rom-goslings",
+    "name": "Ром Goslings"
+  },
+  {
+    "id": "rom-khaus",
+    "name": "Ром хаус"
+  },
+  {
+    "id": "romashkovyy-kordial",
+    "name": "Ромашковый кордиал"
+  },
+  {
+    "id": "roybush",
+    "name": "Ройбуш"
+  },
+  {
+    "id": "rozovaya-greypfrutovaya-sodovaya",
+    "name": "Розовая грейпфрутовая содовая"
+  },
+  {
+    "id": "rozovyy-perets",
+    "name": "Розовый перец"
+  },
+  {
+    "id": "rzhanoy-viski",
+    "name": "Ржаной виски"
+  },
+  {
+    "id": "rzhanoy-viski-ili-burbon",
+    "name": "Ржаной виски или бурбон"
+  },
+  {
+    "id": "sakhar",
+    "name": "Сахар"
+  },
+  {
+    "id": "sakharnaya-pudra",
+    "name": "Сахарная пудра"
+  },
+  {
+    "id": "sakharnaya-vata",
+    "name": "Сахарная вата"
+  },
+  {
+    "id": "sakharnyy-sirop",
+    "name": "Сахарный сироп"
+  },
+  {
+    "id": "shalfey",
+    "name": "Шалфей"
+  },
+  {
+    "id": "shampanskoe",
+    "name": "Шампанское",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "shampanskoe-otdel-no",
+    "name": "Шампанское, отдельно",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "shokolad-s-gretskim-orekhom",
+    "name": "Шоколад с грецким орехом",
+    "check": [
+      "молоко и соя"
+    ]
+  },
+  {
+    "id": "shokoladnaya-glazur",
+    "name": "Шоколадная глазурь",
+    "check": [
+      "молоко и соя"
+    ]
+  },
+  {
+    "id": "shotlandskiy-viski",
+    "name": "Шотландский виски"
+  },
+  {
+    "id": "sirop-demerara",
+    "name": "Сироп демерара"
+  },
+  {
+    "id": "sirop-estragona",
+    "name": "Сироп эстрагона"
+  },
+  {
+    "id": "sirop-grusha-so-spetsiyami",
+    "name": "Сироп «Груша со специями»"
+  },
+  {
+    "id": "sirop-kivi",
+    "name": "Сироп киви"
+  },
+  {
+    "id": "sirop-koritsy",
+    "name": "Сироп корицы"
+  },
+  {
+    "id": "sirop-marakuyi",
+    "name": "Сироп маракуйи"
+  },
+  {
+    "id": "sirop-palo-santo",
+    "name": "Сироп «Пало Санто»"
+  },
+  {
+    "id": "sirop-yabloko-kivi",
+    "name": "Сироп «Яблоко/киви»"
+  },
+  {
+    "id": "sladkiy-krasnyy-vermut",
+    "name": "Сладкий красный вермут",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "sladkiy-vermut",
+    "name": "Сладкий вермут",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "slivki",
+    "name": "Сливки",
+    "declared": [
+      "молоко"
+    ]
+  },
+  {
+    "id": "slivovyy-kontsentrat",
+    "name": "Сливовый концентрат"
+  },
+  {
+    "id": "slivovyy-sirop",
+    "name": "Сливовый сироп"
+  },
+  {
+    "id": "smorodinovyy-kontsentrat",
+    "name": "Смородиновый концентрат"
+  },
+  {
+    "id": "smorodinovyy-likyor-cr-me-de-cassis",
+    "name": "Смородиновый ликёр crème de cassis"
+  },
+  {
+    "id": "sodovaya",
+    "name": "Содовая"
+  },
+  {
+    "id": "soevyy-sous",
+    "name": "Соевый соус",
+    "check": [
+      "соя и пшеница"
+    ]
+  },
+  {
+    "id": "sok-sakharnogo-trostnika",
+    "name": "Сок сахарного тростника"
+  },
+  {
+    "id": "sol",
+    "name": "Соль"
+  },
+  {
+    "id": "sorbat-kaliya",
+    "name": "Сорбат калия"
+  },
+  {
+    "id": "sous-shriracha",
+    "name": "Соус шрирача"
+  },
+  {
+    "id": "sublimirovannaya-pitakhayya",
+    "name": "Сублимированная питахайя"
+  },
+  {
+    "id": "sukhoe-beloe-vino",
+    "name": "Сухое белое вино",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "sukhoy-dzhin",
+    "name": "Сухой джин"
+  },
+  {
+    "id": "sukhoy-vermut",
+    "name": "Сухой вермут",
+    "check": [
+      "сульфиты"
+    ]
+  },
+  {
+    "id": "svetlyy-myatnyy-likyor",
+    "name": "Светлый мятный ликёр"
+  },
+  {
+    "id": "svezhaya-myata",
+    "name": "Свежая мята"
+  },
+  {
+    "id": "svezhemorozhenaya-oblepikha",
+    "name": "Свежемороженая облепиха"
+  },
+  {
+    "id": "svezhemorozhenaya-vishnya",
+    "name": "Свежемороженая вишня"
+  },
+  {
+    "id": "svezhie-limony",
+    "name": "Свежие лимоны"
+  },
+  {
+    "id": "svezhiy-ananas",
+    "name": "Свежий ананас"
+  },
+  {
+    "id": "svezhiy-apel-sin",
+    "name": "Свежий апельсин"
+  },
+  {
+    "id": "svezhiy-apel-sinovyy-sok",
+    "name": "Свежий апельсиновый сок"
+  },
+  {
+    "id": "svezhiy-imbir",
+    "name": "Свежий имбирь"
+  },
+  {
+    "id": "svezhiy-kivi",
+    "name": "Свежий киви"
+  },
+  {
+    "id": "svezhiy-limon",
+    "name": "Свежий лимон"
+  },
+  {
+    "id": "tabasko",
+    "name": "Табаско"
+  },
+  {
+    "id": "tabasko-sel-dereynaya-sol-i-perets",
+    "name": "Табаско, сельдерейная соль и перец",
+    "declared": [
+      "сельдерей"
+    ]
+  },
+  {
+    "id": "tekila",
+    "name": "Текила"
+  },
+  {
+    "id": "tekila-100-agavy",
+    "name": "Текила 100% агавы"
+  },
+  {
+    "id": "tomatnaya-pasta",
+    "name": "Томатная паста"
+  },
+  {
+    "id": "tomatnyy-sok",
+    "name": "Томатный сок"
+  },
+  {
+    "id": "tripl-sek",
+    "name": "Трипл-сек"
+  },
+  {
+    "id": "tsitrat-natriya",
+    "name": "Цитрат натрия"
+  },
+  {
+    "id": "tsitrusovaya-vodka",
+    "name": "Цитрусовая водка"
+  },
+  {
+    "id": "tyomnyy-kakao-likyor",
+    "name": "Тёмный какао-ликёр"
+  },
+  {
+    "id": "tyomnyy-yamayskiy-rom",
+    "name": "Тёмный ямайский ром"
+  },
+  {
+    "id": "vanil-naya-vodka",
+    "name": "Ванильная водка"
+  },
+  {
+    "id": "vanil-nyy-sakhar",
+    "name": "Ванильный сахар"
+  },
+  {
+    "id": "vanil-nyy-sirop",
+    "name": "Ванильный сироп"
+  },
+  {
+    "id": "vanilin",
+    "name": "Ванилин"
+  },
+  {
+    "id": "vinnaya-kislota",
+    "name": "Винная кислота"
+  },
+  {
+    "id": "vinogradnye-dzhusboly",
+    "name": "Виноградные джусболы"
+  },
+  {
+    "id": "vishnyovyy-likyor-sangue-morlacco",
+    "name": "Вишнёвый ликёр Sangue Morlacco"
+  },
+  {
+    "id": "vishnyovyy-sirop",
+    "name": "Вишнёвый сироп"
+  },
+  {
+    "id": "voda",
+    "name": "Вода"
+  },
+  {
+    "id": "voda-iz-tsvetkov-apel-sina",
+    "name": "Вода из цветков апельсина"
+  },
+  {
+    "id": "vodka",
+    "name": "Водка"
+  },
+  {
+    "id": "vodka-belen-kaya",
+    "name": "Водка «Беленькая»"
+  },
+  {
+    "id": "vodorastvorimyy-krasitel",
+    "name": "Водорастворимый краситель"
+  },
+  {
+    "id": "vustershirskiy-sous",
+    "name": "Вустерширский соус",
+    "check": [
+      "рыба"
+    ]
+  },
+  {
+    "id": "vyderzhannyy-kupazhirovannyy-rom",
+    "name": "Выдержанный купажированный ром"
+  },
+  {
+    "id": "vyderzhannyy-rom",
+    "name": "Выдержанный ром"
+  },
+  {
+    "id": "yablochnaya-kislota",
+    "name": "Яблочная кислота"
+  },
+  {
+    "id": "yablochnyy-kontsentrat",
+    "name": "Яблочный концентрат"
+  },
+  {
+    "id": "yadra-gretskogo-orekha",
+    "name": "Ядра грецкого ореха",
+    "declared": [
+      "грецкий орех"
+    ]
+  },
+  {
+    "id": "yaichnyy-belok",
+    "name": "Яичный белок",
+    "declared": [
+      "яйцо"
+    ]
+  },
+  {
+    "id": "yaichnyy-belok-po-zhelaniyu",
+    "name": "Яичный белок, по желанию",
+    "declared": [
+      "яйцо при добавлении белка"
+    ]
+  },
+  {
+    "id": "yaichnyy-zheltok",
+    "name": "Яичный желток",
+    "declared": [
+      "яйцо"
+    ]
+  },
+  {
+    "id": "yamayskiy-rom",
+    "name": "Ямайский ром"
+  },
+  {
+    "id": "yamayskiy-yantarnyy-rom",
+    "name": "Ямайский янтарный ром"
+  },
+  {
+    "id": "zelyonyy-myatnyy-likyor",
+    "name": "Зелёный мятный ликёр"
+  },
+  {
+    "id": "zelyonyy-shartrez",
+    "name": "Зелёный Шартрез"
+  },
+  {
+    "id": "zhelatin",
+    "name": "Желатин"
+  },
+  {
+    "id": "zhidkiy-dym",
+    "name": "Жидкий дым"
+  },
+  {
+    "id": "zhyoltyy-shartrez",
+    "name": "Жёлтый Шартрез"
+  },
+  {
+    "id": "zolotoy-puertorikanskiy-rom",
+    "name": "Золотой пуэрториканский ром"
+  },
+  {
+    "id": "zolotoy-yamayskiy-rom",
+    "name": "Золотой ямайский ром"
+  }
+]

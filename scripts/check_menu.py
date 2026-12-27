@@ -14,9 +14,18 @@ else:
 URL = 'https://hpekb.ru/perfomance/menu'
 WINE = 'rec2213657871'
 TINCTURES = 'rec2213148561'
+TEQUILA = 'rec2213253671'
+GIN = 'rec2213283461'
 RECORDS = ('rec2186483461', 'rec2213085111', 'rec2213136061', TINCTURES,
-           'rec2213165091', 'rec2213238991', 'rec2213253671', 'rec2213283461',
+           'rec2213165091', 'rec2213238991', TEQUILA, GIN,
            'rec2213301101', 'rec2213354581', WINE)
+
+# Only external rows in these sections. A product restored to the catalog is compared normally.
+EXTERNAL_ONLY = {
+    TEQUILA: ('Tier', 'Arette Reposado'),
+    GIN: ('Bosford Gin',),
+    TINCTURES: ('Сливовая', 'Смородиновая', 'Сливочная лимончелло'),
+}
 
 
 class MenuParser(HTMLParser):
@@ -147,7 +156,12 @@ def expand_ranges(prices, items):
 def compare(html):
     parser = MenuParser()
     parser.feed(html)
+    items = [item for group in load_bar_menu() for item in group['items']]
+    expected = {normalize(item['name']): [(s['ml'], s['price']) for s in item['servings']] for item in items}
+    if len(expected) != len(items):
+        raise ValueError('Повтор названия в справочнике')
     actual = {}
+    exceptions = {}
     for record, cells in parser.records.items():
         if record == TINCTURES and not cells:
             continue
@@ -157,11 +171,16 @@ def compare(html):
         if actual.keys() & rows.keys():
             raise ValueError(f'Повтор названия в меню {record}')
         actual.update(rows)
-    items = [item for group in load_bar_menu() for item in group['items']]
-    expected = {normalize(item['name']): [(s['ml'], s['price']) for s in item['servings']] for item in items}
-    if len(expected) != len(items):
-        raise ValueError('Повтор названия в справочнике')
+        for name in EXTERNAL_ONLY.get(record, ()):
+            key = normalize(name)
+            if key in rows and key not in expected:
+                exceptions[key] = name
     print(f'Позиций в справочнике — {len(expected)}, в меню — {len(actual)}.')
+    if exceptions:
+        print(f'Согласованные исключения во внешнем меню — {len(exceptions)}.')
+        for key, name in exceptions.items():
+            ml, price = actual.pop(key)[0]
+            print(f'  {name} — {ml} мл, {price} ₽')
     return differences(expected, expand_ranges(actual, items))
 
 
@@ -179,6 +198,7 @@ if __name__ == '__main__':
     except (OSError, ValueError, KeyError) as error:
         args.error(str(error))
     if diff:
+        print(f'Расхождения — {len(diff)}.')
         print(*diff, sep='\n')
         raise SystemExit(1)
-    print('Цены совпадают. Для вин без явного объёма применены правила сверки винной карты.')
+    print('Цены и порции сверяемых позиций совпадают. Для вин без явного объёма применены правила сверки винной карты.')

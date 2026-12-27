@@ -1,0 +1,227 @@
+[
+  {
+    "id": "tea-sea-buckthorn-passion-fruit",
+    "menuGroup": "teas",
+    "name": "Sea Buckthorn & Passion Fruit Tea",
+    "russian": "Чай «Облепиха — Маракуйя»",
+    "aliases": [
+      "Авторский чай"
+    ],
+    "volume": "850 мл",
+    "ingredients": [
+      {
+        "ingredientId": "pyure-marakuyi",
+        "amount": "70 мл"
+      },
+      {
+        "ingredientId": "oblepikhovyy-sirop",
+        "amount": "20 мл"
+      },
+      {
+        "preparationId": "lemon-fresh",
+        "amount": "30 мл"
+      },
+      {
+        "ingredientId": "svezhemorozhenaya-oblepikha",
+        "amount": "5 г"
+      },
+      {
+        "ingredientId": "svezhiy-apel-sin",
+        "amount": "5 г"
+      },
+      {
+        "ingredientId": "voda",
+        "amount": "до 850 мл"
+      }
+    ],
+    "method": "Долей воду температурой 100 °C до общего объёма 850 мл. Провари смесь стимером.",
+    "profile": "Кисло-сладкий",
+    "description": "Яркая кислинка облепихи и тропические ноты маракуйи.",
+    "source": "ТТК Б/А и Обучалка",
+    "tastingNotes": [
+      "Ягодный",
+      "Фруктовый"
+    ],
+    "bases": [
+      "Без алкоголя"
+    ],
+    "tastes": [
+      "Ягодный",
+      "Фруктовый",
+      "Кислый",
+      "Сладкий"
+    ]
+  },
+  {
+    "id": "tea-peach-cherry",
+    "menuGroup": "teas",
+    "name": "Peach & Cherry Tea",
+    "russian": "Чай «Персик — Вишня»",
+    "aliases": [
+      "Авторский чай"
+    ],
+    "volume": "850 мл",
+    "ingredients": [
+      {
+        "ingredientId": "persikovoe-pyure",
+        "amount": "60 мл"
+      },
+      {
+        "ingredientId": "vishnyovyy-sirop",
+        "amount": "50 г"
+      },
+      {
+        "preparationId": "lemon-fresh",
+        "amount": "30 мл"
+      },
+      {
+        "ingredientId": "svezhemorozhenaya-vishnya",
+        "amount": "10 г"
+      },
+      {
+        "ingredientId": "svezhiy-limon",
+        "amount": "5 г"
+      },
+      {
+        "ingredientId": "svezhaya-myata",
+        "amount": "5 г"
+      },
+      {
+        "ingredientId": "voda",
+        "amount": "до 850 мл"
+      }
+    ],
+    "method": "Долей воду температурой 100 °C до общего объёма 850 мл. Провари смесь стимером.",
+    "profile": "Кисло-сладкий",
+    "description": "Мягкий вкус спелого персика с яркой вишнёвой кислинкой.",
+    "source": "ТТК Б/А и Обучалка",
+    "tastingNotes": [
+      "Фруктовый",
+      "Ягодный"
+    ],
+    "bases": [
+      "Без алкоголя"
+    ],
+    "tastes": [
+      "Фруктовый",
+      "Ягодный",
+      "Кислый",
+      "Сладкий"
+    ]
+  },
+  {
+    "id": "tea-mandarin-spices",
+    "menuGroup": "teas",
+    "name": "Mandarin & Spices Tea",
+    "russian": "Чай «Мандарин — Пряности»",
+    "aliases": [
+      "Авторский чай",
+      "Чай Мандарин — Ананас"
+    ],
+    "volume": "850 мл",
+    "ingredients": [
+      {
+        "ingredientId": "mandarinovoe-pyure",
+        "amount": "90 мл"
+      },
+      {
+        "ingredientId": "ananasovyy-sirop",
+        "amount": "30 мл"
+      },
+      {
+        "preparationId": "lemon-fresh",
+        "amount": "30 мл"
+      },
+      {
+        "ingredientId": "palochka-koritsy",
+        "amount": "1 шт."
+      },
+      {
+        "ingredientId": "kardamon",
+        "amount": "1 шт."
+      },
+      {
+        "ingredientId": "bad-yan",
+        "amount": "1 шт."
+      },
+      {
+        "ingredientId": "svezhiy-apel-sin",
+        "amount": "10 г"
+      },
+      {
+        "ingredientId": "voda",
+        "amount": "до 850 мл"
+      }
+    ],
+    "method": "Долей воду температурой 100 °C до общего объёма 850 мл. Провари смесь стимером.",
+    "profile": "Кисло-сладкий",
+    "description": "Мандарин и ананас с пряными нотами корицы, кардамона и бадьяна.",
+    "source": "ТТК Б/А и Обучалка",
+    "tastingNotes": [
+      "Цитрусовый",
+      "Пряный"
+    ],
+    "bases": [
+      "Без алкоголя"
+    ],
+    "tastes": [
+      "Цитрусовый",
+      "Пряный",
+      "Кислый",
+      "Сладкий"
+    ]
+  },
+  {
+    "id": "tea-pear-kiwi",
+    "menuGroup": "teas",
+    "name": "Pear & Kiwi Tea",
+    "russian": "Чай «Груша — Киви»",
+    "aliases": [
+      "Авторский чай"
+    ],
+    "volume": "850 мл",
+    "ingredients": [
+      {
+        "ingredientId": "grushevoe-pyure",
+        "amount": "90 мл"
+      },
+      {
+        "ingredientId": "sirop-kivi",
+        "amount": "40 мл"
+      },
+      {
+        "preparationId": "lemon-fresh",
+        "amount": "30 мл"
+      },
+      {
+        "ingredientId": "svezhiy-limon",
+        "amount": "5 г"
+      },
+      {
+        "ingredientId": "svezhaya-myata",
+        "amount": "5 г"
+      },
+      {
+        "ingredientId": "voda",
+        "amount": "до 850 мл"
+      }
+    ],
+    "method": "Долей воду температурой 100 °C до общего объёма 850 мл. Провари смесь стимером.",
+    "profile": "Кисло-сладкий",
+    "description": "Сладость спелой груши, сочный киви и свежая мята.",
+    "source": "ТТК Б/А и Обучалка",
+    "tastingNotes": [
+      "Фруктовый",
+      "Освежающий"
+    ],
+    "bases": [
+      "Без алкоголя"
+    ],
+    "tastes": [
+      "Фруктовый",
+      "Освежающий",
+      "Кислый",
+      "Сладкий"
+    ]
+  }
+]

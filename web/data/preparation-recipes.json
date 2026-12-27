@@ -5,37 +5,37 @@
     "name": "Лимонный суперджус",
     "ingredients": [
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "quantity": 5000,
         "unit": "мл"
       },
       {
-        "name": "Сахар",
+        "ingredientId": "sakhar",
         "quantity": 150,
         "unit": "г"
       },
       {
-        "name": "Лимонная кислота",
+        "ingredientId": "limonnaya-kislota",
         "quantity": 200,
         "unit": "г"
       },
       {
-        "name": "Яблочная кислота",
+        "ingredientId": "yablochnaya-kislota",
         "quantity": 120,
         "unit": "г"
       },
       {
-        "name": "Цитрат натрия",
+        "ingredientId": "tsitrat-natriya",
         "quantity": 30,
         "unit": "г"
       },
       {
-        "name": "Морская соль",
+        "ingredientId": "morskaya-sol",
         "quantity": 2,
         "unit": "г"
       },
       {
-        "name": "Лимонная цедра",
+        "ingredientId": "limonnaya-tsedra",
         "quantity": 300,
         "unit": "г"
       },
@@ -63,7 +63,7 @@
     "yieldQty": 350,
     "ingredients": [
       {
-        "name": "Свежие лимоны",
+        "ingredientId": "svezhie-limony",
         "quantity": 1000,
         "unit": "г"
       }
@@ -78,12 +78,12 @@
     "name": "Сахарный сироп",
     "ingredients": [
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "quantity": 1000,
         "unit": "мл"
       },
       {
-        "name": "Сахар",
+        "ingredientId": "sakhar",
         "quantity": 1000,
         "unit": "г"
       },
@@ -106,12 +106,12 @@
     "name": "Раствор сорбата калия",
     "ingredients": [
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "quantity": 100,
         "unit": "мл"
       },
       {
-        "name": "Сорбат калия",
+        "ingredientId": "sorbat-kaliya",
         "quantity": 4,
         "unit": "г"
       }
@@ -128,7 +128,7 @@
     "name": "Мыльный корень",
     "ingredients": [
       {
-        "name": "Водка «Беленькая»",
+        "ingredientId": "vodka-belen-kaya",
         "quantity": 300,
         "unit": "мл",
         "aliases": [
@@ -136,12 +136,12 @@
         ]
       },
       {
-        "name": "Мыльный корень",
+        "ingredientId": "myl-nyy-koren",
         "quantity": 25,
         "unit": "г"
       },
       {
-        "name": "Соль",
+        "ingredientId": "sol",
         "quantity": 2,
         "unit": "г"
       }
@@ -159,27 +159,27 @@
     "name": "Зелёная база",
     "ingredients": [
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "quantity": 1000,
         "unit": "мл"
       },
       {
-        "name": "Сахар",
+        "ingredientId": "sakhar",
         "quantity": 350,
         "unit": "г"
       },
       {
-        "name": "Яблочная кислота",
+        "ingredientId": "yablochnaya-kislota",
         "quantity": 20,
         "unit": "г"
       },
       {
-        "name": "Лимонная кислота",
+        "ingredientId": "limonnaya-kislota",
         "quantity": 7,
         "unit": "г"
       },
       {
-        "name": "Аскорбиновая кислота",
+        "ingredientId": "askorbinovaya-kislota",
         "quantity": 5,
         "unit": "г",
         "aliases": [
@@ -187,12 +187,12 @@
         ]
       },
       {
-        "name": "Цитрат натрия",
+        "ingredientId": "tsitrat-natriya",
         "quantity": 4,
         "unit": "г"
       },
       {
-        "name": "Соль",
+        "ingredientId": "sol",
         "quantity": 0.5,
         "unit": "г"
       },
@@ -215,27 +215,27 @@
     "name": "Жёлтая база",
     "ingredients": [
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "quantity": 1000,
         "unit": "мл"
       },
       {
-        "name": "Сахар",
+        "ingredientId": "sakhar",
         "quantity": 350,
         "unit": "г"
       },
       {
-        "name": "Молочная кислота",
+        "ingredientId": "molochnaya-kislota",
         "quantity": 20,
         "unit": "г"
       },
       {
-        "name": "Яблочная кислота",
+        "ingredientId": "yablochnaya-kislota",
         "quantity": 5,
         "unit": "г"
       },
       {
-        "name": "Аскорбиновая кислота",
+        "ingredientId": "askorbinovaya-kislota",
         "quantity": 5,
         "unit": "г",
         "aliases": [
@@ -243,7 +243,7 @@
         ]
       },
       {
-        "name": "Цитрат натрия",
+        "ingredientId": "tsitrat-natriya",
         "quantity": 4,
         "unit": "г"
       },
@@ -269,32 +269,32 @@
     "name": "Красная база",
     "ingredients": [
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "quantity": 1000,
         "unit": "мл"
       },
       {
-        "name": "Сахар",
+        "ingredientId": "sakhar",
         "quantity": 320,
         "unit": "г"
       },
       {
-        "name": "Винная кислота",
+        "ingredientId": "vinnaya-kislota",
         "quantity": 10,
         "unit": "г"
       },
       {
-        "name": "Аскорбиновая кислота",
+        "ingredientId": "askorbinovaya-kislota",
         "quantity": 10,
         "unit": "г"
       },
       {
-        "name": "Цитрат натрия",
+        "ingredientId": "tsitrat-natriya",
         "quantity": 4,
         "unit": "г"
       },
       {
-        "name": "Соль",
+        "ingredientId": "sol",
         "quantity": 0.5,
         "unit": "г"
       },
@@ -322,7 +322,7 @@
         "preparationId": "base-green"
       },
       {
-        "name": "Сироп «Яблоко/киви»",
+        "ingredientId": "sirop-yabloko-kivi",
         "quantity": 120,
         "unit": "мл",
         "aliases": [
@@ -330,7 +330,7 @@
         ]
       },
       {
-        "name": "Ароматизатор «Яблоко»",
+        "ingredientId": "aromatizator-yabloko",
         "quantity": 2,
         "unit": "капли",
         "aliases": [
@@ -359,7 +359,7 @@
         "preparationId": "base-green"
       },
       {
-        "name": "Сироп «Груша со специями»",
+        "ingredientId": "sirop-grusha-so-spetsiyami",
         "quantity": 120,
         "unit": "мл",
         "aliases": [
@@ -367,7 +367,7 @@
         ]
       },
       {
-        "name": "Ароматизатор «Дюшес»",
+        "ingredientId": "aromatizator-dyushes",
         "quantity": 2,
         "unit": "капли",
         "aliases": [
@@ -396,7 +396,7 @@
         "preparationId": "base-green"
       },
       {
-        "name": "Сироп эстрагона",
+        "ingredientId": "sirop-estragona",
         "quantity": 120,
         "unit": "мл",
         "aliases": [
@@ -404,7 +404,7 @@
         ]
       },
       {
-        "name": "Ароматизатор «Тархун»",
+        "ingredientId": "aromatizator-tarkhun",
         "quantity": 2,
         "unit": "капли",
         "aliases": [
@@ -433,7 +433,7 @@
         "preparationId": "base-red"
       },
       {
-        "name": "Вишнёвый сироп",
+        "ingredientId": "vishnyovyy-sirop",
         "quantity": 120,
         "unit": "мл",
         "aliases": [
@@ -441,7 +441,7 @@
         ]
       },
       {
-        "name": "Ароматизатор «Вишня»",
+        "ingredientId": "aromatizator-vishnya",
         "quantity": 2,
         "unit": "капли",
         "aliases": [
@@ -470,7 +470,7 @@
         "preparationId": "base-red"
       },
       {
-        "name": "Сливовый сироп",
+        "ingredientId": "slivovyy-sirop",
         "quantity": 120,
         "unit": "мл",
         "aliases": [
@@ -499,7 +499,7 @@
         "preparationId": "base-red"
       },
       {
-        "name": "Миндальный сироп",
+        "ingredientId": "mindal-nyy-sirop",
         "quantity": 60,
         "unit": "мл",
         "aliases": [
@@ -528,7 +528,7 @@
         "preparationId": "base-yellow"
       },
       {
-        "name": "Персиковый сироп",
+        "ingredientId": "persikovyy-sirop",
         "quantity": 120,
         "unit": "мл",
         "aliases": [
@@ -557,7 +557,7 @@
         "preparationId": "base-yellow"
       },
       {
-        "name": "Банановый сироп",
+        "ingredientId": "bananovyy-sirop",
         "quantity": 120,
         "unit": "мл",
         "aliases": [
@@ -586,7 +586,7 @@
         "preparationId": "base-yellow"
       },
       {
-        "name": "Сироп «Пало Санто»",
+        "ingredientId": "sirop-palo-santo",
         "quantity": 120,
         "unit": "мл",
         "aliases": [
@@ -615,7 +615,7 @@
         "preparationId": "base-yellow"
       },
       {
-        "name": "Ананасовый сироп",
+        "ingredientId": "ananasovyy-sirop",
         "quantity": 80,
         "unit": "мл",
         "aliases": [
@@ -623,7 +623,7 @@
         ]
       },
       {
-        "name": "Ароматизатор «Пина-колада»",
+        "ingredientId": "aromatizator-pina-kolada",
         "quantity": 2,
         "unit": "капли",
         "aliases": [
@@ -647,17 +647,17 @@
     "name": "Сангрита",
     "ingredients": [
       {
-        "name": "Томатный сок",
+        "ingredientId": "tomatnyy-sok",
         "quantity": 350,
         "unit": "мл"
       },
       {
-        "name": "Апельсиновый сок",
+        "ingredientId": "apel-sinovyy-sok",
         "quantity": 300,
         "unit": "мл"
       },
       {
-        "name": "Лаймовый сок",
+        "ingredientId": "laymovyy-sok",
         "quantity": 50,
         "unit": "мл",
         "aliases": [
@@ -665,7 +665,7 @@
         ]
       },
       {
-        "name": "Соус шрирача",
+        "ingredientId": "sous-shriracha",
         "quantity": 5,
         "unit": "мл",
         "aliases": [
@@ -673,7 +673,7 @@
         ]
       },
       {
-        "name": "Чёрный перец",
+        "ingredientId": "chyornyy-perets",
         "quantity": 5,
         "unit": "г",
         "aliases": [
@@ -681,7 +681,7 @@
         ]
       },
       {
-        "name": "Вустерширский соус",
+        "ingredientId": "vustershirskiy-sous",
         "quantity": 25,
         "unit": "мл",
         "aliases": [
@@ -689,32 +689,32 @@
         ]
       },
       {
-        "name": "Табаско",
+        "ingredientId": "tabasko",
         "quantity": 3,
         "unit": "дэша"
       },
       {
-        "name": "Кориандр",
+        "ingredientId": "koriandr",
         "quantity": 6,
         "unit": "г"
       },
       {
-        "name": "Жидкий дым",
+        "ingredientId": "zhidkiy-dym",
         "quantity": 5,
         "unit": "мл"
       },
       {
-        "name": "Соевый соус",
+        "ingredientId": "soevyy-sous",
         "quantity": 25,
         "unit": "мл"
       },
       {
-        "name": "Томатная паста",
+        "ingredientId": "tomatnaya-pasta",
         "quantity": 150,
         "unit": "г"
       },
       {
-        "name": "Рассол из-под халапеньо / огуречный рассол",
+        "ingredientId": "rassol-iz-pod-khalapen-o-ogurechnyy-rassol",
         "quantity": 50,
         "unit": "мл",
         "aliases": [
@@ -735,7 +735,7 @@
     "name": "Водка на шалфее",
     "ingredients": [
       {
-        "name": "Водка «Беленькая»",
+        "ingredientId": "vodka-belen-kaya",
         "quantity": 500,
         "unit": "мл",
         "aliases": [
@@ -743,7 +743,7 @@
         ]
       },
       {
-        "name": "Шалфей",
+        "ingredientId": "shalfey",
         "quantity": 10,
         "unit": "г"
       }
@@ -761,27 +761,27 @@
     "name": "Джин на гвоздике и липе",
     "ingredients": [
       {
-        "name": "Барристер 47",
+        "ingredientId": "barrister-47",
         "quantity": 500,
         "unit": "мл"
       },
       {
-        "name": "Гвоздика",
+        "ingredientId": "gvozdika",
         "quantity": 6,
         "unit": "шт."
       },
       {
-        "name": "Лимонная цедра",
+        "ingredientId": "limonnaya-tsedra",
         "quantity": 10,
         "unit": "г"
       },
       {
-        "name": "Апельсиновая цедра",
+        "ingredientId": "apel-sinovaya-tsedra",
         "quantity": 10,
         "unit": "г"
       },
       {
-        "name": "Липа",
+        "ingredientId": "lipa",
         "quantity": 2.5,
         "unit": "г"
       }
@@ -802,12 +802,12 @@
     "name": "Виски на грецком орехе",
     "ingredients": [
       {
-        "name": "Блэк Кинг Оак",
+        "ingredientId": "blek-king-oak",
         "quantity": 500,
         "unit": "мл"
       },
       {
-        "name": "Ядра грецкого ореха",
+        "ingredientId": "yadra-gretskogo-orekha",
         "quantity": 50,
         "unit": "г",
         "aliases": [
@@ -816,23 +816,23 @@
         ]
       },
       {
-        "name": "Апельсиновая цедра",
+        "ingredientId": "apel-sinovaya-tsedra",
         "quantity": 10,
         "unit": "г"
       },
       {
-        "name": "Ванилин",
+        "ingredientId": "vanilin",
         "quantity": 5,
         "unit": "г"
       },
       {
-        "name": "Корица",
+        "ingredientId": "koritsa",
         "quantity": 0.25,
         "unit": "палочки",
         "label": "1/4"
       },
       {
-        "name": "Ароматизатор «Орех и карамель»",
+        "ingredientId": "aromatizator-orekh-i-karamel",
         "quantity": 2,
         "unit": "капли",
         "aliases": [
@@ -853,22 +853,22 @@
     "name": "Виски на ройбуше",
     "ingredients": [
       {
-        "name": "Блэк Кинг Оак",
+        "ingredientId": "blek-king-oak",
         "quantity": 500,
         "unit": "мл"
       },
       {
-        "name": "Ройбуш",
+        "ingredientId": "roybush",
         "quantity": 8,
         "unit": "г"
       },
       {
-        "name": "Апельсиновая цедра",
+        "ingredientId": "apel-sinovaya-tsedra",
         "quantity": 10,
         "unit": "г"
       },
       {
-        "name": "Ванилин",
+        "ingredientId": "vanilin",
         "quantity": 5,
         "unit": "г"
       }
@@ -886,22 +886,22 @@
     "name": "Виски на корице и апельсине",
     "ingredients": [
       {
-        "name": "Блэк Кинг Оак",
+        "ingredientId": "blek-king-oak",
         "quantity": 500,
         "unit": "мл"
       },
       {
-        "name": "Корица",
+        "ingredientId": "koritsa",
         "quantity": 4,
         "unit": "палочки"
       },
       {
-        "name": "Апельсиновая цедра",
+        "ingredientId": "apel-sinovaya-tsedra",
         "quantity": 10,
         "unit": "г"
       },
       {
-        "name": "Карамельный сироп",
+        "ingredientId": "karamel-nyy-sirop",
         "quantity": 20,
         "unit": "мл",
         "aliases": [
@@ -909,7 +909,7 @@
         ]
       },
       {
-        "name": "Сироп корицы",
+        "ingredientId": "sirop-koritsy",
         "quantity": 10,
         "unit": "мл",
         "aliases": [
@@ -917,7 +917,7 @@
         ]
       },
       {
-        "name": "Ванилин",
+        "ingredientId": "vanilin",
         "quantity": 5,
         "unit": "г"
       }
@@ -938,12 +938,12 @@
     "name": "Джин на перце",
     "ingredients": [
       {
-        "name": "Барристер 47",
+        "ingredientId": "barrister-47",
         "quantity": 500,
         "unit": "мл"
       },
       {
-        "name": "Розовый перец",
+        "ingredientId": "rozovyy-perets",
         "quantity": 2.5,
         "unit": "г"
       }
@@ -965,7 +965,7 @@
     "name": "Водка на османтусе",
     "ingredients": [
       {
-        "name": "Водка «Беленькая»",
+        "ingredientId": "vodka-belen-kaya",
         "quantity": 500,
         "unit": "мл",
         "aliases": [
@@ -973,7 +973,7 @@
         ]
       },
       {
-        "name": "Османтус",
+        "ingredientId": "osmantus",
         "quantity": 4,
         "unit": "г"
       }
@@ -991,7 +991,7 @@
     "name": "Ром на кокосовой стружке",
     "ingredients": [
       {
-        "name": "Ром хаус",
+        "ingredientId": "rom-khaus",
         "quantity": 500,
         "unit": "мл",
         "aliases": [
@@ -999,12 +999,12 @@
         ]
       },
       {
-        "name": "Кокосовая стружка",
+        "ingredientId": "kokosovaya-struzhka",
         "quantity": 50,
         "unit": "г"
       },
       {
-        "name": "Ванилин",
+        "ingredientId": "vanilin",
         "quantity": 5,
         "unit": "г"
       }
@@ -1022,7 +1022,7 @@
     "name": "Вкусовой спрей",
     "ingredients": [
       {
-        "name": "Водка «Беленькая»",
+        "ingredientId": "vodka-belen-kaya",
         "quantity": 100,
         "unit": "мл",
         "aliases": [
@@ -1030,7 +1030,7 @@
         ]
       },
       {
-        "name": "Ароматизатор в ассортименте",
+        "ingredientId": "aromatizator-v-assortimente",
         "quantity": 8,
         "unit": "капель",
         "aliases": [
@@ -1054,32 +1054,32 @@
     "name": "Сливочный лимончелло",
     "ingredients": [
       {
-        "name": "Водка",
+        "ingredientId": "vodka",
         "quantity": 1000,
         "unit": "мл"
       },
       {
-        "name": "Сахар",
+        "ingredientId": "sakhar",
         "quantity": 600,
         "unit": "г"
       },
       {
-        "name": "Молоко",
+        "ingredientId": "moloko",
         "quantity": 1000,
         "unit": "мл"
       },
       {
-        "name": "Дюарс Уайт Лэйбл",
+        "ingredientId": "dyuars-uayt-leybl",
         "quantity": 60,
         "unit": "мл"
       },
       {
-        "name": "Ванилин",
+        "ingredientId": "vanilin",
         "quantity": 50,
         "unit": "г"
       },
       {
-        "name": "Лимонная цедра",
+        "ingredientId": "limonnaya-tsedra",
         "quantity": 30,
         "unit": "г",
         "aliases": [
@@ -1087,7 +1087,7 @@
         ]
       },
       {
-        "name": "Апельсиновая цедра",
+        "ingredientId": "apel-sinovaya-tsedra",
         "quantity": 15,
         "unit": "г",
         "aliases": [
@@ -1108,12 +1108,12 @@
     "name": "Ром на смородине",
     "ingredients": [
       {
-        "name": "Ром хаус",
+        "ingredientId": "rom-khaus",
         "quantity": 400,
         "unit": "мл"
       },
       {
-        "name": "Смородиновый концентрат",
+        "ingredientId": "smorodinovyy-kontsentrat",
         "quantity": 300,
         "unit": "мл",
         "aliases": [
@@ -1121,7 +1121,7 @@
         ]
       },
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "quantity": 300,
         "unit": "мл"
       }
@@ -1139,7 +1139,7 @@
     "name": "Яблочная настойка",
     "ingredients": [
       {
-        "name": "Водка «Беленькая»",
+        "ingredientId": "vodka-belen-kaya",
         "quantity": 400,
         "unit": "мл",
         "aliases": [
@@ -1147,12 +1147,12 @@
         ]
       },
       {
-        "name": "Яблочная кислота",
+        "ingredientId": "yablochnaya-kislota",
         "quantity": 2,
         "unit": "г"
       },
       {
-        "name": "Яблочный концентрат",
+        "ingredientId": "yablochnyy-kontsentrat",
         "quantity": 100,
         "unit": "мл",
         "aliases": [
@@ -1160,12 +1160,12 @@
         ]
       },
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "quantity": 400,
         "unit": "мл"
       },
       {
-        "name": "Ванильный сироп",
+        "ingredientId": "vanil-nyy-sirop",
         "quantity": 40,
         "unit": "мл"
       },
@@ -1175,7 +1175,7 @@
         "preparationId": "sugar-syrup"
       },
       {
-        "name": "Сироп корицы",
+        "ingredientId": "sirop-koritsy",
         "quantity": 20,
         "unit": "мл",
         "aliases": [
@@ -1196,7 +1196,7 @@
     "name": "Сливовая настойка",
     "ingredients": [
       {
-        "name": "Водка «Беленькая»",
+        "ingredientId": "vodka-belen-kaya",
         "quantity": 400,
         "unit": "мл",
         "aliases": [
@@ -1204,7 +1204,7 @@
         ]
       },
       {
-        "name": "Сливовый концентрат",
+        "ingredientId": "slivovyy-kontsentrat",
         "quantity": 300,
         "unit": "мл",
         "aliases": [
@@ -1212,7 +1212,7 @@
         ]
       },
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "quantity": 300,
         "unit": "мл"
       }
@@ -1233,27 +1233,27 @@
     "name": "Банановая пена с ванилью",
     "ingredients": [
       {
-        "name": "Банановое молоко",
+        "ingredientId": "bananovoe-moloko",
         "quantity": 600,
         "unit": "мл"
       },
       {
-        "name": "Альбумин",
+        "ingredientId": "al-bumin",
         "quantity": 5,
         "unit": "г"
       },
       {
-        "name": "Ксантан",
+        "ingredientId": "ksantan",
         "quantity": 3,
         "unit": "г"
       },
       {
-        "name": "Ванильный сироп",
+        "ingredientId": "vanil-nyy-sirop",
         "quantity": 30,
         "unit": "мл"
       },
       {
-        "name": "Банановый сироп",
+        "ingredientId": "bananovyy-sirop",
         "quantity": 20,
         "unit": "мл"
       }
@@ -1276,7 +1276,7 @@
     "name": "Чипс из киви",
     "ingredients": [
       {
-        "name": "Свежий киви",
+        "ingredientId": "svezhiy-kivi",
         "quantity": 1000,
         "unit": "г",
         "aliases": [
@@ -1284,7 +1284,7 @@
         ]
       },
       {
-        "name": "Сахарная пудра",
+        "ingredientId": "sakharnaya-pudra",
         "byEye": true
       }
     ],
@@ -1301,7 +1301,7 @@
     "name": "Чипс из ананаса",
     "ingredients": [
       {
-        "name": "Свежий ананас",
+        "ingredientId": "svezhiy-ananas",
         "quantity": 1000,
         "unit": "г",
         "aliases": [
@@ -1325,7 +1325,7 @@
     "name": "Персиковый мармелад",
     "ingredients": [
       {
-        "name": "Персиковое пюре",
+        "ingredientId": "persikovoe-pyure",
         "quantity": 200,
         "unit": "г",
         "aliases": [
@@ -1333,7 +1333,7 @@
         ]
       },
       {
-        "name": "Персиковый сироп",
+        "ingredientId": "persikovyy-sirop",
         "quantity": 30,
         "unit": "г",
         "aliases": [
@@ -1341,17 +1341,17 @@
         ]
       },
       {
-        "name": "Вода",
+        "ingredientId": "voda",
         "quantity": 120,
         "unit": "мл"
       },
       {
-        "name": "Желатин",
+        "ingredientId": "zhelatin",
         "quantity": 20,
         "unit": "г"
       },
       {
-        "name": "Водорастворимый краситель",
+        "ingredientId": "vodorastvorimyy-krasitel",
         "quantity": 2,
         "unit": "капли",
         "note": "(по желанию)",
@@ -1377,17 +1377,17 @@
     "name": "Шоколад с грецким орехом",
     "ingredients": [
       {
-        "name": "Шоколадная глазурь",
+        "ingredientId": "shokoladnaya-glazur",
         "quantity": 200,
         "unit": "г"
       },
       {
-        "name": "Грецкий орех",
+        "ingredientId": "gretskiy-orekh",
         "quantity": 40,
         "unit": "г"
       },
       {
-        "name": "Кандурин",
+        "ingredientId": "kandurin",
         "byEye": true
       }
     ],
@@ -1407,12 +1407,12 @@
     "name": "Коин из мастики",
     "ingredients": [
       {
-        "name": "Мастика",
+        "ingredientId": "mastika",
         "quantity": 200,
         "unit": "г"
       },
       {
-        "name": "Красный краситель",
+        "ingredientId": "krasnyy-krasitel",
         "quantity": 5,
         "unit": "капель",
         "aliases": [

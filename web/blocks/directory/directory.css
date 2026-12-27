@@ -95,3 +95,47 @@ body:has(.directory[open], .directory__viewer[open]) { overflow: hidden; }
 .directory__viewer img { width: 100%; height: 100%; object-fit: contain; }
 .directory__viewer .directory__close { position: absolute; top: .8rem; right: .8rem; }
 .preparations__card-body .directory__related { padding-top: 1rem; }
+
+.directory__items small[data-kind] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .3rem;
+}
+.directory__items small svg {
+  flex: none;
+  color: var(--accent);
+}
+.directory__photo:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  right: .45rem;
+  bottom: .45rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background:
+    linear-gradient(white,white) center / 12px 2px no-repeat,
+    linear-gradient(white,white) center / 2px 12px no-repeat,
+    radial-gradient(circle, transparent 7px, white 7.5px 8.5px, transparent 9px),
+    #111116c9;
+  pointer-events: none;
+}
+@media (max-width: 760px), (max-height: 470px) {
+  .directory[open] {
+    position: fixed;
+    inset: var(--visible-top, 0) 0 auto;
+    height: var(--visible-height, 100dvh);
+    max-height: none;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding-bottom: max(.5rem, env(safe-area-inset-bottom));
+  }
+  .directory__top { padding-block: .35rem; }
+  .directory .search, .directory__top, .directory__status { flex: none; }
+  .directory__status { margin-top: .5rem; }
+  .directory .directory__items { flex: 1 1 auto; min-height: 0; }
+}

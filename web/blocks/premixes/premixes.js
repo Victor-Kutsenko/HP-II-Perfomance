@@ -9,6 +9,9 @@ const premixTotal = document.querySelector('#premix-total');
 const premixIngredients = document.querySelector('#premix-ingredients');
 const premixUnit = document.querySelector('#premix-unit');
 const premixReviews = document.querySelector('#premix-reviews');
+const premixEnglish = document.querySelector('#premix-english');
+const premixFavorite = document.querySelector('#premix-favorite');
+const premixRelated = document.querySelector('#premix-related');
 let premixRecipes = [];
 
 function updatePremix() {
@@ -28,7 +31,9 @@ function updatePremix() {
     premixStatus.textContent = 'Введи нужный выход положительным числом.';
     return;
   }
-  document.querySelector("#premix-allergens").textContent = "Аллергены. " + recipe.allergenNotice;
+  const allergens = document.querySelector('#premix-allergens');
+  allergens.textContent = 'Аллергены. ' + recipe.allergenNotice;
+  allergens.dataset.allergen = recipe.allergenStatus;
   const total = calculator.sum(recipe.ingredients.map(item => item.ml));
   const fragment = document.createDocumentFragment();
   const amounts = recipe.ingredients.map(ingredient =>
@@ -52,18 +57,43 @@ function updatePremix() {
   premixAmount.textContent = calculator.format(volume) + ' ' + premixUnit.selectedOptions[0].textContent;
   premixIngredients.replaceChildren(fragment);
   premixTotal.textContent = calculator.totals(amounts);
+  const range = calculator.outsideRange(volume, premixUnit.value, 100, 5000)
+    ? 'Обычно готовят от 100 мл до 5 л премикса. Проверь объём и единицу измерения.' : '';
+  document.querySelector('#premix-warning').textContent = calculator.warning(range, amounts);
+  const difference = calculator.shortfall(volume, premixUnit.value, amounts);
+  document.querySelector('#premix-rounding').textContent = difference === null
+    ? 'Есть дозы меньше 0,1 мл. Для суммы показана верхняя граница.'
+    : difference === '0' ? 'Сумма совпадает с заданным объёмом.'
+    : `Сумма на ${difference} мл меньше заданного объёма. Для каждого компонента отбрасываем цифры после десятых.`;
   premixResult.hidden = false;
 }
 
 premixVolume.addEventListener('input', updatePremix);
-function showRecipe() {
-  const recipe = premixRecipes.find(item => item.cocktailId === premixSelect.value);
+
+function optionLabel(recipe, selected) {
+  return (selected ? '★ ' : '') + recipe.name.split(' / ')[0];
+}
+
+function showRecipe(recipe) {
+  premixSelect.value = recipe?.cocktailId || '';
+  premixSelect.setAttribute('aria-invalid', String(!recipe));
+  premixVolume.disabled = premixUnit.disabled = !recipe;
+  if (!recipe) {
+    premixStatus.textContent = 'Премикс по этой ссылке не найден. Выбери премикс из списка.';
+    premixResult.hidden = true;
+    premixEnglish.textContent = '';
+    premixFavorite.replaceChildren();
+    premixReviews.replaceChildren();
+    premixRelated.replaceChildren();
+    return;
+  }
+  premixEnglish.textContent = recipe.name.split(' / ')[1] || '';
   const key = 'premix:' + recipe.cocktailId;
   const option = premixSelect.selectedOptions[0];
   const button = Bar.favoriteButton(key, recipe.name, selected => {
-    option.textContent = (selected ? '★ ' : '') + recipe.name;
+    option.textContent = optionLabel(recipe, selected);
   });
-  document.querySelector('#premix-favorite').replaceChildren(button);
+  premixFavorite.replaceChildren(button);
   premixReviews.replaceChildren(...(recipe.reviews || []).map(review => {
     const line = document.createElement('p');
     const link = document.createElement('a');
@@ -75,22 +105,24 @@ function showRecipe() {
     return line;
   }));
   const related = document.createElement('div');
-  document.querySelector('#premix-related').replaceChildren(related);
+  premixRelated.replaceChildren(related);
   Bar.related(key, related);
   Bar.visit(key, recipe.name);
   updatePremix();
 }
 
 function openPremix() {
-  const id = location.hash.slice(1) || history.state?.premix;
-  if (premixRecipes.some(recipe => recipe.cocktailId === id)) premixSelect.value = id;
-  history.replaceState({...history.state, premix: premixSelect.value}, '');
-  showRecipe();
+  // The keyboard skip link targets the page content, not a recipe.
+  const id = location.hash === '#main' ? '' : location.hash.slice(1);
+  const key = id || history.state?.premix || premixSelect.value;
+  const recipe = premixRecipes.find(item => item.cocktailId === key);
+  if (!id && recipe) history.replaceState({...history.state, premix: recipe.cocktailId}, '');
+  showRecipe(recipe);
 }
 
 premixSelect.addEventListener('change', () => {
   history.pushState({...history.state, premix: premixSelect.value}, '', '#' + premixSelect.value);
-  showRecipe();
+  openPremix();
 });
 premixForm.addEventListener('submit', event => {
   event.preventDefault();
@@ -103,9 +135,14 @@ async function loadPremixes() {
     premixSelect.replaceChildren(...premixRecipes.map(recipe => {
       const option = document.createElement('option');
       option.value = recipe.cocktailId;
-      option.textContent = (Bar.isFavorite('premix:' + recipe.cocktailId) ? '★ ' : '') + recipe.name;
+      option.textContent = optionLabel(recipe, Bar.isFavorite('premix:' + recipe.cocktailId));
       return option;
     }));
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Выбери премикс';
+    placeholder.disabled = placeholder.hidden = true;
+    premixSelect.append(placeholder);
     const saved = Bar.read('premix', null);
     if (saved && premixRecipes.some(recipe => recipe.cocktailId === saved.cocktailId)) {
       premixSelect.value = saved.cocktailId;

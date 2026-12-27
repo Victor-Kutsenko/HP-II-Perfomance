@@ -8,6 +8,11 @@ from build_pages import error_root
 from site_security import HEADERS
 
 
+class PreviewServer(ThreadingHTTPServer):
+    # Allow simultaneous browser sessions while the offline copy is downloading.
+    request_queue_size = 64
+
+
 class PreviewHandler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         # CI also exercises the absolute links used on deep GitHub Pages errors.
@@ -45,7 +50,7 @@ if __name__ == "__main__":
     if not (site / "index.html").is_file():
         parser.error("Сначала выполните python3 scripts/build_pages.py")
     handler = partial(PreviewHandler, directory=str(site))
-    with ThreadingHTTPServer(("127.0.0.1", parser.parse_args().port), handler) as server:
+    with PreviewServer(("127.0.0.1", parser.parse_args().port), handler) as server:
         print(f"http://127.0.0.1:{server.server_port}/", flush=True)
         try:
             server.serve_forever()

@@ -19,8 +19,22 @@ AMOUNT = re.compile(
 )
 
 
+def read_catalog(folder, name):
+    def read(path):
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    if name != "signature-cocktails":
+        return read(folder / f"{name}.json")
+    drinks = []
+    for group, filename in (("cocktails", "cocktails"), ("lemonades", "lemonades"), ("teas", "tea")):
+        rows = read(folder / "signature-menu" / f"{filename}.json")
+        require(all(row.get("menuGroup") == group for row in rows), f"{filename}: menuGroup")
+        drinks.extend(rows)
+    return drinks
+
+
 def load_catalogs(folder):
-    return {name: json.loads((folder / f"{name}.json").read_text(encoding="utf-8")) for name in CATALOGS}
+    return {name: read_catalog(folder, name) for name in (*CATALOGS, "ingredients")}
 
 
 def require(ok, message):
@@ -190,8 +204,6 @@ def validate_premix(parts, available):
         require(key in available, f"отсутствующий или повторный ингредиент {key[1]}")
         ingredient = available.pop(key)
         require("name" not in part, "название ингредиента берётся из коктейля")
-        if "ingredientId" in part:
-            part["name"] = ingredient["name"]
         amount = ingredient["amount"]
         require(re.fullmatch(r"[0-9]+(?:[.,][0-9]+)? мл", amount), "для премикса нужен объём в мл")
         dose = Fraction(amount.split()[0].replace(",", "."))
@@ -199,9 +211,15 @@ def validate_premix(parts, available):
     require(len(ratios) == 1, "пропорции премикса не совпадают с коктейлем")
 
 
-def resolve_ingredients(parts, preps, key):
+def resolve_ingredients(parts, preps, key, registry):
     require(isinstance(parts, list) and parts and all(isinstance(i, dict) for i in parts), "ingredients")
     for part in parts:
+        if "ingredientId" in part:
+            _, ref = ingredient_key(part)
+            require(ref in registry and "name" not in part, f"ingredientId: {ref}")
+            part["name"] = registry[ref]["name"]
+        elif "preparationId" not in part:
+            raise ValueError("ingredientId or preparationId required")
         if "aliases" in part:
             words(part, "aliases", minimum=0)
         if "preparationId" in part:
@@ -214,41 +232,29 @@ def resolve_ingredients(parts, preps, key):
         require(text(part.get("name")), "ingredient name")
 
 
-# Only explicit ingredients from the recipe. A flavour name does not prove composition.
-DECLARED = {
-    "Молоко": "молоко", "Сливки": "молоко", "Охлаждённые сливки": "молоко",
-    "Яичный белок": "яйцо", "Яичный желток": "яйцо",
-    "Яичный белок, по желанию": "яйцо при добавлении белка",
-    "Грецкий орех": "грецкий орех", "Ядра грецкого ореха": "грецкий орех",
-    "Табаско, сельдерейная соль и перец": "сельдерей",
-}
-CHECK_LABEL = {
-    "Миндальный оршад": "миндаль", "Миндальный сироп": "миндаль",
-    "Соевый соус": "соя и пшеница", "Банановое молоко": "молоко или растительная основа",
-    "Имбирное печенье": "злаки, молоко и яйцо", "Шоколадная глазурь": "молоко и соя",
-    "Ароматизатор «Орех и карамель»": "орехи",
-    "Вустерширский соус": "рыба",
-    "Белый шоколадный велюр на бокале": "молоко и соя",
-    "Шоколад с грецким орехом": "молоко и соя",
-}
-WINE_INGREDIENTS = {
-    "Игристое вино", "Красное вино", "Охлаждённое шампанское", "Портвейн Tawny",
-    "Просекко", "Сладкий вермут", "Сладкий красный вермут", "Сухое белое вино",
-    "Сухой вермут", "Херес амонтильядо", "Херес пало кортадо", "Шампанское",
-    "Шампанское, отдельно",
-}
+def ingredient_registry(rows):
+    registry = index(rows, "id", "ingredients")
+    names = set()
+    for entry in registry.values():
+        require(text(entry.get("name")) and entry["name"].casefold() not in names, entry["id"])
+        names.add(entry["name"].casefold())
+        require(entry.keys() <= {"id", "name", "check", "declared"}, entry["id"])
+        for field in ("declared", "check"):
+            if field in entry:
+                words(entry, field)
+    return registry
 
 
-def allergen_notice(parts):
+def allergen_notice(parts, registry):
     declared, check = [], []
     for part in parts:
-        name = part["name"]
-        if name in DECLARED:
-            declared.append(DECLARED[name])
-        if name in CHECK_LABEL:
-            check.append(f"{name} ({CHECK_LABEL[name]})")
-        if name in WINE_INGREDIENTS:
-            check.append(f"{name} (сульфиты)")
+        if "ingredientId" not in part:
+            continue
+        ingredient = registry[part["ingredientId"]]
+        declared.extend(ingredient.get("declared", []))
+        if "check" in ingredient:
+            labels = ", ".join(ingredient["check"])
+            check.append(f"{ingredient['name']} ({labels})")
     notes = []
     if declared:
         notes.append("По рецепту — " + ", ".join(dict.fromkeys(declared)) + ".")
@@ -257,15 +263,16 @@ def allergen_notice(parts):
     if not notes:
         notes.append("Нет подтверждённых данных.")
     notes.append("Проверь все компоненты, украшение и риск перекрёстного контакта.")
-    return " ".join(notes)
+    status = "declared" if declared else "check" if check else "unknown"
+    return status, " ".join(notes)
 
 
-def add_reviews(serving, preps, garnish=None, garnish_name=None):
+def add_reviews(serving, preps, registry, garnish=None, garnish_id=None):
     """Keep warnings scoped to the components in this serving or batch."""
     reviews = []
     components = list(serving["ingredients"])
-    if garnish_name:
-        components.append({"name": garnish_name})
+    if garnish_id:
+        components.append({"ingredientId": garnish_id})
     seen = set()
     direct = {part.get("preparationId") for part in serving["ingredients"]} | {garnish}
 
@@ -290,13 +297,14 @@ def add_reviews(serving, preps, garnish=None, garnish_name=None):
     for item in serving["ingredients"]:
         visit(item.get("preparationId"))
     visit(garnish)
-    serving["allergenNotice"] = allergen_notice(components)
+    serving["allergenStatus"], serving["allergenNotice"] = allergen_notice(components, registry)
     if reviews:
         serving["reviews"] = reviews
 
 
 def resolve_catalogs(source):
     data = deepcopy(source)
+    registry = ingredient_registry(data.pop("ingredients"))
     preps = index(data["preparation-recipes"], "id", "preparation-recipes")
     drinks = index(data["signature-cocktails"], "id", "signature-cocktails")
     index(data["cocktails"], "id", "cocktails")
@@ -320,13 +328,18 @@ def resolve_catalogs(source):
                     require("name" not in row, "название берётся из авторского коктейля")
                     row["name"] = f'{drink["russian"]} / {drink["name"]}'
                     validate_premix(parts, servings[row["cocktailId"]].copy())
+                if "garnishIngredientId" in row:
+                    ref = row["garnishIngredientId"]
+                    require(ref in registry and "garnish" not in row and "garnishPreparationId" not in row,
+                            "garnishIngredientId")
+                    row["garnish"] = registry[ref]["name"]
                 if "garnishPreparationId" in row:
                     require(row["garnishPreparationId"] in preps, "garnishPreparationId")
                 require(text(row.get("name")), "name")
-                resolve_ingredients(parts, preps, key)
+                resolve_ingredients(parts, preps, key, registry)
                 if "pitcher" in row:
                     require(isinstance(row["pitcher"], dict), "pitcher")
-                    resolve_ingredients(row["pitcher"].get("ingredients"), preps, key)
+                    resolve_ingredients(row["pitcher"].get("ingredients"), preps, key, registry)
                 if catalog == "preparation-recipes":
                     validate_prep(row)
                 elif catalog != "premix-recipes":
@@ -339,9 +352,9 @@ def resolve_catalogs(source):
         names = [row["name"].casefold().strip() for row in data[catalog]]
         require(len(set(names)) == len(names), f"{catalog}: повтор названия")
         for row in data[catalog]:
-            add_reviews(row, preps, row.get("garnishPreparationId"), row.get("garnish"))
+            add_reviews(row, preps, registry, row.get("garnishPreparationId"), row.get("garnishIngredientId"))
             if "pitcher" in row:
-                add_reviews(row["pitcher"], preps, row.get("garnishPreparationId"), row.get("garnish"))
+                add_reviews(row["pitcher"], preps, registry, row.get("garnishPreparationId"), row.get("garnishIngredientId"))
     urls = [row["sourceUrl"] for row in data["cocktails"]]
     require(len(set(urls)) == len(urls), "Повтор ссылки IBA")
     return data

@@ -53,7 +53,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_premix_uses_name_from_serving_even_for_bottled_ingredients(self):
         drink = next(r for r in self.data["signature-cocktails"] if r["id"] == "spicy-daisy")
-        drink["ingredients"][0]["name"] = "Новый продукт"
+        ref = drink["ingredients"][0]["ingredientId"]
+        next(r for r in self.data["ingredients"] if r["id"] == ref)["name"] = "Новый продукт"
         result = resolve_catalogs(dict(reversed(list(self.data.items()))))
         mix = next(r for r in result["premix-recipes"] if r["cocktailId"] == drink["id"])
         self.assertEqual(mix["ingredients"][0]["name"], "Новый продукт")
@@ -91,7 +92,10 @@ class CatalogTests(unittest.TestCase):
             if name in ("cocktails", "signature-cocktails"):
                 for item in items:
                     path = f'cocktail-photos/{item["id"]}.webp'
-                    digest = hashlib.sha256((ROOT / "web" / path).read_bytes()).hexdigest()[:16]
+                    folder = {"cocktails": "cocktails/signature", "teas": "tea", "lemonades": "lemonades"}.get(
+                        item.get("menuGroup"), "cocktails/classic")
+                    photo = ROOT / "web/images" / folder / Path(path).name
+                    digest = hashlib.sha256(photo.read_bytes()).hexdigest()[:16]
                     item["photo"] = f"{path}?v={digest}"
             self.assertEqual(json.loads((ROOT / "_site" / (name + ".json")).read_text(encoding="utf-8")), items)
 
@@ -99,7 +103,8 @@ class CatalogTests(unittest.TestCase):
         mix = self.data["premix-recipes"][0]
         self.data["premix-recipes"] = [mix]
         drink = next(row for row in self.data["signature-cocktails"] if row["id"] == mix["cocktailId"])
-        drink["ingredients"].insert(1, {"ingredientId":"juice", "name":"Сок", "amount":"10 мл"})
+        self.data["ingredients"].append({"id": "juice", "name": "Сок"})
+        drink["ingredients"].insert(1, {"ingredientId":"juice", "amount":"10 мл"})
         mix["ingredients"].append({"ingredientId":"juice", "ml":110})
         result = resolve_catalogs(self.data)
         self.assertEqual(result["premix-recipes"][0]["ingredients"][-1]["name"], "Сок")
@@ -160,7 +165,7 @@ class CatalogTests(unittest.TestCase):
         cherry = next(d for d in self.data["signature-cocktails"] if d["id"] == "cherry-sherry")
         self.assertEqual(cherry["garnishPreparationId"], "fondant-coin")
         coin = preps[cherry["garnishPreparationId"]]
-        fondant = next(i for i in cherry["ingredients"] if i.get("name") == "Мастика сахарная")
+        fondant = next(i for i in cherry["ingredients"] if i.get("ingredientId") == "mastika-sakharnaya")
         self.assertEqual(fondant["amount"], "8 г")
         self.assertIn(f'порции по {fondant["amount"]}.', coin["method"])
         self.assertNotIn("note", coin)
@@ -183,7 +188,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_kiwi_chip_sugar_is_added_by_eye(self):
         kiwi = next(r for r in self.data["preparation-recipes"] if r["id"] == "chip-kiwi")
-        self.assertIn({"name": "Сахарная пудра", "byEye": True}, kiwi["ingredients"])
+        self.assertIn({"ingredientId": "sakharnaya-pudra", "byEye": True}, kiwi["ingredients"])
         self.assertIn("на глаз", kiwi["method"])
         self.assertNotIn("note", kiwi)
         sugar = next(i for i in kiwi["ingredients"] if i.get("byEye"))
@@ -213,7 +218,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual((nuts["quantity"], nuts["unit"]), (50, "г"))
         self.assertNotIn("перегородк", str(whisky).lower())
         chocolate = preps["walnut-chocolate"]
-        self.assertIn({"name": "Кандурин", "byEye": True}, chocolate["ingredients"])
+        self.assertIn({"ingredientId": "kandurin", "name": "Кандурин", "byEye": True}, chocolate["ingredients"])
         self.assertNotIn("note", chocolate)
         self.assertNotIn("walnut-chocolate", ids(drinks["nut-fashion"]))
         self.assertFalse(ids(mixes["nut-fashion"]))
@@ -234,7 +239,7 @@ class CatalogTests(unittest.TestCase):
         catalogs = resolve_catalogs(self.data)
         juice = next(r for r in catalogs["preparation-recipes"] if r["id"] == "lemon-fresh")
         self.assertEqual((juice.get("yieldQty"), juice["unit"]), (350, "мл"))
-        self.assertEqual(juice["ingredients"], [{"name": "Свежие лимоны", "quantity": 1000, "unit": "г"}])
+        self.assertEqual(juice["ingredients"], [{"ingredientId": "svezhie-limony", "name": "Свежие лимоны", "quantity": 1000, "unit": "г"}])
         self.assertEqual((juice.get("storage"), juice.get("life")), ("Холодильник", "2 дня"))
         self.assertNotIn("lemon-fresh", checklist(catalogs))
 
@@ -276,7 +281,7 @@ class CatalogTests(unittest.TestCase):
         teas = [r for r in self.data["signature-cocktails"] if r["menuGroup"] == "teas"]
         for tea in teas:
             with self.subTest(tea=tea["id"]):
-                self.assertEqual(tea["ingredients"][-1], {"name": "Вода", "amount": "до 850 мл"})
+                self.assertEqual(tea["ingredients"][-1], {"ingredientId": "voda", "amount": "до 850 мл"})
                 self.assertEqual(tea["method"], "Долей воду температурой 100 °C до общего объёма 850 мл. Провари смесь стимером.")
                 self.assertNotIn("note", tea)
         teas[0]["ingredients"][-1]["amount"] = "до 900 мл"
@@ -293,7 +298,7 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(row["pitcher"]["ingredients"][2]["name"], "Лимонный фреш")
         peach_lemonade = next(row for row in lemonades if "Персик" in row["russian"])
         for serving in (peach_lemonade, peach_lemonade["pitcher"]):
-            self.assertEqual(serving["ingredients"][-1], {"name": "Содовая", "amount": "доверху"})
+            self.assertEqual(serving["ingredients"][-1], {"ingredientId": "sodovaya", "name": "Содовая", "amount": "доверху"})
             self.assertNotIn("Тоник", [part["name"] for part in serving["ingredients"]])
         for row in teas:
             self.assertEqual(row["volume"], "850 мл")
@@ -304,3 +309,24 @@ class CatalogTests(unittest.TestCase):
         source["pitcher"]["ingredients"][0]["amount"] = "0 мл"
         with self.assertRaisesRegex(ValueError, "amount"):
             resolve_catalogs(self.data)
+
+class IngredientLibraryTests(unittest.TestCase):
+    def test_library_drives_allergen_status_and_names(self):
+        data = load_catalogs(DATA)
+        milk = next(item for item in data["ingredients"] if item["name"] == "Сливки")
+        milk["name"] = "Сливки для теста"
+        menus = resolve_catalogs(data)
+        alexander = next(row for row in menus["cocktails"] if row["id"] == "alexander")
+        self.assertIn(milk["name"], [p["name"] for p in alexander["ingredients"]])
+        self.assertEqual(alexander["allergenStatus"], "declared")
+        self.assertIn("молоко", alexander["allergenNotice"])
+        data["ingredients"].remove(milk)
+        with self.assertRaisesRegex(ValueError, "ingredientId"):
+            resolve_catalogs(data)
+
+    def test_every_serving_has_status(self):
+        for rows in resolve_catalogs(load_catalogs(DATA)).values():
+            for record in rows:
+                for serving in [record, record.get("pitcher",record)]:
+                    self.assertIn(serving["allergenStatus"], ("declared","check","unknown"))
+                    self.assertIn("перекрёстного контакта", serving["allergenNotice"])

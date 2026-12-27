@@ -2,6 +2,28 @@
 const Bar = (() => {
   const prefix = 'hp-perfomance-bar:';
   const fallback = new Map();
+  let cleared = false;
+
+  function clearData() {
+    // An unload handler must not write the old selection back after a reset.
+    cleared = true;
+    fallback.clear();
+    let failure;
+    for (const storage of ['localStorage', 'sessionStorage']) {
+      try {
+        const store = globalThis[storage];
+        for (let i = store.length - 1; i >= 0; i--) {
+          const key = store.key(i);
+          if (key?.startsWith(prefix)) store.removeItem(key);
+        }
+      } catch (error) {
+        failure = error;
+      }
+    }
+    syncFavorites();
+    if (failure) throw failure;
+  }
+
   function read(key, initial, storage = 'sessionStorage') {
     const id = prefix + key;
     if (fallback.has(id)) return fallback.get(id);
@@ -13,6 +35,7 @@ const Bar = (() => {
   }
 
   function save(key, value, storage = 'sessionStorage') {
+    if (cleared) return;
     const id = prefix + key;
     try {
       globalThis[storage].setItem(id, JSON.stringify(value));
@@ -25,7 +48,11 @@ const Bar = (() => {
 
   const synonyms = new Map();
   for (const group of [
-    'чай чаи tea', 'лимонад лимонады lemonade',
+    'чай чаи чая чайный tea', 'лимонад лимонады лимонада lemonade',
+    'мандарин мандарины мандарина мандариновый мандариновое mandarin',
+    'персик персика персики персиковый персиковое peach', 'спайси спайзи spicy',
+    'дейзи дэйзи daisy', 'сейдж сэйдж sage', 'сауэр сауер sour',
+    'хайболл хайбол highball', 'спритц спритз spritz', 'маракуйя маракуйи маракуя',
     'джин gin', 'ром rum rhum', 'водка vodka', 'виски whiskey whisky',
     'текила tequila', 'мескаль mezcal', 'бренди brandy', 'коньяк cognac',
     'вермут vermouth', 'ликер liqueur', 'биттер bitter', 'вино wine',
@@ -128,5 +155,5 @@ const Bar = (() => {
     save('recent', [{key, label}, ...others].slice(0, 6), 'localStorage');
   }
 
-  return {read, save, syncFavorites, tokens, searchIndex, matches, load, isFavorite, favoriteButton, recent, visit};
+  return {read, save, clearData, syncFavorites, tokens, searchIndex, matches, load, isFavorite, favoriteButton, recent, visit};
 })();
