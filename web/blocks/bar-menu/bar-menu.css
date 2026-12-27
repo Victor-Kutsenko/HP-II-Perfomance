@@ -351,6 +351,46 @@ body:has(.bar-menu__lesson[open]) {
   margin-top: .5rem;
 }
 
+.bar-menu__vintages dl {
+  margin-top: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-menu__vintages dl > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+}
+
+.bar-menu__vintages dt {
+  font-weight: 700;
+}
+
+.bar-menu__vintages dd a {
+  display: flex;
+  width: fit-content;
+  font-size: .9rem;
+}
+
+@media (min-width: 700px) {
+  .bar-menu__vintages dl > div {
+    padding-block: .35rem;
+  }
+
+  .bar-menu__vintages dt {
+    padding-top: .65rem;
+  }
+
+  .bar-menu__vintages dd {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+  }
+}
+
 @media (max-width: 1000px) {
   .bar-menu__group ul {
     grid-template-columns: repeat(2,minmax(0,1fr));

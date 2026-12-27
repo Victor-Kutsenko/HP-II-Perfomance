@@ -31,15 +31,17 @@
       "materials": [
         "https://www.martini.com/products/martini-asti/",
         "https://sainsburys.co.uk/groceries/product/martini-asti-italian-sparkling-wine-75cl",
-        "https://www.bacardilimited.com/nutrition/martini?brand_locale=en-GL"
+        "https://www.bacardilimited.com/nutrition/martini?brand_locale=en-GL",
+        "https://magnit.ru/product/1000226436-martini_vino_igristoe_7_5_beloe_sladkoe_0_187l_steklyannaya_butylka_24"
       ],
       "photo": "https://saboresmas.blogspot.com/2012/12/nuevos-espumantes-de-martini.html",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label",
       "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
     },
-    "allergenStatement": "В англоязычных данных Bacardi указаны сульфиты. Русская версия отличается. Уточни состав по маркировке конкретной бутылки.",
-    "strengthSource": "Данные Bacardi для России. Сверь с этикеткой."
+    "allergenStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки.",
+    "strengthSource": "Данные Bacardi для России. Сверь с этикеткой.",
+    "allergenSource": "https://magnit.ru/product/1000226436-martini_vino_igristoe_7_5_beloe_sladkoe_0_187l_steklyannaya_butylka_24"
   },
   {
     "id": "martini-prosecco",
@@ -76,14 +78,16 @@
       "materials": [
         "https://www.martini.com/products/martini-prosecco/",
         "https://www.diffordsguide.com/beer-wine-spirits/1908/martini-prosecco-doc",
-        "https://www.bacardilimited.com/nutrition/martini?brand_locale=en-GL"
+        "https://www.bacardilimited.com/nutrition/martini?brand_locale=en-GL",
+        "https://online.metro-cc.ru/products/0187l-vino-igr-martini-prosekko-bl-sh-303725"
       ],
       "photo": "https://bevasarlas.tesco.hu/groceries/hu-HU/products/121323085",
-      "reviewed": "2026-12-26",
-      "status": "check-label",
+      "reviewed": "2026-12-27",
+      "status": "reference",
       "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
     },
-    "allergenStatement": "В англоязычных данных Bacardi указаны сульфиты. Русская версия отличается. Уточни состав по маркировке конкретной бутылки."
+    "allergenStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки.",
+    "allergenSource": "https://online.metro-cc.ru/products/0187l-vino-igr-martini-prosekko-bl-sh-303725"
   },
   {
     "id": "martini-brut",
@@ -113,19 +117,21 @@
       "Глера",
       "Пино бьянко"
     ],
-    "blend": "Глера, пино бьянко и другие белые сорта. Сверь выпуск.",
+    "blend": "Глера 50 %, пино бьянко 30 %, другие сорта 20 %",
     "sources": {
       "materials": [
         "https://www.martini.com/products/martini-brut/",
         "https://nesco.ru/product/igristoe_vino_martini_bryut_beloe_sukhoe_0_75_l/",
-        "https://www.bacardilimited.com/nutrition/martini?brand_locale=uk-UA"
+        "https://www.bacardilimited.com/nutrition/martini?brand_locale=uk-UA",
+        "https://www.bystronom.ru/catalog/alkogol/shampanskoe-igristye-vina/igristoe-vino-martini-bryut-11-5-pk-0-75l-159172/"
       ],
       "photo": "https://simplealcohol.com/products/martini-brut-sparkling-wine",
-      "reviewed": "2026-12-26",
-      "status": "check-label",
+      "reviewed": "2026-12-27",
+      "status": "reference",
       "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
     },
-    "allergenStatement": "В англоязычных данных Bacardi указаны сульфиты. Русская версия отличается. Уточни состав по маркировке конкретной бутылки."
+    "allergenStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки.",
+    "allergenSource": "https://www.bystronom.ru/catalog/alkogol/shampanskoe-igristye-vina/igristoe-vino-martini-bryut-11-5-pk-0-75l-159172/"
   },
   {
     "id": "bruni-prosecco",
@@ -222,7 +228,6 @@
     "type": "Игристое вино",
     "color": "Белое",
     "sweetness": "Брют",
-    "lesson": "Проверь год на этикетке. Способ выдержки и крепость выше приведены по разным выпускам.",
     "producer": "Sumarroca",
     "materials": "Белый виноград",
     "production": "Вторичное брожение проходит в бутылке. За время контакта с дрожжевым осадком формируются мелкие пузырьки и ноты хлебной корочки.",
@@ -230,26 +235,45 @@
     "pairing": "Крокеты, хамон, жареные кальмары.",
     "guest": "Испанская кава с мелкими пузырьками и ароматом хлебной корочки. Я бы предложил её к хрустящим закускам.",
     "region": "Каталония, Пенедес",
-    "maturation": "Не менее 20 месяцев по описанию линейки, 24 месяца для урожая 2023 года",
+    "maturation": "Не менее 20 месяцев на осадке. Срок для конкретного урожая указан отдельно.",
     "cocktailNote": "Подойдёт для вариации «Френч 75» на каве. В классическом рецепте используется шампанское.",
     "appellation": "Cava DO",
     "temperature": "7–9 °C",
     "acidity": "Выше средней, цитрусовая",
     "tannins": "Почти неощутимые",
-    "blend": "Макабео, парельяда, шарелло и немного шардоне (2022 и 2023).",
     "sources": {
       "materials": [
         "https://clubsumarroca.com/shop/en/cava/408-brut-reserva.html",
         "https://clubsumarroca.com/shop/en/index.php?controller=attachment&id_attachment=135#page=1"
       ],
       "photo": "https://www.consum.es/guias/vino-espumoso/sumarroca-075l/",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "manufacturer",
       "manufacturer": "https://sumarroca.es/en/product/?pid=408"
     },
     "strength": 12,
     "allergens": [
       "сульфиты"
+    ],
+    "vintages": [
+      {
+        "year": 2023,
+        "strength": 12,
+        "note": "Около 24 месяцев на осадке.",
+        "source": "https://clubsumarroca.com/shop/en/index.php?controller=attachment&id_attachment=135#page=1"
+      },
+      {
+        "year": 2022,
+        "strength": 12,
+        "note": "Не менее 24 месяцев на осадке.",
+        "source": "https://decanter.ru/product/sumarroca-cava-brut-reserva-2022-id260315"
+      }
+    ],
+    "grapes": [
+      "Макабео",
+      "Шарелло",
+      "Парельяда",
+      "Шардоне"
     ]
   },
   {
@@ -298,10 +322,9 @@
     "country": "Испания",
     "type": "Игристое вино",
     "color": "Розовое",
-    "lesson": "Уточни год урожая перед описанием купажа. В Reserva Brut Rosé 2023 цвет даёт пино нуар. Уточни, ждёт ли гость сладости от розового игристого.",
     "producer": "Sumarroca",
     "materials": "Виноград · состав зависит от урожая",
-    "production": "Контакт с кожицей пино нуара придаёт вину розовый цвет. Повторное брожение проходит в бутылке.",
+    "production": "В Reserva Brut Rosé 2023 используют метод saignée. После короткого контакта с кожицей пино нуара часть окрашенного сусла сливают и соединяют с макабео. Вторичное брожение проходит в бутылке.",
     "finish": "Сухое, с малиной и свежей земляникой.",
     "pairing": "Лосось, брускетта с томатами, тартар из тунца.",
     "guest": "У розовой кавы аромат спелой земляники, при этом вкус сухой. Хорошее сочетание с лососем.",
@@ -311,23 +334,35 @@
     "temperature": "7–9 °C",
     "acidity": "Выше средней, ягодная",
     "tannins": "Очень деликатные",
-    "blend": "Для Reserva Brut Rosé 2023 — макабео и пино нуар.",
     "sweetness": "Брют",
     "maturation": "Около 14 месяцев в бутылке на осадке",
     "sources": {
       "materials": [
         "https://clubsumarroca.com/shop/en/sparkling-wine/410-brut-rose.html",
         "https://clubsumarroca.com/shop/en/index.php?controller=attachment&id_attachment=97#page=1",
-        "https://clubsumarroca.com/shop/es/index.php?controller=attachment&id_attachment=96#page=1"
+        "https://clubsumarroca.com/shop/es/index.php?controller=attachment&id_attachment=96#page=1",
+        "https://clubsumarroca.com/shop/es/espumosos/410-brut-rose.html"
       ],
       "photo": "https://somersetwinecompany.com/products/cava-rose-sumarroca",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "manufacturer",
       "manufacturer": "https://sumarroca.es/en/product/?pid=410"
     },
     "strength": 12,
     "allergens": [
       "сульфиты"
+    ],
+    "vintages": [
+      {
+        "year": 2023,
+        "strength": 12,
+        "note": "Reserva Brut Rosé · пино нуар и макабео. Метод saignée.",
+        "source": "https://clubsumarroca.com/shop/en/index.php?controller=attachment&id_attachment=97#page=1"
+      }
+    ],
+    "grapes": [
+      "Пино нуар",
+      "Макабео"
     ]
   },
   {
@@ -440,24 +475,34 @@
     "finish": "Земляника, роза и лёгкая терпкость.",
     "pairing": "Утиная грудка, тунец, ягодный соус.",
     "guest": "У этого розового шампанского насыщенный вкус земляники. Цвет даёт кожица красного винограда.",
-    "maturation": "Для урожая 2019 года — 8 месяцев на тонком осадке и 48 месяцев в бутылке",
     "cocktailNote": "Предложи отдельно, чтобы показать вкус розового шампанского метода saignée.",
     "appellation": "Champagne AOC · Premier Cru",
     "temperature": "9–11 °C",
     "acidity": "Высокая, ягодная",
     "tannins": "Лёгкие, ощутимые для игристого",
     "sweetness": "Брют",
-    "strengthNote": "12,5 %",
     "sources": {
       "materials": [
         "https://visite.champagne-geoffroy.com/en/featured_item/rose-de-saignee-gb/",
         "https://www.saq.com/en/13699797"
       ],
       "photo": "https://sf.flatiron-wines.com/products/rene-geoffroy-champagne-brut-rose-de-saignee-nv-750ml",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label",
       "manufacturer": "https://www.champagne-geoffroy.com/featured_item/rose-de-saignee/"
     },
-    "lesson": "Для урожая 2019 года производитель указывает Extra Brut. Категорию конкретной бутылки сверь с этикеткой."
+    "vintages": [
+      {
+        "year": 2019,
+        "note": "Extra Brut · дозаж 6 г/л. Выдержка 8 месяцев на тонком осадке и 48 месяцев в бутылке. Категорию сверь с этикеткой.",
+        "source": "https://www.champagne-geoffroy.com/featured_item/rose-de-saignee/"
+      },
+      {
+        "year": 2017,
+        "strength": 12.5,
+        "note": "Brut",
+        "source": "https://www.cigarpro.ru/drinks/champagne/rene-geoffroy/geoffroy-rose-de-saignee-brut-premier-cru-750-ml/"
+      }
+    ]
   }
 ]

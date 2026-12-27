@@ -176,47 +176,46 @@
     "pairing": "Устрицы, копчёная рыба, голубой сыр.",
     "guest": "Это ярко дымный виски с острова Айла. За торфом и морской солью появляется немного сладости.",
     "cocktailNote": "Дымный акцент для авторского сауэра. В «Пенициллине» каталога указан Lagavulin 16.",
-    "strengthNote": "40 % у версии 700 мл на сайте Laphroaig. Для выпуска 43 % сверь маркировку.",
     "sources": {
       "materials": [
         "https://www.laphroaig.com/whiskies/10-year-old",
-        "https://www.liquor.com/laphroaig-10-single-malt-whisky-review-8415440"
+        "https://www.liquor.com/laphroaig-10-single-malt-whisky-review-8415440",
+        "https://amwine.ru/catalog/krepkie_napitki/viski/viski_lafroyg_10_let/"
       ],
       "photo": "https://bottlehero.se/products/laphroaig-10-year-old-single-malt-scotch-whisky",
-      "reviewed": "2026-12-26",
-      "status": "check-label",
+      "reviewed": "2026-12-27",
+      "status": "reference",
       "manufacturer": "https://www.laphroaig.com/whiskies/10-year-old"
-    }
+    },
+    "strength": 40
   },
   {
     "id": "macallan-12",
-    "name": "The Macallan 12 Y.O.",
-    "example": "Double Cask",
-    "aliases": "Макаллан Макэллан 12 лет",
-    "about": "Односолодовый виски из Спейсайда. У марки есть несколько двенадцатилетних выпусков с разными сочетаниями бочек.",
-    "taste": "В Double Cask американский и европейский дуб из-под хереса дают ваниль, сухофрукты и пряности.",
-    "service": "Уточни серию на этикетке. Подай в тюльпане без льда, воду предложи отдельно.",
+    "name": "The Macallan Double Cask 12 Y.O.",
+    "aliases": "The Macallan 12 Y.O. Макаллан Макэллан 12 лет Дабл Каск",
+    "about": "Односолодовый виски из Спейсайда с выдержкой 12 лет в бочках из двух видов дуба.",
+    "taste": "В аромате — ваниль, сливочная помадка и цитрусовые цукаты. Во вкусе — ириска, изюм в молочном шоколаде, апельсиновая цедра и мягкие пряности.",
+    "service": "Подай в бокале-тюльпане без льда. Воду предложи отдельно.",
     "country": "Шотландия",
     "age": 12,
     "type": "Односолодовый виски",
     "region": "Спейсайд",
     "producer": "The Macallan",
     "materials": "Ячменный солод",
-    "production": "В версии Double Cask используют американский и европейский дуб, подготовленный хересом. Для другого выпуска уточни сочетание бочек.",
-    "finish": "В Double Cask остаются сладкие специи, дуб и сухофрукты.",
+    "production": "Для выдержки используют бочки из американского и европейского дуба. Перед заливкой виски в обоих типах бочек выдерживают херес в испанском городе Херес-де-ла-Фронтера.",
+    "finish": "Средней продолжительности, со сладковатыми нотами дуба.",
     "pairing": "Финики, шоколад с апельсином, орехи.",
-    "guest": "В версии Double Cask сочетаются ваниль, сухофрукты и тёплые пряности. Могу показать вам этикетку.",
+    "guest": "Если вам нравятся мягкие виски с нотами ириски и апельсиновой цедры, попробуйте двенадцатилетний Double Cask. Американский дуб даёт ваниль, а европейский — сухофрукты и пряности.",
     "cocktailNote": "Для знакомства с бочковой выдержкой предложи чистым.",
-    "strengthNote": "40 % у Double Cask, сверь серию",
-    "lesson": "Сверь название серии на этикетке. Если на бутылке Sherry Oak, расскажи о более выраженных сухофруктах и дубе.",
+    "strength": 40,
     "sources": {
       "materials": [
         "https://www.themacallan.com/en-us/single-malt-scotch-whisky/double-cask-12-years-old",
         "https://www.masterofmalt.com/whiskies/the-macallan/the-macallan-12-year-old-double-cask-whisky/?sku=55069"
       ],
       "photo": "https://www.bodegaaurrera.com.mx/ip/licores-y-destilados/pack-de-6-whisky-the-macallan-single-malt-12-anos-double-cask-700-ml-the-macallan-single-malt-12-anos-double-cask/00080822751453",
-      "reviewed": "2026-12-26",
-      "status": "check-label",
+      "reviewed": "2026-12-27",
+      "status": "manufacturer",
       "manufacturer": "https://www.themacallan.com/en/single-malt-scotch-whisky/double-cask-12-years-old"
     }
   },

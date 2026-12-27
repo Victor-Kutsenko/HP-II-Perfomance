@@ -99,12 +99,40 @@ class BarCatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'allergenStatement'):
             self.load()
 
-    def test_numeric_and_vintage_strength_must_not_overlap(self):
-        wine = next(row for row in self.products if 'strengthEdition' in row)
-        wine['strength'] = 12.5
-        with self.assertRaisesRegex(ValueError, 'strengthEdition'):
+    def test_validate_vintages(self):
+        wine = next(row for row in self.products if row["id"] == "domini-veneti-valpolicella")
+        records = wine["vintages"]
+        first = records[0]
+        for field, value in [("year", records[1]["year"]), ("year", "2024"), ("year", 0),
+                             ("source", "javascript:void(0)"), ("source", ""), ("note", ""),
+                             ("strength", 120), ("strength", True), ("approximate", "да")]:
+            with self.subTest(field=field, value=value):
+                records[0] = {**first, field: value}
+                with self.assertRaises(ValueError):
+                    self.load()
+        records[0] = first
+        self.product["vintages"] = records
+        with self.assertRaisesRegex(ValueError, "vintages"):
             self.load()
-        del wine['strength']
-        wine['strengthEdition']['value'] = 120
-        with self.assertRaisesRegex(ValueError, 'strengthEdition'):
+        del self.product["vintages"]
+        wine["strengthNote"] = "Сверить"
+        with self.assertRaisesRegex(ValueError, "vintages"):
             self.load()
+
+    def test_local_market_data(self):
+        items = {r["id"]: r for group in self.load() for r in group["items"]}
+        for key, strength in [("campari", 25), ("bombay-sapphire", 40), ("laphroaig-10", 40),
+                              ("martini-asti", 7), ("martini-bianco", 14.9), ("martini-fiero", 15)]:
+            self.assertEqual(items[key]["strength"], strength)
+        for key, row in items.items():
+            if key.startswith("martini-"):
+                self.assertIn("E220", row["allergenStatement"])
+                self.assertIn(row["allergenSource"], row["sources"]["materials"])
+            if key.startswith("fruko-schulz") and not key.endswith("-cacao"):
+                self.assertEqual(row["region"], "Санкт-Петербург")
+            if key == "soju" or key.startswith("jinro-"):
+                self.assertIn("Ичхон", row["region"])
+        self.assertIn("барбера", items["ginato"]["materials"])
+        self.assertIn("санджовезе", items["ginato-pompelmo"]["materials"])
+        self.assertEqual(items["domini-veneti-valpolicella"]["sweetness"], "Полусухое")
+        self.assertEqual(items["paddle-creek-sauvignon-blanc"]["sweetness"], "Сухое")

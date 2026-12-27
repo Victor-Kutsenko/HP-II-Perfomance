@@ -1,38 +1,359 @@
 [
   {
     "id": "fruko-schulz",
-    "name": "Fruko Schulz",
-    "assorted": true,
-    "example": "Fruko Schulz Cream",
-    "aliases": "Фруко Шульц",
-    "about": "Чешская линейка ликёров Fruko Schulz. Название марки объединяет фруктовые, кофейные, сливочные и другие варианты.",
-    "taste": "Вкус определяет вторая часть названия. У Coffee ведущая нота кофейная, у Cream — мягкая сливочная.",
-    "service": "Сверь название выпуска. Для Cream предложи рокс со льдом, для Coffee — небольшую ликёрную рюмку.",
+    "name": "Fruko Schulz Amaretto",
+    "aliases": "Фруко Шульц Амаретто миндаль миндальный",
+    "about": "Миндальный ликёр с лёгкой горчинкой и пряным ароматом.",
+    "taste": "Миндальное печенье, цедра лимона, сладкие специи. Во вкусе сладость сочетается с горчинкой миндаля.",
+    "service": "Предложи после ужина в роксе с крупным кубиком льда.",
     "type": "Ликёр",
-    "country": "Чехия",
-    "producer": "Fruko-Schulz",
-    "materials": "Спирт, сахар и вкусовая основа выбранного ликёра",
-    "production": "Сырьё и способ смешивания зависят от выпуска. Перед приготовлением проверь вторую часть названия и наличие сливок.",
-    "finish": "У Coffee — обжаренное кофейное зерно, у Cream — сливочная сладость.",
-    "pairing": "Кофейный ликёр подойдёт к тирамису, сливочный — к ягодам.",
-    "guest": "У этой марки разные ликёры. Вам ближе кофейный аромат или мягкий сливочный вкус?",
-    "region": "Южная Чехия",
-    "cocktailNote": "«Чёрный русский» требует кофейного ликёра. Проверь, что на бутылке указано Coffee.",
-    "strengthNote": "17 % у Cream",
-    "lesson": "Назови вкусы в наличии. Для сливочной версии сверь молочные ингредиенты, если гость уточняет состав.",
+    "country": "Россия",
+    "producer": "Группа «Ладога»",
+    "materials": "Масло горького миндаля, лимонная цедра, корица и гвоздика",
+    "production": "Миндальную основу дополняют настоями цедры и пряностей. Лимон придаёт аромату свежесть, а корица и гвоздика — тёплые ноты. Бренд родом из Чехии. Российский выпуск производят в Санкт-Петербурге.",
+    "finish": "Пряное, с миндальной горчинкой.",
+    "pairing": "Груша, тёмный шоколад, эспрессо.",
+    "guest": "Амаретто напоминает миндальное печенье с корицей. Со льдом сладость ощущается мягче.",
+    "recipeIdeas": [
+      "french-connection",
+      "iba-tiki"
+    ],
+    "strength": 25,
+    "allergenStatement": "Производитель указывает масло горького миндаля. При аллергии на орехи проверь маркировку бутылки.",
     "sources": {
       "materials": [
-        "https://exporters.czechtrade.gov.cz/fruko-schulz-s-r-o",
-        "https://www.frukoshop.cz/fruko-schulz-kremovy-liker-17-0-7-l/"
+        "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_amaretto_gl/",
+        "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-amaretto",
+        "https://www.ladogaspb.ru/about/manufacturer/russia/"
       ],
-      "photo": "https://wineshop.ba/proizvod/fruko-schulz-cream-liqueur/",
-      "reviewed": "2026-12-26",
-      "status": "check-label",
-      "manufacturer": "https://www.frukoshop.cz/fruko-schulz-kremovy-liker-17-0-7-l/"
+      "photo": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_amaretto_gl/",
+      "reviewed": "2026-12-27",
+      "status": "manufacturer",
+      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_amaretto_gl/"
     },
-    "allergens": [
-      "молочный белок и соевый лецитин в версии Cream"
-    ]
+    "region": "Санкт-Петербург"
+  },
+  {
+    "id": "fruko-schulz-blue-curacao",
+    "name": "Fruko Schulz Blue Curaçao",
+    "aliases": "Фруко Шульц Блю Кюрасао Курасао голубой апельсиновый",
+    "about": "Ярко-синий цитрусовый ликёр с ароматом горького апельсина.",
+    "taste": "Апельсиновая кожура и ваниль. Вкус сладкий, с горчинкой цедры.",
+    "service": "Для длинной подачи смешай с лимонным соком и содовой в хайболе со льдом.",
+    "type": "Ликёр",
+    "country": "Россия",
+    "producer": "Группа «Ладога»",
+    "materials": "Горький апельсин лараха, экстракт ванили",
+    "production": "В основе аромата — горький апельсин. Ваниль смягчает его резкие цитрусовые ноты. Бренд родом из Чехии. Российский выпуск производят в Санкт-Петербурге.",
+    "finish": "Цитрусовое, с лёгкой горчинкой.",
+    "pairing": "Лимонный тарт, ананас.",
+    "guest": "У этого синего ликёра вкус горького апельсина. С лимоном получится освежающий кисло-сладкий коктейль.",
+    "cocktailNote": "Подходит для «Голубой лагуны». При замене прозрачного апельсинового ликёра изменит цвет коктейля.",
+    "strength": 24,
+    "sources": {
+      "materials": [
+        "https://www.ladogaspb.ru/catalog/liqueurs/_05_79/",
+        "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-bliu-kiurasao-1",
+        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+      ],
+      "photo": "https://www.ladogaspb.ru/catalog/liqueurs/_05_79/",
+      "reviewed": "2026-12-27",
+      "status": "manufacturer",
+      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/_05_79/"
+    },
+    "region": "Санкт-Петербург"
+  },
+  {
+    "id": "fruko-schulz-coffee",
+    "name": "Fruko Schulz Coffee",
+    "aliases": "Фруко Шульц Кофе кофейный коффи",
+    "about": "Кофейный ликёр с ароматом обжаренных зёрен.",
+    "taste": "Аромат жареного кофе. Вкус сладкий, с оттенками сливок и карамели.",
+    "service": "Подай в роксе со льдом или в маленькой рюмке к десерту.",
+    "type": "Ликёр",
+    "country": "Россия",
+    "producer": "Группа «Ладога»",
+    "materials": "Спиртовая основа, сахар, кофейная ароматическая основа",
+    "production": "Сладкая основа смягчает кофейную горчинку. Сливочная нота во вкусе сама по себе не подтверждает наличие сливок в составе. Бренд родом из Чехии. Российский выпуск производят в Санкт-Петербурге.",
+    "finish": "Обжаренное кофейное зерно.",
+    "pairing": "Тирамису, ванильное мороженое.",
+    "guest": "Если любите кофе с десертом, предложу кофейный ликёр со льдом. В нём есть и сладость, и лёгкая горчинка обжаренного кофе.",
+    "recipeIdeas": [
+      "black-russian"
+    ],
+    "strength": 20,
+    "sources": {
+      "materials": [
+        "https://winecantina.ru/catalog/liqueur/liker-fruko-schulz-coffee-russia-0-7-l/",
+        "https://www.fruko-schulz.com/upload/270503698-chehiya-fruko-shulc.pdf#page=10",
+        "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-kofe-1",
+        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+      ],
+      "photo": "https://winecantina.ru/catalog/liqueur/liker-fruko-schulz-coffee-russia-0-7-l/",
+      "reviewed": "2026-12-27",
+      "status": "manufacturer",
+      "manufacturer": "https://www.fruko-schulz.com/upload/270503698-chehiya-fruko-shulc.pdf#page=10"
+    },
+    "region": "Санкт-Петербург"
+  },
+  {
+    "id": "fruko-schulz-triple-sec",
+    "name": "Fruko Schulz Triple Sec",
+    "aliases": "Фруко Шульц Трипл Сек Триплсек TripleSec апельсиновый",
+    "about": "Прозрачный апельсиновый ликёр крепостью 40 %.",
+    "taste": "Яркая апельсиновая цедра, лимон и немного ванили. За сладостью чувствуется крепость.",
+    "service": "В сауэрах отмеряй точно по рецепту. Ликёр влияет и на сладость, и на крепость.",
+    "type": "Ликёр",
+    "country": "Россия",
+    "producer": "Группа «Ладога»",
+    "materials": "Апельсиновая основа, дистиллят лимонного масла, ваниль",
+    "production": "Апельсиновую ароматическую основу соединяют с цитрусовым дистиллятом и ванильным экстрактом. Ликёр сохраняет прозрачность. Бренд родом из Чехии. Российский выпуск производят в Санкт-Петербурге.",
+    "finish": "Согревающее, с горчинкой цедры.",
+    "pairing": "Тёмный шоколад, апельсиновый тарт.",
+    "guest": "Это крепкий прозрачный ликёр с ароматом апельсиновой цедры. В «Маргарите» он уравновешивает кислоту лайма.",
+    "recipeIdeas": [
+      "margarita",
+      "sidecar",
+      "white-lady",
+      "lemon-drop-martini",
+      "between-the-sheets"
+    ],
+    "strength": 40,
+    "sources": {
+      "materials": [
+        "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_tripl_sek_gl/",
+        "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-tripl-sek",
+        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+      ],
+      "photo": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_tripl_sek_gl/",
+      "reviewed": "2026-12-27",
+      "status": "manufacturer",
+      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_tripl_sek_gl/"
+    },
+    "region": "Санкт-Петербург"
+  },
+  {
+    "id": "fruko-schulz-white-cacao",
+    "name": "Fruko Schulz White Cacao",
+    "aliases": "Фруко Шульц Белый светлый какао вайт крем де какао Crème de Cacao White",
+    "about": "Прозрачный ликёр со вкусом какао для светлых коктейлей.",
+    "taste": "В аромате какао, во вкусе мягкая шоколадная сладость.",
+    "service": "Смешай со сливками и зелёным мятным ликёром в шейкере со льдом.",
+    "type": "Ликёр",
+    "country": "Россия",
+    "producer": "Fruko Schulz",
+    "materials": "Сладкая спиртовая основа, аромат какао. Состав российского выпуска уточни по этикетке.",
+    "production": "Особенность White Cacao — прозрачность при выраженном шоколадном аромате. В «Кузнечике» цвет задаёт мятный ликёр.",
+    "finish": "Сладкое, с лёгкой нотой какао.",
+    "pairing": "Мята, малина, ванильное мороженое.",
+    "guest": "Этот ликёр прозрачный, но на вкус шоколадный. В «Кузнечике» он хорошо сочетается с мятой.",
+    "recipeIdeas": [
+      "grasshopper"
+    ],
+    "example": "чешский выпуск. В баре российский.",
+    "strength": 24,
+    "sources": {
+      "materials": [
+        "https://www.frukoshop.cz/fruko-schulz-creme-de-cacao-liker-24-0-7-l/",
+        "https://www.fruko-schulz.com/upload/270503698-chehiya-fruko-shulc.pdf#page=15"
+      ],
+      "photo": "https://www.frukoshop.cz/fruko-schulz-creme-de-cacao-liker-24-0-7-l/",
+      "reviewed": "2026-12-27",
+      "status": "check-label",
+      "manufacturer": "https://www.frukoshop.cz/fruko-schulz-creme-de-cacao-liker-24-0-7-l/"
+    }
+  },
+  {
+    "id": "fruko-schulz-brown-cacao",
+    "name": "Fruko Schulz Brown Cacao",
+    "aliases": "Фруко Шульц Тёмный коричневый какао браун крем де какао Crème de Cacao Brown",
+    "about": "Тёмный шоколадный ликёр с карамельными нотами.",
+    "taste": "Какао и ваниль в аромате, шоколад и карамель во вкусе.",
+    "service": "Подай со льдом или используй в сливочном коктейле с коньяком.",
+    "type": "Ликёр",
+    "country": "Россия",
+    "producer": "Fruko Schulz",
+    "materials": "Сладкая спиртовая основа, аромат какао. Состав российского выпуска уточни по этикетке.",
+    "production": "У тёмной версии выраженный коричневый цвет. В коктейлях со сливками она придаёт напитку оттенок молочного шоколада.",
+    "finish": "Шоколадное, с карамельной сладостью.",
+    "pairing": "Вишня, банан, эспрессо.",
+    "guest": "У тёмного какао-ликёра вкус шоколада с карамелью. Для десертного коктейля со сливками я бы предложил «Александр».",
+    "recipeIdeas": [
+      "alexander"
+    ],
+    "example": "чешский выпуск. В баре российский.",
+    "strength": 24,
+    "sources": {
+      "materials": [
+        "https://www.frukoshop.cz/fruko-schulz-creme-de-cacao-brown-flavored-24-0-7-l/",
+        "https://www.fruko-schulz.com/upload/270503698-chehiya-fruko-shulc.pdf#page=15"
+      ],
+      "photo": "https://www.frukoshop.cz/fruko-schulz-creme-de-cacao-brown-flavored-24-0-7-l/",
+      "reviewed": "2026-12-27",
+      "status": "check-label",
+      "manufacturer": "https://www.frukoshop.cz/fruko-schulz-creme-de-cacao-brown-flavored-24-0-7-l/"
+    }
+  },
+  {
+    "id": "fruko-schulz-creme-de-cassis",
+    "name": "Fruko Schulz Crème de Cassis",
+    "aliases": "Фруко Шульц Крем де Кассис чёрная смородина смородиновый черносмородиновый",
+    "about": "Насыщенный ликёр из чёрной смородины.",
+    "taste": "Аромат спелой чёрной смородины. Густой сладкий вкус с ягодной кислинкой.",
+    "service": "Для «Кира» налей ликёр в винный бокал и долей охлаждённое сухое белое вино.",
+    "type": "Ликёр",
+    "country": "Россия",
+    "producer": "Группа «Ладога»",
+    "materials": "Экстракт чёрной смородины, лимонная цедра, спирт и вода",
+    "production": "Экстракт чёрной смородины соединяют с настоем лимонной корки. Цедра подчёркивает свежесть ягод. Бренд родом из Чехии. Российский выпуск производят в Санкт-Петербурге.",
+    "finish": "Ягодное, слегка терпкое.",
+    "pairing": "Чизкейк, тёмный шоколад.",
+    "guest": "Если вам нравится чёрная смородина, попробуйте «Кир». Смородиновый ликёр добавит сухому белому вину яркий ягодный вкус.",
+    "recipeIdeas": [
+      "kir",
+      "russian-spring-punch"
+    ],
+    "strength": 19,
+    "sources": {
+      "materials": [
+        "https://www.ladogaspb.ru/catalog/liqueurs/_05_78/",
+        "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-krem-de-kassis",
+        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+      ],
+      "photo": "https://www.ladogaspb.ru/catalog/liqueurs/_05_78/",
+      "reviewed": "2026-12-27",
+      "status": "manufacturer",
+      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/_05_78/"
+    },
+    "region": "Санкт-Петербург"
+  },
+  {
+    "id": "fruko-schulz-green-mint",
+    "name": "Fruko Schulz Green Mint",
+    "aliases": "Фруко Шульц Зелёная мята мятный грин минт ментол",
+    "about": "Зелёный ликёр с выраженным ароматом перечной мяты.",
+    "taste": "Перечная мята, сладость и ощутимая ментоловая прохлада.",
+    "service": "Охлади перед подачей. Для «Кузнечика» взбей с белым какао-ликёром и сливками.",
+    "type": "Ликёр",
+    "country": "Россия",
+    "producer": "Группа «Ладога»",
+    "materials": "Дистиллят перечной мяты, ароматическая основа",
+    "production": "Дистиллят из листьев перечной мяты дополняют мятной ароматической основой. В коктейле ликёр даёт и цвет, и прохладный вкус. Бренд родом из Чехии. Российский выпуск производят в Санкт-Петербурге.",
+    "finish": "Освежающее, с долгой мятной нотой.",
+    "pairing": "Тёмный шоколад, клубника.",
+    "guest": "У этого ликёра яркая мятная свежесть. В сочетании со сливками и какао он напоминает мятное мороженое.",
+    "recipeIdeas": [
+      "grasshopper"
+    ],
+    "strength": 24,
+    "sources": {
+      "materials": [
+        "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_zelenaya_myata/",
+        "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-zelenaia-miata",
+        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+      ],
+      "photo": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_zelenaya_myata/",
+      "reviewed": "2026-12-27",
+      "status": "manufacturer",
+      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_zelenaya_myata/"
+    },
+    "region": "Санкт-Петербург"
+  },
+  {
+    "id": "fruko-schulz-cherry-brandy",
+    "name": "Fruko Schulz Cherry Brandy",
+    "aliases": "Фруко Шульц Черри бренди вишня вишнёвый",
+    "about": "Вишнёвый ликёр на коньячной основе с тонким цветочным ароматом.",
+    "taste": "Спелая вишня, лёгкая нота розы и мягкое тепло коньяка.",
+    "service": "Предложи в рюмке после ужина или в роксе со льдом.",
+    "type": "Ликёр",
+    "country": "Россия",
+    "producer": "Группа «Ладога»",
+    "materials": "Коньяк, вишнёвый сок, ароматические экстракты",
+    "production": "Сок из мякоти вишни соединяют с коньяком. Экстракт розы сорта Cherry Brandy придаёт аромату цветочный оттенок. Бренд родом из Чехии. Российский выпуск производят в Санкт-Петербурге.",
+    "finish": "Сладкое, с сочной вишнёвой нотой.",
+    "pairing": "Шоколадный фондан, вишнёвый пирог.",
+    "guest": "Это сладкий вишнёвый ликёр на коньяке. В аромате можно уловить лёгкую ноту розы.",
+    "recipeIdeas": [
+      "remember-the-maine"
+    ],
+    "strength": 25,
+    "sources": {
+      "materials": [
+        "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_cherri_brendi/",
+        "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-cherri-brendi",
+        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+      ],
+      "photo": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_cherri_brendi/",
+      "reviewed": "2026-12-27",
+      "status": "manufacturer",
+      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_cherri_brendi/"
+    },
+    "region": "Санкт-Петербург"
+  },
+  {
+    "id": "fruko-schulz-peach",
+    "name": "Fruko Schulz Peach",
+    "aliases": "Фруко Шульц Персик персиковый пич",
+    "about": "Фруктовый ликёр с ароматом спелого персика и цитрусовым оттенком.",
+    "taste": "Сочный жёлтый персик и лёгкий аромат лимонной кожуры.",
+    "service": "Для лёгкой подачи добавь содовую и лёд, укрась ломтиком лимона.",
+    "type": "Ликёр",
+    "country": "Россия",
+    "producer": "Группа «Ладога»",
+    "materials": "Персиковый дистиллят, лимонная цедра, ароматическая основа",
+    "production": "Персиковый аромат дополняют цитрусовыми нотами лимонной цедры. Они придают свежесть сладкому фруктовому вкусу. Бренд родом из Чехии. Российский выпуск производят в Санкт-Петербурге.",
+    "finish": "Мягкое, фруктовое.",
+    "pairing": "Фруктовый тарт, йогуртовый десерт.",
+    "guest": "Если хочется чего-то фруктового, могу приготовить персиковый ликёр с содовой и лимоном.",
+    "cocktailNote": "Подходит для персикового хайбола. В классическом «Беллини» используется персиковое пюре.",
+    "strength": 20,
+    "sources": {
+      "materials": [
+        "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_persik/",
+        "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-persik",
+        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+      ],
+      "photo": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_persik/",
+      "reviewed": "2026-12-27",
+      "status": "manufacturer",
+      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_persik/"
+    },
+    "region": "Санкт-Петербург"
+  },
+  {
+    "id": "fruko-schulz-apricot-brandy",
+    "name": "Fruko Schulz Apricot Brandy",
+    "aliases": "Фруко Шульц Априкот бренди абрикос абрикосовый",
+    "about": "Абрикосовый ликёр на коньячной основе с миндальной нотой.",
+    "taste": "Спелый абрикос, сладкая мякоть и лёгкая миндальная горчинка.",
+    "service": "Предложи после ужина или смешай с джином и кальвадосом для коктейля «Лицо ангела».",
+    "type": "Ликёр",
+    "country": "Россия",
+    "producer": "Группа «Ладога»",
+    "materials": "Абрикосовый дистиллят, французский коньяк, эссенция масла горького миндаля",
+    "production": "Абрикосовый дистиллят смешивают с коньяком. Эссенция горького миндаля добавляет аромат фруктовой косточки. Бренд родом из Чехии. Российский выпуск производят в Санкт-Петербурге.",
+    "finish": "Фруктовое, с оттенком абрикосовой косточки.",
+    "pairing": "Абрикосовый тарт, выдержанный сыр.",
+    "guest": "В этом ликёре яркий абрикос сочетается с коньяком и лёгкой миндальной нотой.",
+    "recipeIdeas": [
+      "angel-face",
+      "paradise"
+    ],
+    "strength": 24,
+    "allergenStatement": "Производитель указывает эссенцию масла горького миндаля. При аллергии на орехи проверь маркировку бутылки.",
+    "sources": {
+      "materials": [
+        "https://www.ladogaspb.ru/catalog/liqueurs/_07_17/",
+        "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-abrikos-brendi",
+        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+      ],
+      "photo": "https://www.ladogaspb.ru/catalog/liqueurs/_07_17/",
+      "reviewed": "2026-12-27",
+      "status": "manufacturer",
+      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/_07_17/"
+    },
+    "region": "Санкт-Петербург"
   },
   {
     "id": "baileys",

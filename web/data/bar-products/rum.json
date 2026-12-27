@@ -35,9 +35,9 @@
     "taste": "Патока, тёмный шоколад и пряности.",
     "service": "Для хайбола используй высокий бокал, лёд и имбирный эль. Для чистой подачи предложи рокс.",
     "type": "Напиток на основе рома",
-    "producer": "Завод и адрес розлива требуют сверки",
+    "producer": "ООО «Тульский винокуренный завод 1911» · выпуск 250 мл",
     "materials": "Тёмный ром, пряные компоненты",
-    "production": "Для Black используют тёмную ромовую основу. По цвету напитка нельзя определить срок выдержки.",
+    "production": "Для Black используют тёмную ромовую основу. По цвету напитка нельзя определить срок выдержки. Адрес завода — ул. Заводская, 10. В реестре указан выпуск 250 мл. Для другой партии проверь изготовителя на этикетке.",
     "finish": "Тёмная карамель с пряной горчинкой.",
     "pairing": "Горький шоколад, копчёные рёбра.",
     "guest": "У тёмной версии есть ноты патоки и шоколада. Если хотите напиток со специями, предложу его с имбирным элем.",
@@ -47,13 +47,15 @@
     "sources": {
       "materials": [
         "https://hhall.ru/product/rom-oakheart-original-black/",
-        "https://megamarket.ru/catalog/details/rom-oakheart-black-35-07-l-700009210187/"
+        "https://megamarket.ru/catalog/details/rom-oakheart-black-35-07-l-700009210187/",
+        "https://tvz1911.ru/contacts/",
+        "https://expertkachestvo.ru/old.reestr-sertifikatov/?DATE_ACTIVE_FROM=12.2026"
       ],
       "photo": "https://magnumvino.ru/catalog/id/649629/",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label"
     },
-    "regionNote": "Сверить по этикетке"
+    "region": "Тульская область, Кимовский район, посёлок Пронь"
   },
   {
     "id": "oakheart-white",
@@ -63,9 +65,9 @@
     "taste": "Лёгкие тропические фрукты и сладость мелассы.",
     "service": "Подай в высоком бокале со льдом, содовой и лаймом.",
     "type": "Напиток на основе рома",
-    "producer": "Завод и адрес розлива требуют сверки",
+    "producer": "ООО «Тульский винокуренный завод 1911» · выпуск 700 мл",
     "materials": "Белый ром, вода",
-    "production": "Основу готового напитка составляет белый ром. При расчёте коктейля учитывай крепость именно этой версии.",
+    "production": "Основу готового напитка составляет белый ром. При расчёте коктейля учитывай крепость именно этой версии. Адрес завода — ул. Заводская, 10. Данные о заводе относятся к бутылке 700 мл.",
     "finish": "Лёгкое, с тропической сладостью.",
     "pairing": "Кальмар на гриле, креветки с лаймом.",
     "guest": "Светлая версия мягкая, с лёгкими тропическими нотами. Лайм хорошо освежит её вкус.",
@@ -76,13 +78,14 @@
     "sources": {
       "materials": [
         "https://gradusi.net/catalog/product/oakkhart-oridzhinal-uayt-s-romo-kokteyl-35-0-7l-rossiya-51842-1dd68aca-a1f2-11f1-a6f7-00155d007f05",
-        "https://megamarket.ru/catalog/details/kokteyl-oakheart-original-white-na-osnove-roma-07-l-100075395832/"
+        "https://megamarket.ru/catalog/details/kokteyl-oakheart-original-white-na-osnove-roma-07-l-100075395832/",
+        "https://tvz1911.ru/contacts/"
       ],
       "photo": "https://magnumvino.ru/catalog/id/649630/",
-      "reviewed": "2026-12-26",
-      "status": "check-label"
+      "reviewed": "2026-12-27",
+      "status": "reference"
     },
-    "regionNote": "Сверить по этикетке"
+    "region": "Тульская область, Кимовский район, посёлок Пронь"
   },
   {
     "id": "angostura-tamboo",

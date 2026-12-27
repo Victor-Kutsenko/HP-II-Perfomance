@@ -21,6 +21,7 @@ def render(groups):
             official = refs.get("manufacturer")
             links = [f"[Производитель]({official})"] if official else []
             links.extend(f"[Источник {i}]({url})" for i, url in enumerate(refs["materials"], 1) if url != official)
+            links.extend(f'[{v["year"]}]({v["source"]})' for v in item.get("vintages", []))
             name = item["name"].replace("|", "&#124;")
             lines.append(f"| {name} | {' · '.join(links)} | [Фото]({refs['photo']}) | "
                          f"{refs['reviewed']} | {STATUSES[refs['status']]} |")

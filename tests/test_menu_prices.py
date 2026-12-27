@@ -15,6 +15,15 @@ class PriceTests(unittest.TestCase):
         self.assertEqual(expanded['brancamenta'], [(40, 540)])
         self.assertEqual(expand_ranges({'jinropeach': [(40, 490)]}, items), {'jinropeach': [(40, 490)]})
 
+    def test_fruko_range_preserves_individual_prices(self):
+        from scripts.bar_catalog import load_bar_menu
+        items = [item for group in load_bar_menu() for item in group['items']]
+        prices = expand_ranges({'frukoschulz': [(40, 390)], 'frukoschulzcoffee': [(40, 440)]}, items)
+        self.assertEqual(len(prices), 11)
+        self.assertEqual(prices['frukoschulzcoffee'], [(40, 440)])
+        self.assertEqual(prices['frukoschulzcremedecassis'], [(40, 390)])
+        self.assertNotIn('frukoschulz', prices)
+
     def test_menu_short_names_match_specific_bottles(self):
         from scripts.bar_catalog import load_bar_menu
         items = [item for group in load_bar_menu() for item in group['items']]
@@ -75,7 +84,9 @@ class PriceTests(unittest.TestCase):
     def test_old_spellings_still_identify_the_same_products(self):
         from scripts.check_menu import normalize
         for old, new in [('Sarti Rose', 'Sarti Rosa'), ('Espolon Anejo', 'Espolòn Añejo'),
-                         ('The Macallan 12', 'The Macallan 12 Y.O.'),
+                         ('Macallan 12', 'The Macallan Double Cask 12 Y.O.'),
+                         ('The Macallan 12', 'The Macallan Double Cask 12 Y.O.'),
+                         ('The Macallan 12 Y.O.', 'The Macallan Double Cask 12 Y.O.'),
                          ('Henri Borgeois "La Demoiselle De Bourgeois"', 'Henri Bourgeois La Demoiselle de Bourgeois'),
                          ('Geoffrey "Rose de Saignee"', 'Geoffroy Rosé de Saignée')]:
             self.assertEqual(normalize(old), normalize(new))

@@ -21,19 +21,20 @@
       "clover-club"
     ],
     "country": "Великобритания",
-    "strengthNote": "40 % в каталоге Великобритании, 47 % в каталоге Индии",
     "sources": {
       "materials": [
         "https://www.primavine.com/spirits/gin/bombay-sapphire/",
         "https://shop.bombaysapphire.com/collections/all-gin/products/bombay-sapphire",
         "https://kwv.co.za/wp-content/uploads/2025/10/BombaySapphire_FS_2025.pptx.pdf#page=1",
-        "https://www.bacardilimited.com/nutrition/bombay-sapphire?brand_locale=en-IN"
+        "https://www.bacardilimited.com/nutrition/bombay-sapphire?brand_locale=en-IN",
+        "https://amwine.ru/catalog/krepkie_napitki/dzhin/bombay_sapphire_gin_07/"
       ],
       "photo": "https://thewinebox.biz/product/bombay-sapphire-gin-1l-2/",
-      "reviewed": "2026-12-26",
-      "status": "check-label",
+      "reviewed": "2026-12-27",
+      "status": "reference",
       "manufacturer": "https://shop.bombaysapphire.com/collections/gin/products/bombay-sapphire"
-    }
+    },
+    "strength": 40
   },
   {
     "id": "gin-mare",
@@ -76,8 +77,8 @@
     "type": "Джин",
     "country": "Италия",
     "producer": "Ginato",
-    "materials": "Можжевельник, виноград, гранат",
-    "production": "В Равенне для этого выпуска соединяют виноградную основу с можжевельником и гранатом. Гранат даёт характерную терпкость.",
+    "materials": "Можжевельник, виноград барбера, гранат",
+    "production": "В Равенне для этого выпуска соединяют дистиллят из винограда барбера с можжевельником и гранатом. Гранат даёт характерную терпкость.",
     "finish": "Лёгкая гранатовая терпкость и сухая хвойная нота.",
     "pairing": "Утка с ягодным соусом, салат с мягким сыром и гранатом.",
     "guest": "Если любите сочные ягоды с кислинкой, попробуйте джин с гранатом. В конце у него остаётся лёгкая терпкость.",
@@ -91,14 +92,14 @@
     "sources": {
       "materials": [
         "https://www.distillersdirect.com/products/ginato-melograno-gin-70cl",
-        "https://kirkergreer.com/products/ginato-gin"
+        "https://kirkergreer.com/products/ginato-gin",
+        "https://www.nesco.ru/product/dzhin_dzhinato_melograno_0_7l/"
       ],
       "photo": "https://www.hancocks.co.nz/pdf/69103.pdf",
-      "reviewed": "2026-12-26",
-      "status": "check-label",
+      "reviewed": "2026-12-27",
+      "status": "reference",
       "manufacturer": "https://kirkergreer.com/products/ginato-gin"
-    },
-    "lesson": "Сорт винограда сверь по этикетке конкретной бутылки. Описания поставщиков различаются."
+    }
   },
   {
     "id": "ginato-pompelmo",
@@ -110,8 +111,8 @@
     "type": "Джин",
     "country": "Италия",
     "producer": "Ginato",
-    "materials": "Можжевельник, виноград, цедра розового грейпфрута",
-    "production": "К виноградной основе и можжевельнику добавляют цедру сицилийского розового грейпфрута. Аромат цитруса дают эфирные масла кожуры.",
+    "materials": "Можжевельник, виноград санджовезе, цедра розового грейпфрута",
+    "production": "К дистилляту из винограда санджовезе и можжевельнику добавляют цедру сицилийского розового грейпфрута. Аромат цитруса дают эфирные масла кожуры.",
     "finish": "Грейпфрутовая горчинка и свежая хвоя.",
     "pairing": "Креветки на гриле, салат с фенхелем и апельсином.",
     "guest": "Это джин с розовым грейпфрутом. В аромате много свежей цедры, а в конце остаётся приятная горчинка.",
@@ -125,14 +126,14 @@
     "sources": {
       "materials": [
         "https://www.masterofmalt.com/gin/ginato/ginato-pompelmo-43-gin/",
-        "https://kirkergreer.com/products/ginato-gin"
+        "https://kirkergreer.com/products/ginato-gin",
+        "https://www.nesco.ru/product/dzhin_dzhinato_pompelmo_0_7l/"
       ],
       "photo": "https://www.hancocks.co.nz/pdf/69101.pdf",
-      "reviewed": "2026-12-26",
-      "status": "check-label",
+      "reviewed": "2026-12-27",
+      "status": "reference",
       "manufacturer": "https://kirkergreer.com/products/ginato-gin"
-    },
-    "lesson": "Сорт винограда сверь по этикетке конкретной бутылки. Описания поставщиков различаются."
+    }
   },
   {
     "id": "ukiyo",

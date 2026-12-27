@@ -143,7 +143,7 @@ test('group changes keep compatible filters and expose removable chips even when
   await page.selectOption('#bar-serving', 'Бокал');
   await page.click('#bar-filters summary');
   await page.selectOption('#bar-group', 'Алкоголь');
-  await expect(page.locator('#bar-count')).toHaveText('58 из 58');
+  await expect(page.locator('#bar-count')).toHaveText('68 из 68');
   await page.reload();
   await expect(page.locator('#bar-serving')).toHaveValue('');
   await page.click('#bar-filters summary');
@@ -169,7 +169,7 @@ test('all bottle lessons have a profile and serving guide, including fortified w
       guest: labels('blockquote')[0], drinks: labels('.bar-menu__cocktails p')[0]
     };
   }));
-  expect(lessons).toHaveLength(89);
+  expect(lessons).toHaveLength(99);
   expect(lessons.filter(item => item.facts.includes('Танины'))).toHaveLength(33);
   for (const lesson of lessons) {
     expect(lesson.facts, lesson.name).toEqual(expect.arrayContaining([
@@ -240,9 +240,9 @@ test('filtered list and count follow changes in another tab', async ({page, cont
   const star = '[data-favorite="bar:ginato"]';
   await page.click(star);
   await page.click('#bar-favorites');
-  await expect(page.locator('#bar-count')).toHaveText('1 из 89');
+  await expect(page.locator('#bar-count')).toHaveText('1 из 99');
   await other.click(star);
-  await expect(page.locator('#bar-count')).toHaveText('0 из 89');
+  await expect(page.locator('#bar-count')).toHaveText('0 из 99');
   await expect(page.locator(star)).toBeHidden();
 });
 
@@ -274,4 +274,52 @@ test('vintage strengths are opt-in and allergen information has a source', async
   const block = page.locator('#bar-lesson .bar-allergens');
   await expect(block).toContainText('молоко');
   await expect(block.locator('a')).toHaveAttribute('href', /^https:\/\/www.baileys.com\//);
+});
+
+test('Fruko flavors and the confirmed Macallan strength are searchable', async ({page}) => {
+  await page.goto('/bar-menu/');
+  const cards = page.locator('.bar-menu-item__card:visible');
+  await page.fill('#bar-search', 'Фруко Шульц');
+  await expect(cards).toHaveCount(11);
+  for (const [query, name] of [['TripleSec', 'Triple Sec'], ['Крем де Кассис', 'Crème de Cassis'],
+    ['Blue Curacao', 'Blue Curaçao'], ['какао браун', 'Brown Cacao']]) {
+    await page.fill('#bar-search', query);
+    await expect(cards.locator('strong')).toHaveText(['Fruko Schulz ' + name]);
+  }
+  await page.fill('#bar-search', 'Macallan 12');
+  await page.click('#bar-filters summary');
+  await page.selectOption('#bar-strength', '40');
+  await expect(cards.locator('strong')).toHaveText(['The Macallan Double Cask 12 Y.O.']);
+  await page.selectOption('#bar-strength', '24');
+  await page.fill('#bar-search', 'Fruko Cacao');
+  await expect(cards.locator('strong')).toHaveText(['Fruko Schulz White Cacao', 'Fruko Schulz Brown Cacao']);
+});
+
+test('vintages share one card and only listed strengths are filterable', async ({page}) => {
+  await page.goto('/bar-menu/');
+  const wine = page.locator('[data-id="domini-veneti-valpolicella"]');
+  await page.click('#bar-filters summary');
+  await page.selectOption('#bar-group', 'Винная карта');
+  await page.selectOption('#bar-strength', '12.5');
+  await expect(wine).toBeHidden();
+  await page.check('#bar-editions');
+  await expect(wine).toBeVisible();
+  await page.selectOption('#bar-strength', '13');
+  await expect(wine).toBeVisible();
+  await wine.locator('.bar-menu-item__card').click();
+  const dialog = page.locator('#bar-lesson');
+  await expect(dialog.locator('.bar-menu__profile')).toContainText('12,5–13 %');
+  const vintages = dialog.locator('.bar-menu__vintages');
+  await expect(vintages.locator('dl')).toBeHidden();
+  await vintages.locator('summary').click();
+  await expect(vintages.locator('dt')).toHaveText(['2025', '2024', '2023']);
+  await expect(vintages.locator('dd')).toContainText(['12,5 %', '12,5 %', '13 %']);
+  await expect(vintages.locator('a')).toHaveCount(3);
+  await page.setViewportSize({width:320, height:680});
+  expect(await vintages.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await page.keyboard.press('Escape');
+  await page.goto('/bar-menu/#martini-asti');
+  await expect(dialog.locator('.bar-menu__vintages')).toHaveCount(0);
+  await expect(dialog.locator('.bar-allergens')).toContainText('E220');
+  await expect(dialog.locator('.bar-allergens a')).toHaveAttribute('href', /^https:\/\/magnit\.ru\//);
 });

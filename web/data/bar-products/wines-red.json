@@ -27,16 +27,27 @@
     "temperature": "16–18 °C",
     "acidity": "Выше средней, вишнёвая",
     "tannins": "Средние, заметные",
-    "strengthNote": "13 %",
     "sources": {
       "materials": [
         "https://www.distillersdirect.com/products/conti-serristori-chianti-75cl",
         "https://www.gruppoitalianovini.it/en/brand/conti-serristori/vini/le-selezioni-del-chianti/chianti-docg-67816-06"
       ],
       "photo": "https://www.perekrestok.ru/cat/2/p/vino-conti-serristori-chianti-docg-krasnoe-suhoe-13-750ml-3435887",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label"
-    }
+    },
+    "vintages": [
+      {
+        "year": 2024,
+        "strength": 13,
+        "source": "https://moivinoteki.ru/item/conti-serristori-chianti-2.htm"
+      },
+      {
+        "year": 2023,
+        "strength": 13,
+        "source": "https://moivinoteki.ru/item/conti-serristori-chianti-2.htm"
+      }
+    ]
   },
   {
     "id": "tracer-pinot-noir",
@@ -66,16 +77,27 @@
     "temperature": "14–16 °C",
     "acidity": "Средняя, мягкая",
     "tannins": "Слабые, округлые",
-    "strengthNote": "11,5 % · 2021",
     "lesson": "Предложи к птице гостю, который хочет мягкое красное по бокалам. Для сухой версии сравни с Paddle Creek.",
     "sources": {
       "materials": [
         "https://simplewine.ru/catalog/product/tracer_pinot_noir_2021_075_143552/"
       ],
       "photo": "https://gde-vino.ru/wine/les-grands-chais-de-france-tracer-pinot-noir-weinkellerei-hechtsheim-2024-104938/",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label"
-    }
+    },
+    "vintages": [
+      {
+        "year": 2024,
+        "strength": 11.5,
+        "source": "https://moivinoteki.ru/item/tracer-pinot-noir.htm"
+      },
+      {
+        "year": 2021,
+        "strength": 11.5,
+        "source": "https://simplewine.ru/catalog/product/tracer_pinot_noir_2021_075_143552/"
+      }
+    ]
   },
   {
     "id": "crab-more-zinfandel",
@@ -105,15 +127,21 @@
     "temperature": "16–18 °C",
     "acidity": "Средняя",
     "tannins": "Умеренные, мягкие",
-    "strengthNote": "13 % · 2024",
     "sources": {
       "materials": [
         "https://vinnayagramota.ru/vino/vino-crab--more-zinfandel-2024"
       ],
       "photo": "https://simplewine.ru/catalog/product/crab_more_zinfandel_075_155253/",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label"
-    }
+    },
+    "vintages": [
+      {
+        "year": 2024,
+        "strength": 13,
+        "source": "https://vinnayagramota.ru/vino/vino-crab--more-zinfandel-2024"
+      }
+    ]
   },
   {
     "id": "paddle-creek-pinot-noir",
@@ -184,17 +212,35 @@
     "temperature": "14–16 °C",
     "acidity": "Освежающая, выше средней",
     "tannins": "Лёгкие, мягкие",
-    "strengthNote": "13 % · 2023",
-    "lesson": "В меню указано полусухое вино. В описании урожая 2023 года встречается сухой стиль. Перед рекомендацией проверь маркировку на бутылке.",
     "sources": {
       "materials": [
         "https://shop.dominiveneti.it/product/valpolicella-doc-classico/",
         "https://alivini.com/wp-content/uploads/product_pdf/B2400147-TS.pdf#page=1"
       ],
       "photo": "https://www.culinaria-shop.com/wein-prosecco/wein-aus-venetien/rotwein-venetien/24925/valpolicella-classico-doc-domini-veneti-0-75l-13-2023-negrar",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label"
-    }
+    },
+    "vintages": [
+      {
+        "year": 2025,
+        "strength": 12.5,
+        "note": "Полусухое",
+        "source": "https://simplewine.ru/catalog/product/valpolicella_classico_2025_075_163399/"
+      },
+      {
+        "year": 2024,
+        "strength": 12.5,
+        "note": "Полусухое",
+        "source": "https://winecantina.ru/catalog/vino/vino-domini-veneti-valpolicella-classico-doc-2024/"
+      },
+      {
+        "year": 2023,
+        "strength": 13,
+        "note": "Полусухое",
+        "source": "https://winecantina.ru/catalog/vino/vino-domini-veneti-valpolicella-classico-doc-2023/"
+      }
+    ]
   },
   {
     "id": "luigi-bosca-malbec",
@@ -217,7 +263,6 @@
     "finish": "Продолжительное, с тёмной сливой и пряностями.",
     "pairing": "Стейк, томлёная говядина, баранина.",
     "guest": "Мальбек из Мендосы с плотным вкусом сливы и вишни. У него заметная, но мягкая терпкость, поэтому он хорошо подходит к стейку.",
-    "maturation": "Урожай 2025 года — 12 месяцев во французском дубе",
     "recipeIdeas": [
       "new-york-sour"
     ],
@@ -230,15 +275,18 @@
         "https://luigibosca.com/wp-content/uploads/2026/04/LB_Malbec-2025_EN.pdf#page=1"
       ],
       "photo": "https://www.viavinum.com.br/vinho-luigi-bosca-malbec-750ml",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label",
       "manufacturer": "https://luigibosca.com/wp-content/uploads/2026/04/LB_Malbec-2025_ES.pdf#page=1"
     },
-    "strengthEdition": {
-      "value": 13.4,
-      "vintage": 2025,
-      "approximate": false
-    }
+    "vintages": [
+      {
+        "year": 2025,
+        "strength": 13.4,
+        "note": "12 месяцев во французском дубе",
+        "source": "https://luigibosca.com/wp-content/uploads/2026/04/LB_Malbec-2025_ES.pdf#page=1"
+      }
+    ]
   },
   {
     "id": "two-hands-angels-share",
@@ -261,7 +309,6 @@
     "finish": "Долгое, с тёмной сливой, ежевикой и перцем.",
     "pairing": "Пряная баранина, мясо на углях, выдержанный чеддер.",
     "guest": "Это насыщенный австралийский шираз. В нём много тёмных ягод, немного перца и шелковистая терпкость.",
-    "maturation": "Урожай 2025 года — 14 месяцев во французском дубе",
     "recipeIdeas": [
       "new-york-sour"
     ],
@@ -274,15 +321,23 @@
         "https://twohandswines.com/collections/latest-releases/products/2025-angels-share-mclaren-vale-shiraz"
       ],
       "photo": "https://www.adegaonline.com.br/collections/promocoes/products/two-hands-angels-share-mclaren-vale-shiraz-1",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label",
       "manufacturer": "https://twohandswines.com/collections/latest-releases/products/2025-angels-share-mclaren-vale-shiraz"
     },
-    "strengthEdition": {
-      "value": 14.2,
-      "vintage": 2025,
-      "approximate": false
-    }
+    "vintages": [
+      {
+        "year": 2025,
+        "strength": 14.2,
+        "note": "14 месяцев во французском дубе",
+        "source": "https://twohandswines.com/collections/latest-releases/products/2025-angels-share-mclaren-vale-shiraz"
+      },
+      {
+        "year": 2024,
+        "strength": 14.2,
+        "source": "https://simplewine.ru/catalog/product/angel_s_share_2024_075_161868/"
+      }
+    ]
   },
   {
     "id": "donnafugata-sul-vulcano",
@@ -305,7 +360,6 @@
     "finish": "Долгое, с кислой вишней, пряностями и минеральной нотой.",
     "pairing": "Баранина, баклажаны на гриле, рагу из грибов.",
     "guest": "Это красное со склонов Этны. Цвет довольно светлый, а во вкусе яркая вишнёвая свежесть и ощутимая терпкость.",
-    "maturation": "Урожай 2022 года — около 18 месяцев в ёмкостях и дубовых бочках, затем не менее 18 месяцев в бутылке",
     "cocktailNote": "Предложи отдельно, чтобы показать характер вин с Этны.",
     "appellation": "Etna Rosso DOC",
     "temperature": "16–18 °C",
@@ -316,17 +370,25 @@
         "https://www.donnafugata.it/en/product/sul-vulcano-rosso/"
       ],
       "photo": "https://www.saq.com/fr/13744586",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label",
       "manufacturer": "https://www.donnafugata.it/en/product/sul-vulcano-rosso/"
     },
     "allergens": [
       "сульфиты"
     ],
-    "strengthEdition": {
-      "value": 14,
-      "vintage": 2022,
-      "approximate": false
-    }
+    "vintages": [
+      {
+        "year": 2022,
+        "strength": 14,
+        "note": "около 18 месяцев в ёмкостях и дубовых бочках, затем не менее 18 месяцев в бутылке",
+        "source": "https://www.foliowine.com/wp-content/uploads/2026/03/donnafugata-sul-vulcano-rosso-2022-ts.pdf#page=1"
+      },
+      {
+        "year": 2021,
+        "strength": 14.5,
+        "source": "https://simplewine.ru/catalog/product/sul_vulcano_etna_rosso_2021_075_159101/"
+      }
+    ]
   }
 ]

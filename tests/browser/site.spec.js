@@ -301,7 +301,7 @@ test('bar menu filters, opens bottle training and keeps house tinctures in prepa
   await page.click('.header__toggle');
   await page.getByRole('link', {name: 'Меню бара'}).click();
   const cards = page.locator('.bar-menu-item__card:visible');
-  await expect(cards).toHaveCount(89);
+  await expect(cards).toHaveCount(99);
   await page.fill('#bar-search', 'мартини');
   await expect(cards).toHaveCount(7);
   const fiero = cards.filter({hasText: 'Martini Fiero'});
@@ -334,7 +334,7 @@ test('wine and fortified wine show the right prices for each serving', async ({p
   await page.goto('/bar-menu/');
   const cards = page.locator('.bar-menu-item__card:visible');
   await page.selectOption('#bar-group', {label: 'Алкоголь'});
-  await expect(cards).toHaveCount(58);
+  await expect(cards).toHaveCount(68);
   await expect(page.locator('.bar-menu__section:visible h2')).toHaveText('Алкоголь');
   await expect(cards.filter({hasText: '80 мл'})).toHaveCount(2);
   await page.fill('#bar-search', 'портвейн');

@@ -86,16 +86,33 @@ class StaticSite(unittest.TestCase):
                     self.assertNotIn("assorted", items[name])
                     self.assertNotIn("example", items[name])
 
+    def test_confirmed_bar_bottles(self):
+        from scripts.bar_catalog import load_bar_menu
+        items = {r["id"]: r for group in load_bar_menu() for r in group["items"]}
+        self.assertEqual(items["macallan-12"]["strength"], 40)
+        flavors = {r["name"].removeprefix("Fruko Schulz "): r for key, r in items.items()
+                   if key.startswith("fruko-schulz")}
+        self.assertEqual(set(flavors), {"Amaretto", "Blue Curaçao", "Coffee", "Triple Sec",
+                                        "White Cacao", "Brown Cacao", "Crème de Cassis", "Green Mint",
+                                        "Cherry Brandy", "Peach", "Apricot Brandy"})
+        self.assertEqual(flavors["Amaretto"]["id"], "fruko-schulz")
+        self.assertEqual(flavors["Crème de Cassis"]["strength"], 19)
+        self.assertEqual(flavors["Cherry Brandy"]["strength"], 25)
+        for row in flavors.values():
+            self.assertEqual(row["country"], "Россия")
+            self.assertEqual(row["servings"], [{"ml": 40, "price": 390}])
+            self.assertNotIn("assorted", row)
+
     def test_bar_menu(self):
         from scripts.bar_catalog import load_bar_menu
         groups = load_bar_menu()
         html = (SITE / "bar-menu/index.html").read_text(encoding="utf-8")
         items = [item for group in groups for item in group["items"]]
         self.assertEqual(len(groups), 12)
-        self.assertEqual(len(items), 89)
+        self.assertEqual(len(items), 99)
         self.assertEqual(Counter(s["ml"] for item in items for s in item["servings"]),
-                         {40: 56, 80: 2, 125: 11, 187: 2, 750: 29})
-        for ml, count in [(40, 56), (80, 2), (125, 11), (187, 2), (750, 29)]:
+                         {40: 66, 80: 2, 125: 11, 187: 2, 750: 29})
+        for ml, count in [(40, 66), (80, 2), (125, 11), (187, 2), (750, 29)]:
             self.assertEqual(html.count(f'class="bar-menu-item__volume">{ml} мл'), count)
         self.assertNotIn('Объём уточнить', html)
         self.assertEqual(html.count("<template>"), len(items))
@@ -231,7 +248,12 @@ class StaticSite(unittest.TestCase):
                     continue
                 self.assertIn(path.suffix, {".json", ".html", ".js", ".css", ".woff", ".webp", ".svg", ".txt", ".webmanifest", ".png"}, path)
                 if path.suffix in {".html", ".js"}:
-                    self.assertNotRegex(path.read_text(encoding="utf-8"), r"/(api|attest|results|schedule|checklists)/")
+                    content = path.read_text(encoding="utf-8")
+                    if path.suffix == ".html":
+                        # External references (e.g. IWSC /results/) are not routes on this site.
+                        content = re.sub(r'<a href="https://[^"]+" target="_blank" rel="noopener noreferrer"',
+                                         '<a', content)
+                    self.assertNotRegex(content, r"/(api|attest|results|schedule|checklists)/")
 
     def test_navigation_covers_every_heading(self):
         for lesson in SITE.glob("topics/*/index.html"):

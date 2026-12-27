@@ -107,15 +107,18 @@
         "https://www.nikweis.com/wp-content/uploads/eng_Nik-Weis_Urban-Riesling.pdf#page=1"
       ],
       "photo": "https://tienda.cvne.com/es/productos/576-nikweis-urban-botella-75cl.html",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label",
       "manufacturer": "https://www.nikweis.com/wp-content/uploads/eng_Nik-Weis_Urban-Riesling.pdf#page=1"
     },
-    "strengthEdition": {
-      "value": 10.5,
-      "vintage": 2024,
-      "approximate": true
-    }
+    "vintages": [
+      {
+        "year": 2024,
+        "strength": 10.5,
+        "source": "https://www.nikweis.com/wp-content/uploads/eng_Nik-Weis_Urban-Riesling.pdf#page=1",
+        "approximate": true
+      }
+    ]
   },
   {
     "id": "maximin-riesling",
@@ -143,17 +146,23 @@
     "temperature": "9–12 °C",
     "acidity": "Высокая, устойчивая",
     "tannins": "Почти неощутимые",
-    "strengthNote": "10,5 % · 2025",
     "lesson": "Предложи к рыбе с фруктовым соусом. Если гость хочет именно бокал рислинга, в карте есть Nik Weis Urban.",
     "sources": {
       "materials": [
         "https://www.schlumberger.de/weingut-maximin-gruenhaus/maximin-riesling-2025/904016-2025"
       ],
       "photo": "https://www.vino.com/en/dettaglio/mosel-qba-maximin-riesling-maximin-grunhaus-2023.html",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label",
       "manufacturer": "https://maximingruenhaus.de/en/wines/maximin"
-    }
+    },
+    "vintages": [
+      {
+        "year": 2025,
+        "strength": 10.5,
+        "source": "https://simplewine.ru/catalog/product/riesling_maximin_2025_075_161523/"
+      }
+    ]
   },
   {
     "id": "colterenzio-pfefferer",
@@ -188,15 +197,22 @@
         "https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/"
       ],
       "photo": "https://vinpiu.com/vini-bianchi/570-colterenzio-pfefferer-2025-8009219010123.html",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label",
       "manufacturer": "https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/"
     },
-    "strengthEdition": {
-      "value": 12.5,
-      "vintage": 2025,
-      "approximate": false
-    }
+    "vintages": [
+      {
+        "year": 2025,
+        "strength": 12.5,
+        "source": "https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/"
+      },
+      {
+        "year": 2024,
+        "strength": 12.5,
+        "source": "https://www.krasnikovwine.ru/catalog/skidki/pfefferer_vino_molodoe_polusukhoe_beloe_0_75_l_4032/"
+      }
+    ]
   },
   {
     "id": "tresors-de-loire-chenin",
@@ -265,16 +281,23 @@
     "temperature": "8–10 °C",
     "acidity": "Высокая, цитрусовая",
     "tannins": "Почти неощутимые",
-    "strengthNote": "12,5 % · 2024",
     "sources": {
       "materials": [
         "https://www.marlsauv.com/product/wine-paddle-creek-sauvignon-blanc-2023/",
         "https://winecantina.ru/catalog/vino/vino-paddle-creek-sauvignon-blanc-2024/"
       ],
       "photo": "https://www.trolley.co.uk/product/paddle-creek-sauvignon-blanc/ZKG639",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label"
-    }
+    },
+    "vintages": [
+      {
+        "year": 2024,
+        "strength": 12.5,
+        "note": "Категорию сладости сверь с этикеткой.",
+        "source": "https://winecantina.ru/catalog/vino/vino-paddle-creek-sauvignon-blanc-2024/"
+      }
+    ]
   },
   {
     "id": "priara-pinot-grigio",
@@ -342,15 +365,21 @@
     "temperature": "10–12 °C",
     "acidity": "Умеренная, мягкая",
     "tannins": "Почти неощутимые",
-    "strengthNote": "13,5 %",
     "sources": {
       "materials": [
         "https://somersetwinecompany.com/collections/all/products/viognier-cellier-des-chartreux"
       ],
       "photo": "https://www.caves-gayrel.fr/140-les-iles-blanches-viognier-igp-gard.html",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label"
-    }
+    },
+    "vintages": [
+      {
+        "year": 2025,
+        "strength": 13.5,
+        "source": "https://simplewine.ru/catalog/product/viognier_iles_blanches_2025_075_160209/"
+      }
+    ]
   },
   {
     "id": "nastl-gruner-veltliner",
@@ -380,15 +409,22 @@
     "temperature": "9–11 °C",
     "acidity": "Выше средней, освежающая",
     "tannins": "Очень слабые",
-    "strengthNote": "12 % · 2024",
     "sources": {
       "materials": [
         "https://iwsc.net/results/detail/165400/grner-veltliner-klassik-2024"
       ],
       "photo": "https://jeroboamstrade.co.uk/product/2024-gruner-veltliner-klassik-niederosterreich-weingut-nastl/",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label"
-    }
+    },
+    "vintages": [
+      {
+        "year": 2024,
+        "strength": 12,
+        "note": "По данным IWSC. В источниках есть расхождения, проверь этикетку.",
+        "source": "https://iwsc.net/results/detail/165400/grner-veltliner-klassik-2024"
+      }
+    ]
   },
   {
     "id": "medusa-albarino",
@@ -454,15 +490,26 @@
     "temperature": "10–12 °C",
     "acidity": "Высокая, цитрусовая",
     "tannins": "Почти неощутимые",
-    "strengthNote": "13 % · 2019",
     "sources": {
       "materials": [
         "https://famillebourgeois-sancerre.com/wp-content/uploads/2021/06/La-Demoiselle-de-Bourgeois-Pouilly-Fume-FR.pdf#page=1",
         "https://www.falstaff.com/en/wines/domaine-henri-bourgeois-2019-henri-bourgeois-la-demoiselle-de-bourgeois"
       ],
       "photo": "https://winegroup.vn/ruou-vang-henri-bourgeois-la-demoiselle-de-bourgeois-pouilly-fume",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-27",
       "status": "check-label"
-    }
+    },
+    "vintages": [
+      {
+        "year": 2022,
+        "strength": 14,
+        "source": "https://simplewine.ru/catalog/product/pouilly_fume_la_demoiselle_de_bourgeois_2022_075_148713/"
+      },
+      {
+        "year": 2019,
+        "strength": 13,
+        "source": "https://www.falstaff.com/en/wines/domaine-henri-bourgeois-2019-henri-bourgeois-la-demoiselle-de-bourgeois"
+      }
+    ]
   }
 ]

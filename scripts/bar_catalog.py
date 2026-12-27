@@ -25,6 +25,35 @@ def load_products(data_dir=DATA):
     return products
 
 
+def valid_strength(value):
+    return type(value) in (float, int) and 0 < value <= 100
+
+
+def validate_vintages(row):
+    key = row["id"]
+    require("strengthEdition" not in row, f"{key}: use vintages")
+    if "vintages" not in row:
+        return
+    vintages = row["vintages"]
+    require(row["type"] in WINE_TYPES and isinstance(vintages, list) and vintages
+            and "strengthNote" not in row, f"{key}: vintages")
+    years = set()
+    for entry in vintages:
+        require(isinstance(entry, dict), f"{key}: vintage")
+        year = entry.get("year")
+        require(type(year) is int and 1900 <= year <= 2100 and year not in years, f"{key}: vintage year")
+        years.add(year)
+        require(text(entry.get("source")), f"{key}: vintage source")
+        require("strength" in entry or "note" in entry, f"{key}: empty vintage")
+        if "note" in entry:
+            require(text(entry["note"]), f"{key}: vintage note")
+        if "strength" in entry:
+            require(valid_strength(entry["strength"]), f"{key}: vintage strength")
+        if "approximate" in entry:
+            require(type(entry["approximate"]) is bool and "strength" in entry, f"{key}: approximate")
+    require(any("strength" in v for v in vintages) or "strength" in row, f"{key}: missing strength")
+
+
 def validate_sources(row):
     key = row["id"]
     sources = row.get("sources")
@@ -34,12 +63,16 @@ def validate_sources(row):
     date.fromisoformat(sources["reviewed"])
     words(sources, "materials")
     urls = [*sources["materials"], sources.get("photo")]
+    urls.extend(v["source"] for v in row.get("vintages", []))
+    if "allergenSource" in row:
+        require("allergenStatement" in row and row["allergenSource"] in sources["materials"],
+                f"{key}: allergenSource")
     if "allergens" in row:
         words(row, "allergens")
     if "allergenStatement" in row:
         require(text(row["allergenStatement"]) and "allergens" not in row, f"{key}: allergenStatement")
     if ("manufacturer" in sources or sources["status"] == "manufacturer"
-            or {"allergens", "allergenStatement", "strengthEdition"} & row.keys()):
+            or {"allergens", "allergenStatement"} & row.keys()):
         urls.append(sources.get("manufacturer"))
     for url in urls:
         require(text(url) and urlsplit(url).scheme == "https" and urlsplit(url).hostname
@@ -54,11 +87,12 @@ def load_bar_menu(data_dir=DATA):
     groups = read("bar-menu")
     require(isinstance(groups, list) and groups, "bar-menu")
     for key, row in products.items():
+        validate_vintages(row)
         validate_sources(row)
         require(not {"servings", "price", "ml", "section", "title"} & row.keys(), f"{key}: menu data in product")
         for field in ("type", "country", "producer", "materials", "production", "finish", "pairing", "guest"):
             require(text(row.get(field)), f"{key}: {field}")
-        require(any(field in row for field in ("strength", "strengthNote", "strengthEdition")),
+        require(any(field in row for field in ("strength", "strengthNote", "vintages")),
                 f"{key}: missing strength or reference")
         if row["type"] in WINE_TYPES:
             for field in ("sweetness", "temperature", "acidity", "tannins", "appellation", "region"):
@@ -75,20 +109,12 @@ def load_bar_menu(data_dir=DATA):
         if "age" in row:
             require("maturation" not in row, f"{key}: conflicting age")
             require(type(row["age"]) is int and row["age"] > 0, f"{key}: age")
-        if "strengthEdition" in row:
-            edition = row["strengthEdition"]
-            require(not {"strengthNote", "strength"} & row.keys() and isinstance(edition, dict)
-                    and type(edition.get("value")) in (int, float) and 0 < edition["value"] <= 100
-                    and type(edition.get("vintage")) is int and 1900 <= edition["vintage"] <= 2100
-                    and type(edition.get("approximate")) is bool,
-                    f"{key}: strengthEdition")
         if "strengthSource" in row:
             require(text(row["strengthSource"]) and "strength" in row and "manufacturer" in row["sources"],
                     f"{key}: strengthSource")
         if "strength" in row:
             require("strengthNote" not in row, f"{key}: conflicting strength")
-            value = row["strength"]
-            require(type(value) in (float, int) and 0 < value <= 100, f"{key}: strength")
+            require(valid_strength(row["strength"]), f"{key}: strength")
     for group in groups:
         require(isinstance(group, dict) and set(group) == {"section", "title", "items"}, "bar group")
         require(isinstance(group["items"], list), "bar items")
@@ -117,13 +143,16 @@ def serving_name(ml):
     return {125: "Бокал", 750: "Бутылка", None: "Объём уточнить"}.get(ml, f"{ml} мл")
 
 
+def vintage_strengths(item):
+    return sorted({v["strength"] for v in item.get("vintages", []) if "strength" in v})
+
+
 def render_filters(items):
     values = {key: set() for key in FILTERS}
     for item in items:
         for field in values.keys() & item.keys():
             values[field].add(item[field])
-        if "strengthEdition" in item:
-            values["strength"].add(item["strengthEdition"]["value"])
+        values["strength"].update(vintage_strengths(item))
         values["grape"].update(item.get("grapes", []))
         for serving in item["servings"]:
             values["price"].add(serving["price"])
@@ -139,6 +168,30 @@ def render_filters(items):
     return "\n".join(controls)
 
 
+def strength_text(values):
+    bounds = [values[0]] if len(values) == 1 else [values[0], values[-1]]
+    return "–".join(str(v).replace(".", ",") for v in bounds) + " %"
+
+
+def render_vintages(item):
+    if not item.get("vintages"):
+        return ""
+    rows = []
+    for entry in sorted(item["vintages"], key=lambda v: v["year"], reverse=True):
+        year = entry["year"]
+        details = []
+        if "strength" in entry:
+            details.append(("≈ " if entry.get("approximate") else "") + strength_text([entry["strength"]]))
+        if "note" in entry:
+            details.append(escape(entry["note"]))
+        rows.append(f'<div><dt>{year}</dt><dd>{" · ".join(details)} '
+                    f'<a href="{escape(entry["source"])}" target="_blank" rel="noopener noreferrer" '
+                    f'aria-label="Источник за {year} год">Источник</a></dd></div>')
+    return ('<details class="bar-menu__vintages"><summary>Характеристики по годам урожая</summary>'
+            '<p>Справочные данные. Год и крепость бутылки в баре сверь с этикеткой.</p>'
+            f'<dl>{"".join(rows)}</dl></details>')
+
+
 def product_facts(item):
     wine = item["type"] in WINE_TYPES
     facts = [("Страна", item["country"]), ("Категория", " · ".join(filter(None, (item["type"], item.get("color")))))]
@@ -148,11 +201,11 @@ def product_facts(item):
         extra.append(("Аппелласьон", item["appellation"]))
     strength = item.get("strengthNote", "Сверить по этикетке")
     if "strength" in item:
-        strength = str(item["strength"]).replace(".", ",") + " %"
-    elif "strengthEdition" in item:
-        edition = item["strengthEdition"]
-        value = str(edition["value"]).replace(".", ",")
-        strength = ("Около " if edition["approximate"] else "") + f'{value} % · {edition["vintage"]}'
+        strength = strength_text([item["strength"]])
+    elif "vintages" in item:
+        strength = strength_text(vintage_strengths(item))
+        if any(v.get("approximate") for v in item["vintages"]):
+            strength = "≈ " + strength
     facts.append(("Крепость", strength))
     if "age" in item:
         years = item["age"]
@@ -208,14 +261,15 @@ def render_item(item, assets, block, entries):
     recipes, topics = lesson_links(item, entries)
     note = f'<p>{escape(item["lesson"])}</p>' if "lesson" in item else ""
     reference = item.get("strengthSource", "")
-    if "strengthNote" in item or "strengthEdition" in item:
+    if "strengthNote" in item or ("vintages" in item and "strength" not in item):
         reference = "Крепость дана для ориентира. Сверь её с этикеткой."
     if reference:
         reference = f'<p class="bar-menu__reference">{escape(reference)}</p>'
     prices, details = [], [escape(item["type"])]
     filters = {k: item[k] for k in FILTERS if k in item}
-    if "strengthEdition" in item:
-        filters["edition"] = item["strengthEdition"]["value"]
+    editions = [v for v in vintage_strengths(item) if v != item.get("strength")]
+    if editions:
+        filters["editions"] = editions
     filters["grape"] = item.get("grapes", [])
     filters["servings"] = []
     for serving in item["servings"]:
@@ -231,7 +285,9 @@ def render_item(item, assets, block, entries):
     if item.get("allergens") or item.get("allergenStatement"):
         warning = item.get("allergenStatement") or (
             "По данным производителя — " + ", ".join(item["allergens"]) + ". Сверь конкретный выпуск.")
-        source = f'<a href="{escape(item["sources"]["manufacturer"])}" target="_blank" rel="noopener noreferrer">Данные производителя</a>'
+        url = item.get("allergenSource", item["sources"]["manufacturer"])
+        label = "Состав по данным продавца" if "allergenSource" in item else "Данные производителя"
+        source = f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{label}</a>'
     elif item["type"] in WINE_TYPES:
         warning = "Проверь сульфиты и другие аллергены по этикетке конкретного урожая."
     return block("bar-menu-item", key=item["id"], drink=escape(item["name"]), prices="".join(prices),
@@ -239,7 +295,7 @@ def render_item(item, assets, block, entries):
                  meta=escape(" · ".join(meta)), details=" · ".join(details), aliases=escape(item["aliases"]),
                  image=assets["bottles/" + item["id"] + ".webp"], caption=caption, lesson=note,
                  facts=facts, extra=extra, allergens=escape(warning), allergenSource=source, reference=reference, about=escape(item["about"]),
-                 recipes=recipes, topics=topics,
+                 recipes=recipes, topics=topics, vintages=render_vintages(item),
                  production=escape(item["production"]), finish=escape(item["finish"]),
                  pairing=escape(item["pairing"]), guest=escape(item["guest"]),
                  taste=escape(item["taste"]), service=escape(item["service"]), link=link)

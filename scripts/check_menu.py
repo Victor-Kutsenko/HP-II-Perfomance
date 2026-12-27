@@ -57,7 +57,9 @@ MENU_ALIASES = {
     'chivasregal12': 'chivasregal12yo',
     'theobservatory20': 'theobservatory20yo',
     'laphroaig10': 'laphroaig10yo',
-    'themacallan12': 'themacallan12yo',
+    'macallan12': 'themacallandoublecask12yo',
+    'themacallan12': 'themacallandoublecask12yo',
+    'themacallan12yo': 'themacallandoublecask12yo',
     'martiniastidoc': 'martiniastidocg',
     'kopkeporto': 'kopkefinerubyporto',
     'kopkefinerubiporto': 'kopkefinerubyporto',
@@ -67,6 +69,11 @@ MENU_ALIASES = {
 
 # The restaurant lists one serving per range. Keep product names in the catalog.
 MENU_RANGES = {
+    'Fruko Schulz': (
+        'fruko-schulz', 'fruko-schulz-blue-curacao', 'fruko-schulz-coffee', 'fruko-schulz-triple-sec',
+        'fruko-schulz-white-cacao', 'fruko-schulz-brown-cacao', 'fruko-schulz-creme-de-cassis',
+        'fruko-schulz-green-mint', 'fruko-schulz-cherry-brandy', 'fruko-schulz-peach', 'fruko-schulz-apricot-brandy',
+    ),
     'Soju': ('soju', 'jinro-green-grape', 'jinro-plum', 'jinro-strawberry', 'jinro-peach'),
     'Beach House': ('beach-house', 'beach-house-pink', 'beach-house-white'),
     'LAB №38': ('lab-38', 'lab-38-currant', 'lab-38-cranberry'),

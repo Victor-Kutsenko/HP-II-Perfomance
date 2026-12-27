@@ -98,8 +98,11 @@
     if (field === 'serving') return [size];
     if (field === 'price') return [String(cost)];
     if (field === 'grape') return data.grape;
-    if (field === 'strength' && editions.checked && data.edition) return [String(data.edition)];
-    return data[field] == null ? [] : [String(data[field])];
+    const values = data[field] == null ? [] : [String(data[field])];
+    if (field === 'strength' && editions.checked && data.editions) {
+      values.push(...data.editions.map(String));
+    }
+    return values;
   }
 
   function matchesFilter(data, serving, control) {
@@ -110,17 +113,17 @@
   function availableFilters(active) {
     const cards = groups.filter(inCategory).flatMap(group => group.cards);
     const known = cards.filter(({data}) => data.strength != null).length;
-    const editionsCount = cards.filter(({data}) => data.edition).length;
-    strengthInfo.textContent = 'Крепость указана для ' + known + ' из ' + cards.length +
+    const editionsCount = cards.filter(({data}) => data.editions).length;
+    strengthInfo.textContent = 'Основная крепость указана для ' + known + ' из ' + cards.length +
       ' позиций. Сверь выпуск с этикеткой.';
     editions.parentElement.hidden = !editionsCount;
     if (editionsCount && editions.checked) {
-      strengthInfo.textContent += ' Справочные значения по урожаям — ещё ' + editionsCount + '.';
+      strengthInfo.textContent += ' Учитываем также крепость отдельных урожаев у ' + editionsCount + ' позиций.';
     }
     for (const control of filters) {
       const field = control.dataset.filter;
       const values = new Set();
-        for (const {data} of cards) {
+      for (const {data} of cards) {
         for (const serving of data.servings) {
           const candidates = fieldValues(data, serving, field);
           if (!candidates.length) continue;
@@ -207,7 +210,7 @@
 
   search.addEventListener('input', filterMenu);
   category.addEventListener('change', () => {
-    if (!groups.filter(inCategory).some(group => group.cards.some(c => c.data.edition))) editions.checked = false;
+    if (!groups.filter(inCategory).some(group => group.cards.some(c => c.data.editions))) editions.checked = false;
     keepCompatibleFilters();
     filterMenu();
   });
