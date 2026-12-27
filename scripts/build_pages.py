@@ -198,7 +198,7 @@ def build_assets(output, catalogs):
             shutil.copyfile(photo, target)
             register(target)
     for name, records in catalogs.items():
-        if name == "cocktails":
+        if name in ("cocktails", "signature-cocktails"):
             for record in records:
                 record["photo"] = assets[f'cocktail-photos/{record["id"]}.webp']
         payload = json.dumps(records, ensure_ascii=False, separators=(",", ":"), allow_nan=False)

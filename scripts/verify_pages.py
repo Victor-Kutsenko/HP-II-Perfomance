@@ -43,7 +43,8 @@ def expected_files():
     for group in records("topics"):
         names.update(f"topics/{topic['slug']}/index.html" for topic in group["topics"])
     names.update(f"bottles/{item['id']}.webp" for item in load_products(WEB / "data"))
-    names.update(f"cocktail-photos/{item['id']}.webp" for item in records("cocktails"))
+    for catalog in ("cocktails", "signature-cocktails"):
+        names.update(f"cocktail-photos/{item['id']}.webp" for item in records(catalog))
     return names
 
 

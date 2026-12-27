@@ -88,7 +88,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_build_uses_current_data(self):
         for name, items in resolve_catalogs(self.data).items():
-            if name == "cocktails":
+            if name in ("cocktails", "signature-cocktails"):
                 for item in items:
                     path = f'cocktail-photos/{item["id"]}.webp'
                     digest = hashlib.sha256((ROOT / "web" / path).read_bytes()).hexdigest()[:16]

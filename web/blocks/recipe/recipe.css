@@ -132,6 +132,25 @@
   }
 }
 
+.recipe__presentation {
+  margin: 0;
+  width: 100%;
+  max-width: 20rem;
+  justify-self: center;
+  text-align: center;
+  color: var(--sub);
+  font-size: .92rem;
+}
+
+.recipe__presentation .recipe__photo {
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.recipe__presentation figcaption {
+  margin-top: .5rem;
+}
+
 .recipe__story {
   max-width: 49rem;
   border-top: 1px solid var(--line);

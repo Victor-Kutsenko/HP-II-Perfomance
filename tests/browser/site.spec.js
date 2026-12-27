@@ -134,9 +134,32 @@ test('only the opened classic loads its IBA photo', async ({page}) => {
   await page.goto('/cocktails/#mojito');
   await expect(image).toHaveAttribute('src', /mojito\.webp\?v=/);
   await image.evaluate(img => img.decode());
-  await page.goto('/signature-cocktails/#cherry-sherry');
-  await expect(page.locator('#recipe-title')).toBeVisible();
-  await expect(image).toHaveCount(0);
+});
+
+test('signature photos load with the recipe and open in the viewer', async ({page}) => {
+  const photos = [];
+  page.on('request', request => {
+    if (request.url().includes('/cocktail-photos/')) photos.push(new URL(request.url()).pathname);
+  });
+  await page.goto('/signature-cocktails/');
+  await expect(page.locator('.cocktails__link')).toHaveCount(18);
+  expect(photos).toEqual([]);
+  await page.locator('a[href="#cherry-sherry"]').click();
+  const image = page.locator('#recipe .recipe__photo');
+  await image.evaluate(img => img.decode());
+  expect(photos).toEqual(['/cocktail-photos/cherry-sherry.webp']);
+  await expect(image).toHaveAttribute('alt', /Черри Шерри/);
+  await expect(image).not.toHaveAttribute('alt', /IBA/);
+  await image.click();
+  await expect(page.locator('.directory__viewer img')).toHaveAttribute('src', await image.getAttribute('src'));
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.directory__viewer')).toHaveCount(0);
+  await page.goto('/signature-cocktails/?volume=1000#lemonade-peach-cherry');
+  await expect(image).toHaveAttribute('src', /lemonade-peach-cherry\.webp\?v=/);
+  await expect(page.locator('#recipe figcaption')).toContainText('350 мл');
+  await page.getByRole('button', {name: 'Банка · 350 мл'}).click();
+  await expect(page.locator('#recipe figcaption')).toHaveCount(0);
+  await expect(image).toHaveAttribute('src', /lemonade-peach-cherry\.webp\?v=/);
 });
 
 test('search, filters, favorites and scroll survive navigation', async ({page}) => {

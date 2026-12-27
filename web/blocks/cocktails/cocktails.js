@@ -166,10 +166,21 @@ function servingGrid(record, serving) {
   const grid = element('div', '', 'recipe__grid');
   if (record.photo) {
     const photo = element('img', '', 'recipe__photo');
-    photo.alt = 'Подача коктейля «' + record.russian + '» по версии IBA';
+    photo.alt = kind === 'classic'
+      ? 'Подача коктейля «' + record.russian + '» по версии IBA'
+      : record.russian + ' — подача в HP Perfomance Bar';
     photo.decoding = 'async';
     photo.src = '../' + record.photo;
-    grid.append(photo);
+    if (kind === 'signature') {
+      const figure = element('figure', '', 'recipe__presentation');
+      figure.append(photo);
+      if (serving === record.pitcher) {
+        figure.append(element('figcaption', 'На фото — банка ' + record.volume));
+      }
+      grid.append(figure);
+    } else {
+      grid.append(photo);
+    }
     Bar.zoom(photo);
   }
   grid.append(ingredients, service);

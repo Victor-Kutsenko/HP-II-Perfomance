@@ -16,6 +16,9 @@ test('saving is optional and covers unvisited pages, recipe photos and calculati
   await expect(page.locator('#gin-pepper[open]')).toBeVisible();
   await page.goto('/cocktails/#negroni');
   await page.locator('.recipe__photo').evaluate(image => image.decode());
+  await page.goto('/signature-cocktails/#tea-mandarin-spices');
+  await expect(page.locator('.recipe__photo')).toHaveAttribute('src', /tea-mandarin-spices\.webp\?v=/);
+  await page.locator('.recipe__photo').evaluate(image => image.decode());
   await page.goto('/tools/premixes/index.html');
   await page.selectOption('#premix-recipe', 'nut-fashion');
   await page.fill('#premix-volume', '750');
