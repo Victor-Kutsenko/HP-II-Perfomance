@@ -51,17 +51,24 @@ test('a narrow screen fits the Russian premix name beside the star and keeps Eng
   await expect(selector.locator('option:checked')).toHaveText('★ Тоустед Хайболл');
   await expect(page.locator('#premix-english')).toBeVisible();
   await expect(page.locator('#premix-english')).toHaveText('Toasted Highball');
-  expect(await selector.evaluate(async select => {
-    await document.fonts.ready;
-    const style = getComputedStyle(select);
-    const context = document.createElement('canvas').getContext('2d');
-    context.font = style.font;
-    // The custom arrow sits inside padding-right. Only native selects need extra space.
-    const arrow = style.appearance === 'none' ? 0 : 20;
-    const width = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - arrow;
-    return context.measureText(select.selectedOptions[0].textContent).width <= width
-      && document.documentElement.scrollWidth <= window.innerWidth;
-  })).toBe(true);
+  // Exercise 305px of content even on systems with overlay scrollbars.
+  const gutter = await page.evaluate(() => innerWidth - document.documentElement.clientWidth);
+  for (const width of new Set([320, Math.min(320, 305 + gutter)])) {
+    await page.setViewportSize({width, height: 800});
+    const remaining = await selector.evaluate(async select => {
+      await document.fonts.ready;
+      const style = getComputedStyle(select);
+      const context = document.createElement('canvas').getContext('2d');
+      context.font = style.font;
+      // The custom arrow sits inside padding-right. Only native selects need extra space.
+      const arrow = style.appearance === 'none' ? 0 : 20;
+      const available = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - arrow;
+      return available - context.measureText(select.selectedOptions[0].textContent).width;
+    });
+    expect(remaining, 'Space after the selected name at ' + width + 'px').toBeGreaterThanOrEqual(0);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBe(0);
+  }
 });
 
 test('premix warnings keep results and distinguish an exact shortfall from an upper bound', async ({page}) => {

@@ -17,7 +17,8 @@ test('tool tabs and panels share the banner edges and calculator controls align'
       for (const box of [tabs, await page.locator(panel).first().boundingBox()]) {
         expect(box).toMatchObject({x, width: contentWidth});
       }
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, tool + ' at ' + width + 'px').toBe(0);
       if (tool === 'favorites') continue;
       if (tool === 'preparations') await page.click('#sugar-syrup summary');
       const fields = tool === 'premixes' ? '#premix-volume, #premix-unit' :

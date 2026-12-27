@@ -1,6 +1,6 @@
-/* Keep the same alignment when switching to a short or empty favorites list. */
-html:has(.tabs) {
-  scrollbar-gutter: stable;
+/* Keep tabs aligned on short pages without reserving space for hidden scrollbars. */
+body:where(:has(.tabs)) {
+  overflow-y: scroll;
 }
 
 .tabs {

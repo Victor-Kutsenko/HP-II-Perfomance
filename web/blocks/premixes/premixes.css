@@ -12,6 +12,12 @@
   min-width: 0;
 }
 
+@media (max-width: 22rem) {
+  .premixes {
+    padding-inline: .625rem;
+  }
+}
+
 .premixes__fields {
   grid-template-columns: minmax(0, 2fr) minmax(9rem, 1fr) 6.5rem;
 }
