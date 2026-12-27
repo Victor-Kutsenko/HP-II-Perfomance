@@ -1,25 +1,22 @@
 <header class="header">
   <div class="wrap header__inner">
-    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>HP Perfomance Bar</a>
+    <a class="brand" href="/" aria-label="HP Perfomance Bar"><span class="brand__mark" aria-hidden="true"></span><span>HP <span class="header__brand-name">Perfomance </span>Bar</span></a>
     <button class="header__icon header__search" type="button" aria-label="Поиск по сайту" aria-haspopup="dialog" hidden>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.7" cy="10.7" r="7.25"/><path d="m15.8 15.8 5.8 5.8"/></svg>
     </button>
+    <a class="header__favorites" href="/favorites/"$favorites>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.3 2.8 5.8 6.4 .9-4.6 4.5 1.1 6.4-5.7-3.1-5.7 3.1 1.1-6.4L2.8 9l6.4-.9z"/></svg>
+      Избранное
+    </a>
     <button class="header__icon header__toggle" type="button" aria-label="Меню" aria-controls="navigation" aria-expanded="false" hidden>
       <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
     </button>
     <nav id="navigation" class="header__nav" aria-label="Главное меню">
-      <a class="header__link" href="$home#obuchenie"$learn>Обучение</a>
+      <a class="header__link" href="/"$learn>Теория</a>
       <a class="header__link" href="/cocktails/"$classic>Классические коктейли</a>
       <a class="header__link" href="/signature-cocktails/"$signature>Авторское меню</a>
       <a class="header__link" href="/bar-menu/"$bar_menu>Меню бара</a>
-      <details class="header__tools">
-        <summary class="header__link"$tools>Рабочие инструменты</summary>
-        <div class="header__dropdown">
-          <a href="/tools/premixes/"$premixes>Калькулятор премиксов</a>
-          <a href="/tools/preparations/"$preparations>Рецепты заготовок</a>
-          <a href="/tools/favorites/"$favorites>Избранное</a>
-        </div>
-      </details>
+      <a class="header__link" href="/tools/premixes/"$tools>Рабочие инструменты</a>
     </nav>
   </div>
 </header>

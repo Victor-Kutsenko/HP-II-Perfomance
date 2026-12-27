@@ -52,7 +52,7 @@ body:has(.directory[open], .directory__viewer[open]) { overflow: hidden; }
 }
 .directory__items a:hover, .directory__close:hover { background: var(--selected); }
 .directory__items :focus-visible { outline-offset: -2px; }
-.directory__items h3 { font-size: 1rem; margin: 1.2rem 0 .45rem; color: var(--accent); }
+.directory__items :is(h2, h3) { font-size: 1rem; margin: 1.2rem 0 .45rem; color: var(--accent); }
 .favorites .directory__items {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr));

@@ -46,18 +46,34 @@ class DeliveryTests(unittest.TestCase):
                      "bar-menu": "Меню бара"}
             header = html.split("</header>")[0]
             active = re.findall(r'class="header__link"[^>]*aria-current="[^"]+">([^<]+)<', header)
-            tools = {"favorites": "Избранное", "premixes": "Калькулятор премиксов", "preparations": "Рецепты заготовок"}
-            current = tools.get(page.parent.name)
-            self.assertEqual(active, ["Рабочие инструменты" if current else label.get(section, "Обучение")])
-            for route, title in tools.items():
-                state = ' aria-current="page"' if current == title else ''
-                self.assertIn(f'/tools/{route}/"{state}>{title}</a>', header)
-            self.assertEqual('class="tabs"' in html, bool(current))
+            is_saved = page.parent.name == "favorites"
+            is_tool = page.parent.name in ("premixes", "preparations")
+            expected = "Рабочие инструменты" if is_tool else label.get(section, "Теория")
+            self.assertEqual(active, [] if is_saved else [expected], page)
+            self.assertNotIn("<details", header)
+            self.assertIn('/tools/premixes/"', header)
+            self.assertNotIn('/tools/favorites/', html)
+            self.assertNotIn("Обучение", html)
+            self.assertIn('class="header__favorites"', header)
+            self.assertIn('/favorites/"' + (' aria-current="page"' if is_saved else '') + '>', header)
+            self.assertEqual('class="tabs"' in html, is_tool)
+            if is_tool:
+                tabs = html.split('class="tabs"')[1].split('</nav>')[0]
+                self.assertEqual(tabs.count('<a '), 2)
+                self.assertIn(f'/tools/{page.parent.name}/" aria-current="page"', tabs)
+                self.assertNotIn("Избранное", tabs)
             if section == "topics":
                 self.assertIn('aria-controls="lesson-outline"', html)
                 self.assertIn('id="lesson-outline"', html)
         home = (SITE / "index.html").read_text(encoding="utf-8")
-        self.assertNotIn("signature-cocktails/", home.split("</header>")[1])
+        main = home.split('<main id="main">')[1].split("</main>")[0]
+        self.assertNotIn("signature-cocktails/", main)
+        self.assertNotIn("/tools/", main)
+        self.assertNotIn("/favorites/", main)
+        self.assertNotIn('class="hero"', home)
+        self.assertFalse((SITE / "hero.webp").exists())
+        self.assertIn('id="obuchenie"', main)
+        self.assertEqual(main.count('<h2 class="library__group-title">'), 5)
 
     def test_ci_checks_both_suites_and_pins_actions(self):
         workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")

@@ -13,14 +13,14 @@ if __package__:
     from .catalog_data import load_catalogs, resolve_catalogs, validate_topics
     from .bar_catalog import bar_menu, load_bar_menu
     from .directory import directory
-    from .offline import generate
+    from .offline import generate, release_version
     from .site_security import CSP, HEADERS, static_headers
     from .verify_pages import check_output
 else:
     from catalog_data import load_catalogs, resolve_catalogs, validate_topics
     from bar_catalog import bar_menu, load_bar_menu
     from directory import directory
-    from offline import generate
+    from offline import generate, release_version
     from site_security import CSP, HEADERS, static_headers
     from verify_pages import check_output
 
@@ -40,29 +40,24 @@ def block(name, **values):
 
 def page(assets, route, title, description, script, content, *, error_root=None):
     learning = route == "" or route.startswith("topics/")
-    home = "/" if route else ""
-    is_tool = route.startswith("tools/")
-    header = block("header", home=home,
-                   learn=LOCATION if learning else "",
+    is_tool = script in ("premixes", "preparations")
+    header = block("header",
+                   learn=ACTIVE if not route else LOCATION if learning else "",
                    classic=ACTIVE if route == "cocktails/" else "",
                    signature=ACTIVE if route == "signature-cocktails/" else "",
                    bar_menu=ACTIVE if route == "bar-menu/" else "",
                    tools=LOCATION if is_tool else "",
-                   premixes=ACTIVE if script == "premixes" else "",
-                   favorites=ACTIVE if route == "tools/favorites/" else "",
-                   preparations=ACTIVE if script == "preparations" else "")
-    footer = block("footer", home=home,
-                   mark='<span class="brand__mark" aria-hidden="true"></span>' if learning else "",
-                   label="К материалам" if learning else "К обучению")
+                   favorites=ACTIVE if route in ("favorites/", "tools/favorites/") else "")
+    footer = block("footer", mark='<span class="brand__mark" aria-hidden="true"></span>' if learning else "")
     scripts = ["header", "bar", "directory"]
-    if script in ("premixes", "preparations"):
+    if is_tool:
         scripts.append("calculator")
     if script:
         scripts.append(script)
     scripts.append("offline")
     tags = [f'<script src="/{assets[name + ".js"]}" defer></script>' for name in scripts]
     html = block("page", header=header, footer=footer, content=content,
-                 offline=block("offline"), directory=block("directory", index=assets["directory.json"]),
+                 offline=block("offline", version=release_version()), directory=block("directory", index=assets["directory.json"]),
                  csp=CSP, referrer=HEADERS["Referrer-Policy"],
                  stylesheet=assets["style.css"], scripts="\n  ".join(tags),
                  title=f"{escape(title)} · {BRAND}" if title else BRAND, description=escape(description))
@@ -79,12 +74,12 @@ def library(groups):
     filters, sections = [], []
     for group in groups:
         key, title = group["id"], escape(group["title"])
-        filters.append(f'<button class="library__filter" type="button" aria-pressed="false" '
+        filters.append(f'<button class="catalog-filters__button" type="button" aria-pressed="false" '
                        f'data-filter="{key}">{title}</button>')
         cards = "\n".join(block("topic-card", **{k: escape(v) for k, v in topic.items()})
                           for topic in group["topics"])
         sections.append(f'<section class="library__group" data-group="{key}">\n'
-                        f'<h3 class="library__group-title">{title}</h3>\n'
+                        f'<h2 class="library__group-title">{title}</h2>\n'
                         f'<ul class="library__list">{cards}</ul>\n</section>')
     return block("library", filters="\n".join(filters), groups="\n".join(sections))
 
@@ -93,7 +88,7 @@ def banner(title, description="", group=""):
     crumb = ""
     if group:
         crumb = ('<nav class="banner__crumb" aria-label="Навигация по разделам">'
-                 '<a href="/#obuchenie">Обучение</a><span aria-hidden="true">/</span>'
+                 '<a href="/">Теория</a><span aria-hidden="true">/</span>'
                  f'<span>{escape(group)}</span></nav>')
     subtitle = f'<p class="banner__description">{escape(description)}</p>' if description else ""
     return block("banner", title=escape(title), crumb=crumb, subtitle=subtitle,
@@ -133,25 +128,25 @@ def pages(assets, menu, entries):
     groups = json.loads((WEB / "data/topics.json").read_text(encoding="utf-8"))
     validate_topics(groups)
     topics = [dict(t, group=g["title"]) for g in groups for t in g["topics"]]
-    yield "", page(assets, "", "", "Обучающие материалы для барменов о происхождении, производстве и вкусе напитков",
-                  "library", block("hero") + library(groups))
+    yield "", page(assets, "", "Теория", "Материалы для барменов о происхождении, производстве и вкусе напитков",
+                  "library", banner("Теория") + library(groups))
     for index, topic in enumerate(topics):
         route = f'topics/{topic["slug"]}/'
         yield route, page(assets, route, topic["title"], topic["description"], "outline", lesson(topics, index))
 
-    yield "bar-menu/", page(assets, "bar-menu/", "Меню бара", "Алкоголь и винная карта, объёмы порций, цены и обучение для барменов",
+    yield "bar-menu/", page(assets, "bar-menu/", "Меню бара", "Алкоголь и винная карта, объёмы порций, цены и материалы для барменов",
                             "bar-menu", banner("Меню бара") + bar_menu(assets, block, menu, entries))
     sections = [
         ("cocktails/", "Классические коктейли", "Рецептуры из учебника и официального списка IBA.", "cocktails"),
         ("signature-cocktails/", "Авторское меню", "Коктейли, лимонады и чай Hookah Place Perfomance.", "cocktails"),
         ("tools/premixes/", "Калькулятор премиксов", "", "premixes"),
-        ("tools/favorites/", "Избранное", "", "favorites"),
+        ("favorites/", "Избранное", "", "favorites"),
         ("tools/preparations/", "Рецепты заготовок", "", "preparations"),
     ]
     for route, title, intro, name in sections:
         tabs = ""
-        if route.startswith("tools/"):
-            tabs = block("tabs", favorites=ACTIVE if name == "favorites" else "",
+        if name in ("premixes", "preparations"):
+            tabs = block("tabs",
                          premixes=ACTIVE if name == "premixes" else "",
                          preparations=ACTIVE if name == "preparations" else "")
         if name == "cocktails":
@@ -171,7 +166,11 @@ def pages(assets, menu, entries):
                    f'{tabs}\n{panel}\n</section>')
         html = page(assets, route, title, intro or title, None if name == "favorites" else name, content)
         yield route, html
-        if name in ("premixes", "preparations"):
+        if name == "favorites":
+            # The old address is one level deeper. Rebuild its relative links for offline use.
+            alias = "tools/favorites/"
+            yield alias, page(assets, alias, title, title, None, content)
+        if tabs:
             # Old bookmarks still render without a network redirect, including fragments.
             yield f"signature-cocktails/{name}/", html
 
@@ -262,8 +261,7 @@ def build():
         error = page(assets, "404.html", "Страница не найдена", "Вернуться к материалам бара",
                      None, block("not-found"), error_root=error_root())
         (output / "404.html").write_text(error, encoding="utf-8")
-        for name in ("mark.svg", "hero.webp"):
-            shutil.copyfile(WEB / "images/common" / name, output / name)
+        shutil.copyfile(WEB / "images/common/mark.svg", output / "mark.svg")
         shutil.copytree(WEB / "fonts", output / "fonts", ignore=shutil.ignore_patterns(".*"))
         shutil.copyfile(ROOT / "LICENSE", output / "LICENSE.txt")
         generate(output)

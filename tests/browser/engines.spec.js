@@ -5,7 +5,7 @@ test('tool tabs and panels share the banner edges and calculator controls align'
     await page.setViewportSize({width, height: 850});
     let firstTabs;
     for (const [tool, panel] of [
-      ['premixes', '.premixes'], ['preparations', '.preparations__entry'], ['favorites', '.favorites']
+      ['premixes', '.premixes'], ['preparations', '.preparations__entry']
     ]) {
       await page.goto('/tools/' + tool + '/');
       await page.locator(panel).first().waitFor();
@@ -19,7 +19,6 @@ test('tool tabs and panels share the banner edges and calculator controls align'
       }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, tool + ' at ' + width + 'px').toBe(0);
-      if (tool === 'favorites') continue;
       if (tool === 'preparations') await page.click('#sugar-syrup summary');
       const fields = tool === 'premixes' ? '#premix-volume, #premix-unit' :
         '#sugar-syrup .preparations__target, #sugar-syrup .preparations__unit';

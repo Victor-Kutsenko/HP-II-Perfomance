@@ -10,7 +10,7 @@ let filter = buttons.some(b => b.dataset.filter === saved.filter) ? saved.filter
 field.value = saved.query || '';
 
 const topics = groups.map(group => {
-  const category = group.querySelector('h3').textContent;
+  const category = group.querySelector('.library__group-title').textContent;
   const cards = [...group.querySelectorAll('[data-card]')].map(card => {
     const key = 'topic:' + card.dataset.card;
     const label = card.querySelector('.topic-card__title').textContent;
@@ -23,6 +23,8 @@ const topics = groups.map(group => {
   });
   return {group, cards};
 });
+
+const total = topics.reduce((sum, group) => sum + group.cards.length, 0);
 
 function refresh() {
   let count = 0;
@@ -38,12 +40,12 @@ function refresh() {
   }
   favoriteFilter.hidden = filter !== 'favorites' && !topics.some(({cards}) => cards.some(({key}) => Bar.isFavorite(key)));
   empty.hidden = count !== 0;
-  status.textContent = 'Найдено тем: ' + count;
+  status.textContent = count + ' из ' + total;
   Bar.save('library', {filter, query: field.value});
 }
 
 function showRecent() {
-  const links = Bar.recent().map(({key, label}) => {
+  const links = Bar.recent().filter(item => item.key.startsWith('topic:')).map(({key, label}) => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = Bar.path(key);
@@ -58,7 +60,7 @@ function showRecent() {
 field.addEventListener('input', refresh);
 for (const button of buttons) {
   button.addEventListener('click', () => {
-    filter = button.dataset.filter;
+    filter = button === favoriteFilter && filter === 'favorites' ? 'all' : button.dataset.filter;
     refresh();
   });
 }

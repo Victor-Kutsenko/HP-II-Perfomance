@@ -22,7 +22,7 @@ class StaticSite(unittest.TestCase):
 
     def test_sections_and_shared_menu(self):
         pages = list(SITE.rglob("index.html"))
-        self.assertEqual(len(pages), 27)
+        self.assertEqual(len(pages), 28)
         for name in ("premixes", "preparations"):
             canonical = SITE / "tools" / name / "index.html"
             old = SITE / "signature-cocktails" / name / "index.html"
@@ -34,7 +34,7 @@ class StaticSite(unittest.TestCase):
             self.assertEqual(html.count("<h1"), 1, page)
             header = html.split("</header>")[0]
             self.assertEqual(header.count('class="header__link"'), 5, page)
-            for label in ("Обучение", "Классические коктейли", "Авторское меню", "Меню бара", "Рабочие инструменты"):
+            for label in ("Теория", "Классические коктейли", "Авторское меню", "Меню бара", "Рабочие инструменты"):
                 self.assertIn(label, header)
 
     def test_internal_links_and_topic_anchors(self):

@@ -69,3 +69,9 @@
 .offline__button:enabled:hover {
   text-decoration: underline;
 }
+
+.offline__details {
+  display: inline-block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

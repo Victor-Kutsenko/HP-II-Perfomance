@@ -5,7 +5,7 @@ for (const [path, ready] of [
   ['/signature-cocktails/', '.cocktails__link'], ['/cocktails/#negroni', '.recipe__photo'],
   ['/signature-cocktails/#tea-mandarin-spices','.recipe__photo'],
   ['/tools/preparations/', '.preparations__entry'], ['/tools/premixes/', '#premix-ingredients dd'],
-  ['/tools/favorites/', '.favorites'], ['/topics/gin/', 'article']
+  ['/favorites/', '.favorites'], ['/topics/gin/', 'article']
 ]) {
   test('accessibility ' + path, async ({page}) => {
     await page.addInitScript({path: require.resolve('axe-core/axe.min.js')});

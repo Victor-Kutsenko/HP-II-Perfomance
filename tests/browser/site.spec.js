@@ -12,13 +12,8 @@ const test = base.extend({
 test('menu keyboard navigation, aliases and old fragments', async ({page}) => {
   await page.goto('/');
   await page.click('.header__toggle');
-  const summary = page.locator('.header__tools summary');
-  await summary.press('Enter');
-  await expect(page.locator('.header__dropdown')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(summary).toBeFocused();
-  await summary.click();
-  await page.locator('.header__dropdown a').first().click();
+  const tools = page.getByRole('link', {name: 'Рабочие инструменты'});
+  await tools.press('Enter');
   await expect(page).toHaveURL(/\/tools\/premixes\/$/);
   await page.goto('/signature-cocktails/preparations/?from=old#prep-29');
   await expect(page).toHaveURL(/\/tools\/preparations\/\?from=old#prep-29$/);

@@ -1,24 +1,3 @@
-.cocktails__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .6rem 1rem;
-  margin-bottom: .85rem;
-}
-
-.cocktails__controls .search {
-  flex: 1 1 16rem;
-  max-width: 32rem;
-}
-
-
-.cocktails__count {
-  color: var(--sub);
-  margin: 0;
-  white-space: nowrap;
-  font-size: .95rem;
-}
-
 .cocktails__reset {
   min-height: 2.75rem;
   padding: 0;
@@ -284,21 +263,6 @@
   .cocktails__grid {
     grid-template-columns: minmax(0,1fr);
   }
-
-  .cocktails__controls {
-    column-gap: .75rem;
-    margin-bottom: .25rem;
-  }
-
-  .cocktails__controls .search {
-    flex-basis: 100%;
-    max-width: none;
-  }
-}
-
-@media (max-width: 620px) {
-  .catalog:has(.cocktails) { padding-top: .9rem; }
   .cocktails__filters { margin-bottom: .85rem; }
-  .cocktails__controls { row-gap: .35rem; }
   .cocktails .catalog-filters { margin-bottom: .25rem; }
 }

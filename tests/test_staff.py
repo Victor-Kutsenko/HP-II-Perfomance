@@ -17,6 +17,10 @@ class StaffTests(unittest.TestCase):
         self.assertEqual(package["version"], lock["packages"][""]["version"])
         self.assertIn("release: '" + package["version"] + "'", (ROOT / "_site/sw.js").read_text())
 
+        for path in (ROOT / "_site").rglob("*.html"):
+            button = path.read_text().split('class="offline__button offline__save"')[1].split("</button>")[0]
+            self.assertIn("v" + package["version"], button, path)
+
     def test_readme_matches_catalogs(self):
         from scripts.menu_stats import update
         content = (ROOT / "README.md").read_text(encoding="utf-8")

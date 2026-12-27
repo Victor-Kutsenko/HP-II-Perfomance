@@ -22,9 +22,9 @@ SITE = Path(__file__).resolve().parents[1] / "_site"
 WEB = SITE.parent / "web"
 PUBLIC_FILES = set("""
     cocktails/index.html bar-menu/index.html signature-cocktails/index.html
-    tools/favorites/index.html tools/premixes/index.html tools/preparations/index.html
+    favorites/index.html tools/favorites/index.html tools/premixes/index.html tools/preparations/index.html
     signature-cocktails/premixes/index.html signature-cocktails/preparations/index.html
-    _headers LICENSE.txt index.html 404.html style.css mark.svg hero.webp
+    _headers LICENSE.txt index.html 404.html style.css mark.svg
     icon-192.png icon-512.png manifest.webmanifest revision.txt sw.js
     bar.js bar-menu.js calculator.js cocktails.js directory.js header.js
     library.js offline.js outline.js premixes.js preparations.js

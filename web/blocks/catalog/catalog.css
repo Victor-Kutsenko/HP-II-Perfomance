@@ -7,3 +7,35 @@
     padding-top: 1.4rem;
   }
 }
+
+.catalog__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+  margin-bottom: .85rem;
+}
+
+.catalog__controls .search {
+  flex: 1 1 16rem;
+  max-width: 32rem;
+}
+
+.catalog__count {
+  color: var(--sub);
+  margin: 0;
+  white-space: nowrap;
+  font-size: .95rem;
+}
+
+@media (max-width: 620px) {
+  .catalog:has(.catalog__controls) { padding-top: .9rem; }
+  .catalog__controls {
+    gap: .35rem .75rem;
+    margin-bottom: .25rem;
+  }
+  .catalog__controls .search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}

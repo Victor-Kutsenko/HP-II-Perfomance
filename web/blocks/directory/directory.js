@@ -4,7 +4,7 @@
   const open = document.querySelector('.header__search');
   const favorites = document.querySelector('.favorites');
   const categories = {
-    topic: 'Обучение', bar: 'Меню бара', classic: 'Классические коктейли',
+    topic: 'Теория', bar: 'Меню бара', classic: 'Классические коктейли',
     signature: 'Авторское меню', prep: 'Заготовки', premix: 'Премиксы'
   };
   const symbols = {
@@ -131,7 +131,7 @@
       for (const [label, group] of resultGroups(matches, query, saved)) {
         if (!group.length) continue;
         const section = element('section');
-        section.append(element('h3', label + ' · ' + group.length));
+        section.append(element(saved ? 'h2' : 'h3', label + ' · ' + group.length));
         const items = element('ul');
         for (const row of group) {
           const item = element('li');

@@ -5,6 +5,7 @@ test('saving is optional and covers unvisited pages, recipe photos and calculati
   const controls = page.locator('.offline__controls');
   await expect(controls).toBeVisible();
   expect(await page.evaluate(() => navigator.serviceWorker.getRegistrations().then(all => all.length))).toBe(0);
+  await expect(controls.locator('.offline__save')).toContainText('v' + require('../../package.json').version);
   const progress = controls.locator('.offline__progress');
   await progress.evaluate(label => {
     window.samples = [];
@@ -28,6 +29,10 @@ test('saving is optional and covers unvisited pages, recipe photos and calculati
   await context.setOffline(true);
   await expect(page.locator('.offline')).toContainText('Цены и рецепты могут устареть');
 
+  await page.click('.header__favorites');
+  await expect(page.locator('.favorites input')).toBeVisible();
+  await page.goto('/tools/favorites/');
+  await expect(page.locator('.favorites input')).toBeVisible();
   await page.goto('/tools/preparations/?from=offline#gin-pepper');
   await expect(page.locator('#gin-pepper[open]')).toBeVisible();
   await page.goto('/cocktails/#negroni');

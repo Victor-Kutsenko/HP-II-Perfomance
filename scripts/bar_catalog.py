@@ -248,7 +248,7 @@ def lesson_links(item, entries):
         sections.append("<p>В рецептах каталога эта позиция не указана.</p>")
     topics = "".join(f'<a href="/topics/{key.split(":")[1]}/">{escape(entries[key]["title"])}</a>'
                      for key in related if key.startswith("topic:"))
-    return "".join(sections), f'<div class="bar-menu__related">Обучение · {topics}</div>' if topics else ""
+    return "".join(sections), f'<div class="bar-menu__related">Теория · {topics}</div>' if topics else ""
 
 
 def render_item(item, assets, block, entries):
