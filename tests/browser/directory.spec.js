@@ -135,3 +135,26 @@ for (const [path, filter] of [
     await expect(page.locator(star).first()).toBeHidden();
   });
 }
+
+test('dish search separates recommendations and matches the local menu', async ({page}) => {
+  await page.goto('/bar-menu/');
+  const titles = page.locator('.bar-menu-item:visible strong');
+  await page.fill('#bar-search', 'фондан');
+  await expect(titles).toHaveCount(20);
+  await page.click('.header__search');
+  const dialog = page.locator('.directory');
+  await dialog.locator('input').fill('фондан');
+  const recommendations = dialog.locator('section').filter({hasText: 'Сочетается с блюдом'});
+  await expect(recommendations.locator('a')).toHaveText(await titles.allTextContents());
+  for (const value of ['том ям', 'том-ям', 'томям']) {
+    await dialog.locator('input').fill(value);
+    await expect(dialog.locator('a')).toHaveText(['Nik Weis Urban Riesling']);
+  }
+  await dialog.locator('input').fill('белое вино креветки');
+  await expect(recommendations.locator('a').filter({hasText: 'Nik Weis Urban Riesling'})).toHaveCount(1);
+  await dialog.locator('input').fill('торфяной');
+  await expect(dialog.locator('a[href*="bar-menu/"]').filter({hasText:'Laphroaig'})).toHaveCount(1);
+  await dialog.locator('.directory__close').click();
+  await page.fill('#bar-search', 'дымный');
+  await expect(titles.filter({hasText: 'Laphroaig'})).toHaveCount(1);
+});

@@ -247,9 +247,11 @@
         "https://www.pernod-ricard.com/en/brands/jameson"
       ],
       "photo": "https://www.costco.is/Alcohol-Click-Collect/Jameson-Irish-Whiskey-50cl/p/562832",
-      "reviewed": "2026-12-26",
-      "status": "reference"
-    }
+      "reviewed": "2026-12-28",
+      "status": "reference",
+      "manufacturer": "https://www.jamesonwhiskey.com/en-us/faq/"
+    },
+    "allergenStatement": "По данным Jameson, при тройной перегонке удаляются белки зерна, включая глютен. Сверь маркировку конкретного выпуска."
   },
   {
     "id": "jim-beam",
@@ -281,9 +283,11 @@
         "https://www.bourbonandbones.com/selections/jim-beam-white-label-bourbon/"
       ],
       "photo": "https://vinsetcadeaux.fr/spiritueux/1993-jim-beam-bourbon-whiskey-verre-3053644201460.html",
-      "reviewed": "2026-12-26",
-      "status": "reference"
-    }
+      "reviewed": "2026-12-28",
+      "status": "reference",
+      "manufacturer": "https://www.jimbeam.com/faqs"
+    },
+    "allergenStatement": "Jim Beam не подтверждает отсутствие глютена в продукте и на производственной линии. Сверь этикетку и запроси спецификацию поставщика."
   },
   {
     "id": "makers-mark",

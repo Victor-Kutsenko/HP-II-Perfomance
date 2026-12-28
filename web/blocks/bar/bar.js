@@ -63,7 +63,16 @@ const Bar = (() => {
     'ананас ананаса ананасовый pineapple', 'грейпфрут грейпфрута грейпфрутовый grapefruit',
     'груша груши грушевый pear', 'яблоко яблока яблочный apple',
     'сахар сахара сахарный sugar', 'сливки cream', 'мята мяты mint',
-    'кофе кофейный coffee', 'вишня вишни вишневый cherry', 'тархун эстрагон tarragon'
+    'кофе кофейный coffee', 'вишня вишни вишневый cherry', 'тархун эстрагон tarragon',
+    'томям tomyum', 'креветка креветкой креветки креветками креветок', 'тунец тунца тунцом',
+    'лосось лосося лососем', 'курица курицей куриные', 'говядина говядины говядиной',
+    'дым дымный дымная дымное дымной дымно', 'торф торфяной торфяная торфяное',
+    'ваниль ванили ванилью ванильный ванильная', 'миндаль миндаля миндальный миндальная миндальное миндальной',
+    'цитрус цитруса цитрусом цитрусовый цитрусовая цитрусовое цитрусовой цитрусовые',
+    'трава трав травы травами травяной травяная травяными',
+    'пряный пряная пряное пряной пряности пряность пряностей пряностью пряностями пряные пряным',
+    'фрукт фрукты фруктами фруктовый фруктовая фруктово фруктовое фруктовые фруктовым',
+    'ягода ягод ягоды ягодный ягодная ягодное ягодной', 'шоколад шоколаде шоколадный шоколадная шоколадное шоколадом'
   ]) {
     const options = group.split(' ');
     for (const word of options) synonyms.set(word, options);
@@ -72,11 +81,15 @@ const Bar = (() => {
 
   function tokens(text) {
     return text.toLowerCase().replaceAll('ё', 'е').normalize('NFD').replaceAll('и\u0306', 'й')
-      .replace(/\p{Diacritic}/gu, '').match(/[\p{L}\p{N}]+/gu) || [];
+      .replace(/\p{Diacritic}/gu, '')
+      .replace(/(?<![\p{L}\p{N}])(том|tom)[\s\p{Pd}]+(ям|yum)(?![\p{L}\p{N}])/gu, '$1$2')
+      .match(/[\p{L}\p{N}]+/gu) || [];
   }
 
-  function searchIndex(fields) {
-    const words = tokens(fields.join(' '));
+  function searchIndex(fields, flavors = []) {
+    // A comparison with another bottle is not a name or flavor of this drink.
+    const profile = flavors.map(text => text.replace(/,\s*чем у [^.?!]*/giu, ''));
+    const words = tokens([...fields, ...profile].join(' '));
     const indexed = new Set();
     for (const [i, word] of words.entries()) {
       // Grande/Petite Champagne are cognac crus, not sparkling wine.
@@ -96,7 +109,8 @@ const Bar = (() => {
       if (word === 'champagne' && ['grande', 'petite'].includes(terms[i - 1])) {
         return index.includes(terms[i - 1] + 'champagne');
       }
-      return index.includes(exact.has(word) ? ' ' + word + ' ' : word);
+      if (exact.has(word)) return index.includes(' ' + word + ' ');
+      return index.includes(word.length <= 3 ? ' ' + word : word);
     });
   }
 

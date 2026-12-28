@@ -1,6 +1,7 @@
 const catalog = document.querySelector('#prep-catalog');
 const search = document.querySelector('#prep-search');
 const favorites = document.querySelector('#prep-favorites');
+const count = document.querySelector('#prep-count');
 const status = document.querySelector('#prep-status');
 const template = document.querySelector('#prep-card');
 const proportionalUnits = new Set(['г', 'мл']);
@@ -198,14 +199,15 @@ async function loadCatalog() {
     }
 
     function filterCatalog() {
-      let visible = false;
+      let visible = 0;
       for (const { section, cards } of groups.values()) {
         for (const { wrapper, key, index } of cards) {
           wrapper.hidden = (favorites.checked && !Bar.isFavorite(key)) || !Bar.matches(index, search.value);
+          if (!wrapper.hidden) visible++;
         }
         section.hidden = cards.every(({wrapper}) => wrapper.hidden);
-        visible ||= !section.hidden;
       }
+      count.textContent = visible + ' из ' + recipes.length;
       status.textContent = missingLink() ? 'Заготовка по этой ссылке не найдена. Найди её по названию или ингредиенту.'
         : visible ? '' : favorites.checked
         ? 'В избранном нет подходящих заготовок.' : 'Подходящих заготовок не найдено.';
@@ -331,7 +333,10 @@ async function loadCatalog() {
     restore(saved || {});
     if (!saved) openLinkedRecipe();
   } catch {
+    count.textContent = '';
     status.textContent = 'Не удалось загрузить рецепты. Обнови страницу.';
+  } finally {
+    catalog.setAttribute('aria-busy', 'false');
   }
 }
 

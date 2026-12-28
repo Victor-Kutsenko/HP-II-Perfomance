@@ -1,14 +1,16 @@
 <div class="wrap catalog bar-menu">
   <p class="missing-link" role="alert" hidden>Напиток не найден. <a href="#main">К меню бара</a></p>
   <div class="bar-menu__controls">
-    <label class="search">
-      <span class="page__sr">Поиск по названию, производителю, происхождению, сырью или сорту винограда</span>
-      <input id="bar-search" class="search__input" type="search" placeholder="Например, Мартини или Martini" autocomplete="off">
-    </label>
+    <div class="catalog__controls">
+      <label class="search">
+        <span class="page__sr">Поиск по напитку, вкусу, блюду, производителю, происхождению, сырью или сорту винограда</span>
+        <input id="bar-search" class="search__input" type="search" placeholder="Напиток, вкус или блюдо" autocomplete="off">
+      </label>
+      <p class="catalog__count" id="bar-count" role="status"></p>
+      <button class="favorite-filter" id="bar-favorites" type="button" aria-pressed="false">Только избранные</button>
+      <button id="bar-reset" class="catalog__reset" type="button" aria-label="Сбросить всё" hidden>Сброс<span>ить всё</span></button>
+    </div>
     <select id="bar-group" aria-label="Группа алкоголя"><option value="">Все группы</option>$options</select>
-    <button class="favorite-filter" id="bar-favorites" type="button" aria-pressed="false">Избранное</button>
-    <span id="bar-count" role="status"></span>
-    <button id="bar-reset" type="button" hidden>Сбросить</button>
     <details id="bar-filters">
       <summary>Фильтры <span></span></summary>
       <div class="bar-menu__filters">$filters</div>
@@ -20,6 +22,7 @@
   <p class="bar-menu__verified">Цены по <a href="https://hpekb.ru/perfomance/menu">меню бара</a> от <time datetime="2026-12-24">24 декабря 2026 г.</time> с уточнениями команды бара.</p>
   <p id="bar-empty" hidden>Ничего не найдено. Измени запрос или сбрось фильтры.</p>
   $sections
+  $updated
   <dialog id="bar-lesson" class="bar-menu__lesson" aria-labelledby="bar-name">
     <div class="bar-menu__body"></div>
   </dialog>

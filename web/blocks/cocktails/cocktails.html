@@ -3,9 +3,9 @@
     <p class="missing-link" role="alert" hidden>Рецепт не найден. <a href="#catalog">$back</a></p>
     <div class="catalog__controls">
       <label class="search"><span class="page__sr">Поиск по названию напитка, составу, посуде или вкусу</span><input id="cocktail-search" class="search__input" type="search" placeholder="$placeholder" autocomplete="off"></label>
-      <p class="catalog__count" id="cocktail-count" role="status">Загружаю каталог…</p>
-      <label class="favorite-filter"><input id="cocktail-favorites" type="checkbox"><span>Избранное</span></label>
-      <button id="cocktail-reset" class="cocktails__reset" type="button" hidden>Сбросить всё</button>
+      <p class="catalog__count" id="cocktail-count" role="status">Загрузка…</p>
+      <label class="favorite-filter"><input id="cocktail-favorites" type="checkbox"><span>Только избранные</span></label>
+      <button id="cocktail-reset" class="catalog__reset" type="button" aria-label="Сбросить всё" hidden>Сброс<span>ить всё</span></button>
     </div>
     $filters
     <details id="cocktail-filters" class="cocktails__filters">
@@ -21,7 +21,7 @@
     </details>
     <p id="cocktail-error" role="alert" hidden>Не удалось загрузить каталог. Обнови страницу.</p>
     <p id="cocktail-empty" hidden>$empty Измени запрос или сбрось фильтры.</p>
-    <div id="cocktail-list"></div>
+    <div id="cocktail-list" class="catalog__results" aria-busy="true"></div>
     <noscript><p>Для поиска и открытия карточек включи JavaScript в браузере.</p></noscript>
   </div>
   <section id="cocktail-card" hidden aria-labelledby="recipe-title">

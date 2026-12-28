@@ -1,9 +1,12 @@
 """Build the portable static site from BEM blocks and editorial content."""
+import gzip
 import hashlib
 import json
 import os
 import re
 import shutil
+import subprocess
+from datetime import date
 from html import escape
 from pathlib import Path
 from string import Template
@@ -124,6 +127,31 @@ def catalog_filters(classic):
     return block("catalog-filters", kind=kind, label=label, buttons="\n  ".join(buttons))
 
 
+CATALOG_SOURCES = {
+    "bar-menu/": ("Сочетания с нашим меню", ["menu-pairings.json"]),
+    "signature-cocktails/": ("Авторское меню", ["signature-menu", "ingredients.json", "preparation-recipes.json"]),
+    "tools/premixes/": ("Премиксы", ["premix-recipes.json", "ingredients.json", "preparation-recipes.json"]),
+    "tools/preparations/": ("Заготовки", ["preparation-recipes.json", "ingredients.json"]),
+}
+
+
+def catalog_updated(route):
+    """Use the last recorded data change, never the build time or checkout timestamp."""
+    if route not in CATALOG_SOURCES:
+        return ""
+    label, sources = CATALOG_SOURCES[route]
+    try:
+        stamp = subprocess.check_output(
+            ["git", "log", "-1", "--format=%cs", "--", *("web/data/" + path for path in sources)],
+            cwd=ROOT, text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+        changed = date.fromisoformat(stamp)
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return ""
+    return (f'<p class="catalog__updated">{label} · Данные обновлены '
+            f'<time datetime="{changed.isoformat()}">{changed:%d.%m.%Y}</time></p>')
+
+
 def pages(assets, menu, entries):
     groups = json.loads((WEB / "data/topics.json").read_text(encoding="utf-8"))
     validate_topics(groups)
@@ -135,7 +163,8 @@ def pages(assets, menu, entries):
         yield route, page(assets, route, topic["title"], topic["description"], "outline", lesson(topics, index))
 
     yield "bar-menu/", page(assets, "bar-menu/", "Меню бара", "Алкоголь и винная карта, объёмы порций, цены и материалы для барменов",
-                            "bar-menu", banner("Меню бара") + bar_menu(assets, block, menu, entries))
+                            "bar-menu", banner("Меню бара") + bar_menu(assets, block, menu, entries,
+                                                                     updated=catalog_updated("bar-menu/")))
     sections = [
         ("cocktails/", "Классические коктейли", "Рецептуры из учебника и официального списка IBA.", "cocktails"),
         ("signature-cocktails/", "Авторское меню", "Коктейли, лимонады и чай Hookah Place Perfomance.", "cocktails"),
@@ -163,7 +192,7 @@ def pages(assets, menu, entries):
             source = "premix-recipes.json" if name == "premixes" else "preparation-recipes.json"
             panel = block(name, source=assets[source])
         content = (banner("Рабочие инструменты" if tabs else title) + f'<section class="wrap catalog" aria-label="{title}">\n'
-                   f'{tabs}\n{panel}\n</section>')
+                   f'{tabs}\n{panel}\n{catalog_updated(route)}</section>')
         html = page(assets, route, title, intro or title, None if name == "favorites" else name, content)
         yield route, html
         if name == "favorites":
@@ -268,6 +297,9 @@ def build():
         generate(output, assets["release"])
         install_output(output, SITE)
     print(f"Built {len(list(SITE.rglob('index.html')))} pages in {SITE}")
+    bar = (SITE / "bar-menu/index.html").read_bytes()
+    print(f"Bar HTML: {sum(len(group['items']) for group in menu)} items, "
+          f"{len(bar):,} bytes, {len(gzip.compress(bar)):,} bytes with gzip")
 
 
 if __name__ == "__main__":

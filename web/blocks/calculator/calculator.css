@@ -58,7 +58,7 @@
 
 .calculator__total strong {
   margin-left: auto;
-  color: var(--accent);
+  color: var(--text);
   text-align: right;
   overflow-wrap: anywhere;
 }

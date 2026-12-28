@@ -113,6 +113,7 @@
 
 #premix-favorite {
   display: flex;
+  min-width: 2.75rem;
   margin-top: .35rem;
 }
 
@@ -124,6 +125,17 @@
   overflow-wrap: anywhere;
 }
 
-.premixes__english:empty {
-  display: none;
+.premixes[aria-busy="true"]::after {
+  content: "";
+  --row: 3.2rem;
+  background-color: var(--paper);
+  min-height: 22rem;
+}
+
+.premixes[aria-busy="true"] .premixes__status {
+  color: var(--sub);
+}
+
+.premixes[aria-busy="true"] .premixes__english {
+  min-height: 1.6em;
 }

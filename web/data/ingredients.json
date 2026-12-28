@@ -9,11 +9,17 @@
   },
   {
     "id": "al-bumin",
-    "name": "Альбумин"
+    "name": "Альбумин",
+    "check": [
+      "происхождение белка, в том числе яичного"
+    ]
   },
   {
     "id": "amaretto",
-    "name": "Амаретто"
+    "name": "Амаретто",
+    "check": [
+      "сырьё конкретной марки, в том числе миндаль"
+    ]
   },
   {
     "id": "amaro-nonino",
@@ -162,7 +168,10 @@
   },
   {
     "id": "bryut-champagne-ili-prosecco",
-    "name": "Брют Champagne или Prosecco"
+    "name": "Брют Champagne или Prosecco",
+    "check": [
+      "сульфиты"
+    ]
   },
   {
     "id": "burbon",
@@ -234,7 +243,11 @@
   },
   {
     "id": "franzheliko",
-    "name": "Франжелико"
+    "name": "Франжелико",
+    "check": [
+      "фундук в сырье, маркировка готового ликёра"
+    ],
+    "checkSource": "https://frangelico.com/en-us/about/"
   },
   {
     "id": "goryachiy-kofe",
@@ -472,7 +485,11 @@
   },
   {
     "id": "lille-blan",
-    "name": "Лилле Блан"
+    "name": "Лилле Блан",
+    "check": [
+      "сульфиты"
+    ],
+    "checkSource": "https://www.lillet.com/en-gb/nutrition-calories"
   },
   {
     "id": "limon",
@@ -762,6 +779,9 @@
     "name": "Шоколад с грецким орехом",
     "check": [
       "молоко и соя"
+    ],
+    "declared": [
+      "грецкий орех"
     ]
   },
   {

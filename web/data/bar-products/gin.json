@@ -30,11 +30,12 @@
         "https://amwine.ru/catalog/krepkie_napitki/dzhin/bombay_sapphire_gin_07/"
       ],
       "photo": "https://thewinebox.biz/product/bombay-sapphire-gin-1l-2/",
-      "reviewed": "2026-12-27",
+      "reviewed": "2026-12-28",
       "status": "reference",
       "manufacturer": "https://shop.bombaysapphire.com/collections/gin/products/bombay-sapphire"
     },
-    "strength": 40
+    "strength": 40,
+    "allergenStatement": "В числе растений для дистилляции производитель указывает горький миндаль. Сведения об аллергенах в готовом джине сверь по маркировке и спецификации поставщика."
   },
   {
     "id": "gin-mare",

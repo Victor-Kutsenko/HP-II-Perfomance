@@ -65,10 +65,12 @@ def directory(web, catalogs, bar_menu):
                 edges.append((key, 'prep:' + product['preparationId']))
             # A serving suggestion may mention an entirely different drink.
             fields = ('type', 'country', 'region', 'producer', 'materials', 'appellation', 'style', 'color',
-                      'sweetness', 'taste', 'strength', 'age')
+                      'sweetness', 'strength', 'age')
             heading = group['title'] if slug and '/' not in group['title'] and ' и ' not in group['title'] else ''
             add(key, product['name'], [group['section'], heading, *(product.get(k) for k in fields),
                                        *product.get('grapes', [])], aliases=[product['aliases']])
+            rows[key]['dishes'] = product['dishNames']
+            rows[key]['flavors'] = [product['taste'], product['finish']]
 
     for name, kind in [('cocktails', 'classic'), ('signature-cocktails', 'signature'),
                        ('preparation-recipes', 'prep'), ('premix-recipes', 'premix')]:

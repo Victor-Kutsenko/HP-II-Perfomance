@@ -158,6 +158,8 @@ async function loadPremixes() {
     window.addEventListener('hashchange', openPremix);
   } catch {
     premixStatus.textContent = 'Не удалось загрузить рецептуры. Обнови страницу.';
+  } finally {
+    document.querySelector('.premixes').setAttribute('aria-busy', 'false');
   }
 }
 

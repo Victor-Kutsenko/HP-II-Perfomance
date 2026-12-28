@@ -152,7 +152,7 @@
         "https://www.schlumberger.de/weingut-maximin-gruenhaus/maximin-riesling-2025/904016-2025"
       ],
       "photo": "https://www.vino.com/en/dettaglio/mosel-qba-maximin-riesling-maximin-grunhaus-2023.html",
-      "reviewed": "2026-12-27",
+      "reviewed": "2026-12-28",
       "status": "check-label",
       "manufacturer": "https://maximingruenhaus.de/en/wines/maximin"
     },
@@ -162,7 +162,9 @@
         "strength": 10.5,
         "source": "https://simplewine.ru/catalog/product/riesling_maximin_2025_075_161523/"
       }
-    ]
+    ],
+    "allergenStatement": "Немецкий поставщик Schlumberger указывает диоксид серы и сульфиты для урожая 2025 года. Сверь год и маркировку бутылки в баре.",
+    "allergenSource": "https://www.schlumberger.de/weingut-maximin-gruenhaus/maximin-riesling-2025/904016-2025"
   },
   {
     "id": "colterenzio-pfefferer",
@@ -194,10 +196,11 @@
     "sources": {
       "materials": [
         "https://vinopolis.mx/wp-content/uploads/2024/01/Colterenzio_Pfefferer_EN.pdf#page=1",
-        "https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/"
+        "https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/",
+        "https://loveinabottle.de/2025-Pfefferer-Colterenzio-Schreckbichl/03308"
       ],
       "photo": "https://vinpiu.com/vini-bianchi/570-colterenzio-pfefferer-2025-8009219010123.html",
-      "reviewed": "2026-12-27",
+      "reviewed": "2026-12-28",
       "status": "check-label",
       "manufacturer": "https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/"
     },
@@ -212,7 +215,9 @@
         "strength": 12.5,
         "source": "https://www.krasnikovwine.ru/catalog/skidki/pfefferer_vino_molodoe_polusukhoe_beloe_0_75_l_4032/"
       }
-    ]
+    ],
+    "allergenStatement": "В немецкой карточке продавца для белого Pfefferer урожая 2025 года указаны сульфиты. Сверь год и маркировку бутылки в баре.",
+    "allergenSource": "https://loveinabottle.de/2025-Pfefferer-Colterenzio-Schreckbichl/03308"
   },
   {
     "id": "tresors-de-loire-chenin",

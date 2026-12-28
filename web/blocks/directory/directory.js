@@ -54,7 +54,8 @@
           names: names.map(name => Bar.tokens(name).join(' ')),
           labels: Bar.searchIndex(labels),
           parts: Bar.searchIndex([row.ingredients]),
-          search: Bar.searchIndex([...labels, row.ingredients, row.text])
+          dishes: (row.dishes || []).map(name => Bar.searchIndex([name])),
+          search: Bar.searchIndex([...labels, row.ingredients, row.text], row.flavors)
         };
       })).catch(error => {
         pending = null;
@@ -69,7 +70,8 @@
     if (row.names.some(name => name.startsWith(query))) return 1;
     if (Bar.matches(row.labels, query)) return 2;
     if (Bar.matches(row.parts, query)) return 3;
-    return 4;
+    if (row.dishes.some(dish => Bar.matches(dish, query)) || !Bar.matches(row.search, query)) return 4;
+    return 5;
   }
 
   function resultGroups(matches, query, saved) {
@@ -77,12 +79,13 @@
       return Object.entries(categories).map(([kind, label]) =>
         [label, matches.filter(row => row.kind === kind)]);
     }
-    const levels = [[], [], [], [], []];
+    const levels = [[], [], [], [], [], []];
     for (const row of matches) levels[rank(row, query)].push(row);
     return [
       ['По названию', [...levels[0], ...levels[1], ...levels[2]]],
       ['В составе', levels[3]],
-      ['Другие совпадения', levels[4]]
+      ['Сочетается с блюдом', levels[4]],
+      ['Другие совпадения', levels[5]]
     ];
   }
 
@@ -108,7 +111,7 @@
       const query = Bar.tokens(field.value).join(' ');
       if (!saved && !query) {
         list.replaceChildren();
-        status.textContent = 'Ищите по названию напитка, теме или ингредиенту.';
+        status.textContent = 'Ищите по названию, теме, ингредиенту, вкусу или блюду.';
         return;
       }
       status.textContent = 'Загрузка…';
@@ -122,7 +125,8 @@
       }
       if (revision !== current) return;
       if (saved) rows = rows.filter(row => Bar.isFavorite(row.key));
-      const matches = rows.filter(row => Bar.matches(row.search, query));
+      const matches = rows.filter(row => Bar.matches(row.search, query)
+        || row.dishes.some(dish => Bar.matches(row.search + dish, query)));
       status.textContent = matches.length ? 'Найдено материалов: ' + matches.length
         : rows.length ? 'Ничего не найдено. Попробуй другое название.'
         : 'Нажми звёздочку рядом с нужным материалом, чтобы сохранить его на этом устройстве.';

@@ -338,3 +338,21 @@ test('vintages share one card and only listed strengths are filterable', async (
   await expect(dialog.locator('.bar-allergens')).toContainText('E220');
   await expect(dialog.locator('.bar-allergens a')).toHaveAttribute('href', /^https:\/\/magnit\.ru\//);
 });
+
+test('dish, price limit and serving combine and persist without mixing glass and bottle prices', async ({page}) => {
+  await page.goto('/bar-menu/');
+  await page.selectOption('#bar-group', 'Белое вино');
+  await page.click('#bar-filters summary');
+  await page.selectOption('#bar-serving', 'Бокал');
+  await page.selectOption('#bar-price', 'max-1000');
+  await page.selectOption('#bar-dish', 'crispy-shrimp');
+  await expect(page.locator('.bar-menu-item:visible strong')).toHaveText(['Nik Weis Urban Riesling']);
+  await expect(page.locator('#bar-serving option[value="Бутылка"]')).toBeDisabled();
+  await page.reload();
+  await expect(page.locator('#bar-dish')).toHaveValue('crispy-shrimp');
+  await page.getByRole('button', {name: /Убрать фильтр.*Хрустящие креветки/}).click();
+  await page.fill('#bar-search', 'креветки');
+  await expect(page.locator('.bar-menu-item:visible strong')).toHaveCount(3);
+  await page.click('#bar-reset');
+  await expect(page.locator('#bar-count')).toHaveText('99 из 99');
+});

@@ -1,20 +1,3 @@
-.cocktails__reset {
-  min-height: 2.75rem;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: var(--accent);
-  font: inherit;
-  font-size: .95rem;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.cocktails__reset:hover {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
 .cocktails .catalog-filters {
   margin-bottom: .5rem;
 }
@@ -263,6 +246,7 @@
   .cocktails__grid {
     grid-template-columns: minmax(0,1fr);
   }
-  .cocktails__filters { margin-bottom: .85rem; }
+  .cocktails__filters { margin-bottom: .65rem; }
+  .cocktails__heading { margin-bottom: .55rem; }
   .cocktails .catalog-filters { margin-bottom: .25rem; }
 }

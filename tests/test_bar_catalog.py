@@ -34,7 +34,7 @@ class BarCatalogTests(unittest.TestCase):
             "Страчателла с томатами — со льдом и содовой",
         ])
         for invalid in ([], [{"dish": "missing"}], [{"dish": "stracciatella", "note": " "}],
-                        [{"dish": "stracciatella"}, {"dish": "stracciatella", "note": "со льдом"}],
+                        [{"dish": "stracciatella"}, {"dish": "stracciatella", "note": "ice"}],
                         [{"dish": key} for key in ("wings", "cheesecake", "salmon", "greek")]):
             self.pairings["drinks"][self.item["id"]] = invalid
             with self.assertRaisesRegex(ValueError, self.item["id"]):
@@ -45,11 +45,28 @@ class BarCatalogTests(unittest.TestCase):
 
     def test_pairing_order_and_optional_notes(self):
         self.pairings["drinks"][self.item["id"]] = [
-            {"dish": "salmon-pizza"}, {"dish": "greek", "note": "с содовой"}, {"dish": "wings"}
+            {"dish": "salmon-pizza"}, {"dish": "greek", "note": "soda"}, {"dish": "wings"}
         ]
-        self.assertEqual(self.load()[0]["items"][0]["menuPairing"], [
+        item = self.load()[0]["items"][0]
+        self.assertEqual(item["dishIds"], ["salmon-pizza", "greek", "wings"])
+        self.assertEqual(item["dishNames"], [
+            "Римская пицца с лососем", "Греческий салат", "Куриные крылья"
+        ])
+        self.assertEqual(item["menuPairing"], [
             "Римская пицца с лососем", "Греческий салат — с содовой", "Куриные крылья"
         ])
+
+    def test_serving_notes_are_shared_and_validated(self):
+        self.pairings["notes"]["tonic"] = "с другим тоником"
+        items = {item["id"]: item for group in self.load() for item in group["items"]}
+        for key in ("martini-fiero", "bombay-sapphire"):
+            self.assertTrue(items[key]["menuPairing"][0].endswith(" — с другим тоником"))
+        self.pairings["notes"]["tonic"] = " "
+        with self.assertRaisesRegex(ValueError, "notes"):
+            self.load()
+        del self.pairings["notes"]["tonic"]
+        with self.assertRaisesRegex(ValueError, "unknown.*tonic"):
+            self.load()
 
     def test_pairings_use_standard_dishes_and_describe_the_drink(self):
         items = {item["id"]: item["menuPairing"] for group in self.load() for item in group["items"]}
@@ -59,7 +76,8 @@ class BarCatalogTests(unittest.TestCase):
                       items["jinro-peach"])
         for key, entries in self.pairings["drinks"].items():
             for entry in entries:
-                self.assertNotRegex(entry.get("note", ""), r"^(?:немного |если )|с мягкой сальсой", key)
+                note = self.pairings["notes"].get(entry.get("note"), "")
+                self.assertNotRegex(note, r"^(?:немного |если )|с мягкой сальсой", key)
 
     def test_join_by_id_and_preserve_menu_order(self):
         self.products.reverse()

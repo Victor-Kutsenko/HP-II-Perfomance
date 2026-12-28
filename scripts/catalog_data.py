@@ -3,6 +3,7 @@ import json
 import re
 from copy import deepcopy
 from fractions import Fraction
+from urllib.parse import urlsplit
 
 CATALOGS = ("cocktails", "signature-cocktails", "premix-recipes", "preparation-recipes")
 BASES = set("Джин Виски Водка Ром Текила Мескаль Бренди Писко Кашаса Агуардьенте Граппа Вино Вермут Ликёр Биттер".split()) | {"Игристое вино"}
@@ -238,7 +239,12 @@ def ingredient_registry(rows):
     for entry in registry.values():
         require(text(entry.get("name")) and entry["name"].casefold() not in names, entry["id"])
         names.add(entry["name"].casefold())
-        require(entry.keys() <= {"id", "name", "check", "declared"}, entry["id"])
+        require(entry.keys() <= {"id", "name", "check", "declared", "checkSource"}, entry["id"])
+        if "checkSource" in entry:
+            url = entry["checkSource"]
+            require("check" in entry and text(url) and urlsplit(url).scheme == "https"
+                    and urlsplit(url).hostname and not re.search(r"[\s<>|()]", url),
+                    f"{entry['id']}: checkSource")
         for field in ("declared", "check"):
             if field in entry:
                 words(entry, field)

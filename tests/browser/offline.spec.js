@@ -26,6 +26,8 @@ test('saving is optional and covers unvisited pages, recipe photos and calculati
   await expect(progress).toBeHidden();
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await expect(page.locator('.offline')).toBeHidden();
+  await expect(controls.locator('.offline__info')).toContainText('Обновлено ');
+  const updated = (await controls.locator('.offline__info').innerText()).split('Обновлено ')[1];
   await context.setOffline(true);
   await expect(page.locator('.offline')).toContainText('Цены и рецепты могут устареть');
 
@@ -45,7 +47,9 @@ test('saving is optional and covers unvisited pages, recipe photos and calculati
   await page.fill('#premix-volume', '750');
   await expect(page.locator('#premix-ingredients dd')).toHaveText(['416,6 мл', '333,3 мл']);
   await page.goto('/bar-menu/');
-  await expect(page.locator('.offline__warning')).toBeVisible();
+  await expect(page.locator('.offline__warning')).toContainText('Обновлено ' + updated);
+  await page.fill('#bar-search', 'том-ям');
+  await expect(page.locator('.bar-menu-item:visible strong')).toHaveText(['Nik Weis Urban Riesling']);
   await context.setOffline(false);
   await expect(page.locator('.offline__warning')).toBeHidden();
 });

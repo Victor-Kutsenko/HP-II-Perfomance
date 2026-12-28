@@ -1,19 +1,10 @@
-.preparations__filters, .preparations__actions {
+.preparations__actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: .6rem;
-  margin: 0 0 1.5rem;
-}
-
-.search.preparations__search {
-  flex: 1 1 20rem;
-  min-width: 0;
-}
-
-.preparations__filters .favorite-filter {
-  min-height: 3rem;
-  border-radius: .32rem;
+  justify-content: space-between;
+  margin-bottom: .85rem;
 }
 
 .preparations__copy, .preparations__link {
@@ -25,11 +16,6 @@
   border-radius: .32rem;
   min-height: 2.75rem;
   cursor: pointer;
-}
-
-.preparations__actions {
-  justify-content: space-between;
-  margin-bottom: .85rem;
 }
 
 .preparations__link {

@@ -19,6 +19,8 @@
   let refreshing = false;
   let outdated = false;
   let updateFailed = false;
+  let lastUpdate = '';
+  let infoWorker;
 
   function readInfo(active) {
     const {port1, port2} = new MessageChannel();
@@ -28,9 +30,12 @@
       port1.close();
       if (!data || active !== registration?.active) return;
       const date = value => new Date(value).toLocaleString('ru-RU', {dateStyle:'short', timeStyle:'short'});
+      if (!Number.isFinite(data.updated) || !Number.isFinite(data.saved)) return;
+      lastUpdate = date(data.updated);
       info.textContent = 'Версия ' + data.release + ' · ' + data.revision +
-        ' · Сохранено ' + date(data.saved) + ' · Обновлено ' + date(data.updated);
+        ' · Сохранено ' + date(data.saved) + ' · Обновлено ' + lastUpdate;
       info.hidden = false;
+      render();
     };
     active.postMessage('info', [port2]);
   }
@@ -39,7 +44,7 @@
     warning.hidden = navigator.onLine && !updateFailed;
     warning.textContent = navigator.onLine
       ? 'Не удалось обновить справочник. Цены и рецепты могут устареть.'
-      : 'Нет сети. Цены и рецепты могут устареть.';
+      : 'Нет сети. ' + (lastUpdate ? 'Обновлено ' + lastUpdate + '. ' : '') + 'Цены и рецепты могут устареть.';
     update.hidden = !outdated && !registration?.waiting;
     banner.hidden = warning.hidden && update.hidden;
     const busy = removing || saving || Boolean(registration?.installing);
@@ -68,6 +73,11 @@
   function showState() {
     if (!registration || removing) return;
     const active = registration.active;
+    if (infoWorker !== active) {
+      infoWorker = active;
+      lastUpdate = '';
+      info.hidden = true;
+    }
     remove.hidden = !active;
     if (active) readInfo(active);
     save.hidden = Boolean(active);
@@ -125,6 +135,8 @@
   function resetCopy() {
     registration?.removeEventListener('updatefound', observe);
     registration = null;
+    infoWorker = null;
+    lastUpdate = '';
     outdated = updateFailed = refreshing = false;
     info.hidden = remove.hidden = true;
     save.hidden = !workers;

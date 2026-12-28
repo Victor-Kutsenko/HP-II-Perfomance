@@ -81,3 +81,19 @@ test('app reset preserves neighboring projects and prevents pagehide writes', ()
     assert.equal(s.getItem('another-project'),'kept');
   }
 });
+
+test('short terms start words and dishes and tasting notes accept natural forms', () => {
+  const {searchIndex, matches} = create();
+  for (const [field, query] of [
+    ['Том-ям', 'том ям'], ['Том-ям', 'томям'], ['Том-ям', 'том‑ям'],
+    ['Цезарь с креветками', 'креветки'], ['с креветкой', 'креветки'],
+    ['Мощный дым', 'дымный'], ['с ванилью', 'ванильный'], ['миндаля', 'миндальный'],
+    ['Яркая цедра цитруса', 'цитрусовый'], ['с травами', 'травяной']
+  ]) assert.ok(matches(searchIndex([field]), query), query);
+  assert.ok(!matches(searchIndex(['ароматом пряностей и ягодами']), 'том ям'));
+  assert.ok(!matches(searchIndex(['ароматом ореха']), 'том'));
+  assert.ok(matches(searchIndex(['Том Коллинз']), 'том кол'));
+  const wine = searchIndex(['Prosecco'], ['Груша, меньше сладости, чем у Asti. Яблоко.']);
+  assert.ok(!matches(wine, 'Asti'));
+  assert.ok(matches(wine, 'груша яблоко'));
+});

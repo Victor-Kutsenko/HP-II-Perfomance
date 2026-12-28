@@ -4,6 +4,58 @@
 
 Отдельно отмечены [подтверждения команды](bar-menu.md). После сверки обновите карточку и источники в [каталоге](../web/data/bar-products/). Этот файл обновляется командой `python3 scripts/bar_sources.py`.
 
+## Аллергены в барной карте
+
+Без отдельных сведений об аллергенах — 75. Сфотографируйте обе стороны бутылки и зафиксируйте выпуск или год урожая. Если маркировка неполная, запросите у поставщика спецификацию этой партии. При сверке вин отдельно проверьте сульфиты.
+
+- **Аперитив** — Jinro Grapefruit, Jinro Green Grape, Jinro Plum, Jinro Strawberry, Jinro Peach, Campari, Carlo Alberto Riserva White.
+- **Ром** — Oakheart Original Spiced Gold, Oakheart Original Black, Oakheart Original White, Angostura Tamboo, Beach House Gold Spiced, Beach House Pink Spiced, Beach House White Spiced, Diplomático Reserva Exclusiva.
+- **Водка** — LAB №40, LAB №38 Ваниль — Бобы тонка, LAB №38 Чёрная смородина — Бузина, LAB №38 Клюква — Мята.
+- **Виски / Бурбон** — Dewar’s White Label, Dewar’s 8 Y.O. French Smooth, Chivas Regal 12 Y.O., Dewar’s 12 Y.O., The Observatory 20 Y.O., Laphroaig 10 Y.O., The Macallan Double Cask 12 Y.O., Maker’s Mark.
+- **Коньяк / Бренди** — Torres 10, Père Magloire VSOP, Frapin VS 1270 Grande Champagne, Frapin VSOP.
+- **Текила** — Espolòn Blanco, Espolòn Reposado, Espolòn Añejo, Espolòn Cristalino.
+- **Джин** — Gin Mare Capri, Ginato Melograno, Ginato Pompelmo, UKIYO Japanese Blossom Gin, UKIYO Japanese Yuzu Gin.
+- **Ликёр** — Fruko Schulz Blue Curaçao, Fruko Schulz Coffee, Fruko Schulz Triple Sec, Fruko Schulz White Cacao, Fruko Schulz Brown Cacao, Fruko Schulz Crème de Cassis, Fruko Schulz Green Mint, Fruko Schulz Cherry Brandy, Fruko Schulz Peach, Fernet Branca, Branca Menta.
+- **Херес и портвейн** — Kopke Fine Ruby Porto, Valdespino El Candado Pedro Ximénez Sherry.
+- **Белое вино** — Mare & Grill, Crab & More Chardonnay, Nik Weis Urban Riesling, Trésors de Loire Chenin, Lake Road Paddle Creek Sauvignon Blanc, Pradio Priara Pinot Grigio, Les Îles Blanches, Nastl Grüner Veltliner Klassik, Medusa Albariño, Henri Bourgeois La Demoiselle de Bourgeois.
+- **Игристое вино** — Bruni Prosecco Extra Dry, Pradio PassaParola Prosecco, Urban Riesling Sekt, Veuve Ambal Cuvée Excellence Blanc Brut, Geoffroy Rosé de Saignée.
+- **Красное вино** — Conti Serristori Chianti, Tracer Pinot Noir, Bronco Wine Company Crab & More Zinfandel, Paddle Creek Pinot Noir, Domini Veneti Valpolicella Classico, Luigi Bosca Malbec, Two Hands Angels’ Share.
+
+## Ингредиенты рецептов и заготовок
+
+Сверьте марку и состав на упаковке, включая возможные следы аллергенов. В таблице указано, что проверить. Наличие сырья при производстве само по себе не подтверждает наличие аллергена в готовом продукте. Внесите результаты в [справочник ингредиентов](../web/data/ingredients.json).
+
+| Ингредиент | Что проверить | Где указан напрямую | Источник для сверки |
+| --- | --- | --- | --- |
+| Альбумин | происхождение белка, в том числе яичного | Банановая пена с ванилью | Этикетка |
+| Амаретто | сырьё конкретной марки, в том числе миндаль | French Connection, IBA Tiki | Этикетка |
+| Ароматизатор «Орех и карамель» | орехи | Виски на грецком орехе | Этикетка |
+| Банановое молоко | молоко или растительная основа | Банановая пена с ванилью | Этикетка |
+| Белый шоколадный велюр на бокале | молоко и соя | Pepper Gimlet | Этикетка |
+| Брют Champagne или Prosecco | сульфиты | Old Cuban | Этикетка |
+| Франжелико | фундук в сырье, маркировка готового ликёра | IBA Tiki | [Производитель](https://frangelico.com/en-us/about/) |
+| Игристое вино | сульфиты | Russian Spring Punch | Этикетка |
+| Имбирное печенье | злаки, молоко и яйцо | Almond Rocks | Этикетка |
+| Херес амонтильядо | сульфиты | Sherry Cobbler | Этикетка |
+| Херес пало кортадо | сульфиты | Sherry Cobbler | Этикетка |
+| Красное вино | сульфиты | New York Sour | Этикетка |
+| Лилле Блан | сульфиты | Corpse Reviver #2, Vesper | [Производитель](https://www.lillet.com/en-gb/nutrition-calories) |
+| Миндальный оршад | миндаль | Mai-Tai, Trinidad Sour | Этикетка |
+| Миндальный сироп | миндаль | Кордиал «Миндаль» | Этикетка |
+| Охлаждённое шампанское | сульфиты | Champagne Cocktail | Этикетка |
+| Портвейн Tawny | сульфиты | Porto Flip | Этикетка |
+| Просекко | сульфиты | Bellini, Mimosa, Spritz | Этикетка |
+| Шампанское | сульфиты | French 75 | Этикетка |
+| Шампанское, отдельно | сульфиты | Porn Star Martini | Этикетка |
+| Шоколад с грецким орехом | молоко и соя | Nut Fashion | Этикетка |
+| Шоколадная глазурь | молоко и соя | Шоколад с грецким орехом | Этикетка |
+| Сладкий красный вермут | сульфиты | Americano, Boulevardier, Hanky Panky, Manhattan, Martinez, Negroni, Vieux Carré, Rabo de Galo, Tipperary | Этикетка |
+| Сладкий вермут | сульфиты | Remember the Maine | Этикетка |
+| Соевый соус | соя и пшеница | Сангрита | Этикетка |
+| Сухое белое вино | сульфиты | Kir, Pisco Punch | Этикетка |
+| Сухой вермут | сульфиты | Dry Martini, Tuxedo, Cardinale | Этикетка |
+| Вустерширский соус | рыба | Bloody Mary, Сангрита | Этикетка |
+
 ## Аперитив
 
 ### Martini Fiero
@@ -72,13 +124,13 @@
 
 - Крепость по годам урожая — 2025 (10,5 %).
 - **Проверьте** год урожая и крепость.
-- Источники проверены 2026-12-27 · [Производитель](https://maximingruenhaus.de/en/wines/maximin) · [Источник 1](https://www.schlumberger.de/weingut-maximin-gruenhaus/maximin-riesling-2025/904016-2025) · [2025](https://simplewine.ru/catalog/product/riesling_maximin_2025_075_161523/) · [Фото](https://www.vino.com/en/dettaglio/mosel-qba-maximin-riesling-maximin-grunhaus-2023.html)
+- Источники проверены 2026-12-28 · [Производитель](https://maximingruenhaus.de/en/wines/maximin) · [Источник 1](https://www.schlumberger.de/weingut-maximin-gruenhaus/maximin-riesling-2025/904016-2025) · [2025](https://simplewine.ru/catalog/product/riesling_maximin_2025_075_161523/) · [Фото](https://www.vino.com/en/dettaglio/mosel-qba-maximin-riesling-maximin-grunhaus-2023.html)
 
 ### Colterenzio Pfefferer
 
 - Крепость по годам урожая — 2025 (12,5 %), 2024 (12,5 %).
 - **Проверьте** год урожая и крепость.
-- Источники проверены 2026-12-27 · [Производитель](https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/) · [Источник 1](https://vinopolis.mx/wp-content/uploads/2024/01/Colterenzio_Pfefferer_EN.pdf#page=1) · [2025](https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/) · [2024](https://www.krasnikovwine.ru/catalog/skidki/pfefferer_vino_molodoe_polusukhoe_beloe_0_75_l_4032/) · [Фото](https://vinpiu.com/vini-bianchi/570-colterenzio-pfefferer-2025-8009219010123.html)
+- Источники проверены 2026-12-28 · [Производитель](https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/) · [Источник 1](https://vinopolis.mx/wp-content/uploads/2024/01/Colterenzio_Pfefferer_EN.pdf#page=1) · [Источник 3](https://loveinabottle.de/2025-Pfefferer-Colterenzio-Schreckbichl/03308) · [2025](https://www.colterenzio.it/en/the-wines/pfefferer-2025-igt-vigneti-delle-dolomiti-moscato-giallo/) · [2024](https://www.krasnikovwine.ru/catalog/skidki/pfefferer_vino_molodoe_polusukhoe_beloe_0_75_l_4032/) · [Фото](https://vinpiu.com/vini-bianchi/570-colterenzio-pfefferer-2025-8009219010123.html)
 
 ### Trésors de Loire Chenin
 

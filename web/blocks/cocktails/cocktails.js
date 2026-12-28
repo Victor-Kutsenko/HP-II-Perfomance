@@ -387,4 +387,4 @@ Bar.load(catalog.dataset.source).then(data => {
 }).catch(() => {
   error.hidden = false;
   count.textContent = '';
-});
+}).finally(() => list.setAttribute('aria-busy', 'false'));

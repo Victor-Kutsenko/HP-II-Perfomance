@@ -10,6 +10,8 @@
   const panel = document.querySelector('#bar-filters');
   const chips = document.querySelector('.bar-menu__active');
   const filters = [...panel.querySelectorAll('select')];
+  const dishes = new Map([...panel.querySelector('#bar-dish').options]
+    .map(option => [option.value, Bar.searchIndex([option.textContent])]));
   const editions = document.querySelector('#bar-editions');
   const strengthInfo = document.querySelector('#bar-strength-info');
   const controls = [search, category, ...filters];
@@ -35,8 +37,10 @@
       const data = JSON.parse(card.dataset.filters);
       // A joint heading such as "Херес и портвейн" is not a synonym for each item.
       const heading = / и |\//.test(group.dataset.group) ? '' : group.dataset.group;
-      const facts = [...card.querySelector('template').content.querySelectorAll('dd')].map(node => node.textContent);
-      const index = Bar.searchIndex([section.dataset.section, heading, aliases, label, data.type, ...facts]);
+      const lessonText = selector => [...card.querySelector('template').content.querySelectorAll(selector)]
+        .map(node => node.textContent);
+      const index = Bar.searchIndex([section.dataset.section, heading, aliases, label, data.type,
+        ...lessonText('dd')], lessonText('[data-flavor]'));
       const entry = {card, index, key, label, data};
       entries.set(id, entry);
       card.append(Bar.favoriteButton(key, label, filterMenu));
@@ -99,8 +103,8 @@
 
   function fieldValues(data, [size, cost], field) {
     if (field === 'serving') return [size];
-    if (field === 'price') return [String(cost)];
-    if (field === 'grape') return data.grape;
+    if (field === 'price') return cost <= 1000 ? [String(cost), 'max-1000'] : [String(cost)];
+    if (field === 'grape' || field === 'dish') return data[field];
     const values = data[field] == null ? [] : [String(data[field])];
     if (field === 'strength' && editions.checked && data.editions) {
       values.push(...data.editions.map(String));
@@ -196,7 +200,9 @@
       total += cards.length;
       let visible = 0;
       for (const {card, index, data, key} of cards) {
-        card.hidden = (onlyFavorites && !Bar.isFavorite(key)) || !Bar.matches(index, search.value)
+        const foundText = Bar.matches(index, search.value)
+          || data.dish.some(id => Bar.matches(index + dishes.get(id), search.value));
+        card.hidden = (onlyFavorites && !Bar.isFavorite(key)) || !foundText
           || !data.servings.some(serving => active.every(control => matchesFilter(data, serving, control)));
         if (!card.hidden) visible++;
       }

@@ -340,10 +340,11 @@
         "https://www.cambridgewine.com/shop/products/spirits/liqueurs-and-aperitifs/aperol-11-70cl.html"
       ],
       "photo": "https://fountainhallwines.co.uk/products/aperol",
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-28",
       "status": "manufacturer",
-      "manufacturer": "https://www.aperol.com/our-products/aperol/"
-    }
+      "manufacturer": "https://www.aperol.com/faq/ingredients-nutrition/"
+    },
+    "allergenStatement": "По данным производителя, в Aperol нет злаков, содержащих глютен. Сверь маркировку бутылки и состав остальных компонентов коктейля."
   },
   {
     "id": "sarti-rose",

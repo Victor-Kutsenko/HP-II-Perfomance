@@ -79,7 +79,7 @@ def validate_sources(row):
                 and not any(c in url for c in " <>\n|"), f"{key}: invalid source URL")
 
 
-def menu_pairing(key, entries, dishes):
+def menu_pairing(key, entries, dishes, notes):
     require(isinstance(entries, list) and 1 <= len(entries) <= 3, f"{key}: expected 1–3 dishes")
     seen = set()
     result = []
@@ -91,8 +91,9 @@ def menu_pairing(key, entries, dishes):
         require(name not in seen, f"{key}: duplicate dish {dish}")
         seen.add(name)
         if "note" in entry:
-            require(text(entry["note"]), f"{key}: empty pairing note")
-            name += " — " + entry["note"].strip()
+            note = entry["note"]
+            require(text(note) and note in notes, f"{key}: unknown pairing note {note}")
+            name += " — " + notes[note].strip()
         result.append(name)
     return result
 
@@ -105,11 +106,15 @@ def load_bar_menu(data_dir=DATA):
     pairings = read("menu-pairings")
     dishes, drinks = pairings["dishes"], pairings["drinks"]
     require(isinstance(dishes, dict) and dishes and all(map(text, dishes.values())), "menu-pairings: dishes")
+    notes = pairings.get("notes")
+    require(isinstance(notes, dict) and all(text(k) and text(v) for k, v in notes.items()), "menu-pairings: notes")
     require(isinstance(drinks, dict) and drinks.keys() == products.keys(), "menu-pairings: drink IDs")
     groups = read("bar-menu")
     require(isinstance(groups, list) and groups, "bar-menu")
     for key, row in products.items():
-        row["menuPairing"] = menu_pairing(key, drinks[key], dishes)
+        row["menuPairing"] = menu_pairing(key, drinks[key], dishes, notes)
+        row["dishIds"] = [entry["dish"] for entry in drinks[key]]
+        row["dishNames"] = [dishes[dish] for dish in row["dishIds"]]
         validate_vintages(row)
         validate_sources(row)
         require(not {"servings", "price", "ml", "section", "title"} & row.keys(), f"{key}: menu data in product")
@@ -158,7 +163,7 @@ def rubles(value):
 FILTERS = {
     "type": "Тип напитка", "country": "Страна", "age": "Выдержка, лет", "strength": "Крепость, %",
     "color": "Цвет вина", "sweetness": "Сладость", "grape": "Сорт винограда",
-    "serving": "Подача", "price": "Цена порции",
+    "serving": "Подача", "price": "Цена порции", "dish": "Сочетается с блюдом",
 }
 
 
@@ -172,7 +177,9 @@ def vintage_strengths(item):
 
 def render_filters(items):
     values = {key: set() for key in FILTERS}
+    dishes = {}
     for item in items:
+        dishes.update(zip(item["dishIds"], item["dishNames"]))
         for field in values.keys() & item.keys():
             values[field].add(item[field])
         values["strength"].update(vintage_strengths(item))
@@ -183,6 +190,11 @@ def render_filters(items):
     controls = []
     for field, label in FILTERS.items():
         options = ['<option value="">Все</option>']
+        if field == "dish":
+            for key, name in sorted(dishes.items(), key=lambda pair: pair[1]):
+                options.append(f'<option value="{escape(key)}">{escape(name)}</option>')
+        if field == "price":
+            options.append('<option value="max-1000" aria-label="До 1 000 ₽ включительно">≤ 1 000 ₽</option>')
         for value in sorted(values[field]):
             title = rubles(value) if field == "price" else str(value).replace(".", ",")
             options.append(f'<option value="{escape(str(value))}">{escape(title)}</option>')
@@ -294,6 +306,7 @@ def render_item(item, assets, block, entries):
     if editions:
         filters["editions"] = editions
     filters["grape"] = item.get("grapes", [])
+    filters["dish"] = item["dishIds"]
     filters["servings"] = []
     for serving in item["servings"]:
         ml = serving["ml"]
@@ -316,7 +329,7 @@ def render_item(item, assets, block, entries):
     elif item["type"] in WINE_TYPES:
         status = "check"
         warning = "Проверь сульфиты и другие аллергены по этикетке конкретного урожая."
-    return block("bar-menu-item", key=item["id"], drink=escape(item["name"]), prices="".join(prices),
+    card = block("bar-menu-item", key=item["id"], drink=escape(item["name"]), prices="".join(prices),
                  filters=escape(json.dumps(filters, ensure_ascii=False, separators=(",", ":"))),
                  meta=escape(" · ".join(meta)), details=" · ".join(details), aliases=escape(item["aliases"]),
                  image=assets["bottles/" + item["id"] + ".webp"], caption=caption, lesson=note,
@@ -326,9 +339,11 @@ def render_item(item, assets, block, entries):
                  pairing=escape(item["pairing"]), guest=escape(item["guest"]),
                  dishes="".join(f"<li>{escape(name)}</li>" for name in item["menuPairing"]),
                  taste=escape(item["taste"]), service=escape(item["service"]), link=link)
+    # Strip indentation repeated in every lesson, keeping whitespace between elements.
+    return "\n".join(line.lstrip() for line in card.splitlines() if line.strip())
 
 
-def bar_menu(assets, block, groups, rows):
+def bar_menu(assets, block, groups, rows, *, updated=""):
     entries_by_key = {row["key"]: row for row in rows}
     sections = {}
     for group in groups:
@@ -345,5 +360,5 @@ def bar_menu(assets, block, groups, rows):
         options.append(f'<optgroup label="{name}">{choices}</optgroup>')
         panels.append(f'<section class="bar-menu__section" data-section="{name}"><h2>{name}</h2>'
                       f'{"".join(entries.values())}</section>')
-    return block("bar-menu", options="".join(options), sections="\n".join(panels),
+    return block("bar-menu", options="".join(options), sections="\n".join(panels), updated=updated,
                  filters=render_filters(item for group in groups for item in group["items"]))

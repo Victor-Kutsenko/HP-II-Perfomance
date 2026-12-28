@@ -412,9 +412,11 @@
         "https://de.jagermeister.com/shop/jaegermeister/jaegermeister"
       ],
       "photo": "https://www.donsliquorsandwine.com/products/jagermeister-herbal-liqueur",
-      "reviewed": "2026-12-26",
-      "status": "reference"
-    }
+      "reviewed": "2026-12-28",
+      "status": "reference",
+      "manufacturer": "https://de.jagermeister.com/shop/jaegermeister/jaegermeister"
+    },
+    "allergenStatement": "В немецкой карточке Jägermeister производитель не указывает аллергенов, подлежащих обязательной маркировке в ЕС. Сверь этикетку конкретной бутылки."
   },
   {
     "id": "becherovka",
@@ -442,9 +444,11 @@
         "https://www.becherovka.com/nutricni-informace/"
       ],
       "photo": "https://bottlery.eu/produktas/becherovka-original/",
-      "reviewed": "2026-12-26",
-      "status": "reference"
-    }
+      "reviewed": "2026-12-28",
+      "status": "reference",
+      "manufacturer": "https://www.becherovka.com/en/frequently-asked-questions-faq/"
+    },
+    "allergenStatement": "Для Becherovka Original производитель не заявляет глютен или другие аллергены. Сверь название выпуска и маркировку бутылки."
   },
   {
     "id": "fernet-branca",
