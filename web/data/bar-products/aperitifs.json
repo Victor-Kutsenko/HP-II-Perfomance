@@ -29,9 +29,9 @@
       "status": "check-label",
       "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
     },
-    "allergenStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки.",
     "strengthSource": "Данные Bacardi для России. Сверь с этикеткой.",
-    "allergenSource": "https://business.kuper.ru/products/15760450-vermut-martini-fiero-krasnyy-sladkiy-italiya-500-ml-c8d5258"
+    "allergenSource": "https://business.kuper.ru/products/15760450-vermut-martini-fiero-krasnyy-sladkiy-italiya-500-ml-c8d5258",
+    "riskStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки."
   },
   {
     "id": "martini-bianco",
@@ -63,9 +63,9 @@
       "status": "check-label",
       "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
     },
-    "allergenStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки.",
     "strengthSource": "Данные Bacardi для России. Сверь с этикеткой.",
-    "allergenSource": "https://magnit.ru/product/1000340083-martini_byanko_aromatizirovannyy_vinogradosoderzhashchiy_napitok_15_1l_steklyannaya_butylka_6"
+    "allergenSource": "https://magnit.ru/product/1000340083-martini_byanko_aromatizirovannyy_vinogradosoderzhashchiy_napitok_15_1l_steklyannaya_butylka_6",
+    "riskStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки."
   },
   {
     "id": "martini-rosso",
@@ -102,8 +102,8 @@
       "status": "reference",
       "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
     },
-    "allergenStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки.",
-    "allergenSource": "https://magnit.ru/product/1000340081-martini_rosso_aromatizirovannyy_vinogradosoderzhashchiy_napitok_15_1l_steklyannaya_butylka_6"
+    "allergenSource": "https://magnit.ru/product/1000340081-martini_rosso_aromatizirovannyy_vinogradosoderzhashchiy_napitok_15_1l_steklyannaya_butylka_6",
+    "riskStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки."
   },
   {
     "id": "martini-extra-dry",
@@ -139,8 +139,8 @@
       "status": "reference",
       "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
     },
-    "allergenStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки.",
-    "allergenSource": "https://magnit.ru/product/1000340085-martini_ekstra_dray_aromatizirovannyy_vinogradosoderzhashchiy_napitok_18_1l_steklyannaya_butylka_6"
+    "allergenSource": "https://magnit.ru/product/1000340085-martini_ekstra_dray_aromatizirovannyy_vinogradosoderzhashchiy_napitok_18_1l_steklyannaya_butylka_6",
+    "riskStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки."
   },
   {
     "id": "soju",
@@ -163,13 +163,16 @@
     "sources": {
       "materials": [
         "https://www.jinro-soju.com/products",
-        "https://www.jinro-soju.com/about-our-journey"
+        "https://www.jinro-soju.com/about-our-journey",
+        "https://www.koreafoods.co.uk/product/chamisul-grapefruit-abv-13-0-350ml-grapefruit/"
       ],
       "photo": "https://www.jinro-soju.com/products",
       "reviewed": "2026-12-27",
       "status": "manufacturer",
       "manufacturer": "https://www.jinro-soju.com/products"
-    }
+    },
+    "allergenSource": "https://www.koreafoods.co.uk/product/chamisul-grapefruit-abv-13-0-350ml-grapefruit/",
+    "allergenStatement": "Korea Foods указывает грейпфрутовый ароматизатор для версии 13 % (350 мл). Проверь состав поставки в РФ."
   },
   {
     "id": "jinro-green-grape",
@@ -192,13 +195,16 @@
     "sources": {
       "materials": [
         "https://www.jinro-soju.com/products",
-        "https://www.jinro-soju.com/about-our-journey"
+        "https://www.jinro-soju.com/about-our-journey",
+        "https://www.koreafoods.co.uk/product/chamisul-green-grape-abv-13-0-350ml/"
       ],
       "photo": "https://www.jinro-soju.com/products",
       "reviewed": "2026-12-27",
       "status": "manufacturer",
       "manufacturer": "https://www.jinro-soju.com/products"
-    }
+    },
+    "allergenSource": "https://www.koreafoods.co.uk/product/chamisul-green-grape-abv-13-0-350ml/",
+    "allergenStatement": "Korea Foods указывает ароматизатор и концентрированный сок белого винограда для версии 13 % (350 мл). Проверь состав поставки в РФ."
   },
   {
     "id": "jinro-plum",
@@ -221,13 +227,16 @@
     "sources": {
       "materials": [
         "https://www.jinro-soju.com/products",
-        "https://www.jinro-soju.com/about-our-journey"
+        "https://www.jinro-soju.com/about-our-journey",
+        "https://www.koreafoods.co.uk/product/chamisul-plum-abv-13-0-350ml-plum/"
       ],
       "photo": "https://www.jinro-soju.com/products",
       "reviewed": "2026-12-27",
       "status": "manufacturer",
       "manufacturer": "https://www.jinro-soju.com/products"
-    }
+    },
+    "allergenSource": "https://www.koreafoods.co.uk/product/chamisul-plum-abv-13-0-350ml-plum/",
+    "allergenStatement": "Korea Foods указывает ароматизатор и концентрированный сливовый сок для версии 13 % (350 мл). Проверь состав поставки в РФ."
   },
   {
     "id": "jinro-strawberry",
@@ -250,13 +259,16 @@
     "sources": {
       "materials": [
         "https://www.jinro-soju.com/products",
-        "https://www.jinro-soju.com/about-our-journey"
+        "https://www.jinro-soju.com/about-our-journey",
+        "https://www.koreafoods.co.uk/product/chamisul-strawberry-abv-13-0-350ml-strawberry/"
       ],
       "photo": "https://www.jinro-soju.com/products",
       "reviewed": "2026-12-27",
       "status": "manufacturer",
       "manufacturer": "https://www.jinro-soju.com/products"
-    }
+    },
+    "allergenSource": "https://www.koreafoods.co.uk/product/chamisul-strawberry-abv-13-0-350ml-strawberry/",
+    "allergenStatement": "Korea Foods указывает ароматизатор и концентрированный клубничный сок для версии 13 % (350 мл). Проверь состав поставки в РФ."
   },
   {
     "id": "jinro-peach",
@@ -279,13 +291,16 @@
     "sources": {
       "materials": [
         "https://www.jinro-soju.com/products",
-        "https://www.jinro-soju.com/about-our-journey"
+        "https://www.jinro-soju.com/about-our-journey",
+        "https://www.koreafoods.co.uk/product/chamisul-peach-abv-13-0-350ml-peach/"
       ],
       "photo": "https://www.jinro-soju.com/products",
       "reviewed": "2026-12-27",
       "status": "manufacturer",
       "manufacturer": "https://www.jinro-soju.com/products"
-    }
+    },
+    "allergenSource": "https://www.koreafoods.co.uk/product/chamisul-peach-abv-13-0-350ml-peach/",
+    "allergenStatement": "Korea Foods указывает ароматизатор и концентрированный персиковый сок для версии 13 % (350 мл). Проверь состав поставки в РФ."
   },
   {
     "id": "campari",
@@ -308,14 +323,18 @@
       "materials": [
         "https://www.campari.com/en-gb/our-products/campari/",
         "https://www.diffordsguide.com/beer-wine-spirits/7662/campari-bitter-285-alc-vol",
-        "https://amwine.ru/catalog/krepkie_napitki/liker/campari/"
+        "https://amwine.ru/catalog/krepkie_napitki/liker/campari/",
+        "https://bystronom.ru/catalog/alkogol/krepkie-napitki/liker-kampari-bitter-25-st-b-0-75l-05665/"
       ],
       "photo": "https://www.montrealdutyfree.ca/fr/products/58009",
       "reviewed": "2026-12-27",
       "status": "reference",
       "manufacturer": "https://www.campari.com/wp-content/uploads/sites/16/2026/08/67872_Campari_Negroniology_Book_2022_LR.pdf#page=5"
     },
-    "strength": 25
+    "strength": 25,
+    "allergenSource": "https://bystronom.ru/catalog/alkogol/krepkie-napitki/liker-kampari-bitter-25-st-b-0-75l-05665/",
+    "allergenStatement": "В описании «Быстронома» для Campari 25 % указаны фруктовый, травяной и древесный ароматизаторы. Уточни их состав при реакции на конкретное растение.",
+    "riskStatement": "Для этого выпуска указаны красители E122, E102 и E133."
   },
   {
     "id": "aperol",
@@ -344,7 +363,7 @@
       "status": "manufacturer",
       "manufacturer": "https://www.aperol.com/faq/ingredients-nutrition/"
     },
-    "allergenStatement": "По данным производителя, в Aperol нет злаков, содержащих глютен. Сверь маркировку бутылки и состав остальных компонентов коктейля."
+    "riskStatement": "По данным производителя, в Aperol нет злаков, содержащих глютен. Сверь маркировку бутылки и состав остальных компонентов коктейля."
   },
   {
     "id": "sarti-rose",
@@ -397,11 +416,14 @@
     "sources": {
       "materials": [
         "https://www.diffordsguide.com/beer-wine-spirits/4398/riserva-carlo-alberto-bianco",
-        "https://futureof.forbes.it/eccellenza/vermouth-riserva-carlo-alberto"
+        "https://futureof.forbes.it/eccellenza/vermouth-riserva-carlo-alberto",
+        "https://www.carrefour.it/p/riserva-carlo-alberto-vermouth-di-torino-superiore-white-750-ml/8055731570577.html"
       ],
       "photo": "https://www.diffordsguide.com/beer-wine-spirits/4398/riserva-carlo-alberto-bianco",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://www.carrefour.it/p/riserva-carlo-alberto-vermouth-di-torino-superiore-white-750-ml/8055731570577.html",
+    "riskStatement": "Carrefour Italia (White 18 %) указывает диоксид серы (E220, сульфиты). Сверь этикетку бутылки."
   }
 ]

@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.bar_catalog import DATA, load_bar_menu
+from scripts.bar_catalog import DATA, DISCLOSURES, bottle_notice, load_bar_menu
 from scripts.bar_sources import render_review
 from scripts.catalog_data import allergen_notice, ingredient_registry, load_catalogs, resolve_catalogs
 
@@ -11,36 +11,37 @@ class AllergenSourcesTests(unittest.TestCase):
         rows = {item["id"]: item for group in groups for item in group["items"]}
         for key, word in (("jim-beam", "глютен"), ("bombay-sapphire", "миндал"), ("becherovka", "Original")):
             item = rows[key]
-            self.assertIn(word, item["allergenStatement"])
+            self.assertIn(word, item.get("riskStatement") or item["allergenStatement"])
             self.assertNotIn("allergens", item)
             self.assertIn("https://", item["sources"]["manufacturer"])
         for key in ("maximin-riesling", "colterenzio-pfefferer"):
             item = rows[key]
-            self.assertIn("2025", item["allergenStatement"])
-            self.assertIn("сульфиты", item["allergenStatement"])
+            self.assertIn("2025", item["riskStatement"])
+            self.assertIn("сульфиты", item["riskStatement"])
             self.assertIn(item["allergenSource"], item["sources"]["materials"])
             self.assertNotIn("allergens", item)
 
     def test_checks_are_specific_to_the_recipe(self):
         recipes = resolve_catalogs(load_catalogs(DATA))
         drinks = {row["id"]: row for row in recipes["cocktails"]}
-        for key, label in (("old-cuban", "сульфиты"), ("vesper", "сульфиты"),
-                           ("corpse-reviver-2", "сульфиты"), ("iba-tiki", "фундук")):
+        for key in ("old-cuban", "vesper", "corpse-reviver-2"):
             self.assertEqual(drinks[key]["allergenStatus"], "check")
-            self.assertIn(label, drinks[key]["allergenNotice"])
-        self.assertNotIn("фундук", drinks["french-connection"]["allergenNotice"])
+            self.assertIn("сульфиты", drinks[key]["allergenNotice"]["risks"])
+        self.assertIn("ананас", drinks["iba-tiki"]["allergenNotice"]["declared"])
+        self.assertIn("фундук", drinks["iba-tiki"]["allergenNotice"]["check"])
+        self.assertNotIn("фундук", drinks["french-connection"]["allergenNotice"]["check"])
         foam = next(row for row in recipes["preparation-recipes"] if row["id"] == "foam-banana-vanilla")
-        self.assertIn("Альбумин", foam["allergenNotice"])
+        self.assertIn("Альбумин", foam["allergenNotice"]["check"])
         self.assertEqual(foam["allergenStatus"], "check")
         daisy = next(row for row in recipes["signature-cocktails"] if row["id"] == "spicy-daisy")
-        self.assertIn("Альбумин", daisy["allergenNotice"])
+        self.assertIn("Альбумин", daisy["allergenNotice"]["check"])
 
     def test_walnut_garnish_declares_nut_and_still_requires_glaze_check(self):
         registry = ingredient_registry(load_catalogs(DATA)["ingredients"])
         status, notice = allergen_notice([{"ingredientId": "shokolad-s-gretskim-orekhom"}], registry)
         self.assertEqual(status, "declared")
-        self.assertIn("грецкий орех", notice)
-        self.assertIn("молоко и соя", notice)
+        self.assertIn("грецкий орех", notice["declared"])
+        self.assertIn("молоко и соя", notice["check"])
 
     def test_ingredient_source_requires_a_check_and_a_valid_url(self):
         entry = {"id": "test", "name": "Test", "checkSource": "https://example.org/recipe"}
@@ -53,16 +54,97 @@ class AllergenSourcesTests(unittest.TestCase):
     def test_outstanding_work_tracks_bottle_and_ingredient_sources(self):
         groups = load_bar_menu()
         report = render_review(groups)
-        missing = [row for group in groups for row in group["items"]
-                   if not row.get("allergens") and not row.get("allergenStatement")]
-        self.assertIn(f"Без отдельных сведений об аллергенах — {len(missing)}", report)
-        for item in missing:
-            self.assertIn(item["name"], report)
+        rows = [row for group in groups for row in group["items"]]
+        self.assertFalse([row["id"] for row in rows if not DISCLOSURES & row.keys()])
+        self.assertNotIn("Только с подсказками по категории", report)
+        for item in rows:
+            if item.get("verifyAllergens"):
+                self.assertIn(f'**{item["name"]}**', report)
+        rows[0] = dict(rows[0])
+        for key in DISCLOSURES:
+            rows[0].pop(key, None)
+        self.assertIn("Только с подсказками по категории — 1", render_review([{"title": "Бар", "items": rows}]))
         self.assertIn("| Лилле Блан | сульфиты | Corpse Reviver #2, Vesper |", report)
         self.assertIn("| Шоколад с грецким орехом | молоко и соя | Nut Fashion |", report)
-        self.assertIn("| Вустерширский соус | рыба | Bloody Mary, Сангрита |", report)
+        self.assertIn("| Вустерширский соус | рыба (анчоусы)", report)
+        self.assertIn("глютен | Bloody Mary, Сангрита |", report)
         for ingredient in load_catalogs(DATA)["ingredients"]:
-            if "check" in ingredient:
+            if "check" in ingredient or "riskCheck" in ingredient:
                 self.assertIn(ingredient["name"], report)
             if "checkSource" in ingredient:
                 self.assertIn(ingredient["checkSource"], report)
+
+    def test_declared_allergens_do_not_mix_with_risks_or_unverified_ingredients(self):
+        items = {item["id"]: item for group in load_bar_menu() for item in group["items"]}
+        status, milk = bottle_notice(items["baileys"])
+        self.assertEqual(status, "declared")
+        self.assertIn("молоко", milk["declared"])
+        self.assertNotIn("лактоз", milk["declared"])
+        self.assertIn("лактоза", milk["risks"])
+        for key in ("martini-asti", "moet-brut-imperial", "bombay-sapphire", "grey-goose"):
+            status, panel = bottle_notice(items[key])
+            self.assertEqual(status, "check")
+            self.assertFalse(panel["declared"])
+        self.assertIn("сульфиты", bottle_notice(items["moet-brut-imperial"])[1]["risks"])
+        self.assertIn("миндаль", bottle_notice(items["bombay-sapphire"])[1]["check"])
+        status, rum = bottle_notice({"type": "Ром"})
+        self.assertEqual(status, "check")
+        self.assertIn("специй", rum["check"])
+        self.assertFalse(rum["declared"])
+        self.assertEqual(bottle_notice({"type": "Другая категория"})[0], "unknown")
+
+    def test_category_checks_and_secondary_evidence_never_declare_ingredients(self):
+        items = {item["id"]: item for group in load_bar_menu() for item in group["items"]}
+        for item in items.values():
+            status, panel = bottle_notice(item)
+            self.assertNotEqual(status, "unknown", item["id"])
+            if "allergenSource" in item or not DISCLOSURES & item.keys():
+                self.assertFalse(panel["declared"], item["id"])
+        for key, part, phrase in [
+            ("bruni-prosecco", "check", "осветления"),
+            ("bruni-prosecco", "risks", "E220"),
+            ("luigi-bosca-malbec", "risks", "2025"),
+            ("ginato", "risks", "Weisshaus"),
+            ("jinro-peach", "check", "350 мл"),
+            ("fruko-schulz-coffee", "check", "молочного белка"),
+            ("macallan-12", "risks", "глютена"),
+        ]:
+            self.assertIn(phrase, bottle_notice(items[key])[1][part])
+
+    def test_bottle_specific_checks_are_not_allergen_declarations(self):
+        items = {item["id"]: item for group in load_bar_menu() for item in group["items"]}
+        for key, part, phrase in [
+            ("torres-10", "check", "возможных следах"),
+            ("pere-magloire-vsop", "check", "данные продавцов расходятся"),
+            ("frapin-vs", "risks", "сульфиты"),
+            ("espolon-anejo", "risks", "сульфиты"),
+            ("fruko-schulz-white-cacao", "check", "российского выпуска"),
+            ("fruko-schulz-brown-cacao", "check", "российского выпуска"),
+            ("oakheart-black", "check", "какао"),
+            ("oakheart-white", "check", "ароматизаторов"),
+            ("observatory-20", "risks", "глютене"),
+        ]:
+            item = items[key]
+            self.assertTrue(item["verifyAllergens"], key)
+            status, panel = bottle_notice(item)
+            self.assertFalse(panel["declared"], key)
+            self.assertEqual(status, "check")
+            self.assertIn(phrase, panel[part])
+        for key in ("espolon-cristalino", "espolon-blanco", "espolon-reposado", "frapin-vsop"):
+            self.assertNotIn("сульфиты", bottle_notice(items[key])[1]["risks"])
+
+    def test_ingredient_checks_follow_recipes_and_garnishes(self):
+        data = resolve_catalogs(load_catalogs(DATA))
+        classic = {r["id"]: r["allergenNotice"] for r in data["cocktails"]}
+        self.assertIn("миндаль", classic["zombie"]["check"])
+        self.assertNotIn("миндаль", classic["zombie"]["declared"])
+        self.assertIn("анчоусы", classic["bloody-mary"]["check"])
+        self.assertIn("глютен", classic["bloody-mary"]["risks"])
+        signature = {r["id"]: r for r in data["signature-cocktails"]}
+        self.assertIn("кокос", signature["toasted-highball"]["allergenNotice"]["declared"])
+        self.assertIn("киви", signature["sage-sour"]["allergenNotice"]["declared"])
+        lemonade = signature["lemonade-pear-kiwi"]
+        for serving in (lemonade, lemonade["pitcher"]):
+            self.assertIn("груша", serving["allergenNotice"]["declared"])
+            self.assertNotIn("киви", serving["allergenNotice"]["declared"])
+            self.assertIn("киви", serving["allergenNotice"]["check"])

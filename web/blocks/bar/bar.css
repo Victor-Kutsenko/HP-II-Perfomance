@@ -22,11 +22,37 @@
 }
 
 .bar-allergens {
+  display: grid;
+  gap: .65rem;
+  overflow-wrap: anywhere;
   font-size: .94rem;
   line-height: 1.55;
   padding: .85rem 1rem;
   border: 1px solid var(--line);
   border-radius: .45rem;
+}
+
+.bar-allergens__label {
+  display: block;
+  color: var(--text);
+  margin-bottom: .1rem;
+}
+
+.bar-allergens [data-part] {
+  color: var(--sub);
+}
+
+.bar-allergens[data-allergen="declared"] [data-part="declared"] {
+  color: #ffcf96;
+}
+
+.bar-allergens > a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  text-underline-offset: .2em;
 }
 
 label.favorite-filter, button.favorite-filter {

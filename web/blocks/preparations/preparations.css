@@ -72,6 +72,10 @@
   padding: .9rem clamp(.8rem, 3vw, 1.35rem) 1.2rem;
 }
 
+.preparations__storage + .bar-allergens {
+  margin-top: 1rem;
+}
+
 .preparations__source, .preparations__storage, .preparations__dose-note {
   color: var(--sub);
   margin: 0;

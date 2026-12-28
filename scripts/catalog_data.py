@@ -239,38 +239,37 @@ def ingredient_registry(rows):
     for entry in registry.values():
         require(text(entry.get("name")) and entry["name"].casefold() not in names, entry["id"])
         names.add(entry["name"].casefold())
-        require(entry.keys() <= {"id", "name", "check", "declared", "checkSource"}, entry["id"])
+        require(entry.keys() <= {"id", "name", "check", "declared", "riskCheck", "checkSource"}, entry["id"])
         if "checkSource" in entry:
             url = entry["checkSource"]
-            require("check" in entry and text(url) and urlsplit(url).scheme == "https"
+            require(("check" in entry or "riskCheck" in entry) and text(url) and urlsplit(url).scheme == "https"
                     and urlsplit(url).hostname and not re.search(r"[\s<>|()]", url),
                     f"{entry['id']}: checkSource")
-        for field in ("declared", "check"):
+        for field in ("declared", "check", "riskCheck"):
             if field in entry:
                 words(entry, field)
     return registry
 
 
 def allergen_notice(parts, registry):
-    declared, check = [], []
+    declared, check, risks = [], [], {}
     for part in parts:
         if "ingredientId" not in part:
             continue
         ingredient = registry[part["ingredientId"]]
         declared.extend(ingredient.get("declared", []))
+        for risk in ingredient.get("riskCheck", []):
+            risks.setdefault(risk, []).append(ingredient["name"])
         if "check" in ingredient:
             labels = ", ".join(ingredient["check"])
             check.append(f"{ingredient['name']} ({labels})")
-    notes = []
-    if declared:
-        notes.append("По рецепту — " + ", ".join(dict.fromkeys(declared)) + ".")
-    if check:
-        notes.append("Сверь состав по этикетке — " + ", ".join(dict.fromkeys(check)) + ".")
-    if not notes:
-        notes.append("Нет подтверждённых данных.")
-    notes.append("Проверь все компоненты, украшение и риск перекрёстного контакта.")
-    status = "declared" if declared else "check" if check else "unknown"
-    return status, " ".join(notes)
+    factors = [f'{risk} ({", ".join(dict.fromkeys(names))})' for risk, names in risks.items()]
+    status = "declared" if declared else "check" if check or risks else "unknown"
+    return status, {
+        "declared": "По рецепту — " + ", ".join(dict.fromkeys(declared)) + "." if declared else "",
+        "risks": "Проверь по этикетке — " + ", ".join(factors) + "." if factors else "",
+        "check": "Сверь состав — " + ", ".join(dict.fromkeys(check)) + "." if check else "",
+    }
 
 
 def add_reviews(serving, preps, registry, garnish=None, garnish_id=None):

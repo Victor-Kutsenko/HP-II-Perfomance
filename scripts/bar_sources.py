@@ -3,10 +3,10 @@ import argparse
 from pathlib import Path
 
 if __package__:
-    from .bar_catalog import DATA, load_bar_menu, strength_text
+    from .bar_catalog import DATA, DISCLOSURES, load_bar_menu, strength_text
     from .catalog_data import CATALOGS, ingredient_registry, load_catalogs
 else:
-    from bar_catalog import DATA, load_bar_menu, strength_text
+    from bar_catalog import DATA, DISCLOSURES, load_bar_menu, strength_text
     from catalog_data import CATALOGS, ingredient_registry, load_catalogs
 
 DOC = Path(__file__).resolve().parents[1] / "docs/bar-menu.md"
@@ -95,21 +95,33 @@ def review_details(item):
 def allergen_tasks(groups):
     rows = []
     count = 0
+    verify = []
     for group in groups:
+        verify.extend(item for item in group["items"] if item.get("verifyAllergens"))
         missing = [item["name"] for item in group["items"]
-                   if not item.get("allergens") and not item.get("allergenStatement")]
+                   if not DISCLOSURES & item.keys()]
         if missing:
             count += len(missing)
             rows.append(f'- **{group["title"]}** — {", ".join(missing)}.')
     yield "## Аллергены в барной карте"
     yield ""
-    yield (f"Без отдельных сведений об аллергенах — {count}. "
+    if count:
+        yield f"Только с подсказками по категории — {count}."
+        yield ""
+        yield from rows
+        yield ""
+    yield ("Сведения о составе могут быть неполными или относиться к другому выпуску. "
            "Сфотографируйте обе стороны бутылки и зафиксируйте выпуск или год урожая. "
            "Если маркировка неполная, запросите у поставщика спецификацию этой партии. "
            "При сверке вин отдельно проверьте сульфиты.")
     yield ""
-    yield from rows
-    yield ""
+    if verify:
+        yield f"**Первоочередная сверка по аллергенам — {len(verify)}**"
+        yield ""
+        for item in verify:
+            note = " ".join(item[k] for k in ("riskStatement", "allergenStatement") if k in item)
+            yield f'- **{item["name"]}** — {note}'
+        yield ""
     yield "## Ингредиенты рецептов и заготовок"
     yield ""
     yield ("Сверьте марку и состав на упаковке, включая возможные следы аллергенов. "
@@ -129,11 +141,12 @@ def allergen_tasks(groups):
                 name = recipe.get("name") or f'Премикс {recipe["cocktailId"]}'
                 uses.setdefault(key, []).append(name.replace("|", "&#124;"))
     for ingredient in ingredient_registry(data["ingredients"]).values():
-        if "check" in ingredient:
+        checks = ingredient.get("check", []) + ingredient.get("riskCheck", [])
+        if checks:
             url = ingredient.get("checkSource")
-            source = f"[Производитель]({url})" if url else "Этикетка"
+            source = f"[Источник]({url})" if url else "Этикетка"
             recipes = ", ".join(uses.get(ingredient["id"], [])) or "—"
-            yield f'| {ingredient["name"]} | {", ".join(ingredient["check"])} | {recipes} | {source} |'
+            yield f'| {ingredient["name"]} | {", ".join(checks)} | {recipes} | {source} |'
     yield ""
 
 

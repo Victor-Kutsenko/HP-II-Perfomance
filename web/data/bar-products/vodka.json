@@ -28,7 +28,9 @@
       "photo": "https://gal-vin.ru/skidki/tproduct/672158260-618624334132-vodka-lab40",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://www.joia.ru/product/vodka_lab_40_0_7l/",
+    "allergenStatement": "Для LAB №40 (700 мл) JOIA указывает только спирт и воду. Происхождение спирта и сведения о следах уточни у поставщика."
   },
   {
     "id": "lab-38",
@@ -56,7 +58,9 @@
       "photo": "https://joia.ru/product/vkusovaya_vodka_lab_38_vanil_boby_tonka_0_7l/",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://joia.ru/product/vkusovaya_vodka_lab_38_vanil_boby_tonka_0_7l/",
+    "allergenStatement": "JOIA указывает настои ванили и шафрана, ароматные спирты ванили и бобов тонка."
   },
   {
     "id": "lab-38-currant",
@@ -79,12 +83,15 @@
     "sources": {
       "materials": [
         "https://sabonis.ru/productDetail/vkusovaia-vodka-lab-no38-chernaia-smorodina-tsvety-buziny",
-        "https://vinoteki.ru/product/vodka-lab-%E2%84%9638-blackcurrant-elderflower-07l/"
+        "https://vinoteki.ru/product/vodka-lab-%E2%84%9638-blackcurrant-elderflower-07l/",
+        "https://joia.ru/product/vkusovaya_vodka_lab_38_chernaya_smorodina_tsvety_buziny_0_7l/"
       ],
       "photo": "https://wine-city.ru/product/9926/nastoyka-lab-38-chernaya-smorodina-buzina-lab-38-blackcurrant-elderflower-gorkaya-0-7l-38/",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://joia.ru/product/vkusovaya_vodka_lab_38_chernaya_smorodina_tsvety_buziny_0_7l/",
+    "allergenStatement": "JOIA указывает настои малины и анчана, сок чёрной моркови, ароматные спирты смородины, бузины и крыжовника."
   },
   {
     "id": "lab-38-cranberry",
@@ -112,7 +119,9 @@
       "photo": "https://joia.ru/product/vkusovaya_vodka_lab_38_klyukva_myata_0_7l/",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://joia.ru/product/vkusovaya_vodka_lab_38_klyukva_myata_0_7l/",
+    "allergenStatement": "JOIA указывает малину, яблочную мяту, сок чёрной моркови и ароматные спирты клюквы, брусники и яблок."
   },
   {
     "id": "grey-goose",
@@ -146,6 +155,6 @@
       "status": "manufacturer",
       "manufacturer": "https://www.greygoose.com/en-gb/faqs.html"
     },
-    "allergenStatement": "Для Grey Goose используют пшеницу. Производитель указывает, что после перегонки водка не содержит глютена. Сверь этикетку конкретной бутылки."
+    "riskStatement": "Для Grey Goose используют пшеницу. Производитель указывает, что после перегонки водка не содержит глютена. Сверь этикетку конкретной бутылки."
   }
 ]

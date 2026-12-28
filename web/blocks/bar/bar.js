@@ -122,6 +122,32 @@ const Bar = (() => {
     return data;
   }
 
+  function allergens(notice = {}, status = 'unknown', panel = document.createElement('div')) {
+    const bottle = Boolean(panel.dataset.notice);
+    const sources = bottle ? panel.querySelectorAll('a') : [];
+    panel.className = 'bar-allergens';
+    panel.dataset.allergen = status;
+    const review = bottle
+      ? 'Проверь состав и предупреждения о следах на этикетке этого выпуска. Учти риск перекрёстного контакта при подаче.'
+      : 'Проверь все компоненты, ароматизаторы, украшение, возможные следы и риск перекрёстного контакта.';
+    panel.replaceChildren();
+    for (const [part, label, value] of [
+      ['declared', 'Аллергены', notice.declared || 'Нет подтверждённых данных.'],
+      ['risks', 'Дополнительные факторы риска', notice.risks || 'Нет отдельных данных.'],
+      ['check', 'Требует уточнения', [notice.check, review].filter(Boolean).join(' ')]
+    ]) {
+      const row = document.createElement('div');
+      row.dataset.part = part;
+      const heading = document.createElement(bottle ? 'h3' : 'strong');
+      heading.className = 'bar-allergens__label';
+      heading.textContent = label;
+      row.append(heading, value);
+      panel.append(row);
+    }
+    if (sources.length) panel.append(...sources);
+    return panel;
+  }
+
   function isFavorite(key) {
     return read('favorite:' + key, false, 'localStorage') === true;
   }
@@ -169,5 +195,5 @@ const Bar = (() => {
     save('recent', [{key, label}, ...others].slice(0, 6), 'localStorage');
   }
 
-  return {read, save, clearData, syncFavorites, tokens, searchIndex, matches, load, isFavorite, favoriteButton, recent, visit};
+  return {read, save, clearData, syncFavorites, tokens, searchIndex, matches, load, allergens, isFavorite, favoriteButton, recent, visit};
 })();

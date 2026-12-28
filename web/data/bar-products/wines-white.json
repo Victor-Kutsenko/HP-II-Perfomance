@@ -31,12 +31,15 @@
     "sources": {
       "materials": [
         "https://online.metro-cc.ru/products/075l-vino-mare-gril-vinya-verde-uayt-bl-psh",
-        "https://www.1nos.ru/item/mare-grill-vinho-verde.htm"
+        "https://www.1nos.ru/item/mare-grill-vinho-verde.htm",
+        "https://kuper.ru/products/22828007-vino-mare-grill-vinho-verde-quintas-das-arcas-beloe-polusuhoe-750-ml-portugaliya-445c8b9"
       ],
       "photo": "https://www.kluchik-vologda.ru/product/vino-mare-grill-branco-vinho-verde-doc-ordinarnoe-beloe-polusukhoe-95-075-l-portugaliya",
       "reviewed": "2026-12-26",
       "status": "check-label"
-    }
+    },
+    "allergenSource": "https://kuper.ru/products/22828007-vino-mare-grill-vinho-verde-quintas-das-arcas-beloe-polusuhoe-750-ml-portugaliya-445c8b9",
+    "riskStatement": "Купер указывает диоксид серы (E220, сульфиты). Сверь этикетку бутылки."
   },
   {
     "id": "crab-more-chardonnay",
@@ -69,12 +72,15 @@
     "sources": {
       "materials": [
         "https://www.alcoplaza.ru/Wine/bronco-wine-company-crab-more-chardonnay-california-ava-075-2025",
-        "https://simplewine.ru/catalog/product/crab_more_chardonnay_075_161079/"
+        "https://simplewine.ru/catalog/product/crab_more_chardonnay_075_161079/",
+        "https://online.metro-cc.ru/products/075l-vino-krab-end-mo-shard-bl-psh-248753"
       ],
       "photo": "https://vinotheque.ru/catalog/vino/beloe/vino_chardonnay_crab_more_2023_0_75_l/",
       "reviewed": "2026-12-26",
       "status": "check-label"
-    }
+    },
+    "allergenSource": "https://online.metro-cc.ru/products/075l-vino-krab-end-mo-shard-bl-psh-248753",
+    "riskStatement": "METRO указывает диоксид серы (E220, сульфиты). Сверь этикетку бутылки."
   },
   {
     "id": "nik-weis-urban-riesling",
@@ -104,7 +110,8 @@
     "tannins": "Почти неощутимые",
     "sources": {
       "materials": [
-        "https://www.nikweis.com/wp-content/uploads/eng_Nik-Weis_Urban-Riesling.pdf#page=1"
+        "https://www.nikweis.com/wp-content/uploads/eng_Nik-Weis_Urban-Riesling.pdf#page=1",
+        "https://www.lavinateria.net/en/white-wines/11681-urban-riesling-mosel-nik-weis-4013231000158.html"
       ],
       "photo": "https://tienda.cvne.com/es/productos/576-nikweis-urban-botella-75cl.html",
       "reviewed": "2026-12-27",
@@ -118,7 +125,9 @@
         "source": "https://www.nikweis.com/wp-content/uploads/eng_Nik-Weis_Urban-Riesling.pdf#page=1",
         "approximate": true
       }
-    ]
+    ],
+    "allergenSource": "https://www.lavinateria.net/en/white-wines/11681-urban-riesling-mosel-nik-weis-4013231000158.html",
+    "riskStatement": "В карточке La Vinateria для тихого Urban Riesling указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "maximin-riesling",
@@ -163,8 +172,8 @@
         "source": "https://simplewine.ru/catalog/product/riesling_maximin_2025_075_161523/"
       }
     ],
-    "allergenStatement": "Немецкий поставщик Schlumberger указывает диоксид серы и сульфиты для урожая 2025 года. Сверь год и маркировку бутылки в баре.",
-    "allergenSource": "https://www.schlumberger.de/weingut-maximin-gruenhaus/maximin-riesling-2025/904016-2025"
+    "allergenSource": "https://www.schlumberger.de/weingut-maximin-gruenhaus/maximin-riesling-2025/904016-2025",
+    "riskStatement": "Немецкий поставщик Schlumberger указывает диоксид серы и сульфиты для урожая 2025 года. Сверь год и маркировку бутылки в баре."
   },
   {
     "id": "colterenzio-pfefferer",
@@ -216,8 +225,8 @@
         "source": "https://www.krasnikovwine.ru/catalog/skidki/pfefferer_vino_molodoe_polusukhoe_beloe_0_75_l_4032/"
       }
     ],
-    "allergenStatement": "В немецкой карточке продавца для белого Pfefferer урожая 2025 года указаны сульфиты. Сверь год и маркировку бутылки в баре.",
-    "allergenSource": "https://loveinabottle.de/2025-Pfefferer-Colterenzio-Schreckbichl/03308"
+    "allergenSource": "https://loveinabottle.de/2025-Pfefferer-Colterenzio-Schreckbichl/03308",
+    "riskStatement": "В немецкой карточке продавца для белого Pfefferer урожая 2025 года указаны сульфиты. Сверь год и маркировку бутылки в баре."
   },
   {
     "id": "tresors-de-loire-chenin",
@@ -256,7 +265,9 @@
       "photo": "https://moivinoteki.ru/item/tresors-de-loire-chenin.htm",
       "reviewed": "2026-12-26",
       "status": "check-label"
-    }
+    },
+    "allergenSource": "https://www.vino.com/en/dettaglio/val-de-loire-igp-chenin-tresors-de-loire-2024.html",
+    "riskStatement": "В карточке Vino.com для урожая 2024 года указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "paddle-creek-sauvignon-blanc",
@@ -289,7 +300,8 @@
     "sources": {
       "materials": [
         "https://www.marlsauv.com/product/wine-paddle-creek-sauvignon-blanc-2023/",
-        "https://winecantina.ru/catalog/vino/vino-paddle-creek-sauvignon-blanc-2024/"
+        "https://winecantina.ru/catalog/vino/vino-paddle-creek-sauvignon-blanc-2024/",
+        "https://www.ah.nl/producten/product/wi462630/paddle-creek-sauvignon-blanc"
       ],
       "photo": "https://www.trolley.co.uk/product/paddle-creek-sauvignon-blanc/ZKG639",
       "reviewed": "2026-12-27",
@@ -302,7 +314,9 @@
         "note": "Категорию сладости сверь с этикеткой.",
         "source": "https://winecantina.ru/catalog/vino/vino-paddle-creek-sauvignon-blanc-2024/"
       }
-    ]
+    ],
+    "allergenSource": "https://www.ah.nl/producten/product/wi462630/paddle-creek-sauvignon-blanc",
+    "riskStatement": "В карточке Albert Heijn для Sauvignon Blanc указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "priara-pinot-grigio",
@@ -335,14 +349,17 @@
     "lesson": "Предложи к пасте с морепродуктами, если гость ищет сухое белое без ярких травяных нот.",
     "sources": {
       "materials": [
-        "https://www.tastings.com/Wine-Review/Pradio-2022-Priara-Pinot-Grigio-Friuli-DOC-Italy-12-18-2023.aspx"
+        "https://www.tastings.com/Wine-Review/Pradio-2022-Priara-Pinot-Grigio-Friuli-DOC-Italy-12-18-2023.aspx",
+        "https://www.vinum-tuebingen.de/cielo-pradio-pinot-grigio-priara-friuli-doc-2022/"
       ],
       "photo": "https://strauchswein.de/Priara-Pinot-Grigio-Friuli-DOC/9783865283821",
       "reviewed": "2026-12-26",
       "status": "manufacturer",
       "manufacturer": "https://pradio.it/en/wines/"
     },
-    "strength": 13
+    "strength": 13,
+    "allergenSource": "https://www.vinum-tuebingen.de/cielo-pradio-pinot-grigio-priara-friuli-doc-2022/",
+    "riskStatement": "В карточке Vinum для урожая 2025 года указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "les-iles-blanches",
@@ -372,7 +389,8 @@
     "tannins": "Почти неощутимые",
     "sources": {
       "materials": [
-        "https://somersetwinecompany.com/collections/all/products/viognier-cellier-des-chartreux"
+        "https://somersetwinecompany.com/collections/all/products/viognier-cellier-des-chartreux",
+        "https://www.thetradingpost.fr/les-iles-blanches-viognier-135-c2x41116120"
       ],
       "photo": "https://www.caves-gayrel.fr/140-les-iles-blanches-viognier-igp-gard.html",
       "reviewed": "2026-12-27",
@@ -384,7 +402,9 @@
         "strength": 13.5,
         "source": "https://simplewine.ru/catalog/product/viognier_iles_blanches_2025_075_160209/"
       }
-    ]
+    ],
+    "allergenSource": "https://www.thetradingpost.fr/les-iles-blanches-viognier-135-c2x41116120",
+    "riskStatement": "В карточке The Trading Post для Viognier 13,5 % указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "nastl-gruner-veltliner",
@@ -416,7 +436,8 @@
     "tannins": "Очень слабые",
     "sources": {
       "materials": [
-        "https://iwsc.net/results/detail/165400/grner-veltliner-klassik-2024"
+        "https://iwsc.net/results/detail/165400/grner-veltliner-klassik-2024",
+        "https://www.vivino.com/en/nastl-gruner-veltliner-klassik/w/5600624?year=2024"
       ],
       "photo": "https://jeroboamstrade.co.uk/product/2024-gruner-veltliner-klassik-niederosterreich-weingut-nastl/",
       "reviewed": "2026-12-27",
@@ -429,7 +450,9 @@
         "note": "По данным IWSC. В источниках есть расхождения, проверь этикетку.",
         "source": "https://iwsc.net/results/detail/165400/grner-veltliner-klassik-2024"
       }
-    ]
+    ],
+    "allergenSource": "https://www.vivino.com/en/nastl-gruner-veltliner-klassik/w/5600624?year=2024",
+    "riskStatement": "В карточке Vivino для урожая 2024 года указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "medusa-albarino",
@@ -460,13 +483,16 @@
     "strength": 12.5,
     "sources": {
       "materials": [
-        "https://felixsolisavantis.com/en/wine/medusa/"
+        "https://felixsolisavantis.com/en/wine/medusa/",
+        "https://www.vivino.com/en/felix-solis-medusa-albarino-rias-baixas/w/5520044?year=2024"
       ],
       "photo": "https://secure.carrefour.com.br/vinho-espanhol-medusa-albarino-750ml-mp931983246/p",
       "reviewed": "2026-12-26",
       "status": "manufacturer",
       "manufacturer": "https://felixsolisavantis.com/en/wine/medusa/"
-    }
+    },
+    "allergenSource": "https://www.vivino.com/en/felix-solis-medusa-albarino-rias-baixas/w/5520044?year=2024",
+    "riskStatement": "В карточке Vivino для урожая 2024 года указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "la-demoiselle-de-bourgeois",
@@ -498,7 +524,8 @@
     "sources": {
       "materials": [
         "https://famillebourgeois-sancerre.com/wp-content/uploads/2021/06/La-Demoiselle-de-Bourgeois-Pouilly-Fume-FR.pdf#page=1",
-        "https://www.falstaff.com/en/wines/domaine-henri-bourgeois-2019-henri-bourgeois-la-demoiselle-de-bourgeois"
+        "https://www.falstaff.com/en/wines/domaine-henri-bourgeois-2019-henri-bourgeois-la-demoiselle-de-bourgeois",
+        "https://www.vivino.com/en/henri-bourgeois-pouilly-fume-la-demoiselle-de-bourgeois-js-150/w/1126220"
       ],
       "photo": "https://winegroup.vn/ruou-vang-henri-bourgeois-la-demoiselle-de-bourgeois-pouilly-fume",
       "reviewed": "2026-12-27",
@@ -515,6 +542,8 @@
         "strength": 13,
         "source": "https://www.falstaff.com/en/wines/domaine-henri-bourgeois-2019-henri-bourgeois-la-demoiselle-de-bourgeois"
       }
-    ]
+    ],
+    "allergenSource": "https://www.vivino.com/en/henri-bourgeois-pouilly-fume-la-demoiselle-de-bourgeois-js-150/w/1126220",
+    "riskStatement": "В карточке Vivino для La Demoiselle de Bourgeois JS-150 указаны сульфиты. Сверь маркировку своей бутылки."
   }
 ]

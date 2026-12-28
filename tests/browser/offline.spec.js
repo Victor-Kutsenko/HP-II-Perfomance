@@ -50,6 +50,8 @@ test('saving is optional and covers unvisited pages, recipe photos and calculati
   await expect(page.locator('.offline__warning')).toContainText('Обновлено ' + updated);
   await page.fill('#bar-search', 'том-ям');
   await expect(page.locator('.bar-menu-item:visible strong')).toHaveText(['Nik Weis Urban Riesling']);
+  await page.locator('.bar-menu-item:visible button.bar-menu-item__card').click();
+  await expect(page.locator('#bar-lesson .bar-allergens__label')).toHaveCount(3);
   await context.setOffline(false);
   await expect(page.locator('.offline__warning')).toBeHidden();
 });

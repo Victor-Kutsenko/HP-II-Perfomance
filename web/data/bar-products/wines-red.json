@@ -30,7 +30,8 @@
     "sources": {
       "materials": [
         "https://www.distillersdirect.com/products/conti-serristori-chianti-75cl",
-        "https://www.gruppoitalianovini.it/en/brand/conti-serristori/vini/le-selezioni-del-chianti/chianti-docg-67816-06"
+        "https://www.gruppoitalianovini.it/en/brand/conti-serristori/vini/le-selezioni-del-chianti/chianti-docg-67816-06",
+        "https://www.bernabei.it/foodlabel/647--chianti-conti-serristori"
       ],
       "photo": "https://www.perekrestok.ru/cat/2/p/vino-conti-serristori-chianti-docg-krasnoe-suhoe-13-750ml-3435887",
       "reviewed": "2026-12-27",
@@ -47,7 +48,9 @@
         "strength": 13,
         "source": "https://moivinoteki.ru/item/conti-serristori-chianti-2.htm"
       }
-    ]
+    ],
+    "allergenSource": "https://www.bernabei.it/foodlabel/647--chianti-conti-serristori",
+    "riskStatement": "В карточке Bernabei для урожая 2024 года указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "tracer-pinot-noir",
@@ -80,7 +83,8 @@
     "lesson": "Предложи к птице гостю, который хочет мягкое красное по бокалам. Для сухой версии сравни с Paddle Creek.",
     "sources": {
       "materials": [
-        "https://simplewine.ru/catalog/product/tracer_pinot_noir_2021_075_143552/"
+        "https://simplewine.ru/catalog/product/tracer_pinot_noir_2021_075_143552/",
+        "https://www.vivino.com/en/hechtsheim-the-tracer-pinot-noir/w/9833076"
       ],
       "photo": "https://gde-vino.ru/wine/les-grands-chais-de-france-tracer-pinot-noir-weinkellerei-hechtsheim-2024-104938/",
       "reviewed": "2026-12-27",
@@ -97,7 +101,9 @@
         "strength": 11.5,
         "source": "https://simplewine.ru/catalog/product/tracer_pinot_noir_2021_075_143552/"
       }
-    ]
+    ],
+    "allergenSource": "https://www.vivino.com/en/hechtsheim-the-tracer-pinot-noir/w/9833076",
+    "riskStatement": "В карточке Vivino для Hechtsheim The Tracer указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "crab-more-zinfandel",
@@ -129,7 +135,8 @@
     "tannins": "Умеренные, мягкие",
     "sources": {
       "materials": [
-        "https://vinnayagramota.ru/vino/vino-crab--more-zinfandel-2024"
+        "https://vinnayagramota.ru/vino/vino-crab--more-zinfandel-2024",
+        "https://online.metro-cc.ru/products/075l-vino-krab-end-mo-zinfandel-kr-psh-248752"
       ],
       "photo": "https://simplewine.ru/catalog/product/crab_more_zinfandel_075_155253/",
       "reviewed": "2026-12-27",
@@ -141,7 +148,9 @@
         "strength": 13,
         "source": "https://vinnayagramota.ru/vino/vino-crab--more-zinfandel-2024"
       }
-    ]
+    ],
+    "allergenSource": "https://online.metro-cc.ru/products/075l-vino-krab-end-mo-zinfandel-kr-psh-248752",
+    "riskStatement": "METRO указывает диоксид серы (E220, сульфиты). Сверь этикетку бутылки."
   },
   {
     "id": "paddle-creek-pinot-noir",
@@ -175,12 +184,15 @@
     "maturation": "Краткая, в стальных ёмкостях",
     "sources": {
       "materials": [
-        "https://www.1nos.ru/item/paddle-creek-pinot-noir.htm"
+        "https://www.1nos.ru/item/paddle-creek-pinot-noir.htm",
+        "https://www.vivino.com/en/paddle-creek-pinot-noir/w/4588770"
       ],
       "photo": "https://decanter.ru/product/paddle-creek-pinot-noir-2022-id267363",
       "reviewed": "2026-12-26",
       "status": "check-label"
-    }
+    },
+    "allergenSource": "https://www.vivino.com/en/paddle-creek-pinot-noir/w/4588770",
+    "riskStatement": "В карточке Vivino для Pinot Noir указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "domini-veneti-valpolicella",
@@ -240,7 +252,9 @@
         "note": "Полусухое",
         "source": "https://winecantina.ru/catalog/vino/vino-domini-veneti-valpolicella-classico-doc-2023/"
       }
-    ]
+    ],
+    "allergenSource": "https://alivini.com/wp-content/uploads/product_pdf/B2400147-TS.pdf#page=1",
+    "riskStatement": "В спецификации Alivini для урожая 2023 года указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "luigi-bosca-malbec",
@@ -272,7 +286,8 @@
     "tannins": "Выраженные, спелые",
     "sources": {
       "materials": [
-        "https://luigibosca.com/wp-content/uploads/2026/04/LB_Malbec-2025_EN.pdf#page=1"
+        "https://luigibosca.com/wp-content/uploads/2026/04/LB_Malbec-2025_EN.pdf#page=1",
+        "https://www.south-embassy.com/en/luigi-bosca-malbec-2025-argentina.html?id=329040018"
       ],
       "photo": "https://www.viavinum.com.br/vinho-luigi-bosca-malbec-750ml",
       "reviewed": "2026-12-27",
@@ -286,7 +301,9 @@
         "note": "12 месяцев во французском дубе",
         "source": "https://luigibosca.com/wp-content/uploads/2026/04/LB_Malbec-2025_ES.pdf#page=1"
       }
-    ]
+    ],
+    "allergenSource": "https://www.south-embassy.com/en/luigi-bosca-malbec-2025-argentina.html?id=329040018",
+    "riskStatement": "В карточке South Embassy для урожая 2025 года указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "two-hands-angels-share",
@@ -318,7 +335,8 @@
     "tannins": "Выраженные, шелковистые",
     "sources": {
       "materials": [
-        "https://twohandswines.com/collections/latest-releases/products/2025-angels-share-mclaren-vale-shiraz"
+        "https://twohandswines.com/collections/latest-releases/products/2025-angels-share-mclaren-vale-shiraz",
+        "https://www.e.leclerc/fp/two-hands-angel-s-share-2024-australie-rouge-75-cl-9331727017400"
       ],
       "photo": "https://www.adegaonline.com.br/collections/promocoes/products/two-hands-angels-share-mclaren-vale-shiraz-1",
       "reviewed": "2026-12-27",
@@ -337,7 +355,9 @@
         "strength": 14.2,
         "source": "https://simplewine.ru/catalog/product/angel_s_share_2024_075_161868/"
       }
-    ]
+    ],
+    "allergenSource": "https://www.e.leclerc/fp/two-hands-angel-s-share-2024-australie-rouge-75-cl-9331727017400",
+    "riskStatement": "В карточке E.Leclerc для урожая 2024 года указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "donnafugata-sul-vulcano",
@@ -374,9 +394,6 @@
       "status": "check-label",
       "manufacturer": "https://www.donnafugata.it/en/product/sul-vulcano-rosso/"
     },
-    "allergens": [
-      "сульфиты"
-    ],
     "vintages": [
       {
         "year": 2022,
@@ -389,6 +406,9 @@
         "strength": 14.5,
         "source": "https://simplewine.ru/catalog/product/sul_vulcano_etna_rosso_2021_075_159101/"
       }
+    ],
+    "riskFactors": [
+      "сульфиты"
     ]
   }
 ]

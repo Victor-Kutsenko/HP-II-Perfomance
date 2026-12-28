@@ -32,8 +32,10 @@ function updatePremix() {
     return;
   }
   const allergens = document.querySelector('#premix-allergens');
-  allergens.textContent = 'Аллергены. ' + recipe.allergenNotice;
-  allergens.dataset.allergen = recipe.allergenStatus;
+  if (allergens.dataset.premix !== recipe.cocktailId) {
+    Bar.allergens(recipe.allergenNotice, recipe.allergenStatus, allergens);
+    allergens.dataset.premix = recipe.cocktailId;
+  }
   const total = calculator.sum(recipe.ingredients.map(item => item.ml));
   const fragment = document.createDocumentFragment();
   const amounts = recipe.ingredients.map(ingredient =>

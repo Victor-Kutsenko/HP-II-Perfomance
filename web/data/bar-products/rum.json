@@ -20,12 +20,15 @@
     "sources": {
       "materials": [
         "https://lenta.com/product/koktejjl-original-spiced-gold-s-romom-alk35-rossiya-025l-714608/",
-        "https://www.globalalco.ru/item/Oakheart-Original-Spiced-Gold-0-7-68215"
+        "https://www.globalalco.ru/item/Oakheart-Original-Spiced-Gold-0-7-68215",
+        "https://lenta.com/product/koktejjl-original-spiced-gold-s-romom-alk35-rossiya-07l-714497/"
       ],
       "photo": "https://rosal24.ru/catalog/rom_1/oakheart_oakkhart_1/",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://lenta.com/product/koktejjl-original-spiced-gold-s-romom-alk35-rossiya-07l-714497/",
+    "allergenStatement": "В российской версии 35 % «Лента» указывает настои корицы и мускатного ореха, ароматизатор «ваниль-мёд». Уточни его состав."
   },
   {
     "id": "oakheart-black",
@@ -55,7 +58,10 @@
       "reviewed": "2026-12-27",
       "status": "check-label"
     },
-    "region": "Тульская область, Кимовский район, посёлок Пронь"
+    "region": "Тульская область, Кимовский район, посёлок Пронь",
+    "allergenSource": "https://hhall.ru/product/rom-oakheart-original-black/",
+    "allergenStatement": "Для Black 35 % описаны ноты тёмного шоколада и пряностей. По вкусу нельзя определить наличие какао или молока. Уточни состав добавок у поставщика.",
+    "verifyAllergens": true
   },
   {
     "id": "oakheart-white",
@@ -85,7 +91,10 @@
       "reviewed": "2026-12-27",
       "status": "reference"
     },
-    "region": "Тульская область, Кимовский район, посёлок Пронь"
+    "region": "Тульская область, Кимовский район, посёлок Пронь",
+    "allergenSource": "https://gradusi.net/catalog/product/oakkhart-oridzhinal-uayt-s-romo-kokteyl-35-0-7l-rossiya-51842-1dd68aca-a1f2-11f1-a6f7-00155d007f05",
+    "allergenStatement": "В описании White 35 % магазин «Градусы» упоминает тропические ноты без указания конкретных фруктов. Уточни состав добавок и ароматизаторов у поставщика.",
+    "verifyAllergens": true
   },
   {
     "id": "angostura-tamboo",
@@ -114,7 +123,8 @@
       "reviewed": "2026-12-26",
       "status": "manufacturer",
       "manufacturer": "https://angostura.com/brands/rums/flavoured-rums/angostura-tamboo/"
-    }
+    },
+    "allergenStatement": "Производитель указывает смесь специй. Марципановое послевкусие само по себе не подтверждает наличие миндаля. Уточни состав смеси."
   },
   {
     "id": "beach-house",
@@ -143,7 +153,8 @@
       "reviewed": "2026-12-26",
       "status": "manufacturer",
       "manufacturer": "https://www.beachhouserum.com/gold-spiced/"
-    }
+    },
+    "allergenStatement": "Для Gold Spiced производитель указывает натуральные ароматы лайма, мандарина и имбиря. При реакции на цитрусовые или имбирь уточни состав ароматизаторов."
   },
   {
     "id": "beach-house-pink",
@@ -172,7 +183,8 @@
       "reviewed": "2026-12-26",
       "status": "manufacturer",
       "manufacturer": "https://www.beachhouserum.com/pink-spiced/"
-    }
+    },
+    "allergenStatement": "В описании производителя упомянуты кокос, грейпфрут, чёрная смородина и гибискус. Уточни состав настоев и ароматизаторов."
   },
   {
     "id": "beach-house-white",
@@ -201,7 +213,8 @@
       "reviewed": "2026-12-26",
       "status": "manufacturer",
       "manufacturer": "https://www.beachhouserum.com/white-spiced/"
-    }
+    },
+    "allergenStatement": "Производитель описывает ароматы личи, грейпфрута, лайма и маракуйи. При аллергии на фрукты уточни, какие экстракты входят в состав."
   },
   {
     "id": "diplomatico-reserva-exclusiva",
@@ -226,11 +239,14 @@
     ],
     "sources": {
       "materials": [
-        "https://www.rondiplomatico.com/product/reserva-exclusiva/"
+        "https://www.rondiplomatico.com/product/reserva-exclusiva/",
+        "https://www.systembolaget.se/produkt/sprit/diplomatico-35601/"
       ],
       "photo": "https://wine.qantas.com/p/diplomatico-diplomatico-reserva-exclusiva-rum-700ml/SPDIPLRESRUM700",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://www.systembolaget.se/produkt/sprit/diplomatico-35601/",
+    "allergenStatement": "Для Reserva Exclusiva (40 %, 700 мл) шведский каталог Systembolaget не указывает аллергенов. Сверь маркировку российской поставки."
   }
 ]

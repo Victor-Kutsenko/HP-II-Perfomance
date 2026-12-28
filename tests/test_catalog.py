@@ -319,7 +319,7 @@ class IngredientLibraryTests(unittest.TestCase):
         alexander = next(row for row in menus["cocktails"] if row["id"] == "alexander")
         self.assertIn(milk["name"], [p["name"] for p in alexander["ingredients"]])
         self.assertEqual(alexander["allergenStatus"], "declared")
-        self.assertIn("молоко", alexander["allergenNotice"])
+        self.assertIn("молоко", alexander["allergenNotice"]["declared"])
         data["ingredients"].remove(milk)
         with self.assertRaisesRegex(ValueError, "ingredientId"):
             resolve_catalogs(data)
@@ -329,4 +329,4 @@ class IngredientLibraryTests(unittest.TestCase):
             for record in rows:
                 for serving in [record, record.get("pitcher",record)]:
                     self.assertIn(serving["allergenStatus"], ("declared","check","unknown"))
-                    self.assertIn("перекрёстного контакта", serving["allergenNotice"])
+                    self.assertEqual(set(serving["allergenNotice"]), {"declared", "risks", "check"})

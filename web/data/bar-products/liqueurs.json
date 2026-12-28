@@ -54,14 +54,16 @@
       "materials": [
         "https://www.ladogaspb.ru/catalog/liqueurs/_05_79/",
         "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-bliu-kiurasao-1",
-        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+        "https://www.ladogaspb.ru/about/manufacturer/russia/",
+        "https://ladogaspb.ru/catalog/liqueurs/_05_79/"
       ],
       "photo": "https://www.ladogaspb.ru/catalog/liqueurs/_05_79/",
       "reviewed": "2026-12-27",
       "status": "manufacturer",
-      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/_05_79/"
+      "manufacturer": "https://ladogaspb.ru/catalog/liqueurs/_05_79/"
     },
-    "region": "Санкт-Петербург"
+    "region": "Санкт-Петербург",
+    "allergenStatement": "«Ладога» указывает горький апельсин и экстракт ванили. Уточни состав при аллергии на цитрусовые."
   },
   {
     "id": "fruko-schulz-coffee",
@@ -87,14 +89,16 @@
         "https://winecantina.ru/catalog/liqueur/liker-fruko-schulz-coffee-russia-0-7-l/",
         "https://www.fruko-schulz.com/upload/270503698-chehiya-fruko-shulc.pdf#page=10",
         "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-kofe-1",
-        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+        "https://www.ladogaspb.ru/about/manufacturer/russia/",
+        "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_kofeynyy/"
       ],
       "photo": "https://winecantina.ru/catalog/liqueur/liker-fruko-schulz-coffee-russia-0-7-l/",
       "reviewed": "2026-12-27",
       "status": "manufacturer",
-      "manufacturer": "https://www.fruko-schulz.com/upload/270503698-chehiya-fruko-shulc.pdf#page=10"
+      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_kofeynyy/"
     },
-    "region": "Санкт-Петербург"
+    "region": "Санкт-Петербург",
+    "allergenStatement": "«Ладога» указывает ваниль. Сливки упомянуты во вкусе. Уточни наличие молочного белка по этикетке."
   },
   {
     "id": "fruko-schulz-triple-sec",
@@ -130,7 +134,8 @@
       "status": "manufacturer",
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_tripl_sek_gl/"
     },
-    "region": "Санкт-Петербург"
+    "region": "Санкт-Петербург",
+    "allergenStatement": "«Ладога» указывает апельсиновую ароматическую основу, дистиллят лимонного масла и экстракт ванили. Уточни состав основы."
   },
   {
     "id": "fruko-schulz-white-cacao",
@@ -160,8 +165,10 @@
       "photo": "https://www.frukoshop.cz/fruko-schulz-creme-de-cacao-liker-24-0-7-l/",
       "reviewed": "2026-12-27",
       "status": "check-label",
-      "manufacturer": "https://www.frukoshop.cz/fruko-schulz-creme-de-cacao-liker-24-0-7-l/"
-    }
+      "manufacturer": "https://www.fruko-schulz.com/upload/270503698-chehiya-fruko-shulc.pdf#page=15"
+    },
+    "allergenStatement": "В чешском описании White Cacao 24 % указан вкус какао. Полного состава российского выпуска нет. Уточни у поставщика наличие молочного белка и сои.",
+    "verifyAllergens": true
   },
   {
     "id": "fruko-schulz-brown-cacao",
@@ -191,8 +198,10 @@
       "photo": "https://www.frukoshop.cz/fruko-schulz-creme-de-cacao-brown-flavored-24-0-7-l/",
       "reviewed": "2026-12-27",
       "status": "check-label",
-      "manufacturer": "https://www.frukoshop.cz/fruko-schulz-creme-de-cacao-brown-flavored-24-0-7-l/"
-    }
+      "manufacturer": "https://www.fruko-schulz.com/upload/270503698-chehiya-fruko-shulc.pdf#page=15"
+    },
+    "allergenStatement": "Для чешского Brown Cacao 24 % производитель перечисляет экстракт какао, карамель и ваниль. Состав российского выпуска не подтверждён. Уточни у поставщика наличие молочного белка и сои.",
+    "verifyAllergens": true
   },
   {
     "id": "fruko-schulz-creme-de-cassis",
@@ -218,14 +227,16 @@
       "materials": [
         "https://www.ladogaspb.ru/catalog/liqueurs/_05_78/",
         "https://sabonis.ru/productDetail/liker-desertnyi-fruko-shults-krem-de-kassis",
-        "https://www.ladogaspb.ru/about/manufacturer/russia/"
+        "https://www.ladogaspb.ru/about/manufacturer/russia/",
+        "https://ladogaspb.ru/catalog/liqueurs/_05_78/"
       ],
       "photo": "https://www.ladogaspb.ru/catalog/liqueurs/_05_78/",
       "reviewed": "2026-12-27",
       "status": "manufacturer",
-      "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/_05_78/"
+      "manufacturer": "https://ladogaspb.ru/catalog/liqueurs/_05_78/"
     },
-    "region": "Санкт-Петербург"
+    "region": "Санкт-Петербург",
+    "allergenStatement": "«Ладога» указывает экстракт чёрной смородины и настой лимонной корки. Слово «Crème» в названии не подтверждает наличие сливок."
   },
   {
     "id": "fruko-schulz-green-mint",
@@ -257,7 +268,8 @@
       "status": "manufacturer",
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_zelenaya_myata/"
     },
-    "region": "Санкт-Петербург"
+    "region": "Санкт-Петербург",
+    "allergenStatement": "«Ладога» указывает дистиллят перечной мяты. Уточни состав добавленной ароматической основы."
   },
   {
     "id": "fruko-schulz-cherry-brandy",
@@ -289,7 +301,8 @@
       "status": "manufacturer",
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_cherri_brendi/"
     },
-    "region": "Санкт-Петербург"
+    "region": "Санкт-Петербург",
+    "allergenStatement": "«Ладога» указывает вишнёвый сок и экстракт розы. При реакции на ягоды или цветы уточни остальные экстракты."
   },
   {
     "id": "fruko-schulz-peach",
@@ -319,7 +332,8 @@
       "status": "manufacturer",
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_persik/"
     },
-    "region": "Санкт-Петербург"
+    "region": "Санкт-Петербург",
+    "allergenStatement": "«Ладога» указывает дистиллят персика и лимонной цедры. При аллергии на эти фрукты уточни также состав ароматизаторов."
   },
   {
     "id": "fruko-schulz-apricot-brandy",
@@ -384,7 +398,10 @@
       "manufacturer": "https://www.baileys.com/en-ie/products/baileys-original-irish-cream"
     },
     "allergens": [
-      "молоко и молочные продукты, включая лактозу (Original Irish Cream)"
+      "молоко и молочные продукты (Original Irish Cream)"
+    ],
+    "riskFactors": [
+      "лактоза (Original Irish Cream)"
     ]
   },
   {
@@ -448,7 +465,7 @@
       "status": "reference",
       "manufacturer": "https://www.becherovka.com/en/frequently-asked-questions-faq/"
     },
-    "allergenStatement": "Для Becherovka Original производитель не заявляет глютен или другие аллергены. Сверь название выпуска и маркировку бутылки."
+    "riskStatement": "Для Becherovka Original производитель не заявляет глютен или другие аллергены. Сверь название выпуска и маркировку бутылки."
   },
   {
     "id": "fernet-branca",
@@ -476,8 +493,10 @@
       ],
       "photo": "https://shop.klauss.de/products/fernet-branca-1-liter",
       "reviewed": "2026-12-26",
-      "status": "reference"
-    }
+      "status": "reference",
+      "manufacturer": "https://www.brancadistillerie.com/en/product/fernet-branca-2/"
+    },
+    "allergenStatement": "Среди 27 растительных компонентов производитель называет ромашку, ревень, горечавку и калган. Уточни полный состав экстрактов."
   },
   {
     "id": "branca-menta",
@@ -500,12 +519,14 @@
     "sources": {
       "materials": [
         "https://www.brancadistillerie.com/product/brancamenta/",
-        "https://www.stocchettibevande.it/wp-content/uploads/2023/07/Brancamenta-amaro.pdf#page=1"
+        "https://www.stocchettibevande.it/wp-content/uploads/2023/07/Brancamenta-amaro.pdf#page=1",
+        "https://www.brancadistillerie.com/en/product/brancamenta-en/"
       ],
       "photo": "https://www.cdasb.com/product-page/brancamenta-mint-bitter-28",
       "reviewed": "2026-12-26",
       "status": "manufacturer",
-      "manufacturer": "https://www.brancadistillerie.com/product/brancamenta/"
-    }
+      "manufacturer": "https://www.brancadistillerie.com/en/product/brancamenta-en/"
+    },
+    "allergenStatement": "Производитель указывает эфирное масло перечной мяты. Уточни остальные травы и специи в составе."
   }
 ]

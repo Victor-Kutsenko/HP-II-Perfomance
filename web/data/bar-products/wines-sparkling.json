@@ -39,9 +39,9 @@
       "status": "check-label",
       "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
     },
-    "allergenStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки.",
     "strengthSource": "Данные Bacardi для России. Сверь с этикеткой.",
-    "allergenSource": "https://magnit.ru/product/1000226436-martini_vino_igristoe_7_5_beloe_sladkoe_0_187l_steklyannaya_butylka_24"
+    "allergenSource": "https://magnit.ru/product/1000226436-martini_vino_igristoe_7_5_beloe_sladkoe_0_187l_steklyannaya_butylka_24",
+    "riskStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки."
   },
   {
     "id": "martini-prosecco",
@@ -86,8 +86,8 @@
       "status": "reference",
       "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
     },
-    "allergenStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки.",
-    "allergenSource": "https://online.metro-cc.ru/products/0187l-vino-igr-martini-prosekko-bl-sh-303725"
+    "allergenSource": "https://online.metro-cc.ru/products/0187l-vino-igr-martini-prosekko-bl-sh-303725",
+    "riskStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки."
   },
   {
     "id": "martini-brut",
@@ -130,8 +130,8 @@
       "status": "reference",
       "manufacturer": "https://www.bacardilimited.com/nutrition/martini?brand_locale=ru-RU"
     },
-    "allergenStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки.",
-    "allergenSource": "https://www.bystronom.ru/catalog/alkogol/shampanskoe-igristye-vina/igristoe-vino-martini-bryut-11-5-pk-0-75l-159172/"
+    "allergenSource": "https://www.bystronom.ru/catalog/alkogol/shampanskoe-igristye-vina/igristoe-vino-martini-bryut-11-5-pk-0-75l-159172/",
+    "riskStatement": "В российском описании состава указан диоксид серы (E220). При аллергии у гостя обязательно проверь маркировку конкретной бутылки."
   },
   {
     "id": "bruni-prosecco",
@@ -167,12 +167,15 @@
     "sources": {
       "materials": [
         "https://www.1nos.ru/bruni/",
-        "https://port-alliance.ru/catalog/igristye_vina/vino_igristoe_bruni_prosekko_ekstra_dray_v_p_u_11_0_75_l_beloe_bryut/"
+        "https://port-alliance.ru/catalog/igristye_vina/vino_igristoe_bruni_prosekko_ekstra_dray_v_p_u_11_0_75_l_beloe_bryut/",
+        "https://www.perekrestok.ru/product/vino-igristoe-bruni-prosecco-extra-dry-beloe-bryut--4345081"
       ],
       "photo": "https://winezone.ru/shampanskoe/bruni-prosekko-ekstra-dray",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://www.perekrestok.ru/product/vino-igristoe-bruni-prosecco-extra-dry-beloe-bryut--4345081",
+    "riskStatement": "«Перекрёсток» указывает диоксид серы (E220, сульфиты) для Bruni Prosecco Extra Dry 11 % (750 мл)."
   },
   {
     "id": "pradio-passaparola",
@@ -209,13 +212,16 @@
     "sources": {
       "materials": [
         "https://www.pradio.it/en/13-wines-en/24-passaparola",
-        "https://www.gamberorosso.it/prodotti/vino/prosecco-brut-passaparola/"
+        "https://www.gamberorosso.it/prodotti/vino/prosecco-brut-passaparola/",
+        "https://www.vinidiapulia.de/en/p/doc-prosecco-passaparola-pradio"
       ],
       "photo": "https://www.kupi.cz/sleva/prosecco-passa-parola-doc-pradio",
       "reviewed": "2026-12-26",
       "status": "manufacturer",
       "manufacturer": "https://pradio.it/en/wines/"
-    }
+    },
+    "allergenSource": "https://www.vinidiapulia.de/en/p/doc-prosecco-passaparola-pradio",
+    "riskStatement": "В карточке Vini Di Apulia для PassaParola DOC указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "sumarroca-brut-reserva",
@@ -252,9 +258,6 @@
       "manufacturer": "https://sumarroca.es/en/product/?pid=408"
     },
     "strength": 12,
-    "allergens": [
-      "сульфиты"
-    ],
     "vintages": [
       {
         "year": 2023,
@@ -274,6 +277,9 @@
       "Шарелло",
       "Парельяда",
       "Шардоне"
+    ],
+    "riskFactors": [
+      "сульфиты"
     ]
   },
   {
@@ -305,12 +311,15 @@
     "strengthNote": "12 %",
     "sources": {
       "materials": [
-        "https://moivinoteki.ru/item/urban-riesling-sekt.htm"
+        "https://moivinoteki.ru/item/urban-riesling-sekt.htm",
+        "https://www.vivino.com/de/weingut-nik-weis-st-urbans-hof-urban-riesling-sekt-brut/w/10246768?year=2024"
       ],
       "photo": "https://moivinoteki.ru/item/urban-riesling-sekt.htm",
       "reviewed": "2026-12-26",
       "status": "check-label"
-    }
+    },
+    "allergenSource": "https://www.vivino.com/de/weingut-nik-weis-st-urbans-hof-urban-riesling-sekt-brut/w/10246768?year=2024",
+    "riskStatement": "В карточке Vivino для Sekt Brut 2024 года указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "sumarroca-rose",
@@ -349,9 +358,6 @@
       "manufacturer": "https://sumarroca.es/en/product/?pid=410"
     },
     "strength": 12,
-    "allergens": [
-      "сульфиты"
-    ],
     "vintages": [
       {
         "year": 2023,
@@ -363,6 +369,9 @@
     "grapes": [
       "Пино нуар",
       "Макабео"
+    ],
+    "riskFactors": [
+      "сульфиты"
     ]
   },
   {
@@ -398,13 +407,16 @@
     "sources": {
       "materials": [
         "https://veuveambal.com/en/boutique/cuvee-excellence-blanc-brut/",
-        "https://www.bodeboca.fr/vin/veuve-ambal-cuvee-excellence-blanc-brut"
+        "https://www.bodeboca.fr/vin/veuve-ambal-cuvee-excellence-blanc-brut",
+        "https://www.auchan.fr/veuve-ambal-aop-cremant-de-bourgogne-brut-cuvee-excellence/pr-C395821"
       ],
       "photo": "https://simplewine.ru/catalog/product/cuvee_excellence_blanc_brut_075_145205/",
       "reviewed": "2026-12-26",
       "status": "check-label",
       "manufacturer": "https://veuveambal.com/en/our-wines/cuvee-excellence-blanc-brut"
-    }
+    },
+    "allergenSource": "https://www.auchan.fr/veuve-ambal-aop-cremant-de-bourgogne-brut-cuvee-excellence/pr-C395821",
+    "riskStatement": "В карточке Auchan France для Crémant de Bourgogne Brut указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "moet-brut-imperial",
@@ -451,7 +463,7 @@
       "status": "check-label",
       "manufacturer": "https://shop-au.moet.com/products/imperial-champagne-75cl"
     },
-    "allergens": [
+    "riskFactors": [
       "сульфиты"
     ]
   },
@@ -484,7 +496,8 @@
     "sources": {
       "materials": [
         "https://visite.champagne-geoffroy.com/en/featured_item/rose-de-saignee-gb/",
-        "https://www.saq.com/en/13699797"
+        "https://www.saq.com/en/13699797",
+        "https://www.vivino.com/fr/rene-geoffroy-rose-de-saignee-cumieres-champagne-premier-cru/w/12916824"
       ],
       "photo": "https://sf.flatiron-wines.com/products/rene-geoffroy-champagne-brut-rose-de-saignee-nv-750ml",
       "reviewed": "2026-12-27",
@@ -503,6 +516,8 @@
         "note": "Brut",
         "source": "https://www.cigarpro.ru/drinks/champagne/rene-geoffroy/geoffroy-rose-de-saignee-brut-premier-cru-750-ml/"
       }
-    ]
+    ],
+    "allergenSource": "https://www.vivino.com/fr/rene-geoffroy-rose-de-saignee-cumieres-champagne-premier-cru/w/12916824",
+    "riskStatement": "В карточке Vivino для Rosé de Saignée Cumières указаны сульфиты. Сверь маркировку своей бутылки."
   }
 ]

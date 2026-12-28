@@ -60,13 +60,16 @@
     ],
     "sources": {
       "materials": [
-        "https://bdg.ro/en/gin-mare-2/"
+        "https://bdg.ro/en/gin-mare-2/",
+        "https://www.ginmare.com/es-es/reports/gin-mare-celebra-su-decimo-aniversario-con-una-edicion-limitada-con-nuevos-ingredientes-capri/",
+        "https://nutrition.brown-forman.com/en-us/gin_mare"
       ],
       "photo": "https://www.bittersandbottles.com/products/gin-mare-capri-gin",
       "reviewed": "2026-12-26",
       "status": "manufacturer",
-      "manufacturer": "https://nutrition.brown-forman.com/en-us/gin_mare"
-    }
+      "manufacturer": "https://www.ginmare.com/es-es/reports/gin-mare-celebra-su-decimo-aniversario-con-una-edicion-limitada-con-nuevos-ingredientes-capri/"
+    },
+    "allergenStatement": "Для Capri производитель указывает лимон и бергамот, а также оливки, базилик, розмарин и тимьян. При реакции на эти растения уточни состав готового джина."
   },
   {
     "id": "ginato",
@@ -94,13 +97,16 @@
       "materials": [
         "https://www.distillersdirect.com/products/ginato-melograno-gin-70cl",
         "https://kirkergreer.com/products/ginato-gin",
-        "https://www.nesco.ru/product/dzhin_dzhinato_melograno_0_7l/"
+        "https://www.nesco.ru/product/dzhin_dzhinato_melograno_0_7l/",
+        "https://www.weisshaus.de/details/ginato-melograno-pomegranate-gin-43-vol.-0-70l"
       ],
       "photo": "https://www.hancocks.co.nz/pdf/69103.pdf",
       "reviewed": "2026-12-27",
       "status": "reference",
       "manufacturer": "https://kirkergreer.com/products/ginato-gin"
-    }
+    },
+    "allergenSource": "https://www.weisshaus.de/details/ginato-melograno-pomegranate-gin-43-vol.-0-70l",
+    "riskStatement": "В карточке Weisshaus для Melograno 43 % указаны сульфиты. Для поставки в РФ запроси подтверждение."
   },
   {
     "id": "ginato-pompelmo",
@@ -128,13 +134,16 @@
       "materials": [
         "https://www.masterofmalt.com/gin/ginato/ginato-pompelmo-43-gin/",
         "https://kirkergreer.com/products/ginato-gin",
-        "https://www.nesco.ru/product/dzhin_dzhinato_pompelmo_0_7l/"
+        "https://www.nesco.ru/product/dzhin_dzhinato_pompelmo_0_7l/",
+        "https://www.weisshaus.at/details/ginato-pompelmo-pink-grapefruit-gin-43-vol.-0-70l"
       ],
       "photo": "https://www.hancocks.co.nz/pdf/69101.pdf",
       "reviewed": "2026-12-27",
       "status": "reference",
       "manufacturer": "https://kirkergreer.com/products/ginato-gin"
-    }
+    },
+    "allergenSource": "https://www.weisshaus.at/details/ginato-pompelmo-pink-grapefruit-gin-43-vol.-0-70l",
+    "riskStatement": "В карточке Weisshaus для Pompelmo 43 % указаны сульфиты. Для поставки в РФ запроси подтверждение."
   },
   {
     "id": "ukiyo",
@@ -166,7 +175,8 @@
       "reviewed": "2026-12-26",
       "status": "manufacturer",
       "manufacturer": "https://ukiyospirits.com/products/ukiyo-blossom-gin"
-    }
+    },
+    "allergenStatement": "В составе растительной смеси UKIYO указывает сакуру, юдзу, кожуру мандарина и горький апельсин. При реакции на эти растения уточни состав готового джина."
   },
   {
     "id": "ukiyo-yuzu",
@@ -198,6 +208,7 @@
       "reviewed": "2026-12-26",
       "status": "manufacturer",
       "manufacturer": "https://ukiyospirits.com/products/ukiyo-yuzu-citrus-gin-1"
-    }
+    },
+    "allergenStatement": "UKIYO указывает ячменный сётю, юдзу и сакуру. Наличие ячменя в сырье не подтверждает наличие глютена в готовом джине."
   }
 ]

@@ -31,7 +31,10 @@
   },
   {
     "id": "ananasovyy-sok",
-    "name": "Ананасовый сок"
+    "name": "Ананасовый сок",
+    "declared": [
+      "ананас"
+    ]
   },
   {
     "id": "angostura",
@@ -82,7 +85,10 @@
   },
   {
     "id": "aromatizator-pina-kolada",
-    "name": "Ароматизатор «Пина-колада»"
+    "name": "Ароматизатор «Пина-колада»",
+    "check": [
+      "происхождение кокосового аромата"
+    ]
   },
   {
     "id": "aromatizator-tarkhun",
@@ -112,12 +118,15 @@
     "id": "bananovoe-moloko",
     "name": "Банановое молоко",
     "check": [
-      "молоко или растительная основа"
+      "молоко или растительная основа, в том числе соя и орехи"
     ]
   },
   {
     "id": "bananovyy-sirop",
-    "name": "Банановый сироп"
+    "name": "Банановый сироп",
+    "check": [
+      "банан или ароматизатор"
+    ]
   },
   {
     "id": "barrister-47",
@@ -129,7 +138,10 @@
   },
   {
     "id": "belyy-kakao-likyor",
-    "name": "Белый какао-ликёр"
+    "name": "Белый какао-ликёр",
+    "check": [
+      "молочные компоненты в конкретном выпуске"
+    ]
   },
   {
     "id": "belyy-kubinskiy-rom",
@@ -169,7 +181,7 @@
   {
     "id": "bryut-champagne-ili-prosecco",
     "name": "Брют Champagne или Prosecco",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
@@ -231,7 +243,11 @@
   },
   {
     "id": "falernum",
-    "name": "Фалернум"
+    "name": "Фалернум",
+    "check": [
+      "миндаль в некоторых марках, включая Velvet Falernum"
+    ],
+    "checkSource": "https://www.diffordsguide.com/beer-wine-spirits/173/velvet-falernum"
   },
   {
     "id": "fernet-branka",
@@ -278,7 +294,10 @@
   },
   {
     "id": "grushevoe-pyure",
-    "name": "Грушевое пюре"
+    "name": "Грушевое пюре",
+    "declared": [
+      "груша"
+    ]
   },
   {
     "id": "gvozdika",
@@ -299,7 +318,7 @@
   {
     "id": "igristoe-vino",
     "name": "Игристое вино",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
@@ -312,6 +331,9 @@
     "name": "Имбирное печенье",
     "check": [
       "злаки, молоко и яйцо"
+    ],
+    "riskCheck": [
+      "глютен"
     ]
   },
   {
@@ -332,7 +354,11 @@
   },
   {
     "id": "kalua",
-    "name": "Калуа"
+    "name": "Калуа",
+    "check": [
+      "версия ликёра — для Original производитель не указывает молочных компонентов"
+    ],
+    "checkSource": "https://www.kahlua.com/en/faq/"
   },
   {
     "id": "kampari",
@@ -357,14 +383,14 @@
   {
     "id": "kheres-amontil-yado",
     "name": "Херес амонтильядо",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
   {
     "id": "kheres-palo-kortado",
     "name": "Херес пало кортадо",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
@@ -378,11 +404,17 @@
   },
   {
     "id": "kokosovaya-struzhka",
-    "name": "Кокосовая стружка"
+    "name": "Кокосовая стружка",
+    "declared": [
+      "кокос"
+    ]
   },
   {
     "id": "kokosovye-slivki",
-    "name": "Кокосовые сливки"
+    "name": "Кокосовые сливки",
+    "declared": [
+      "кокос"
+    ]
   },
   {
     "id": "kola",
@@ -411,7 +443,7 @@
   {
     "id": "krasnoe-vino",
     "name": "Красное вино",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
@@ -457,7 +489,10 @@
   },
   {
     "id": "kusochki-ananasa",
-    "name": "Кусочки ананаса"
+    "name": "Кусочки ананаса",
+    "declared": [
+      "ананас"
+    ]
   },
   {
     "id": "lagavulin-16",
@@ -486,10 +521,10 @@
   {
     "id": "lille-blan",
     "name": "Лилле Блан",
-    "check": [
+    "checkSource": "https://www.lillet.com/en-gb/nutrition-calories",
+    "riskCheck": [
       "сульфиты"
-    ],
-    "checkSource": "https://www.lillet.com/en-gb/nutrition-calories"
+    ]
   },
   {
     "id": "limon",
@@ -594,6 +629,9 @@
     "name": "Молоко",
     "declared": [
       "молоко"
+    ],
+    "riskCheck": [
+      "лактоза"
     ]
   },
   {
@@ -623,7 +661,7 @@
   {
     "id": "okhlazhdyonnoe-shampanskoe",
     "name": "Охлаждённое шампанское",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
@@ -632,6 +670,9 @@
     "name": "Охлаждённые сливки",
     "declared": [
       "молоко"
+    ],
+    "riskCheck": [
+      "лактоза"
     ]
   },
   {
@@ -648,7 +689,10 @@
   },
   {
     "id": "persikovoe-pyure",
-    "name": "Персиковое пюре"
+    "name": "Персиковое пюре",
+    "declared": [
+      "персик"
+    ]
   },
   {
     "id": "persikovyy-brendi",
@@ -660,7 +704,10 @@
   },
   {
     "id": "persikovyy-sirop",
-    "name": "Персиковый сироп"
+    "name": "Персиковый сироп",
+    "check": [
+      "персик или ароматизатор"
+    ]
   },
   {
     "id": "pisko",
@@ -669,20 +716,23 @@
   {
     "id": "portveyn-tawny",
     "name": "Портвейн Tawny",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
   {
     "id": "prosekko",
     "name": "Просекко",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
   {
     "id": "pyure-iz-belogo-persika",
-    "name": "Пюре из белого персика"
+    "name": "Пюре из белого персика",
+    "declared": [
+      "персик"
+    ]
   },
   {
     "id": "pyure-iz-marakuyi",
@@ -763,14 +813,14 @@
   {
     "id": "shampanskoe",
     "name": "Шампанское",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
   {
     "id": "shampanskoe-otdel-no",
     "name": "Шампанское, отдельно",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
@@ -809,7 +859,10 @@
   },
   {
     "id": "sirop-kivi",
-    "name": "Сироп киви"
+    "name": "Сироп киви",
+    "check": [
+      "киви или ароматизатор"
+    ]
   },
   {
     "id": "sirop-koritsy",
@@ -825,19 +878,22 @@
   },
   {
     "id": "sirop-yabloko-kivi",
-    "name": "Сироп «Яблоко/киви»"
+    "name": "Сироп «Яблоко/киви»",
+    "check": [
+      "яблоко и киви или ароматизаторы"
+    ]
   },
   {
     "id": "sladkiy-krasnyy-vermut",
     "name": "Сладкий красный вермут",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
   {
     "id": "sladkiy-vermut",
     "name": "Сладкий вермут",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
@@ -846,15 +902,24 @@
     "name": "Сливки",
     "declared": [
       "молоко"
+    ],
+    "riskCheck": [
+      "лактоза"
     ]
   },
   {
     "id": "slivovyy-kontsentrat",
-    "name": "Сливовый концентрат"
+    "name": "Сливовый концентрат",
+    "declared": [
+      "слива"
+    ]
   },
   {
     "id": "slivovyy-sirop",
-    "name": "Сливовый сироп"
+    "name": "Сливовый сироп",
+    "check": [
+      "слива или ароматизатор"
+    ]
   },
   {
     "id": "smorodinovyy-kontsentrat",
@@ -873,6 +938,9 @@
     "name": "Соевый соус",
     "check": [
       "соя и пшеница"
+    ],
+    "riskCheck": [
+      "глютен"
     ]
   },
   {
@@ -898,7 +966,7 @@
   {
     "id": "sukhoe-beloe-vino",
     "name": "Сухое белое вино",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
@@ -909,7 +977,7 @@
   {
     "id": "sukhoy-vermut",
     "name": "Сухой вермут",
-    "check": [
+    "riskCheck": [
       "сульфиты"
     ]
   },
@@ -927,7 +995,10 @@
   },
   {
     "id": "svezhemorozhenaya-vishnya",
-    "name": "Свежемороженая вишня"
+    "name": "Свежемороженая вишня",
+    "declared": [
+      "вишня"
+    ]
   },
   {
     "id": "svezhie-limony",
@@ -935,7 +1006,10 @@
   },
   {
     "id": "svezhiy-ananas",
-    "name": "Свежий ананас"
+    "name": "Свежий ананас",
+    "declared": [
+      "ананас"
+    ]
   },
   {
     "id": "svezhiy-apel-sin",
@@ -951,7 +1025,10 @@
   },
   {
     "id": "svezhiy-kivi",
-    "name": "Свежий киви"
+    "name": "Свежий киви",
+    "declared": [
+      "киви"
+    ]
   },
   {
     "id": "svezhiy-limon",
@@ -998,7 +1075,10 @@
   },
   {
     "id": "tyomnyy-kakao-likyor",
-    "name": "Тёмный какао-ликёр"
+    "name": "Тёмный какао-ликёр",
+    "check": [
+      "молочные компоненты в конкретном выпуске"
+    ]
   },
   {
     "id": "tyomnyy-yamayskiy-rom",
@@ -1034,7 +1114,10 @@
   },
   {
     "id": "vishnyovyy-sirop",
-    "name": "Вишнёвый сироп"
+    "name": "Вишнёвый сироп",
+    "check": [
+      "вишня или ароматизатор"
+    ]
   },
   {
     "id": "voda",
@@ -1060,7 +1143,11 @@
     "id": "vustershirskiy-sous",
     "name": "Вустерширский соус",
     "check": [
-      "рыба"
+      "рыба (анчоусы) и ячменный солодовый уксус в некоторых марках"
+    ],
+    "checkSource": "https://www.heinz.com/fr-FR/products/05000111041836-sauce-worcestershire",
+    "riskCheck": [
+      "глютен"
     ]
   },
   {
@@ -1077,7 +1164,10 @@
   },
   {
     "id": "yablochnyy-kontsentrat",
-    "name": "Яблочный концентрат"
+    "name": "Яблочный концентрат",
+    "declared": [
+      "яблоко"
+    ]
   },
   {
     "id": "yadra-gretskogo-orekha",

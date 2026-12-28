@@ -14,6 +14,7 @@ DATA = Path(__file__).resolve().parents[1] / "web/data"
 
 
 WINE_TYPES = {"Тихое вино", "Игристое вино", "Портвейн", "Херес"}
+DISCLOSURES = {"allergens", "allergenStatement", "riskFactors", "riskStatement"}
 
 
 def load_products(data_dir=DATA):
@@ -65,14 +66,25 @@ def validate_sources(row):
     urls = [*sources["materials"], sources.get("photo")]
     urls.extend(v["source"] for v in row.get("vintages", []))
     if "allergenSource" in row:
-        require("allergenStatement" in row and row["allergenSource"] in sources["materials"],
+        require(("allergenStatement" in row or "riskStatement" in row)
+                and "allergens" not in row and "riskFactors" not in row
+                and row["allergenSource"] in sources["materials"],
                 f"{key}: allergenSource")
-    if "allergens" in row:
-        words(row, "allergens")
-    if "allergenStatement" in row:
-        require(text(row["allergenStatement"]) and "allergens" not in row, f"{key}: allergenStatement")
+    if "verifyAllergens" in row:
+        require(type(row["verifyAllergens"]) is bool and DISCLOSURES & row.keys(),
+                f"{key}: verifyAllergens")
+    if "allergenCrossCheck" in row:
+        require(row.get("verifyAllergens") and "allergenSource" in row
+                and row["allergenCrossCheck"] in sources["materials"]
+                and row["allergenCrossCheck"] != row["allergenSource"],
+                f"{key}: allergenCrossCheck")
+    for values, statement in (("allergens", "allergenStatement"), ("riskFactors", "riskStatement")):
+        if values in row:
+            words(row, values)
+        if statement in row:
+            require(text(row[statement]) and values not in row, f"{key}: {statement}")
     if ("manufacturer" in sources or sources["status"] == "manufacturer"
-            or {"allergens", "allergenStatement"} & row.keys()):
+            or (DISCLOSURES & row.keys() and "allergenSource" not in row)):
         urls.append(sources.get("manufacturer"))
     for url in urls:
         require(text(url) and urlsplit(url).scheme == "https" and urlsplit(url).hostname
@@ -286,6 +298,47 @@ def lesson_links(item, entries):
     return "".join(sections), f'<div class="bar-menu__related">Теория · {topics}</div>' if topics else ""
 
 
+def category_check(kind):
+    """Category guidance is never a declaration about a particular bottle."""
+    if kind in WINE_TYPES or kind == "Вермут":
+        return "При аллергии на молоко или яйцо уточни, остались ли их белки после осветления вина."
+    if kind in {"Бурбон", "Купажированный виски", "Зерновой виски", "Односолодовый виски"}:
+        return "Злаки в сырье не подтверждают наличие глютена в дистилляте. Уточни состав добавок после перегонки."
+    if kind in {"Ром", "Напиток на основе рома"}:
+        return "Для пряного или ароматизированного рома уточни состав специй, экстрактов и ароматизаторов."
+    if kind in {"Бренди", "Коньяк", "Кальвадос"}:
+        return "Сведения о сульфитах в вине или сидре не описывают готовый дистиллят. Уточни состав после перегонки."
+    if kind in {"Водка", "Текила"}:
+        return "Если в напиток после перегонки добавляли настои или ароматизаторы, запроси их полный состав."
+    if kind == "Джин":
+        return "Уточни состав растительной смеси, в том числе использование миндаля, и добавки после перегонки."
+    if kind == "Ликёр":
+        return "В разных ликёрах используют молоко, яйцо или орехи. Уточни состав основы и ароматизаторов."
+    if kind in {"Аперитив", "Биттер"}:
+        return "Уточни состав травяных и фруктовых экстрактов, особенно если гость назвал конкретную пряность или фрукт."
+    if kind == "Соджу":
+        return "Уточни, есть ли в составе фруктовый сок, концентрат или только ароматизатор."
+    return ""
+
+
+def bottle_notice(item):
+    declared = item.get("allergens", [])
+    risks = item.get("riskStatement", "")
+    if item.get("riskFactors"):
+        risks = "По данным производителя — " + ", ".join(item["riskFactors"]) + "."
+    elif not risks and item["type"] in WINE_TYPES | {"Вермут"}:
+        risks = "Проверь сульфиты (диоксид серы, E220) по маркировке этого выпуска."
+    check = item.get("allergenStatement", "")
+    if not check and (item["type"] in WINE_TYPES | {"Вермут"} or not DISCLOSURES & item.keys()):
+        check = category_check(item["type"])
+    status = "declared" if declared else "check" if risks or check else "unknown"
+    return status, {
+        "declared": "По данным производителя — " + ", ".join(declared) + "." if declared else "",
+        "risks": risks,
+        "check": check,
+    }
+
+
 def render_item(item, assets, block, entries):
     prep = item.get("preparationId")
     link = f'<a href="/tools/preparations/#{prep}">Рецепт заготовки</a>' if prep else ""
@@ -316,24 +369,23 @@ def render_item(item, assets, block, entries):
         prices.append(f'<span class="bar-menu-item__volume">{volume}</span><b>{price}</b>')
         details.append(f'<span>{volume} · {price}</span>')
     facts, extra = product_facts(item)
-    status = "unknown"
-    warning = "Полный состав не подтверждён. Сверь этикетку и документацию поставщика."
-    source = ""
-    if item.get("allergens") or item.get("allergenStatement"):
-        status = "declared" if item.get("allergens") else "check"
-        warning = item.get("allergenStatement") or (
-            "По данным производителя — " + ", ".join(item["allergens"]) + ". Сверь конкретный выпуск.")
-        url = item.get("allergenSource", item["sources"]["manufacturer"])
-        label = "Состав по данным продавца" if "allergenSource" in item else "Данные производителя"
-        source = f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{label}</a>'
-    elif item["type"] in WINE_TYPES:
-        status = "check"
-        warning = "Проверь сульфиты и другие аллергены по этикетке конкретного урожая."
+    status, notice = bottle_notice(item)
+    links = []
+    if DISCLOSURES & item.keys():
+        url = item.get("allergenSource") or item["sources"]["manufacturer"]
+        label = "Источник сведений о позиции" if "allergenSource" in item else "Данные производителя"
+        urls = [url]
+        if "allergenCrossCheck" in item:
+            urls.append(item["allergenCrossCheck"])
+        for href in urls:
+            title = urlsplit(href).hostname.removeprefix("www.") if len(urls) > 1 else label
+            links.append(f'<a href="{escape(href)}" target="_blank" rel="noopener noreferrer">{escape(title)}</a>')
     card = block("bar-menu-item", key=item["id"], drink=escape(item["name"]), prices="".join(prices),
                  filters=escape(json.dumps(filters, ensure_ascii=False, separators=(",", ":"))),
                  meta=escape(" · ".join(meta)), details=" · ".join(details), aliases=escape(item["aliases"]),
                  image=assets["bottles/" + item["id"] + ".webp"], caption=caption, lesson=note,
-                 facts=facts, extra=extra, allergenStatus=status, allergens=escape(warning), allergenSource=source, reference=reference, about=escape(item["about"]),
+                 facts=facts, extra=extra, allergenStatus=status, allergens=escape(json.dumps(notice, ensure_ascii=False)),
+                 allergenSource="".join(links), reference=reference, about=escape(item["about"]),
                  recipes=recipes, topics=topics, vintages=render_vintages(item),
                  production=escape(item["production"]), finish=escape(item["finish"]),
                  pairing=escape(item["pairing"]), guest=escape(item["guest"]),

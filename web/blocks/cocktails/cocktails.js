@@ -159,10 +159,7 @@ function servingGrid(record, serving) {
   ingredients.append(element('h3', serving.volume ? 'Состав на ' + serving.volume : 'Состав на одну порцию'), rows);
   const service = element('div', '', 'recipe__service');
   if (serving.allergenNotice) {
-    const warning = detail('Аллергены', serving.allergenNotice);
-    warning.classList.add('bar-allergens');
-    warning.dataset.allergen = serving.allergenStatus;
-    service.append(warning);
+    service.append(Bar.allergens(serving.allergenNotice, serving.allergenStatus));
   }
   if (record.method) service.append(detail('Приготовление', record.method));
   if (serving.glass) service.append(detail('Посуда и подача', serving.glass));

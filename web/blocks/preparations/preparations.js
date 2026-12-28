@@ -62,10 +62,7 @@ function makeCard(recipe) {
   else if (recipe.recipeOnly) source.remove();
   else source.textContent = 'В ТТК не указан выход готовой заготовки.';
   find('.preparations__method').textContent = recipe.method;
-  const allergens = document.createElement('p');
-  allergens.className = 'bar-allergens';
-  allergens.textContent = 'Аллергены. ' + recipe.allergenNotice;
-  allergens.dataset.allergen = recipe.allergenStatus;
+  const allergens = Bar.allergens(recipe.allergenNotice, recipe.allergenStatus);
   find('.preparations__storage').after(allergens);
   const storage = recipe.storage ? `Хранение по ТТК: ${recipe.storage}. ` : 'Условия хранения в ТТК не указаны. ';
   find('.preparations__storage').textContent = storage + (recipe.life

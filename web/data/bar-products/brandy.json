@@ -24,12 +24,17 @@
     "sources": {
       "materials": [
         "https://www.torresbrandy.com/en/brandies/torres-10",
-        "https://www.torresbrandy.com/es/brandies/torres-10"
+        "https://www.torresbrandy.com/es/brandies/torres-10",
+        "https://www.weinquelle.com/datenblaetter/s397.pdf#page=1"
       ],
       "photo": "https://www.igldutyfree.com/index.php?product_id=90&route=product%2Fproduct",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://www.weinquelle.com/datenblaetter/s397.pdf#page=1",
+    "allergenStatement": "Поставщик предупреждает о возможных следах других аллергенов. До подачи гостю с аллергией запроси спецификацию партии.",
+    "riskStatement": "Weinquelle указывает сульфиты для Torres 10 (38 %, 700 мл).",
+    "verifyAllergens": true
   },
   {
     "id": "pere-magloire-vsop",
@@ -55,12 +60,19 @@
     "sources": {
       "materials": [
         "https://www.calvados-pere-magloire.com/en/calvados-v-s-o-p/",
-        "https://iwsc.net/results/detail/162251/vsop-pays-dauge"
+        "https://iwsc.net/results/detail/162251/vsop-pays-dauge",
+        "https://www.hanseaten-select.de/spirituosen/obstbrand/pere-magloire-vsop-calvados",
+        "https://www.weisshaus.de/details/pere-magloire-fine-vsop-calvados-40-vol.-0-70l"
       ],
       "photo": "https://www.emporiabrands.com/our-portfolio/p/pere-magloire-fine-vsop-calvados-pw2ta",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://www.hanseaten-select.de/spirituosen/obstbrand/pere-magloire-vsop-calvados",
+    "allergenStatement": "По другим аллергенам данные продавцов расходятся. До подачи гостю с аллергией уточни состав партии у поставщика.",
+    "riskStatement": "Hanseaten Select и Weisshaus указывают сульфиты для VSOP (40 %, 700 мл).",
+    "verifyAllergens": true,
+    "allergenCrossCheck": "https://www.weisshaus.de/details/pere-magloire-fine-vsop-calvados-40-vol.-0-70l"
   },
   {
     "id": "frapin-vs",
@@ -88,12 +100,19 @@
     "sources": {
       "materials": [
         "https://www.cognac-frapin.com/en/cognacs/heritage-de-la-maison/frapin-1270",
-        "https://www.chamberswines.com/ca/producer/cognac-frapin/fra100/frapin-1270-cognac-grande-champagne"
+        "https://www.chamberswines.com/ca/producer/cognac-frapin/fra100/frapin-1270-cognac-grande-champagne",
+        "https://www.tesco.com/shop/en-GB/products/325365004",
+        "https://www.masterofmalt.com/cognac/frapin/frapin-1270-cognac/?sku=78128"
       ],
       "photo": "https://www.conalco.de/Frapin-Cognac-1270-Grande-Champagne-0-7L-40-vol",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://www.tesco.com/shop/en-GB/products/325365004",
+    "allergenStatement": "Master of Malt не указывает для 1270 аллергенов, подлежащих маркировке. Сведения расходятся с Tesco. Запроси спецификацию этой партии.",
+    "riskStatement": "Tesco указывает диоксид серы и сульфиты для Frapin 1270 (40 %).",
+    "verifyAllergens": true,
+    "allergenCrossCheck": "https://www.masterofmalt.com/cognac/frapin/frapin-1270-cognac/?sku=78128"
   },
   {
     "id": "frapin-vsop",
@@ -122,11 +141,14 @@
     "sources": {
       "materials": [
         "https://www.cognac-frapin.com/en/cognacs/heritage-de-la-maison/frapin-vsop",
-        "https://frapin.cognatheque.com/fr/cognac-frapin-online/1981-frapin-vsop.html"
+        "https://frapin.cognatheque.com/fr/cognac-frapin-online/1981-frapin-vsop.html",
+        "https://www.masterofmalt.com/cognac/frapin/frapin-vsop-cognac/"
       ],
       "photo": "https://whisky.nl/frapin-vsop-70cl.html",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://www.masterofmalt.com/cognac/frapin/frapin-vsop-cognac/",
+    "allergenStatement": "Для VSOP Grande Champagne (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Сверь именно VSOP, у 1270 другие сведения."
   }
 ]

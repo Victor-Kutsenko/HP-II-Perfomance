@@ -165,7 +165,7 @@ test('all bottle lessons have a profile and serving guide, including fortified w
   const lessons = await page.locator('.bar-menu-item template').evaluateAll(nodes => nodes.map(node => {
     const labels = selector => [...node.content.querySelectorAll(selector)].map(el => el.textContent.trim());
     return {
-      name: labels('h2')[0], facts: labels('dt'), values: labels('dd'), sections: labels('h3'),
+      name: labels('h2')[0], facts: labels('dt'), values: labels('dd'), sections: labels('h3'), safety: JSON.parse(node.content.querySelector('.bar-allergens').dataset.notice),
       guest: labels('blockquote')[0], drinks: labels('.bar-menu__cocktails p')[0],
       dishes: labels('.bar-menu__dishes li')
     };
@@ -177,9 +177,10 @@ test('all bottle lessons have a profile and serving guide, including fortified w
       'Страна', 'Регион', 'Производитель', 'Категория', 'Крепость', 'Сырьё'
     ]));
     expect(lesson.values, lesson.name).not.toContain('');
+    expect(Object.keys(lesson.safety), lesson.name).toEqual(['declared', 'risks', 'check']);
     expect(lesson.sections, lesson.name).toEqual([
       'Как рассказать гостю', 'Вкус и аромат', 'Послевкусие', 'Рекомендуемая подача',
-      'Гастрономические сочетания', 'Сочетания с нашим меню', 'Аллергены', 'В каких коктейлях используется'
+      'Гастрономические сочетания', 'Сочетания с нашим меню', 'В каких коктейлях используется'
     ]);
     expect(lesson.dishes.length, lesson.name).toBeGreaterThan(0);
     expect(lesson.dishes.length, lesson.name).toBeLessThanOrEqual(3);

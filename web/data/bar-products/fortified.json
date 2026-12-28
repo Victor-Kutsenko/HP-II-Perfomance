@@ -27,13 +27,16 @@
     "blend": "Традиционные красные сорта Дору. Пропорции не заявлены.",
     "sources": {
       "materials": [
-        "https://kopke1638.com/store/port-wines/fine/kopke-fine-ruby-port/"
+        "https://kopke1638.com/store/port-wines/fine/kopke-fine-ruby-port/",
+        "https://www.ah.nl/producten/product/wi127253/port-fine-ruby"
       ],
       "photo": "https://kopke1638.com/wp-content/uploads/2018/03/KOPKE_PORTO_-FINE-RUBY-_-2018-508x1250.webp",
       "reviewed": "2026-12-26",
       "status": "manufacturer",
       "manufacturer": "https://kopke1638.com/store/port-wines/fine/kopke-fine-ruby-port/"
-    }
+    },
+    "allergenSource": "https://www.ah.nl/producten/product/wi127253/port-fine-ruby",
+    "riskStatement": "В карточке Albert Heijn для Fine Ruby 19,5 % указаны сульфиты. Сверь маркировку своей бутылки."
   },
   {
     "id": "pedro-ximenez",
@@ -66,11 +69,14 @@
     "sources": {
       "materials": [
         "https://www.grupoestevez.com/tienda/p-x-el-candado/",
-        "https://bodegavaldespino.com/wp-content/uploads/2023/07/FICHAS-VALDESPINO-NEW-AJUSTADA-INGLES.pdf#page=6"
+        "https://bodegavaldespino.com/wp-content/uploads/2023/07/FICHAS-VALDESPINO-NEW-AJUSTADA-INGLES.pdf#page=6",
+        "https://www.weinquelle.com/datenblaetter/s16940.pdf#page=1"
       ],
       "photo": "https://winesellersdirect.com.au/cdn/shop/products/valdespino-pedro-ximenez-el-candado-sherry-new.jpg?v=1678761648",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://www.weinquelle.com/datenblaetter/s16940.pdf#page=1",
+    "riskStatement": "В карточке Weinquelle для El Candado 17 % указаны сульфиты. Сверь маркировку своей бутылки."
   }
 ]

@@ -24,13 +24,17 @@
     ],
     "sources": {
       "materials": [
-        "https://www.dewars.com/dewars-whiskies/dewars-white-label-whisky/"
+        "https://www.dewars.com/dewars-whiskies/dewars-white-label-whisky/",
+        "https://www.dewars.com/faq/",
+        "https://www.bacardilimited.com/nutrition/dewars/"
       ],
       "photo": "https://www.tesco.com/groceries/en-GB/products/325365900",
       "reviewed": "2026-12-26",
       "status": "manufacturer",
-      "manufacturer": "https://www.bacardilimited.com/nutrition/dewars/"
-    }
+      "manufacturer": "https://www.dewars.com/faq/"
+    },
+    "allergenStatement": "Это ответ по всей линейке шотландского виски. Сверь выпуск White Label и добавки после перегонки.",
+    "riskStatement": "По данным Dewar’s, при перегонке удаляются белки глютена из ячменя и пшеницы."
   },
   {
     "id": "dewars-8",
@@ -55,13 +59,17 @@
     ],
     "sources": {
       "materials": [
-        "https://www.dewars.com/dewars-whiskies/french-smooth/"
+        "https://www.dewars.com/dewars-whiskies/french-smooth/",
+        "https://www.dewars.com/faq/",
+        "https://www.bacardilimited.com/nutrition/dewars/"
       ],
       "photo": "https://shopwinedirect.com/dewars-8-year-old-french-cask-smooth-apple-brandy-cask-finish-blended-scotch-whisky-750ml.html",
       "reviewed": "2026-12-26",
       "status": "manufacturer",
-      "manufacturer": "https://www.bacardilimited.com/nutrition/dewars/"
-    }
+      "manufacturer": "https://www.dewars.com/faq/"
+    },
+    "allergenStatement": "Это ответ по всей линейке шотландского виски. Сверь выпуск French Smooth 8 лет и добавки после перегонки.",
+    "riskStatement": "По данным Dewar’s, при перегонке удаляются белки глютена из ячменя и пшеницы."
   },
   {
     "id": "chivas-regal-12",
@@ -89,12 +97,15 @@
     "sources": {
       "materials": [
         "https://www.chivas.com/en/collection/chivas-12/",
-        "https://www.chivas.com/vi-vn/cau-chuyen/chivas-bao-nhieu-do/"
+        "https://www.chivas.com/vi-vn/cau-chuyen/chivas-bao-nhieu-do/",
+        "https://www.chivas.com/en/product-information/"
       ],
       "photo": "https://estancocaqueta.com/collections/whisky",
       "reviewed": "2026-12-26",
-      "status": "reference"
-    }
+      "status": "reference",
+      "manufacturer": "https://www.chivas.com/en/product-information/"
+    },
+    "riskStatement": "По данным Chivas Regal, глютен из зерна не переходит в виски при перегонке. Сверь конкретный выпуск."
   },
   {
     "id": "dewars-12",
@@ -121,13 +132,17 @@
     ],
     "sources": {
       "materials": [
-        "https://www.dewars.com/dewars-whiskies/dewars-12-year-old-whisky/"
+        "https://www.dewars.com/dewars-whiskies/dewars-12-year-old-whisky/",
+        "https://www.dewars.com/faq/",
+        "https://www.bacardilimited.com/nutrition/dewars/"
       ],
       "photo": "https://www.ubuy.com.py/es/productjp/YOJ0J60Y-dewers-12-years-blending-whiskey-uk-23-7-fl-oz-700-ml-gift-box-included",
       "reviewed": "2026-12-26",
       "status": "manufacturer",
-      "manufacturer": "https://www.bacardilimited.com/nutrition/dewars/"
-    }
+      "manufacturer": "https://www.dewars.com/faq/"
+    },
+    "allergenStatement": "Это ответ по всей линейке шотландского виски. Сверь выпуск Dewar’s 12 лет и добавки после перегонки.",
+    "riskStatement": "По данным Dewar’s, при перегонке удаляются белки глютена из ячменя и пшеницы."
   },
   {
     "id": "observatory-20",
@@ -156,7 +171,11 @@
       "photo": "https://thedrinksociety.com.au/products/the-observatory-20-year-old-single-grain-whisky-700ml",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://www.masterofmalt.com/whiskies/the-obervatory/the-observatory-20-year-old-signature-series-whisky/",
+    "allergenStatement": "Для Signature Series 20 лет указан зерновой дистиллят. Уточни используемые злаки и добавки после перегонки. Сливочные ноты не подтверждают наличие молока.",
+    "riskStatement": "Сведения о глютене в готовом виски для этого выпуска не найдены.",
+    "verifyAllergens": true
   },
   {
     "id": "laphroaig-10",
@@ -180,14 +199,18 @@
       "materials": [
         "https://www.laphroaig.com/whiskies/10-year-old",
         "https://www.liquor.com/laphroaig-10-single-malt-whisky-review-8415440",
-        "https://amwine.ru/catalog/krepkie_napitki/viski/viski_lafroyg_10_let/"
+        "https://amwine.ru/catalog/krepkie_napitki/viski/viski_lafroyg_10_let/",
+        "https://www.masterofmalt.com/whiskies/laphroaig-10-year-old-whisky/"
       ],
       "photo": "https://bottlehero.se/products/laphroaig-10-year-old-single-malt-scotch-whisky",
       "reviewed": "2026-12-27",
       "status": "reference",
       "manufacturer": "https://www.laphroaig.com/whiskies/10-year-old"
     },
-    "strength": 40
+    "strength": 40,
+    "allergenSource": "https://www.masterofmalt.com/whiskies/laphroaig-10-year-old-whisky/",
+    "allergenStatement": "Для Laphroaig 10 (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Сверь крепость и выпуск.",
+    "riskStatement": "Ячменный солод в сырье сам по себе не подтверждает наличие глютена после перегонки."
   },
   {
     "id": "macallan-12",
@@ -211,13 +234,17 @@
     "sources": {
       "materials": [
         "https://www.themacallan.com/en-us/single-malt-scotch-whisky/double-cask-12-years-old",
-        "https://www.masterofmalt.com/whiskies/the-macallan/the-macallan-12-year-old-double-cask-whisky/?sku=55069"
+        "https://www.masterofmalt.com/whiskies/the-macallan/the-macallan-12-year-old-double-cask-whisky/?sku=55069",
+        "https://www.masterofmalt.com/whiskies/the-macallan/the-macallan-12-year-old-double-cask-whisky/"
       ],
       "photo": "https://www.bodegaaurrera.com.mx/ip/licores-y-destilados/pack-de-6-whisky-the-macallan-single-malt-12-anos-double-cask-700-ml-the-macallan-single-malt-12-anos-double-cask/00080822751453",
       "reviewed": "2026-12-27",
       "status": "manufacturer",
       "manufacturer": "https://www.themacallan.com/en/single-malt-scotch-whisky/double-cask-12-years-old"
-    }
+    },
+    "allergenSource": "https://www.masterofmalt.com/whiskies/the-macallan/the-macallan-12-year-old-double-cask-whisky/",
+    "allergenStatement": "Для Double Cask 12 (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Уточни состав после перегонки, если гость реагирует на злаки.",
+    "riskStatement": "Ячмень в сырье сам по себе не подтверждает наличие глютена в готовом виски."
   },
   {
     "id": "jameson",
@@ -251,7 +278,7 @@
       "status": "reference",
       "manufacturer": "https://www.jamesonwhiskey.com/en-us/faq/"
     },
-    "allergenStatement": "По данным Jameson, при тройной перегонке удаляются белки зерна, включая глютен. Сверь маркировку конкретного выпуска."
+    "riskStatement": "По данным Jameson, при тройной перегонке удаляются белки зерна, включая глютен. Сверь маркировку конкретного выпуска."
   },
   {
     "id": "jim-beam",
@@ -287,7 +314,7 @@
       "status": "reference",
       "manufacturer": "https://www.jimbeam.com/faqs"
     },
-    "allergenStatement": "Jim Beam не подтверждает отсутствие глютена в продукте и на производственной линии. Сверь этикетку и запроси спецификацию поставщика."
+    "riskStatement": "Jim Beam не подтверждает отсутствие глютена в продукте и на производственной линии. Сверь этикетку и запроси спецификацию поставщика."
   },
   {
     "id": "makers-mark",
@@ -314,11 +341,15 @@
     ],
     "sources": {
       "materials": [
-        "https://www.makersmark.com/bourbons/makers-mark"
+        "https://www.makersmark.com/bourbons/makers-mark",
+        "https://staustellbrewerywholesale.co.uk/spirits-and-liqueurs/whiskywhiskey-and-bourbon/makers-mark-bourbon-1-700ml-glass-bottle/"
       ],
       "photo": "https://www.drinks.ch/de/maker-s-mark-bourbon-whisky-70cl.html?nosto=nosto-page-product1",
       "reviewed": "2026-12-26",
       "status": "reference"
-    }
+    },
+    "allergenSource": "https://staustellbrewerywholesale.co.uk/spirits-and-liqueurs/whiskywhiskey-and-bourbon/makers-mark-bourbon-1-700ml-glass-bottle/",
+    "allergenStatement": "В сырье есть красная озимая пшеница и ячменный солод. При аллергии на пшеницу уточни состав готового бурбона.",
+    "riskStatement": "Британский поставщик St Austell указывает «без глютена» для Maker’s Mark 45 % (700 мл)."
   }
 ]

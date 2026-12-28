@@ -35,12 +35,12 @@ class StaffTests(unittest.TestCase):
         menus = resolve_catalogs(load_catalogs(ROOT / 'web/data'))
         for rows in menus.values():
             for row in rows:
-                self.assertIn('перекрёстного контакта', row['allergenNotice'])
-        classic = {r['id']: r['allergenNotice'] for r in menus['cocktails']}
+                self.assertEqual(set(row['allergenNotice']), {'declared', 'risks', 'check'})
+        classic = {r['id']: r['allergenNotice']['declared'] for r in menus['cocktails']}
         self.assertIn('молоко', classic['alexander'])
         self.assertNotIn('молоко', classic['pina-colada'])
         self.assertIn('при добавлении белка', classic['illegal'])
         self.assertIn('сельдерей', classic['bloody-mary'])
         for key in ('signature-cocktails', 'premix-recipes'):
             nut = next(r for r in menus[key] if r.get('id', r.get('cocktailId')) == 'nut-fashion')
-            self.assertIn('грецкий орех', nut['allergenNotice'])
+            self.assertIn('грецкий орех', nut['allergenNotice']['declared'])

@@ -65,6 +65,8 @@
     }
     const {card, key, label} = entry;
     body.replaceChildren(card.querySelector('template').content.cloneNode(true));
+    const allergens = body.querySelector('.bar-allergens');
+    Bar.allergens(JSON.parse(allergens.dataset.notice), allergens.dataset.allergen, allergens);
     body.querySelector('form').before(Bar.favoriteButton(key, label, filterMenu));
     Bar.visit(key, label);
     Bar.zoom(body.querySelector('img'));
