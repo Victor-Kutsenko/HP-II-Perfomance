@@ -3,7 +3,7 @@
   <div class="bar-menu__controls">
     <div class="catalog__controls">
       <label class="search">
-        <span class="page__sr">Поиск по напитку, вкусу, блюду, производителю, происхождению, сырью или сорту винограда</span>
+        <span class="page__sr">Поиск по напитку, вкусу, блюду, производителю, происхождению, сырью, аллергену или сорту винограда</span>
         <input id="bar-search" class="search__input" type="search" placeholder="Напиток, вкус или блюдо" autocomplete="off">
       </label>
       <p class="catalog__count" id="bar-count" role="status"></p>
@@ -13,9 +13,10 @@
     <select id="bar-group" aria-label="Группа алкоголя"><option value="">Все группы</option>$options</select>
     <details id="bar-filters">
       <summary>Фильтры <span></span></summary>
-      <div class="bar-menu__filters">$filters</div>
+      $filters
       <p id="bar-strength-info"></p>
       <label class="bar-menu__editions"><input type="checkbox" id="bar-editions"> Учитывать справочную крепость отдельных урожаев</label>
+      <button type="button" class="bar-menu__show" id="bar-show"></button>
     </details>
     <div class="bar-menu__active" role="group" aria-label="Выбранные фильтры" hidden></div>
   </div>

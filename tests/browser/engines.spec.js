@@ -61,3 +61,25 @@ test('saved offline recipes, portion switch and history', async ({page,context})
   await page.goBack();
   await expect(page.locator('.recipe__ingredients h3')).toHaveText('Состав на 1 л');
 });
+
+test('bottle shortcuts, saved filter, search and return from the photo', async ({page}) => {
+  await page.goto('/bar-menu/');
+  await page.fill('#bar-search','молоко');
+  const card = page.locator('[data-id="baileys"]');
+  await card.locator('.favorite').click();
+  await page.click('#bar-favorites');
+  await card.locator('.bar-menu-item__card').click();
+  await page.click('#bar-lesson .directory__photo');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.directory__viewer')).toHaveCount(0);
+  await page.click('#bar-lesson .bar-menu__status');
+  await expect(page.locator('#bar-evidence')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#bar-lesson')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#bar-favorites')).toHaveAttribute('aria-pressed','true');
+  await expect(card).toBeVisible();
+  await page.goto('/tools/premixes/');
+  await page.fill('#premix-volume','900');
+  await expect(page.locator('#premix-ingredients dd')).toHaveText(['400 мл','500 мл']);
+});

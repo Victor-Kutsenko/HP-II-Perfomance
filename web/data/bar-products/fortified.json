@@ -35,8 +35,18 @@
       "status": "manufacturer",
       "manufacturer": "https://kopke1638.com/store/port-wines/fine/kopke-fine-ruby-port/"
     },
-    "allergenSource": "https://www.ah.nl/producten/product/wi127253/port-fine-ruby",
-    "riskStatement": "В карточке Albert Heijn для Fine Ruby 19,5 % указаны сульфиты. Сверь маркировку своей бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.ah.nl/producten/product/wi127253/port-fine-ruby"
+        }
+      ],
+      "riskNote": "В карточке Albert Heijn для Fine Ruby 19,5 % указаны сульфиты. Сверь маркировку своей бутылки."
+    }
   },
   {
     "id": "pedro-ximenez",
@@ -76,7 +86,17 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.weinquelle.com/datenblaetter/s16940.pdf#page=1",
-    "riskStatement": "В карточке Weinquelle для El Candado 17 % указаны сульфиты. Сверь маркировку своей бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.weinquelle.com/datenblaetter/s16940.pdf#page=1"
+        }
+      ],
+      "riskNote": "В карточке Weinquelle для El Candado 17 % указаны сульфиты. Сверь маркировку своей бутылки."
+    }
   }
 ]

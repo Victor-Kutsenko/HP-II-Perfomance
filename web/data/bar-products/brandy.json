@@ -31,10 +31,20 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.weinquelle.com/datenblaetter/s397.pdf#page=1",
-    "allergenStatement": "Поставщик предупреждает о возможных следах других аллергенов. До подачи гостю с аллергией запроси спецификацию партии.",
-    "riskStatement": "Weinquelle указывает сульфиты для Torres 10 (38 %, 700 мл).",
-    "verifyAllergens": true
+    "composition": {
+      "status": "priority",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.weinquelle.com/datenblaetter/s397.pdf#page=1"
+        }
+      ],
+      "riskNote": "Weinquelle указывает сульфиты для Torres 10 (38 %, 700 мл).",
+      "check": "До подачи гостю с аллергией запроси спецификацию партии.",
+      "traces": "Поставщик предупреждает о возможных следах других аллергенов."
+    }
   },
   {
     "id": "pere-magloire-vsop",
@@ -68,11 +78,23 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.hanseaten-select.de/spirituosen/obstbrand/pere-magloire-vsop-calvados",
-    "allergenStatement": "По другим аллергенам данные продавцов расходятся. До подачи гостю с аллергией уточни состав партии у поставщика.",
-    "riskStatement": "Hanseaten Select и Weisshaus указывают сульфиты для VSOP (40 %, 700 мл).",
-    "verifyAllergens": true,
-    "allergenCrossCheck": "https://www.weisshaus.de/details/pere-magloire-fine-vsop-calvados-40-vol.-0-70l"
+    "composition": {
+      "status": "priority",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.hanseaten-select.de/spirituosen/obstbrand/pere-magloire-vsop-calvados"
+        },
+        {
+          "kind": "retailer",
+          "url": "https://www.weisshaus.de/details/pere-magloire-fine-vsop-calvados-40-vol.-0-70l"
+        }
+      ],
+      "riskNote": "Hanseaten Select и Weisshaus указывают сульфиты для VSOP (40 %, 700 мл).",
+      "check": "По другим аллергенам данные продавцов расходятся. До подачи гостю с аллергией уточни состав партии у поставщика."
+    }
   },
   {
     "id": "frapin-vs",
@@ -108,11 +130,23 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.tesco.com/shop/en-GB/products/325365004",
-    "allergenStatement": "Master of Malt не указывает для 1270 аллергенов, подлежащих маркировке. Сведения расходятся с Tesco. Запроси спецификацию этой партии.",
-    "riskStatement": "Tesco указывает диоксид серы и сульфиты для Frapin 1270 (40 %).",
-    "verifyAllergens": true,
-    "allergenCrossCheck": "https://www.masterofmalt.com/cognac/frapin/frapin-1270-cognac/?sku=78128"
+    "composition": {
+      "status": "priority",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.tesco.com/shop/en-GB/products/325365004"
+        },
+        {
+          "kind": "retailer",
+          "url": "https://www.masterofmalt.com/cognac/frapin/frapin-1270-cognac/?sku=78128"
+        }
+      ],
+      "riskNote": "Tesco указывает диоксид серы и сульфиты для Frapin 1270 (40 %).",
+      "check": "Master of Malt не указывает для 1270 аллергенов, подлежащих маркировке. Сведения расходятся с Tesco. Запроси спецификацию этой партии."
+    }
   },
   {
     "id": "frapin-vsop",
@@ -148,7 +182,17 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.masterofmalt.com/cognac/frapin/frapin-vsop-cognac/",
-    "allergenStatement": "Для VSOP Grande Champagne (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Сверь именно VSOP, у 1270 другие сведения."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.masterofmalt.com/cognac/frapin/frapin-vsop-cognac/"
+        }
+      ],
+      "check": "Для VSOP Grande Champagne (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Сверь именно VSOP, у 1270 другие сведения."
+    }
   }
 ]

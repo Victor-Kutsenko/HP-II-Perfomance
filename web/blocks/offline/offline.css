@@ -72,6 +72,14 @@
 
 .offline__details {
   display: inline-block;
-  white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+.offline__controls { container-type: inline-size; }
+.offline__button, .offline__details {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 12rem) {
+  .offline__button { padding-inline: .35rem; }
 }

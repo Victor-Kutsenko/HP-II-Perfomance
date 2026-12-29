@@ -180,7 +180,7 @@ test('all bottle lessons have a profile and serving guide, including fortified w
     expect(Object.keys(lesson.safety), lesson.name).toEqual(['declared', 'risks', 'check']);
     expect(lesson.sections, lesson.name).toEqual([
       'Как рассказать гостю', 'Вкус и аромат', 'Послевкусие', 'Рекомендуемая подача',
-      'Гастрономические сочетания', 'Сочетания с нашим меню', 'В каких коктейлях используется'
+      'Гастрономические сочетания', 'Сочетания с нашим меню', 'Использование в коктейлях'
     ]);
     expect(lesson.dishes.length, lesson.name).toBeGreaterThan(0);
     expect(lesson.dishes.length, lesson.name).toBeLessThanOrEqual(3);
@@ -222,7 +222,7 @@ test('producer search and cocktail suggestions work even when the directory is o
   await page.keyboard.press('Escape');
   await page.fill('#bar-search', 'maker');
   await cards.click();
-  await expect(dialog.locator('.bar-menu__cocktails')).toContainText('Подходит по стилю');
+  await expect(dialog.locator('.bar-menu__cocktails')).toContainText('Подходит для приготовления');
   await dialog.locator('a[href$="/cocktails/#old-fashioned"]').click();
   await expect(page.locator('#recipe')).toBeVisible();
   await page.goto('/bar-menu/#kopke-porto');

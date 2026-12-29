@@ -22,6 +22,9 @@
           $reference
         </div>
       </div>
+      <button class="bar-menu__status" type="button" data-status="$allergenStatus" aria-controls="bar-evidence">
+        <span>Аллергены · $summary</span><span aria-hidden="true">↓</span>
+      </button>
       <div class="bar-menu__notes">
         <section class="bar-menu__guest"><h3>Как рассказать гостю</h3><blockquote>«$guest»</blockquote></section>
         $vintages
@@ -30,8 +33,8 @@
         <section><h3>Рекомендуемая подача</h3><p>$service</p></section>
         <section class="bar-menu__detail"><h3>Гастрономические сочетания</h3><p>$pairing</p></section>
         <section class="bar-menu__detail"><h3>Сочетания с нашим меню</h3><ul class="bar-menu__dishes">$dishes</ul></section>
-        <section class="bar-allergens" aria-label="Аллергены" data-allergen="$allergenStatus" data-notice="$allergens">$allergenSource</section>
-        <section class="bar-menu__cocktails"><h3>В каких коктейлях используется</h3>$recipes</section>
+        <section id="bar-evidence" tabindex="-1" class="bar-allergens" aria-label="Аллергены" data-allergen="$allergenStatus" data-notice="$allergens"><div class="bar-allergens__sources">$allergenSource</div></section>
+        <section class="bar-menu__cocktails"><h3>Использование в коктейлях</h3>$recipes</section>
         <details><summary>Особенности производства</summary>
           <p>$production</p>
           <dl class="bar-menu__facts">$extra</dl>

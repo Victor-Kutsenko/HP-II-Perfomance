@@ -6,15 +6,16 @@ from html import escape
 from pathlib import Path
 
 if __package__:
+    from .composition import ORIGINS, STATUS, DISCLOSURES, evidence, validate_composition
     from .catalog_data import index, require, text, validate_bar_menu, words
 else:
+    from composition import ORIGINS, STATUS, DISCLOSURES, evidence, validate_composition
     from catalog_data import index, require, text, validate_bar_menu, words
 
 DATA = Path(__file__).resolve().parents[1] / "web/data"
 
 
 WINE_TYPES = {"Тихое вино", "Игристое вино", "Портвейн", "Херес"}
-DISCLOSURES = {"allergens", "allergenStatement", "riskFactors", "riskStatement"}
 
 
 def load_products(data_dir=DATA):
@@ -65,26 +66,8 @@ def validate_sources(row):
     words(sources, "materials")
     urls = [*sources["materials"], sources.get("photo")]
     urls.extend(v["source"] for v in row.get("vintages", []))
-    if "allergenSource" in row:
-        require(("allergenStatement" in row or "riskStatement" in row)
-                and "allergens" not in row and "riskFactors" not in row
-                and row["allergenSource"] in sources["materials"],
-                f"{key}: allergenSource")
-    if "verifyAllergens" in row:
-        require(type(row["verifyAllergens"]) is bool and DISCLOSURES & row.keys(),
-                f"{key}: verifyAllergens")
-    if "allergenCrossCheck" in row:
-        require(row.get("verifyAllergens") and "allergenSource" in row
-                and row["allergenCrossCheck"] in sources["materials"]
-                and row["allergenCrossCheck"] != row["allergenSource"],
-                f"{key}: allergenCrossCheck")
-    for values, statement in (("allergens", "allergenStatement"), ("riskFactors", "riskStatement")):
-        if values in row:
-            words(row, values)
-        if statement in row:
-            require(text(row[statement]) and values not in row, f"{key}: {statement}")
-    if ("manufacturer" in sources or sources["status"] == "manufacturer"
-            or (DISCLOSURES & row.keys() and "allergenSource" not in row)):
+    validate_composition(row)
+    if "manufacturer" in sources or sources["status"] == "manufacturer":
         urls.append(sources.get("manufacturer"))
     for url in urls:
         require(text(url) and urlsplit(url).scheme == "https" and urlsplit(url).hostname
@@ -130,7 +113,7 @@ def load_bar_menu(data_dir=DATA):
         validate_vintages(row)
         validate_sources(row)
         require(not {"servings", "price", "ml", "section", "title"} & row.keys(), f"{key}: menu data in product")
-        for field in ("type", "country", "producer", "materials", "production", "finish", "pairing", "guest"):
+        for field in ("name", "type", "country", "producer", "materials", "production", "finish", "pairing", "guest", "about", "service", "taste"):
             require(text(row.get(field)), f"{key}: {field}")
         require(any(field in row for field in ("strength", "strengthNote", "vintages")),
                 f"{key}: missing strength or reference")
@@ -173,9 +156,15 @@ def rubles(value):
 
 
 FILTERS = {
-    "type": "Тип напитка", "country": "Страна", "age": "Выдержка, лет", "strength": "Крепость, %",
-    "color": "Цвет вина", "sweetness": "Сладость", "grape": "Сорт винограда",
-    "serving": "Подача", "price": "Цена порции", "dish": "Сочетается с блюдом",
+    "type": "Тип напитка", "country": "Страна", "strength": "Крепость, %",
+    "price": "Цена порции", "serving": "Подача", "composition": "Статус состава",
+    "age": "Выдержка, лет", "color": "Цвет вина", "sweetness": "Сладость",
+    "grape": "Сорт винограда", "dish": "Сочетается с блюдом",
+}
+FILTER_GROUPS = {
+    "Основные": ("type", "country", "strength", "price", "serving", "composition"),
+    "Дополнительные": ("age", "color", "sweetness", "grape"),
+    "Гастрономия": ("dish",),
 }
 
 
@@ -192,16 +181,19 @@ def render_filters(items):
     dishes = {}
     for item in items:
         dishes.update(zip(item["dishIds"], item["dishNames"]))
-        for field in values.keys() & item.keys():
+        for field in (values.keys() & item.keys()) - {"composition"}:
             values[field].add(item[field])
         values["strength"].update(vintage_strengths(item))
         values["grape"].update(item.get("grapes", []))
         for serving in item["servings"]:
             values["price"].add(serving["price"])
             values["serving"].add(serving_name(serving["ml"]))
-    controls = []
+    controls = {}
     for field, label in FILTERS.items():
         options = ['<option value="">Все</option>']
+        if field == "composition":
+            for key, name in STATUS.items():
+                options.append(f'<option value="{key}">{name}</option>')
         if field == "dish":
             for key, name in sorted(dishes.items(), key=lambda pair: pair[1]):
                 options.append(f'<option value="{escape(key)}">{escape(name)}</option>')
@@ -210,9 +202,11 @@ def render_filters(items):
         for value in sorted(values[field]):
             title = rubles(value) if field == "price" else str(value).replace(".", ",")
             options.append(f'<option value="{escape(str(value))}">{escape(title)}</option>')
-        controls.append(f'<label>{label}<select id="bar-{field}" data-filter="{field}">'
-                        f'{"".join(options)}</select></label>')
-    return "\n".join(controls)
+        controls[field] = (f'<label>{label}<select id="bar-{field}" data-filter="{field}">'
+                           f'{"".join(options)}</select></label>')
+    return "\n".join(f'<fieldset><legend>{title}</legend><div class="bar-menu__filters">'
+                     + "".join(controls[key] for key in fields) + "</div></fieldset>"
+                     for title, fields in FILTER_GROUPS.items())
 
 
 def strength_text(values):
@@ -279,7 +273,7 @@ def lesson_links(item, entries):
     named = [key for key in related if key.startswith(("classic:", "signature:"))]
     ideas = ["classic:" + slug for slug in item.get("recipeIdeas", []) if "classic:" + slug not in named]
     sections = []
-    for label, keys in (("Марка указана в рецепте", named), ("Подходит по стилю", ideas)):
+    for label, keys in (("Используется в наших рецептах", named), ("Подходит для приготовления", ideas)):
         links = []
         for key in keys:
             require(key in entries, f'{item["id"]}: unknown cocktail {key}')
@@ -322,20 +316,23 @@ def category_check(kind):
 
 
 def bottle_notice(item):
-    declared = item.get("allergens", [])
-    risks = item.get("riskStatement", "")
-    if item.get("riskFactors"):
-        risks = "По данным производителя — " + ", ".join(item["riskFactors"]) + "."
+    info = item.get("composition", {})
+    declared = info.get("declared", [])
+    risks = info.get("riskNote", "")
+    origin = ORIGINS[info["sources"][0]["kind"]] if info else "Сведения о категории"
+    prefix = "По данным производителя — " if origin == "Производитель" else origin + " — "
+    if info.get("risks"):
+        risks = prefix + ", ".join(info["risks"]) + "."
     elif not risks and item["type"] in WINE_TYPES | {"Вермут"}:
         risks = "Проверь сульфиты (диоксид серы, E220) по маркировке этого выпуска."
-    check = item.get("allergenStatement", "")
-    if not check and (item["type"] in WINE_TYPES | {"Вермут"} or not DISCLOSURES & item.keys()):
+    check = info.get("check", "")
+    if not check and (item["type"] in WINE_TYPES | {"Вермут"} or not DISCLOSURES & info.keys()):
         check = category_check(item["type"])
-    status = "declared" if declared else "check" if risks or check else "unknown"
+    status = info.get("status", "check" if risks or check else "unknown")
     return status, {
-        "declared": "По данным производителя — " + ", ".join(declared) + "." if declared else "",
+        "declared": prefix + ", ".join(declared) + "." if declared else "",
         "risks": risks,
-        "check": check,
+        "check": " ".join(filter(None, [info.get("traces"), check])),
     }
 
 
@@ -354,7 +351,7 @@ def render_item(item, assets, block, entries):
     if reference:
         reference = f'<p class="bar-menu__reference">{escape(reference)}</p>'
     prices, details = [], [escape(item["type"])]
-    filters = {k: item[k] for k in FILTERS if k in item}
+    filters = {k: item[k] for k in FILTERS if k in item and k != "composition"}
     editions = [v for v in vintage_strengths(item) if v != item.get("strength")]
     if editions:
         filters["editions"] = editions
@@ -370,22 +367,29 @@ def render_item(item, assets, block, entries):
         details.append(f'<span>{volume} · {price}</span>')
     facts, extra = product_facts(item)
     status, notice = bottle_notice(item)
+    info = item["composition"]
+    filters["composition"] = status
     links = []
-    if DISCLOSURES & item.keys():
-        url = item.get("allergenSource") or item["sources"]["manufacturer"]
-        label = "Источник сведений о позиции" if "allergenSource" in item else "Данные производителя"
-        urls = [url]
-        if "allergenCrossCheck" in item:
-            urls.append(item["allergenCrossCheck"])
-        for href in urls:
-            title = urlsplit(href).hostname.removeprefix("www.") if len(urls) > 1 else label
-            links.append(f'<a href="{escape(href)}" target="_blank" rel="noopener noreferrer">{escape(title)}</a>')
+    for kind, href in evidence(item):
+        source = ORIGINS[kind]
+        if href:
+            host = escape(urlsplit(href).hostname.removeprefix("www."))
+            source += f' · <a href="{escape(href)}" target="_blank" rel="noopener noreferrer">{host}</a>'
+        links.append(f'<span>{source}</span>')
+    reviewed = date.fromisoformat(info["reviewed"])
+    team = " · Сверено командой" if info["teamVerified"] else ""
+    links.append(f"<span>Проверка источников · {reviewed:%d.%m.%Y}{team}</span>")
+    summary = STATUS[status]
+    if status == "declared":
+        summary = "Подтверждено · " + ", ".join(info["declared"])
+    elif status == "check" and not info.get("check") and (info.get("risks") or info.get("riskNote")):
+        summary = "Дополнительные факторы риска"
     card = block("bar-menu-item", key=item["id"], drink=escape(item["name"]), prices="".join(prices),
                  filters=escape(json.dumps(filters, ensure_ascii=False, separators=(",", ":"))),
                  meta=escape(" · ".join(meta)), details=" · ".join(details), aliases=escape(item["aliases"]),
                  image=assets["bottles/" + item["id"] + ".webp"], caption=caption, lesson=note,
                  facts=facts, extra=extra, allergenStatus=status, allergens=escape(json.dumps(notice, ensure_ascii=False)),
-                 allergenSource="".join(links), reference=reference, about=escape(item["about"]),
+                 summary=escape(summary), allergenSource="".join(links), reference=reference, about=escape(item["about"]),
                  recipes=recipes, topics=topics, vintages=render_vintages(item),
                  production=escape(item["production"]), finish=escape(item["finish"]),
                  pairing=escape(item["pairing"]), guest=escape(item["guest"]),

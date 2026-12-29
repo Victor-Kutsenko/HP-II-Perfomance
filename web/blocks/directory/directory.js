@@ -54,7 +54,8 @@
           names: names.map(name => Bar.tokens(name).join(' ')),
           labels: Bar.searchIndex(labels),
           parts: Bar.searchIndex([row.ingredients]),
-          dishes: (row.dishes || []).map(name => Bar.searchIndex([name])),
+          composition: Bar.compositionIndex(row.notices),
+          dishes: (row.dishes || []).map(name => ({name, index:Bar.searchIndex([name])})),
           search: Bar.searchIndex([...labels, row.ingredients, row.text], row.flavors)
         };
       })).catch(error => {
@@ -65,27 +66,41 @@
     return pending;
   }
 
-  function rank(row, query) {
-    if (row.names.includes(query)) return 0;
-    if (row.names.some(name => name.startsWith(query))) return 1;
-    if (Bar.matches(row.labels, query)) return 2;
-    if (Bar.matches(row.parts, query)) return 3;
-    if (row.dishes.some(dish => Bar.matches(dish, query)) || !Bar.matches(row.search, query)) return 4;
-    return 5;
+  function result(row, query) {
+    if (!query || row.names.includes(query)) return {row, level:0};
+    if (row.names.some(name => name.startsWith(query))) return {row, level:1};
+    if (Bar.matches(row.labels, query)) return {row, level:2, reason:'Другое название · ' + query};
+    const notice = Bar.compositionMatch(row.composition, query, row.search);
+    if (notice) {
+      const priority = {declared:0, risks:1, check:2}[notice.part];
+      const label = notice.part === 'declared' && row.kind !== 'bar' ? '' : notice.label + ' · ';
+      return {row, level:4, priority, reason:label + notice.text};
+    }
+    if (Bar.matches(row.parts, query)) return {row, level:3, reason:'В составе · ' + query};
+    const direct = Bar.matches(row.search, query);
+    const dish = row.dishes.find(d => Bar.matches(d.index, query)
+      || (!direct && Bar.matches(row.search + d.index, query)));
+    if (dish) return {row, level:5, reason:'К блюду · ' + dish.name};
+    if (direct) {
+      const flavor = row.flavors?.find(value => Bar.matches(Bar.searchIndex([], [value]), query));
+      return {row, level:6, reason:flavor ? 'Во вкусе · ' + flavor : 'В описании · ' + query};
+    }
   }
 
   function resultGroups(matches, query, saved) {
     if (saved) {
       return Object.entries(categories).map(([kind, label]) =>
-        [label, matches.filter(row => row.kind === kind)]);
+        [label, matches.filter(({row}) => row.kind === kind)]);
     }
-    const levels = [[], [], [], [], [], []];
-    for (const row of matches) levels[rank(row, query)].push(row);
+    const levels = Array.from({length:7}, () => []);
+    for (const hit of matches) levels[hit.level].push(hit);
+    levels[4].sort((a,b) => a.priority - b.priority);
     return [
       ['По названию', [...levels[0], ...levels[1], ...levels[2]]],
       ['В составе', levels[3]],
-      ['Сочетается с блюдом', levels[4]],
-      ['Другие совпадения', levels[5]]
+      ['Сведения об аллергенах', levels[4]],
+      ['Сочетается с блюдом', levels[5]],
+      ['Другие совпадения', levels[6]]
     ];
   }
 
@@ -111,7 +126,7 @@
       const query = Bar.tokens(field.value).join(' ');
       if (!saved && !query) {
         list.replaceChildren();
-        status.textContent = 'Ищите по названию, теме, ингредиенту, вкусу или блюду.';
+        status.textContent = 'Ищите по названию, теме, ингредиенту, вкусу, блюду или аллергену.';
         return;
       }
       status.textContent = 'Загрузка…';
@@ -125,11 +140,13 @@
       }
       if (revision !== current) return;
       if (saved) rows = rows.filter(row => Bar.isFavorite(row.key));
-      const matches = rows.filter(row => Bar.matches(row.search, query)
-        || row.dishes.some(dish => Bar.matches(row.search + dish, query)));
+      const matches = rows.map(row => result(row, query)).filter(Boolean);
       status.textContent = matches.length ? 'Найдено материалов: ' + matches.length
         : rows.length ? 'Ничего не найдено. Попробуй другое название.'
         : 'Нажми звёздочку рядом с нужным материалом, чтобы сохранить его на этом устройстве.';
+      if (matches.some(hit => hit.level === 4)) {
+        status.textContent += '. Сверь состав в карточке. Отсутствие совпадений не гарантирует отсутствия аллергена.';
+      }
       list.replaceChildren();
       list.scrollTop = 0;
       for (const [label, group] of resultGroups(matches, query, saved)) {
@@ -137,9 +154,13 @@
         const section = element('section');
         section.append(element(saved ? 'h2' : 'h3', label + ' · ' + group.length));
         const items = element('ul');
-        for (const row of group) {
+        for (const {row, reason} of group) {
           const item = element('li');
-          item.append(link(row));
+          const main = element('div');
+          main.className = 'directory__result';
+          main.append(link(row));
+          if (reason) main.append(element('p',reason));
+          item.append(main);
           if (!saved) item.append(resultLabel(row.kind));
           if (saved) item.append(Bar.favoriteButton(row.key, row.title, () => {
             render();

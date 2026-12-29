@@ -11,15 +11,15 @@ class AllergenSourcesTests(unittest.TestCase):
         rows = {item["id"]: item for group in groups for item in group["items"]}
         for key, word in (("jim-beam", "глютен"), ("bombay-sapphire", "миндал"), ("becherovka", "Original")):
             item = rows[key]
-            self.assertIn(word, item.get("riskStatement") or item["allergenStatement"])
-            self.assertNotIn("allergens", item)
+            self.assertIn(word, item["composition"].get("riskNote") or item["composition"]["check"])
+            self.assertNotIn("declared", item["composition"])
             self.assertIn("https://", item["sources"]["manufacturer"])
         for key in ("maximin-riesling", "colterenzio-pfefferer"):
             item = rows[key]
-            self.assertIn("2025", item["riskStatement"])
-            self.assertIn("сульфиты", item["riskStatement"])
-            self.assertIn(item["allergenSource"], item["sources"]["materials"])
-            self.assertNotIn("allergens", item)
+            self.assertIn("2025", item["composition"]["riskNote"])
+            self.assertIn("сульфиты", item["composition"]["riskNote"])
+            self.assertIn(item["composition"]["sources"][0]["url"], item["sources"]["materials"])
+            self.assertNotIn("declared", item["composition"])
 
     def test_checks_are_specific_to_the_recipe(self):
         recipes = resolve_catalogs(load_catalogs(DATA))
@@ -55,14 +55,12 @@ class AllergenSourcesTests(unittest.TestCase):
         groups = load_bar_menu()
         report = render_review(groups)
         rows = [row for group in groups for row in group["items"]]
-        self.assertFalse([row["id"] for row in rows if not DISCLOSURES & row.keys()])
+        self.assertFalse([row["id"] for row in rows if not DISCLOSURES & row["composition"].keys()])
         self.assertNotIn("Только с подсказками по категории", report)
         for item in rows:
-            if item.get("verifyAllergens"):
+            if item["composition"]["status"] == "priority":
                 self.assertIn(f'**{item["name"]}**', report)
-        rows[0] = dict(rows[0])
-        for key in DISCLOSURES:
-            rows[0].pop(key, None)
+        rows[0] = dict(rows[0], composition={"status":"unknown"})
         self.assertIn("Только с подсказками по категории — 1", render_review([{"title": "Бар", "items": rows}]))
         self.assertIn("| Лилле Блан | сульфиты | Corpse Reviver #2, Vesper |", report)
         self.assertIn("| Шоколад с грецким орехом | молоко и соя | Nut Fashion |", report)
@@ -98,7 +96,7 @@ class AllergenSourcesTests(unittest.TestCase):
         for item in items.values():
             status, panel = bottle_notice(item)
             self.assertNotEqual(status, "unknown", item["id"])
-            if "allergenSource" in item or not DISCLOSURES & item.keys():
+            if item["composition"]["sources"][0]["kind"] != "manufacturer" or not DISCLOSURES & item["composition"].keys():
                 self.assertFalse(panel["declared"], item["id"])
         for key, part, phrase in [
             ("bruni-prosecco", "check", "осветления"),
@@ -125,10 +123,10 @@ class AllergenSourcesTests(unittest.TestCase):
             ("observatory-20", "risks", "глютене"),
         ]:
             item = items[key]
-            self.assertTrue(item["verifyAllergens"], key)
+            self.assertEqual(item["composition"]["status"], "priority", key)
             status, panel = bottle_notice(item)
             self.assertFalse(panel["declared"], key)
-            self.assertEqual(status, "check")
+            self.assertEqual(status, "priority")
             self.assertIn(phrase, panel[part])
         for key in ("espolon-cristalino", "espolon-blanco", "espolon-reposado", "frapin-vsop"):
             self.assertNotIn("сульфиты", bottle_notice(items[key])[1]["risks"])

@@ -120,3 +120,6 @@ input::placeholder {
   cursor: pointer;
 }
 .page__top:hover { background: var(--warm); }
+
+/* Long names must fit even when only the user's text size grows. */
+.page { overflow-wrap: anywhere; }

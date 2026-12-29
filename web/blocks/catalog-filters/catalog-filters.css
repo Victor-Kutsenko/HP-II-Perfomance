@@ -7,6 +7,8 @@
 
 .catalog-filters__button {
   min-height: 2.75rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: .43rem .95rem;
   border: 1px solid var(--control-line);
   border-radius: 1.7rem;
@@ -29,7 +31,7 @@
 @media (max-width: 36rem) {
   .catalog-filters {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
     gap: .3rem .5rem;
     margin-bottom: 1rem;
   }

@@ -33,6 +33,10 @@ jobs:
       - run: python3 scripts/menu_stats.py --check
       - run: python3 scripts/bar_sources.py --check
       - run: python3 scripts/build_pages.py
+      - name: Check release metadata, sizes and catalog coverage
+        run: |
+          python3 scripts/quality.py --report "$RUNNER_TEMP/quality.md"
+          cat "$RUNNER_TEMP/quality.md" >> "$GITHUB_STEP_SUMMARY"
       - run: python3 -m unittest discover -s tests
       - name: Check browser scripts
         run: |

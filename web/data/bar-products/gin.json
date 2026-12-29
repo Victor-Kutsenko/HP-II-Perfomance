@@ -35,7 +35,17 @@
       "manufacturer": "https://shop.bombaysapphire.com/collections/gin/products/bombay-sapphire"
     },
     "strength": 40,
-    "allergenStatement": "В числе растений для дистилляции производитель указывает горький миндаль. Сведения об аллергенах в готовом джине сверь по маркировке и спецификации поставщика."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "В числе растений для дистилляции производитель указывает горький миндаль. Сведения об аллергенах в готовом джине сверь по маркировке и спецификации поставщика."
+    }
   },
   {
     "id": "gin-mare",
@@ -69,7 +79,17 @@
       "status": "manufacturer",
       "manufacturer": "https://www.ginmare.com/es-es/reports/gin-mare-celebra-su-decimo-aniversario-con-una-edicion-limitada-con-nuevos-ingredientes-capri/"
     },
-    "allergenStatement": "Для Capri производитель указывает лимон и бергамот, а также оливки, базилик, розмарин и тимьян. При реакции на эти растения уточни состав готового джина."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "Для Capri производитель указывает лимон и бергамот, а также оливки, базилик, розмарин и тимьян. При реакции на эти растения уточни состав готового джина."
+    }
   },
   {
     "id": "ginato",
@@ -105,8 +125,18 @@
       "status": "reference",
       "manufacturer": "https://kirkergreer.com/products/ginato-gin"
     },
-    "allergenSource": "https://www.weisshaus.de/details/ginato-melograno-pomegranate-gin-43-vol.-0-70l",
-    "riskStatement": "В карточке Weisshaus для Melograno 43 % указаны сульфиты. Для поставки в РФ запроси подтверждение."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.weisshaus.de/details/ginato-melograno-pomegranate-gin-43-vol.-0-70l"
+        }
+      ],
+      "riskNote": "В карточке Weisshaus для Melograno 43 % указаны сульфиты. Для поставки в РФ запроси подтверждение."
+    }
   },
   {
     "id": "ginato-pompelmo",
@@ -142,8 +172,18 @@
       "status": "reference",
       "manufacturer": "https://kirkergreer.com/products/ginato-gin"
     },
-    "allergenSource": "https://www.weisshaus.at/details/ginato-pompelmo-pink-grapefruit-gin-43-vol.-0-70l",
-    "riskStatement": "В карточке Weisshaus для Pompelmo 43 % указаны сульфиты. Для поставки в РФ запроси подтверждение."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.weisshaus.at/details/ginato-pompelmo-pink-grapefruit-gin-43-vol.-0-70l"
+        }
+      ],
+      "riskNote": "В карточке Weisshaus для Pompelmo 43 % указаны сульфиты. Для поставки в РФ запроси подтверждение."
+    }
   },
   {
     "id": "ukiyo",
@@ -176,7 +216,17 @@
       "status": "manufacturer",
       "manufacturer": "https://ukiyospirits.com/products/ukiyo-blossom-gin"
     },
-    "allergenStatement": "В составе растительной смеси UKIYO указывает сакуру, юдзу, кожуру мандарина и горький апельсин. При реакции на эти растения уточни состав готового джина."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "В составе растительной смеси UKIYO указывает сакуру, юдзу, кожуру мандарина и горький апельсин. При реакции на эти растения уточни состав готового джина."
+    }
   },
   {
     "id": "ukiyo-yuzu",
@@ -209,6 +259,16 @@
       "status": "manufacturer",
       "manufacturer": "https://ukiyospirits.com/products/ukiyo-yuzu-citrus-gin-1"
     },
-    "allergenStatement": "UKIYO указывает ячменный сётю, юдзу и сакуру. Наличие ячменя в сырье не подтверждает наличие глютена в готовом джине."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "UKIYO указывает ячменный сётю, юдзу и сакуру. Наличие ячменя в сырье не подтверждает наличие глютена в готовом джине."
+    }
   }
 ]

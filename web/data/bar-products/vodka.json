@@ -29,8 +29,18 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.joia.ru/product/vodka_lab_40_0_7l/",
-    "allergenStatement": "Для LAB №40 (700 мл) JOIA указывает только спирт и воду. Происхождение спирта и сведения о следах уточни у поставщика."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "supplier",
+          "url": "https://www.joia.ru/product/vodka_lab_40_0_7l/"
+        }
+      ],
+      "check": "Для LAB №40 (700 мл) JOIA указывает только спирт и воду. Происхождение спирта и сведения о следах уточни у поставщика."
+    }
   },
   {
     "id": "lab-38",
@@ -59,8 +69,18 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://joia.ru/product/vkusovaya_vodka_lab_38_vanil_boby_tonka_0_7l/",
-    "allergenStatement": "JOIA указывает настои ванили и шафрана, ароматные спирты ванили и бобов тонка."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "supplier",
+          "url": "https://joia.ru/product/vkusovaya_vodka_lab_38_vanil_boby_tonka_0_7l/"
+        }
+      ],
+      "check": "JOIA указывает настои ванили и шафрана, ароматные спирты ванили и бобов тонка."
+    }
   },
   {
     "id": "lab-38-currant",
@@ -90,8 +110,18 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://joia.ru/product/vkusovaya_vodka_lab_38_chernaya_smorodina_tsvety_buziny_0_7l/",
-    "allergenStatement": "JOIA указывает настои малины и анчана, сок чёрной моркови, ароматные спирты смородины, бузины и крыжовника."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "supplier",
+          "url": "https://joia.ru/product/vkusovaya_vodka_lab_38_chernaya_smorodina_tsvety_buziny_0_7l/"
+        }
+      ],
+      "check": "JOIA указывает настои малины и анчана, сок чёрной моркови, ароматные спирты смородины, бузины и крыжовника."
+    }
   },
   {
     "id": "lab-38-cranberry",
@@ -120,8 +150,18 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://joia.ru/product/vkusovaya_vodka_lab_38_klyukva_myata_0_7l/",
-    "allergenStatement": "JOIA указывает малину, яблочную мяту, сок чёрной моркови и ароматные спирты клюквы, брусники и яблок."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "supplier",
+          "url": "https://joia.ru/product/vkusovaya_vodka_lab_38_klyukva_myata_0_7l/"
+        }
+      ],
+      "check": "JOIA указывает малину, яблочную мяту, сок чёрной моркови и ароматные спирты клюквы, брусники и яблок."
+    }
   },
   {
     "id": "grey-goose",
@@ -155,6 +195,16 @@
       "status": "manufacturer",
       "manufacturer": "https://www.greygoose.com/en-gb/faqs.html"
     },
-    "riskStatement": "Для Grey Goose используют пшеницу. Производитель указывает, что после перегонки водка не содержит глютена. Сверь этикетку конкретной бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "riskNote": "Для Grey Goose используют пшеницу. Производитель указывает, что после перегонки водка не содержит глютена. Сверь этикетку конкретной бутылки."
+    }
   }
 ]

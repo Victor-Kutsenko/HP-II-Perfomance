@@ -19,7 +19,6 @@
       "iba-tiki"
     ],
     "strength": 25,
-    "allergenStatement": "Производитель указывает масло горького миндаля. При аллергии на орехи проверь маркировку бутылки.",
     "sources": {
       "materials": [
         "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_amaretto_gl/",
@@ -31,7 +30,18 @@
       "status": "manufacturer",
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_amaretto_gl/"
     },
-    "region": "Санкт-Петербург"
+    "region": "Санкт-Петербург",
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "Производитель указывает масло горького миндаля. При аллергии на орехи проверь маркировку бутылки."
+    }
   },
   {
     "id": "fruko-schulz-blue-curacao",
@@ -63,7 +73,17 @@
       "manufacturer": "https://ladogaspb.ru/catalog/liqueurs/_05_79/"
     },
     "region": "Санкт-Петербург",
-    "allergenStatement": "«Ладога» указывает горький апельсин и экстракт ванили. Уточни состав при аллергии на цитрусовые."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "«Ладога» указывает горький апельсин и экстракт ванили. Уточни состав при аллергии на цитрусовые."
+    }
   },
   {
     "id": "fruko-schulz-coffee",
@@ -98,7 +118,17 @@
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_kofeynyy/"
     },
     "region": "Санкт-Петербург",
-    "allergenStatement": "«Ладога» указывает ваниль. Сливки упомянуты во вкусе. Уточни наличие молочного белка по этикетке."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "«Ладога» указывает ваниль. Сливки упомянуты во вкусе. Уточни наличие молочного белка по этикетке."
+    }
   },
   {
     "id": "fruko-schulz-triple-sec",
@@ -135,7 +165,17 @@
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_tripl_sek_gl/"
     },
     "region": "Санкт-Петербург",
-    "allergenStatement": "«Ладога» указывает апельсиновую ароматическую основу, дистиллят лимонного масла и экстракт ванили. Уточни состав основы."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "«Ладога» указывает апельсиновую ароматическую основу, дистиллят лимонного масла и экстракт ванили. Уточни состав основы."
+    }
   },
   {
     "id": "fruko-schulz-white-cacao",
@@ -167,8 +207,17 @@
       "status": "check-label",
       "manufacturer": "https://www.fruko-schulz.com/upload/270503698-chehiya-fruko-shulc.pdf#page=15"
     },
-    "allergenStatement": "В чешском описании White Cacao 24 % указан вкус какао. Полного состава российского выпуска нет. Уточни у поставщика наличие молочного белка и сои.",
-    "verifyAllergens": true
+    "composition": {
+      "status": "priority",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "В чешском описании White Cacao 24 % указан вкус какао. Полного состава российского выпуска нет. Уточни у поставщика наличие молочного белка и сои."
+    }
   },
   {
     "id": "fruko-schulz-brown-cacao",
@@ -200,8 +249,17 @@
       "status": "check-label",
       "manufacturer": "https://www.fruko-schulz.com/upload/270503698-chehiya-fruko-shulc.pdf#page=15"
     },
-    "allergenStatement": "Для чешского Brown Cacao 24 % производитель перечисляет экстракт какао, карамель и ваниль. Состав российского выпуска не подтверждён. Уточни у поставщика наличие молочного белка и сои.",
-    "verifyAllergens": true
+    "composition": {
+      "status": "priority",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "Для чешского Brown Cacao 24 % производитель перечисляет экстракт какао, карамель и ваниль. Состав российского выпуска не подтверждён. Уточни у поставщика наличие молочного белка и сои."
+    }
   },
   {
     "id": "fruko-schulz-creme-de-cassis",
@@ -236,7 +294,17 @@
       "manufacturer": "https://ladogaspb.ru/catalog/liqueurs/_05_78/"
     },
     "region": "Санкт-Петербург",
-    "allergenStatement": "«Ладога» указывает экстракт чёрной смородины и настой лимонной корки. Слово «Crème» в названии не подтверждает наличие сливок."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "«Ладога» указывает экстракт чёрной смородины и настой лимонной корки. Слово «Crème» в названии не подтверждает наличие сливок."
+    }
   },
   {
     "id": "fruko-schulz-green-mint",
@@ -269,7 +337,17 @@
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_zelenaya_myata/"
     },
     "region": "Санкт-Петербург",
-    "allergenStatement": "«Ладога» указывает дистиллят перечной мяты. Уточни состав добавленной ароматической основы."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "«Ладога» указывает дистиллят перечной мяты. Уточни состав добавленной ароматической основы."
+    }
   },
   {
     "id": "fruko-schulz-cherry-brandy",
@@ -302,7 +380,17 @@
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_cherri_brendi/"
     },
     "region": "Санкт-Петербург",
-    "allergenStatement": "«Ладога» указывает вишнёвый сок и экстракт розы. При реакции на ягоды или цветы уточни остальные экстракты."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "«Ладога» указывает вишнёвый сок и экстракт розы. При реакции на ягоды или цветы уточни остальные экстракты."
+    }
   },
   {
     "id": "fruko-schulz-peach",
@@ -333,7 +421,17 @@
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/fruko_shults_persik/"
     },
     "region": "Санкт-Петербург",
-    "allergenStatement": "«Ладога» указывает дистиллят персика и лимонной цедры. При аллергии на эти фрукты уточни также состав ароматизаторов."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "«Ладога» указывает дистиллят персика и лимонной цедры. При аллергии на эти фрукты уточни также состав ароматизаторов."
+    }
   },
   {
     "id": "fruko-schulz-apricot-brandy",
@@ -355,7 +453,6 @@
       "paradise"
     ],
     "strength": 24,
-    "allergenStatement": "Производитель указывает эссенцию масла горького миндаля. При аллергии на орехи проверь маркировку бутылки.",
     "sources": {
       "materials": [
         "https://www.ladogaspb.ru/catalog/liqueurs/_07_17/",
@@ -367,7 +464,18 @@
       "status": "manufacturer",
       "manufacturer": "https://www.ladogaspb.ru/catalog/liqueurs/_07_17/"
     },
-    "region": "Санкт-Петербург"
+    "region": "Санкт-Петербург",
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "Производитель указывает эссенцию масла горького миндаля. При аллергии на орехи проверь маркировку бутылки."
+    }
   },
   {
     "id": "baileys",
@@ -397,12 +505,22 @@
       "status": "manufacturer",
       "manufacturer": "https://www.baileys.com/en-ie/products/baileys-original-irish-cream"
     },
-    "allergens": [
-      "молоко и молочные продукты (Original Irish Cream)"
-    ],
-    "riskFactors": [
-      "лактоза (Original Irish Cream)"
-    ]
+    "composition": {
+      "status": "declared",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "declared": [
+        "молоко и молочные продукты (Original Irish Cream)"
+      ],
+      "risks": [
+        "лактоза (Original Irish Cream)"
+      ]
+    }
   },
   {
     "id": "jagermeister",
@@ -433,7 +551,17 @@
       "status": "reference",
       "manufacturer": "https://de.jagermeister.com/shop/jaegermeister/jaegermeister"
     },
-    "allergenStatement": "В немецкой карточке Jägermeister производитель не указывает аллергенов, подлежащих обязательной маркировке в ЕС. Сверь этикетку конкретной бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "В немецкой карточке Jägermeister производитель не указывает аллергенов, подлежащих обязательной маркировке в ЕС. Сверь этикетку конкретной бутылки."
+    }
   },
   {
     "id": "becherovka",
@@ -465,7 +593,17 @@
       "status": "reference",
       "manufacturer": "https://www.becherovka.com/en/frequently-asked-questions-faq/"
     },
-    "riskStatement": "Для Becherovka Original производитель не заявляет глютен или другие аллергены. Сверь название выпуска и маркировку бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "riskNote": "Для Becherovka Original производитель не заявляет глютен или другие аллергены. Сверь название выпуска и маркировку бутылки."
+    }
   },
   {
     "id": "fernet-branca",
@@ -496,7 +634,17 @@
       "status": "reference",
       "manufacturer": "https://www.brancadistillerie.com/en/product/fernet-branca-2/"
     },
-    "allergenStatement": "Среди 27 растительных компонентов производитель называет ромашку, ревень, горечавку и калган. Уточни полный состав экстрактов."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "Среди 27 растительных компонентов производитель называет ромашку, ревень, горечавку и калган. Уточни полный состав экстрактов."
+    }
   },
   {
     "id": "branca-menta",
@@ -527,6 +675,16 @@
       "status": "manufacturer",
       "manufacturer": "https://www.brancadistillerie.com/en/product/brancamenta-en/"
     },
-    "allergenStatement": "Производитель указывает эфирное масло перечной мяты. Уточни остальные травы и специи в составе."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "Производитель указывает эфирное масло перечной мяты. Уточни остальные травы и специи в составе."
+    }
   }
 ]

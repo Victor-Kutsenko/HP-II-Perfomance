@@ -37,6 +37,10 @@
 }
 
 .bar-menu__active button {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  text-align: left;
   min-height: 2.75rem;
   font: inherit;
   cursor: pointer;
@@ -50,7 +54,7 @@
 }
 
 .bar-menu__active button::after {
-  content: " ×";
+  content: "×";
   color: var(--accent);
 }
 
@@ -443,6 +447,10 @@ body:has(.bar-menu__lesson[open]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .bar-menu__filters label:has(#bar-serving, #bar-composition) {
+    grid-column: 1 / -1;
+  }
+
   .bar-menu__body {
     font-size: .94rem;
   }
@@ -485,4 +493,57 @@ body:has(.bar-menu__lesson[open]) {
   .bar-menu__notes {
     gap: 1rem;
   }
+}
+
+.bar-menu__controls fieldset {
+  border: 0;
+  padding: 0;
+  margin: .8rem 0;
+  min-inline-size: 0;
+}
+.bar-menu__controls legend {
+  padding: 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+.bar-menu__show, .bar-menu__status {
+  font: inherit;
+  font-weight: 700;
+  border-radius: .45rem;
+  cursor: pointer;
+  min-height: 2.75rem;
+  padding: .55rem .85rem;
+}
+.bar-menu__show {
+  color: var(--on-action);
+  background: var(--action);
+  border: none;
+  margin-block: .6rem;
+}
+.bar-menu__show:hover { background: var(--action-hover); }
+.bar-menu__status {
+  margin: 0 var(--inset) 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  text-align: left;
+  border: 1px solid currentColor;
+  background: var(--dark);
+  color: var(--sub);
+  font-size: .89rem;
+  overflow-wrap: anywhere;
+}
+.bar-menu__status[data-status="declared"] { color: #ff9a9f; }
+.bar-menu__status[data-status="priority"] { color: #ffca88; }
+.bar-menu__status[data-status="check"] { color: #aad7ef; }
+.bar-menu__status:hover { background: var(--warm); }
+.bar-menu__notes .bar-allergens { scroll-margin-block: .75rem; }
+@media (max-width:680px) {
+  .bar-menu__show { width: 100%; }
+  .bar-menu__controls select { scroll-margin-block: 4rem; }
+}
+.bar-menu__controls fieldset { container-type: inline-size; }
+@container (max-width: 17rem) {
+  .bar-menu__filters { grid-template-columns: minmax(0, 1fr); }
 }

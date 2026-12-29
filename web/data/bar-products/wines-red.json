@@ -49,8 +49,18 @@
         "source": "https://moivinoteki.ru/item/conti-serristori-chianti-2.htm"
       }
     ],
-    "allergenSource": "https://www.bernabei.it/foodlabel/647--chianti-conti-serristori",
-    "riskStatement": "В карточке Bernabei для урожая 2024 года указаны сульфиты. Сверь маркировку своей бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.bernabei.it/foodlabel/647--chianti-conti-serristori"
+        }
+      ],
+      "riskNote": "В карточке Bernabei для урожая 2024 года указаны сульфиты. Сверь маркировку своей бутылки."
+    }
   },
   {
     "id": "tracer-pinot-noir",
@@ -102,8 +112,18 @@
         "source": "https://simplewine.ru/catalog/product/tracer_pinot_noir_2021_075_143552/"
       }
     ],
-    "allergenSource": "https://www.vivino.com/en/hechtsheim-the-tracer-pinot-noir/w/9833076",
-    "riskStatement": "В карточке Vivino для Hechtsheim The Tracer указаны сульфиты. Сверь маркировку своей бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "catalog",
+          "url": "https://www.vivino.com/en/hechtsheim-the-tracer-pinot-noir/w/9833076"
+        }
+      ],
+      "riskNote": "В карточке Vivino для Hechtsheim The Tracer указаны сульфиты. Сверь маркировку своей бутылки."
+    }
   },
   {
     "id": "crab-more-zinfandel",
@@ -149,8 +169,18 @@
         "source": "https://vinnayagramota.ru/vino/vino-crab--more-zinfandel-2024"
       }
     ],
-    "allergenSource": "https://online.metro-cc.ru/products/075l-vino-krab-end-mo-zinfandel-kr-psh-248752",
-    "riskStatement": "METRO указывает диоксид серы (E220, сульфиты). Сверь этикетку бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://online.metro-cc.ru/products/075l-vino-krab-end-mo-zinfandel-kr-psh-248752"
+        }
+      ],
+      "riskNote": "METRO указывает диоксид серы (E220, сульфиты). Сверь этикетку бутылки."
+    }
   },
   {
     "id": "paddle-creek-pinot-noir",
@@ -191,8 +221,18 @@
       "reviewed": "2026-12-26",
       "status": "check-label"
     },
-    "allergenSource": "https://www.vivino.com/en/paddle-creek-pinot-noir/w/4588770",
-    "riskStatement": "В карточке Vivino для Pinot Noir указаны сульфиты. Сверь маркировку своей бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "catalog",
+          "url": "https://www.vivino.com/en/paddle-creek-pinot-noir/w/4588770"
+        }
+      ],
+      "riskNote": "В карточке Vivino для Pinot Noir указаны сульфиты. Сверь маркировку своей бутылки."
+    }
   },
   {
     "id": "domini-veneti-valpolicella",
@@ -253,8 +293,18 @@
         "source": "https://winecantina.ru/catalog/vino/vino-domini-veneti-valpolicella-classico-doc-2023/"
       }
     ],
-    "allergenSource": "https://alivini.com/wp-content/uploads/product_pdf/B2400147-TS.pdf#page=1",
-    "riskStatement": "В спецификации Alivini для урожая 2023 года указаны сульфиты. Сверь маркировку своей бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "supplier",
+          "url": "https://alivini.com/wp-content/uploads/product_pdf/B2400147-TS.pdf#page=1"
+        }
+      ],
+      "riskNote": "В спецификации Alivini для урожая 2023 года указаны сульфиты. Сверь маркировку своей бутылки."
+    }
   },
   {
     "id": "luigi-bosca-malbec",
@@ -302,8 +352,18 @@
         "source": "https://luigibosca.com/wp-content/uploads/2026/04/LB_Malbec-2025_ES.pdf#page=1"
       }
     ],
-    "allergenSource": "https://www.south-embassy.com/en/luigi-bosca-malbec-2025-argentina.html?id=329040018",
-    "riskStatement": "В карточке South Embassy для урожая 2025 года указаны сульфиты. Сверь маркировку своей бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.south-embassy.com/en/luigi-bosca-malbec-2025-argentina.html?id=329040018"
+        }
+      ],
+      "riskNote": "В карточке South Embassy для урожая 2025 года указаны сульфиты. Сверь маркировку своей бутылки."
+    }
   },
   {
     "id": "two-hands-angels-share",
@@ -356,8 +416,18 @@
         "source": "https://simplewine.ru/catalog/product/angel_s_share_2024_075_161868/"
       }
     ],
-    "allergenSource": "https://www.e.leclerc/fp/two-hands-angel-s-share-2024-australie-rouge-75-cl-9331727017400",
-    "riskStatement": "В карточке E.Leclerc для урожая 2024 года указаны сульфиты. Сверь маркировку своей бутылки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.e.leclerc/fp/two-hands-angel-s-share-2024-australie-rouge-75-cl-9331727017400"
+        }
+      ],
+      "riskNote": "В карточке E.Leclerc для урожая 2024 года указаны сульфиты. Сверь маркировку своей бутылки."
+    }
   },
   {
     "id": "donnafugata-sul-vulcano",
@@ -407,8 +477,18 @@
         "source": "https://simplewine.ru/catalog/product/sul_vulcano_etna_rosso_2021_075_159101/"
       }
     ],
-    "riskFactors": [
-      "сульфиты"
-    ]
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "risks": [
+        "сульфиты"
+      ]
+    }
   }
 ]

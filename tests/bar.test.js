@@ -97,3 +97,10 @@ test('short terms start words and dishes and tasting notes accept natural forms'
   assert.ok(!matches(wine, 'Asti'));
   assert.ok(matches(wine, 'груша яблоко'));
 });
+
+test('composition index covers additive codes, albumin and variants without guessing milk from an acid', () => {
+  const {compositionIndex,compositionMatch,searchIndex,matches} = create();
+  const notes = compositionIndex([{risks:'Красители E122, E102 и E133.'}, {check:'Альбумин (происхождение белка)'}]);
+  for(const term of ['Е122','E102','e133','альбумин']) assert.ok(compositionMatch(notes,term,''),term);
+  assert.ok(!matches(searchIndex(['Молочная кислота']), 'молоко'));
+});

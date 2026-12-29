@@ -28,13 +28,13 @@ let displayedId = null;
 let restoreVolume = null;
 
 function searchText(record, serving = record) {
-  return Bar.searchIndex([
+  return Bar.recipeIndex([
     record.russian, record.name, ...record.aliases,
     ...serving.ingredients.flatMap(part => [part.name, ...(part.aliases || [])]),
     serving.glass, serving.volume, record.garnish, record.note, record.description, record.profile,
     ...(record.highlights || []), ...(record.tastingNotes || []),
     ...record.bases, ...record.tastes
-  ].filter(Boolean));
+  ].filter(Boolean), serving.allergenNotice);
 }
 
 function selectedServing(record) {

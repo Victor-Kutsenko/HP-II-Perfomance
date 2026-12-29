@@ -32,8 +32,18 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.masterofmalt.com/tequila/destilladora-san-nicolas/el-espolon-blanco-tequila/",
-    "allergenStatement": "Для Blanco (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Сверь выпуск на российской контрэтикетке."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.masterofmalt.com/tequila/destilladora-san-nicolas/el-espolon-blanco-tequila/"
+        }
+      ],
+      "check": "Для Blanco (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Сверь выпуск на российской контрэтикетке."
+    }
   },
   {
     "id": "espolon-reposado",
@@ -68,8 +78,18 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.masterofmalt.com/tequila/destilladora-san-nicolas/el-espolon-reposado-tequila/",
-    "allergenStatement": "Для Reposado (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Сверь выпуск на российской контрэтикетке."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.masterofmalt.com/tequila/destilladora-san-nicolas/el-espolon-reposado-tequila/"
+        }
+      ],
+      "check": "Для Reposado (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Сверь выпуск на российской контрэтикетке."
+    }
   },
   {
     "id": "espolon-anejo",
@@ -100,10 +120,19 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.flaschenpost.ch/en/el-espolon-tequila-anejo_destiladora-san-nicolas",
-    "allergenStatement": "Сверь сведения с поставщиком именно для Añejo. У Cristalino другая маркировка.",
-    "riskStatement": "Швейцарский магазин Flaschenpost указывает сульфиты для Espolòn Añejo (40 %, 700 мл). Для российской партии данных нет.",
-    "verifyAllergens": true
+    "composition": {
+      "status": "priority",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.flaschenpost.ch/en/el-espolon-tequila-anejo_destiladora-san-nicolas"
+        }
+      ],
+      "riskNote": "Швейцарский магазин Flaschenpost указывает сульфиты для Espolòn Añejo (40 %, 700 мл). Для российской партии данных нет.",
+      "check": "Сверь сведения с поставщиком именно для Añejo. У Cristalino другая маркировка."
+    }
   },
   {
     "id": "espolon-cristalino",
@@ -135,7 +164,17 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.masterofmalt.com/tequila/distilladora-san-nicolas/el-espolon-cristalino-anejo-tequila/",
-    "allergenStatement": "Для Cristalino Añejo (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Сверь выпуск на российской контрэтикетке."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.masterofmalt.com/tequila/distilladora-san-nicolas/el-espolon-cristalino-anejo-tequila/"
+        }
+      ],
+      "check": "Для Cristalino Añejo (40 %, 700 мл) Master of Malt не указывает аллергенов, подлежащих маркировке. Сверь выпуск на российской контрэтикетке."
+    }
   }
 ]

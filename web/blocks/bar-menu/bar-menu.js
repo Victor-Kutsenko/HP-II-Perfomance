@@ -9,6 +9,7 @@
   const favorites = document.querySelector('#bar-favorites');
   const panel = document.querySelector('#bar-filters');
   const chips = document.querySelector('.bar-menu__active');
+  const show = document.querySelector('#bar-show');
   const filters = [...panel.querySelectorAll('select')];
   const dishes = new Map([...panel.querySelector('#bar-dish').options]
     .map(option => [option.value, Bar.searchIndex([option.textContent])]));
@@ -41,7 +42,9 @@
         .map(node => node.textContent);
       const index = Bar.searchIndex([section.dataset.section, heading, aliases, label, data.type,
         ...lessonText('dd')], lessonText('[data-flavor]'));
-      const entry = {card, index, key, label, data};
+      const notice = JSON.parse(card.querySelector('template').content.querySelector('.bar-allergens').dataset.notice);
+      const composition = Bar.compositionIndex([notice]);
+      const entry = {card, index, key, label, data, composition, button};
       entries.set(id, entry);
       card.append(Bar.favoriteButton(key, label, filterMenu));
       button.addEventListener('click', () => {
@@ -53,6 +56,19 @@
     return {section, group, amount, cards};
   });
 
+  let currentCard;
+  function dismiss() {
+    if (!lesson.open) return;
+    lesson.close();
+    if (!currentCard) return;
+    const cards = [...entries.values()];
+    const start = cards.indexOf(currentCard);
+    const target = cards.slice(start).find(entry => !entry.card.hidden && entry.button.getClientRects().length)
+      || cards.slice(0, start).reverse().find(entry => !entry.card.hidden && entry.button.getClientRects().length);
+    (target?.button || favorites).focus();
+    currentCard = null;
+  }
+
   function syncLesson() {
     const id = location.hash.slice(1);
     const entry = entries.get(id);
@@ -60,13 +76,18 @@
     warning.hidden = Boolean(entry) || !id || Boolean(document.getElementById(id));
     if (!warning.hidden) warning.scrollIntoView({block: 'center'});
     if (!entry) {
-      lesson.close();
+      dismiss();
       return;
     }
+    currentCard = entry;
     const {card, key, label} = entry;
     body.replaceChildren(card.querySelector('template').content.cloneNode(true));
     const allergens = body.querySelector('.bar-allergens');
     Bar.allergens(JSON.parse(allergens.dataset.notice), allergens.dataset.allergen, allergens);
+    body.querySelector('.bar-menu__status').addEventListener('click', () => {
+      allergens.focus({preventScroll: true});
+      allergens.scrollIntoView({block: 'start'});
+    });
     body.querySelector('form').before(Bar.favoriteButton(key, label, filterMenu));
     Bar.visit(key, label);
     Bar.zoom(body.querySelector('img'));
@@ -79,7 +100,7 @@
   function closeLesson(event) {
     event.preventDefault();
     if (!lesson.open) return;
-    lesson.close();
+    dismiss();
     // A direct link has no previous list entry in this tab.
     if (history.state?.barLesson === location.hash.slice(1)) history.back();
     else history.replaceState(history.state, '', location.pathname + location.search);
@@ -186,10 +207,22 @@
     }));
   }
 
+  const plural = new Intl.PluralRules('ru');
+  const endings = {one: 'напиток', few: 'напитка', many: 'напитков'};
+  show.addEventListener('click', () => {
+    panel.open = false;
+    panel.querySelector('summary').focus({preventScroll: true});
+    panel.closest('.bar-menu__controls').scrollIntoView({block:'start'});
+  });
+
   function filterMenu() {
     const active = filters.filter(control => control.value);
     availableFilters(active);
     showFilters(active);
+    for (const group of panel.querySelectorAll('fieldset')) {
+      group.hidden = !group.querySelector('label:not([hidden])');
+    }
+    const highlight = active.some(control => ['price','serving'].includes(control.dataset.filter));
     const onlyFavorites = favorites.getAttribute('aria-pressed') === 'true';
     panel.querySelector('summary span').textContent = active.length ? '(' + active.length + ')' : '';
     let total = 0;
@@ -201,18 +234,29 @@
       if (group.hidden) continue;
       total += cards.length;
       let visible = 0;
-      for (const {card, index, data, key} of cards) {
+      for (const {card, index, data, key, composition} of cards) {
         const foundText = Bar.matches(index, search.value)
-          || data.dish.some(id => Bar.matches(index + dishes.get(id), search.value));
+          || data.dish.some(id => Bar.matches(index + dishes.get(id), search.value))
+          || Bar.compositionMatch(composition, search.value, index);
         card.hidden = (onlyFavorites && !Bar.isFavorite(key)) || !foundText
           || !data.servings.some(serving => active.every(control => matchesFilter(data, serving, control)));
-        if (!card.hidden) visible++;
+        if (card.hidden) continue;
+        visible++;
+        const prices = card.querySelector('.bar-menu-item__prices');
+        data.servings.forEach((serving, i) => {
+          const fits = highlight && active.every(control => matchesFilter(data, serving, control));
+          for (const cell of [prices.children[i*2], prices.children[i*2+1]]) {
+            cell.classList.toggle('is-match', fits);
+            cell.classList.toggle('is-muted', highlight && !fits);
+          }
+        });
       }
       group.hidden = !visible;
       if (visible) section.hidden = false;
       amount.textContent = visible;
       found += visible;
     }
+    show.textContent = 'Показать ' + found + ' ' + endings[plural.select(found)];
     count.textContent = found + ' из ' + total;
     reset.hidden = !onlyFavorites && !editions.checked && !controls.some(control => control.value);
     empty.hidden = found !== 0;

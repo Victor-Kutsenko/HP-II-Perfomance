@@ -93,3 +93,5 @@
 .article tbody tr:last-child>* {
   border-bottom: 0;
 }
+.article__table { max-inline-size: 100%; }
+.article__table table { overflow-wrap: normal; }

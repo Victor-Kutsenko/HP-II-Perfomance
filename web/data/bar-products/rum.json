@@ -27,8 +27,18 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://lenta.com/product/koktejjl-original-spiced-gold-s-romom-alk35-rossiya-07l-714497/",
-    "allergenStatement": "В российской версии 35 % «Лента» указывает настои корицы и мускатного ореха, ароматизатор «ваниль-мёд». Уточни его состав."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://lenta.com/product/koktejjl-original-spiced-gold-s-romom-alk35-rossiya-07l-714497/"
+        }
+      ],
+      "check": "В российской версии 35 % «Лента» указывает настои корицы и мускатного ореха, ароматизатор «ваниль-мёд». Уточни его состав."
+    }
   },
   {
     "id": "oakheart-black",
@@ -59,9 +69,18 @@
       "status": "check-label"
     },
     "region": "Тульская область, Кимовский район, посёлок Пронь",
-    "allergenSource": "https://hhall.ru/product/rom-oakheart-original-black/",
-    "allergenStatement": "Для Black 35 % описаны ноты тёмного шоколада и пряностей. По вкусу нельзя определить наличие какао или молока. Уточни состав добавок у поставщика.",
-    "verifyAllergens": true
+    "composition": {
+      "status": "priority",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://hhall.ru/product/rom-oakheart-original-black/"
+        }
+      ],
+      "check": "Для Black 35 % описаны ноты тёмного шоколада и пряностей. По вкусу нельзя определить наличие какао или молока. Уточни состав добавок у поставщика."
+    }
   },
   {
     "id": "oakheart-white",
@@ -92,9 +111,18 @@
       "status": "reference"
     },
     "region": "Тульская область, Кимовский район, посёлок Пронь",
-    "allergenSource": "https://gradusi.net/catalog/product/oakkhart-oridzhinal-uayt-s-romo-kokteyl-35-0-7l-rossiya-51842-1dd68aca-a1f2-11f1-a6f7-00155d007f05",
-    "allergenStatement": "В описании White 35 % магазин «Градусы» упоминает тропические ноты без указания конкретных фруктов. Уточни состав добавок и ароматизаторов у поставщика.",
-    "verifyAllergens": true
+    "composition": {
+      "status": "priority",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://gradusi.net/catalog/product/oakkhart-oridzhinal-uayt-s-romo-kokteyl-35-0-7l-rossiya-51842-1dd68aca-a1f2-11f1-a6f7-00155d007f05"
+        }
+      ],
+      "check": "В описании White 35 % магазин «Градусы» упоминает тропические ноты без указания конкретных фруктов. Уточни состав добавок и ароматизаторов у поставщика."
+    }
   },
   {
     "id": "angostura-tamboo",
@@ -124,7 +152,17 @@
       "status": "manufacturer",
       "manufacturer": "https://angostura.com/brands/rums/flavoured-rums/angostura-tamboo/"
     },
-    "allergenStatement": "Производитель указывает смесь специй. Марципановое послевкусие само по себе не подтверждает наличие миндаля. Уточни состав смеси."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "Производитель указывает смесь специй. Марципановое послевкусие само по себе не подтверждает наличие миндаля. Уточни состав смеси."
+    }
   },
   {
     "id": "beach-house",
@@ -154,7 +192,17 @@
       "status": "manufacturer",
       "manufacturer": "https://www.beachhouserum.com/gold-spiced/"
     },
-    "allergenStatement": "Для Gold Spiced производитель указывает натуральные ароматы лайма, мандарина и имбиря. При реакции на цитрусовые или имбирь уточни состав ароматизаторов."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "Для Gold Spiced производитель указывает натуральные ароматы лайма, мандарина и имбиря. При реакции на цитрусовые или имбирь уточни состав ароматизаторов."
+    }
   },
   {
     "id": "beach-house-pink",
@@ -184,7 +232,17 @@
       "status": "manufacturer",
       "manufacturer": "https://www.beachhouserum.com/pink-spiced/"
     },
-    "allergenStatement": "В описании производителя упомянуты кокос, грейпфрут, чёрная смородина и гибискус. Уточни состав настоев и ароматизаторов."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "В описании производителя упомянуты кокос, грейпфрут, чёрная смородина и гибискус. Уточни состав настоев и ароматизаторов."
+    }
   },
   {
     "id": "beach-house-white",
@@ -214,7 +272,17 @@
       "status": "manufacturer",
       "manufacturer": "https://www.beachhouserum.com/white-spiced/"
     },
-    "allergenStatement": "Производитель описывает ароматы личи, грейпфрута, лайма и маракуйи. При аллергии на фрукты уточни, какие экстракты входят в состав."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "manufacturer"
+        }
+      ],
+      "check": "Производитель описывает ароматы личи, грейпфрута, лайма и маракуйи. При аллергии на фрукты уточни, какие экстракты входят в состав."
+    }
   },
   {
     "id": "diplomatico-reserva-exclusiva",
@@ -246,7 +314,17 @@
       "reviewed": "2026-12-26",
       "status": "reference"
     },
-    "allergenSource": "https://www.systembolaget.se/produkt/sprit/diplomatico-35601/",
-    "allergenStatement": "Для Reserva Exclusiva (40 %, 700 мл) шведский каталог Systembolaget не указывает аллергенов. Сверь маркировку российской поставки."
+    "composition": {
+      "status": "check",
+      "reviewed": "2026-12-28",
+      "teamVerified": false,
+      "sources": [
+        {
+          "kind": "retailer",
+          "url": "https://www.systembolaget.se/produkt/sprit/diplomatico-35601/"
+        }
+      ],
+      "check": "Для Reserva Exclusiva (40 %, 700 мл) шведский каталог Systembolaget не указывает аллергенов. Сверь маркировку российской поставки."
+    }
   }
 ]

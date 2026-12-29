@@ -3,6 +3,11 @@ import json
 import re
 from html import unescape
 
+if __package__:
+    from .bar_catalog import bottle_notice
+else:
+    from bar_catalog import bottle_notice
+
 BASE_TOPIC = {
     'Виски': 'whisky', 'Ром': 'rum', 'Бренди': 'brandy-pisco', 'Писко': 'brandy-pisco',
     'Ликёр': 'liqueurs', 'Текила': 'tequila', 'Мескаль': 'mezcal', 'Биттер': 'amaro',
@@ -69,6 +74,7 @@ def directory(web, catalogs, bar_menu):
             heading = group['title'] if slug and '/' not in group['title'] and ' и ' not in group['title'] else ''
             add(key, product['name'], [group['section'], heading, *(product.get(k) for k in fields),
                                        *product.get('grapes', [])], aliases=[product['aliases']])
+            rows[key]['notices'] = [bottle_notice(product)[1]]
             rows[key]['dishes'] = product['dishNames']
             rows[key]['flavors'] = [product['taste'], product['finish']]
 
@@ -104,6 +110,9 @@ def directory(web, catalogs, bar_menu):
                              record.get('glass'), record.get('group'), record.get('garnish'),
                              record.get('profile'), record.get('description'), record.get('ibaGroup')],
                 aliases=record.get('aliases', []), parts=parts)
+            rows[key]['notices'] = [record['allergenNotice']]
+            if record.get('pitcher'):
+                rows[key]['notices'].append(record['pitcher']['allergenNotice'])
 
     for left, right in dict.fromkeys(edges):
         for source, target in ((left, right), (right, left)):

@@ -79,3 +79,17 @@
     max-width: 4.25rem;
   }
 }
+
+.bar-menu-item__prices .is-match { color: var(--accent); font-weight: 700; }
+.bar-menu-item__prices .is-muted { color: var(--sub); font-weight: 400; }
+.bar-menu-item { container-type: inline-size; }
+@container (max-width: 16rem) {
+  .bar-menu-item__card {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: .55rem;
+  }
+  .bar-menu-item > .favorite { top: .25rem; transform: none; }
+  .bar-menu-item__card > span:first-child { padding-right: 2.85rem; }
+  .bar-menu-item__prices { grid-template-columns: minmax(0,1fr) auto; text-align: left; }
+  .bar-menu-item__card b { min-width: 0; white-space: normal; }
+}

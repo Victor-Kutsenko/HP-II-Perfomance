@@ -139,3 +139,12 @@ body:has(.directory[open], .directory__viewer[open]) { overflow: hidden; }
   .directory__status { margin-top: .5rem; }
   .directory .directory__items { flex: 1 1 auto; min-height: 0; }
 }
+
+.directory__result { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.directory__result a { display: block; }
+.directory__result p {
+  margin: -.38rem .3rem .75rem;
+  color: var(--sub);
+  font-size: .88rem;
+  line-height: 1.45;
+}

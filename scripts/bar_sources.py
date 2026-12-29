@@ -40,6 +40,17 @@ def render(groups):
 CACAO = ("fruko-schulz-white-cacao", "fruko-schulz-brown-cacao")
 CONFIRMED = {
     "martini-asti": "порцию 187 мл за 1 080 ₽.",
+    "macallan-12": "Double Cask, крепость 40 %.",
+    **{key: "порцию 40 мл за 390 ₽." for key in
+       ("soju", "jinro-green-grape", "jinro-plum", "jinro-strawberry", "jinro-peach")},
+    **{key: "порцию 40 мл за 890 ₽." for key in ("beach-house", "beach-house-pink", "beach-house-white")},
+    **{key: "порцию 40 мл за 440 ₽." for key in ("lab-38", "lab-38-currant", "lab-38-cranberry")},
+    **{key: "порцию 40 мл за 540 ₽." for key in ("fernet-branca", "branca-menta")},
+    **{key: "российский выпуск и порцию 40 мл за 390 ₽." for key in
+       ("fruko-schulz", "fruko-schulz-blue-curacao", "fruko-schulz-coffee", "fruko-schulz-triple-sec",
+        "fruko-schulz-green-mint", "fruko-schulz-peach", "fruko-schulz-apricot-brandy")},
+    "fruko-schulz-creme-de-cassis": "российский выпуск, крепость 19 % и порцию 40 мл за 390 ₽.",
+    "fruko-schulz-cherry-brandy": "российский выпуск, крепость 25 % и порцию 40 мл за 390 ₽.",
     **{key: "российский выпуск, крепость 24 % и порцию 40 мл за 390 ₽." for key in CACAO},
 }
 
@@ -97,9 +108,9 @@ def allergen_tasks(groups):
     count = 0
     verify = []
     for group in groups:
-        verify.extend(item for item in group["items"] if item.get("verifyAllergens"))
+        verify.extend(item for item in group["items"] if item["composition"]["status"] == "priority")
         missing = [item["name"] for item in group["items"]
-                   if not DISCLOSURES & item.keys()]
+                   if not DISCLOSURES & item["composition"].keys()]
         if missing:
             count += len(missing)
             rows.append(f'- **{group["title"]}** — {", ".join(missing)}.')
@@ -119,7 +130,7 @@ def allergen_tasks(groups):
         yield f"**Первоочередная сверка по аллергенам — {len(verify)}**"
         yield ""
         for item in verify:
-            note = " ".join(item[k] for k in ("riskStatement", "allergenStatement") if k in item)
+            note = " ".join(item["composition"][k] for k in ("riskNote", "traces", "check") if k in item["composition"])
             yield f'- **{item["name"]}** — {note}'
         yield ""
     yield "## Ингредиенты рецептов и заготовок"

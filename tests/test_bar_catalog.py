@@ -142,44 +142,46 @@ class BarCatalogTests(unittest.TestCase):
     def test_allergens_need_a_reference(self):
         row = next(item for item in self.products if item['id'] == 'lab-40')
         row['sources'].pop('manufacturer', None)
-        row.pop('allergenSource', None)
-        row.pop('allergenStatement', None)
-        for field, value in [('allergens', ['Молоко']), ('allergenStatement', 'Сверь этикетку'),
-                             ('riskFactors', ['лактоза']), ('riskStatement', 'Сверь выпуск')]:
+        for field, value in [('declared', ['Молоко']), ('check', 'Сверь этикетку'),
+                             ('risks', ['лактоза']), ('riskNote', 'Сверь выпуск')]:
             with self.subTest(field=field):
-                row[field] = value
+                row['composition'] = {'status': 'declared' if field == 'declared' else 'check',
+                                      'sources': [{'kind':'manufacturer'}], 'teamVerified': False,
+                                      'reviewed':'2026-12-27', field: value}
                 with self.assertRaisesRegex(ValueError, 'invalid source URL'):
                     self.load()
-                del row[field]
 
     def test_secondary_source_supports_only_qualified_statements(self):
         row = next(item for item in self.products if item['id'] == 'carlo-alberto')
         row['sources'].pop('manufacturer', None)
         self.load()
-        row['allergens'] = ['яйцо']
-        with self.assertRaisesRegex(ValueError, 'allergenSource'):
+        info = row['composition']
+        info.update(declared=['яйцо'], status='declared')
+        with self.assertRaisesRegex(ValueError, 'secondary declaration'):
             self.load()
-        del row['allergens']
-        row['allergenSource'] = 'https://example.org/unlisted'
-        with self.assertRaisesRegex(ValueError, 'allergenSource'):
+        del info['declared']
+        info['status'] = 'check'
+        info['sources'][0]['url'] = 'https://example.org/unlisted'
+        with self.assertRaisesRegex(ValueError, 'unlisted'):
             self.load()
 
     def test_conflicting_allergen_sources_must_be_distinct_and_listed_for_review(self):
-        row = next(item for item in self.products if item['id'] == 'frapin-vs')
-        original = row['allergenCrossCheck']
-        for invalid in [row['allergenSource'], 'https://example.org/unlisted']:
-            row['allergenCrossCheck'] = invalid
-            with self.assertRaisesRegex(ValueError, 'allergenCrossCheck'):
+        row = next(item for item in self.products if item['id'] == 'frapin-vs')['composition']
+        first, second = row['sources']
+        original = second['url']
+        for invalid in [first['url'], 'https://example.org/unlisted']:
+            second['url'] = invalid
+            with self.assertRaisesRegex(ValueError, 'source'):
                 self.load()
-        row['allergenCrossCheck'] = original
-        row['verifyAllergens'] = False
-        with self.assertRaisesRegex(ValueError, 'allergenCrossCheck'):
+        second['url'] = original
+        row['status'] = 'check'
+        with self.assertRaisesRegex(ValueError, 'conflicting sources'):
             self.load()
 
     def test_allergen_statement_and_list_are_mutually_exclusive(self):
         row = next(item for item in self.products if item['id'] == 'bombay-sapphire')
-        row['allergens'] = ['Молоко']
-        with self.assertRaisesRegex(ValueError, 'allergenStatement'):
+        row['composition'].update(declared=['Молоко'], status='declared')
+        with self.assertRaisesRegex(ValueError, 'conflicting declarations'):
             self.load()
 
     def test_validate_vintages(self):
@@ -209,8 +211,8 @@ class BarCatalogTests(unittest.TestCase):
             self.assertEqual(items[key]["strength"], strength)
         for key, row in items.items():
             if key.startswith("martini-"):
-                self.assertIn("E220", row["riskStatement"])
-                self.assertIn(row["allergenSource"], row["sources"]["materials"])
+                self.assertIn("E220", row["composition"]["riskNote"])
+                self.assertIn(row["composition"]["sources"][0]["url"], row["sources"]["materials"])
             if key.startswith("fruko-schulz") and not key.endswith("-cacao"):
                 self.assertEqual(row["region"], "Санкт-Петербург")
             if key == "soju" or key.startswith("jinro-"):

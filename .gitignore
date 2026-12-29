@@ -41,6 +41,7 @@ node_modules/
 /playwright-report/
 /test-results/
 /output/playwright/
+/output/quality.md
 /.superpowers/
 
 # Editors and backup files

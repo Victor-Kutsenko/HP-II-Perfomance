@@ -46,7 +46,7 @@
   color: #ffcf96;
 }
 
-.bar-allergens > a {
+.bar-allergens__sources a {
   justify-self: start;
   display: inline-flex;
   align-items: center;
@@ -120,3 +120,15 @@ label.favorite-filter, button.favorite-filter {
   background: var(--selected);
 }
 .missing-link a { color: var(--accent); }
+.bar-allergens[data-allergen="priority"] {
+  border-inline-start-color: #ffca88;
+  background: #34271f;
+}
+.bar-allergens__sources {
+  border-top: 1px solid var(--control-line);
+  padding-top: .5rem;
+  display: grid;
+  font-size: .86rem;
+  color: var(--sub);
+  gap: .15rem;
+}

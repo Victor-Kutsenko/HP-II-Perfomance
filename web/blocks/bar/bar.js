@@ -48,6 +48,11 @@ const Bar = (() => {
 
   const synonyms = new Map();
   for (const group of [
+    'молоко молока milk',
+    'сульфит сульфиты сульфитов', 'глютен глютена gluten',
+    'яйцо яйца яиц яичный яичного', 'орех орехи орехов', 'соя сои соевый',
+    'лактоза лактозы', 'пшеница пшеницы пшеничный', 'ячмень ячменя ячменный',
+    'альбумин альбумина', 'следы следах следов',
     'чай чаи чая чайный tea', 'лимонад лимонады лимонада lemonade',
     'мандарин мандарины мандарина мандариновый мандариновое mandarin',
     'персик персика персики персиковый персиковое peach', 'спайси спайзи spicy',
@@ -80,7 +85,7 @@ const Bar = (() => {
   const exact = new Set('джин gin ром rum rhum водка vodka виски текила мескаль бренди вермут ликер биттер вино писко кашаса агуардьенте граппа сухое сладкое сухой сладкий сухая сладкая пино pinot champagne шампанское'.split(' '));
 
   function tokens(text) {
-    return text.toLowerCase().replaceAll('ё', 'е').normalize('NFD').replaceAll('и\u0306', 'й')
+    return text.toLowerCase().replace(/(?<![\p{L}\p{N}])е(?=\d{3}\b)/gu, 'e').replaceAll('ё', 'е').normalize('NFD').replaceAll('и\u0306', 'й')
       .replace(/\p{Diacritic}/gu, '')
       .replace(/(?<![\p{L}\p{N}])(том|tom)[\s\p{Pd}]+(ям|yum)(?![\p{L}\p{N}])/gu, '$1$2')
       .match(/[\p{L}\p{N}]+/gu) || [];
@@ -114,6 +119,42 @@ const Bar = (() => {
     });
   }
 
+  // Index only composition terms, never vintages, strengths or brand comparisons in source notes.
+  const compositionRoots = [
+    'молок','молоч','лактоз','сульфит','диоксид','серы','глютен','яйц','яич','альбумин','белк',
+    'миндал','орех','фундук','грецк','соя','сои','соев','пшениц','пшенич','ячмен','злак','рыб','анчоус',
+    'сельдер','киви','кокос','ананас','ябло','банан','груш','слива','сливы','сливов','вишн','персик',
+    'клубни','грейпфрут','лимон','апельсин','цитрус','какао','кунжут','арахис','горчиц','следы','следах',
+    'красител','рожь','ржан','овес','овсян','горох','кревет','ракообраз','моллюск',
+  ];
+  function compositionTerms(text) {
+    const words = tokens(text).filter(word => /^e\d{3,4}$/.test(word)
+      || compositionRoots.some(root => word.startsWith(root)));
+    if (words.some(word=>word.startsWith('молоч'))) words.push('молоко');
+    return words;
+  }
+  function compositionIndex(notices = []) {
+    const fields = {declared:'Подтверждено', risks:'Фактор риска', check:'Требует уточнения'};
+    return notices.filter(Boolean).flatMap((notice,i) => Object.entries(fields).flatMap(([part, label]) => {
+      if (!notice[part]) return [];
+      const terms = compositionTerms(notice[part]);
+      const size = notices.length > 1 ? (i ? ' · 1 л' : ' · 350 мл') : '';
+      return [{index:searchIndex(terms), part, label:label + size, text:notice[part]}];
+    }));
+  }
+
+  function recipeIndex(fields, notice) {
+    const base = searchIndex(fields);
+    return base + compositionIndex([notice]).map(row => row.index).join('');
+  }
+
+  function compositionMatch(entries, query, index) {
+    const terms = tokens(query);
+    if (!terms.length) return;
+    return entries.find(entry => terms.some(term => term.length >= 3 && matches(entry.index, term))
+      && matches(index + entry.index, query));
+  }
+
   async function load(url) {
     const response = await fetch(url);
     if (!response.ok) throw new Error('Ошибка загрузки каталога');
@@ -124,7 +165,7 @@ const Bar = (() => {
 
   function allergens(notice = {}, status = 'unknown', panel = document.createElement('div')) {
     const bottle = Boolean(panel.dataset.notice);
-    const sources = bottle ? panel.querySelectorAll('a') : [];
+    const sources = bottle ? panel.querySelectorAll('.bar-allergens__sources') : [];
     panel.className = 'bar-allergens';
     panel.dataset.allergen = status;
     const review = bottle
@@ -195,5 +236,5 @@ const Bar = (() => {
     save('recent', [{key, label}, ...others].slice(0, 6), 'localStorage');
   }
 
-  return {read, save, clearData, syncFavorites, tokens, searchIndex, matches, load, allergens, isFavorite, favoriteButton, recent, visit};
+  return {read, save, clearData, syncFavorites, tokens, searchIndex, matches, recipeIndex, compositionIndex, compositionMatch, load, allergens, isFavorite, favoriteButton, recent, visit};
 })();

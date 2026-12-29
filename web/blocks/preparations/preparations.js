@@ -238,10 +238,10 @@ async function loadCatalog() {
         }
       }));
       group.section.append(wrapper);
-      const index = Bar.searchIndex([
+      const index = Bar.recipeIndex([
         recipe.name, recipe.group, ...(recipe.aliases || []),
         ...recipe.ingredients.flatMap(item => [item.name, ...(item.aliases || [])])
-      ]);
+      ], recipe.allergenNotice);
       const entry = { card, wrapper, index, key, recipe };
       group.cards.push(entry);
       entries.set(recipe.id, entry);
