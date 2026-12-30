@@ -2,11 +2,13 @@
   <div class="directory__top">
     <h2 id="directory-title">Поиск по сайту</h2>
     <button class="directory__close" type="button" aria-label="Закрыть поиск">×</button>
+    <label class="search">
+      <span class="page__sr">Найти в справочнике</span>
+      <input class="search__input" type="search" placeholder="Например, Кампари" autocomplete="off" autofocus>
+    </label>
   </div>
-  <label class="search">
-    <span class="page__sr">Найти в справочнике</span>
-    <input class="search__input" type="search" placeholder="Например, Кампари" autocomplete="off" autofocus>
-  </label>
-  <p class="directory__status" role="status"></p>
-  <div class="directory__items"></div>
+  <div class="directory__scroll" role="region" aria-label="Результаты поиска" tabindex="0">
+    <p class="directory__status" role="status"></p>
+    <div class="directory__items"></div>
+  </div>
 </dialog>

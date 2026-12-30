@@ -115,12 +115,19 @@ class StaticSite(unittest.TestCase):
         for ml, count in [(40, 66), (80, 2), (125, 11), (187, 2), (750, 29)]:
             self.assertEqual(html.count(f'class="bar-menu-item__volume">{ml} мл'), count)
         self.assertNotIn('Объём уточнить', html)
-        self.assertEqual(html.count("<template>"), len(items))
+        data = (SITE / "bar-lessons.json").read_bytes()
+        lessons = {record["id"]: record for record in json.loads(data)}
+        self.assertEqual(set(lessons), {item["id"] for item in items})
+        self.assertIn(f'../bar-lessons.json?v={hashlib.sha256(data).hexdigest()[:16]}', html)
+        self.assertEqual(html.count('class="bar-menu-item__card"'), len(items))
         self.assertEqual(len(set(row["about"] for row in items)), len(items))
         for item in items:
             path = SITE / "bottles" / (item["id"] + ".webp")
             self.assertEqual(path.read_bytes()[8:12], b"WEBP")
-            self.assertIn(f'../bottles/{path.name}?v=', html)
+            lesson = lessons[item["id"]]
+            self.assertEqual(lesson["photo"], f'bottles/{path.name}?v={hashlib.sha256(path.read_bytes()).hexdigest()[:16]}')
+            self.assertEqual(lesson["about"], item["about"])
+            self.assertNotIn(item["about"], html)
 
     def test_complete_recipe_data_and_unique_ids(self):
         for name in ("cocktails", "signature-cocktails", "premix-recipes", "preparation-recipes"):
@@ -203,14 +210,15 @@ class StaticSite(unittest.TestCase):
             html = page.read_text(encoding="utf-8")
             links = re.findall(r'(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"', html)
             has_calculator = page.parent.name in ("premixes", "preparations")
-            expected = 6 + int(has_calculator) - int(page.parent.name == "favorites")
+            expected = 7 + int(has_calculator) - int(page.parent.name == "favorites")
             self.assertEqual(len(links), expected, page)
             self.assertIn("header.js?", links[1])
             self.assertIn("bar.js?", links[2])
-            self.assertIn("directory.js?", links[3])
+            self.assertIn("search.js?", links[3])
+            self.assertIn("directory.js?", links[4])
             self.assertIn("offline.js?", links[-1])
             if has_calculator:
-                self.assertIn("calculator.js?", links[4])
+                self.assertIn("calculator.js?", links[5])
             links.append(re.search(r'data-index="([^"]+)"', html)[1])
             if page.parent.name in ("cocktails", "signature-cocktails", "premixes", "preparations"):
                 sources = re.findall(r'data-source="([^"]+)"', html)
@@ -224,7 +232,7 @@ class StaticSite(unittest.TestCase):
                 self.assertEqual(url.query, f"v={digest}", (page, link))
 
     def test_block_scripts_and_styles_reach_the_browser(self):
-        for name in ("directory", "offline", "header", "bar", "bar-menu", "library", "outline", "cocktails", "calculator", "premixes", "preparations"):
+        for name in ("directory", "offline", "header", "bar", "search", "bar-menu", "library", "outline", "cocktails", "calculator", "premixes", "preparations"):
             script = WEB / "blocks" / name / f"{name}.js"
             self.assertTrue(script.is_file(), name)
             self.assertEqual(script.read_bytes(), (SITE / script.name).read_bytes())

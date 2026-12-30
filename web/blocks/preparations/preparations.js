@@ -196,17 +196,21 @@ async function loadCatalog() {
     }
 
     function filterCatalog() {
+      const query = Search.query(search.value);
+      const excluded = query.excluded;
       let visible = 0;
       for (const { section, cards } of groups.values()) {
-        for (const { wrapper, key, index } of cards) {
-          wrapper.hidden = (favorites.checked && !Bar.isFavorite(key)) || !Bar.matches(index, search.value);
+        for (const { wrapper, card, key, index } of cards) {
+          const hit = !excluded && Search.result(index, query);
+          wrapper.hidden = (favorites.checked && !Bar.isFavorite(key)) || !hit;
+          if (!wrapper.hidden) Search.showReason(card.querySelector('summary'), hit);
           if (!wrapper.hidden) visible++;
         }
         section.hidden = cards.every(({wrapper}) => wrapper.hidden);
       }
       count.textContent = visible + ' из ' + recipes.length;
       status.textContent = missingLink() ? 'Заготовка по этой ссылке не найдена. Найди её по названию или ингредиенту.'
-        : visible ? '' : favorites.checked
+        : excluded ? Search.exclusionWarning : visible ? '' : favorites.checked
         ? 'В избранном нет подходящих заготовок.' : 'Подходящих заготовок не найдено.';
     }
 
@@ -238,11 +242,8 @@ async function loadCatalog() {
         }
       }));
       group.section.append(wrapper);
-      const index = Bar.recipeIndex([
-        recipe.name, recipe.group, ...(recipe.aliases || []),
-        ...recipe.ingredients.flatMap(item => [item.name, ...(item.aliases || [])])
-      ], recipe.allergenNotice);
-      const entry = { card, wrapper, index, key, recipe };
+      const index = Search.recipeIndex(key, recipe.name, recipe);
+      const entry = { card, wrapper, index, key };
       group.cards.push(entry);
       entries.set(recipe.id, entry);
       if (recipe.legacyId) entries.set(recipe.legacyId, entry);
@@ -254,7 +255,6 @@ async function loadCatalog() {
         if (opened.has(card.id) === card.open) return;
         if (card.open) {
           opened.add(card.id);
-          Bar.visit(key, recipe.name);
           setFragment(card.id);
         } else {
           opened.delete(card.id);
@@ -288,7 +288,7 @@ async function loadCatalog() {
       }
       filterCatalog();
       if (!entry) return;
-      const { card, wrapper, key, recipe } = entry;
+      const { card, wrapper } = entry;
       if (wrapper.hidden) {
         search.value = '';
         favorites.checked = false;
@@ -296,7 +296,6 @@ async function loadCatalog() {
       }
       opened.add(card.id);
       card.open = true;
-      Bar.visit(key, recipe.name);
       card.querySelector('summary').focus({preventScroll: true});
       card.scrollIntoView();
     }

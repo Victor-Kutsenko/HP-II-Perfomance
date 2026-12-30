@@ -14,14 +14,14 @@ from tempfile import TemporaryDirectory
 
 if __package__:
     from .catalog_data import load_catalogs, resolve_catalogs, validate_topics
-    from .bar_catalog import bar_menu, load_bar_menu
+    from .bar_catalog import bar_lessons, bar_menu, load_bar_menu
     from .directory import directory
     from .offline import generate, release_version
     from .site_security import CSP, HEADERS, static_headers
     from .verify_pages import check_output
 else:
     from catalog_data import load_catalogs, resolve_catalogs, validate_topics
-    from bar_catalog import bar_menu, load_bar_menu
+    from bar_catalog import bar_lessons, bar_menu, load_bar_menu
     from directory import directory
     from offline import generate, release_version
     from site_security import CSP, HEADERS, static_headers
@@ -52,7 +52,7 @@ def page(assets, route, title, description, script, content, *, error_root=None)
                    tools=LOCATION if is_tool else "",
                    favorites=ACTIVE if route in ("favorites/", "tools/favorites/") else "")
     footer = block("footer", mark='<span class="brand__mark" aria-hidden="true"></span>' if learning else "")
-    scripts = ["header", "bar", "directory"]
+    scripts = ["header", "bar", "search", "directory"]
     if is_tool:
         scripts.append("calculator")
     if script:
@@ -229,9 +229,10 @@ def build_assets(output, catalogs):
             shutil.copyfile(photo, target)
             register(target)
     for name, records in catalogs.items():
-        if name in ("cocktails", "signature-cocktails"):
+        if name in ("cocktails", "signature-cocktails", "bar-lessons"):
+            folder = "bottles" if name == "bar-lessons" else "cocktail-photos"
             for record in records:
-                record["photo"] = assets[f'cocktail-photos/{record["id"]}.webp']
+                record["photo"] = assets[f'{folder}/{record["id"]}.webp']
         payload = json.dumps(records, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         (output / f"{name}.json").write_text(payload, encoding="utf-8")
 
@@ -281,6 +282,7 @@ def build():
         menu = load_bar_menu()
         catalogs = resolve_catalogs(load_catalogs(WEB / "data"))
         catalogs["directory"] = directory(WEB, catalogs, menu)
+        catalogs["bar-lessons"] = bar_lessons(menu, catalogs["directory"])
         assets = build_assets(output, catalogs)
         assets["release"] = release_version()
         (output / "_headers").write_text(static_headers(), encoding="utf-8")

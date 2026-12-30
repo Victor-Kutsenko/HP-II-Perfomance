@@ -110,23 +110,23 @@
   border-color: var(--accent-border);
 }
 
-.cocktails__link[data-base="Джин"] { border-left-color: #6ea78b; }
-.cocktails__link[data-base="Виски"] { border-left-color: #d99747; }
-.cocktails__link[data-base="Ром"] { border-left-color: #bf7654; }
-.cocktails__link[data-base="Водка"] { border-left-color: #9fbacc; }
-.cocktails__link[data-base="Текила"] { border-left-color: #c9ad84; }
-.cocktails__link[data-base="Игристое вино"] { border-left-color: #dcc369; }
-.cocktails__link[data-base="Вино"] { border-left-color: #ba6884; }
-.cocktails__link[data-base="Вермут"] { border-left-color: #a58964; }
-.cocktails__link[data-base="Бренди"] { border-left-color: #aa755e; }
-.cocktails__link[data-base="Биттер"] { border-left-color: #cf6961; }
-.cocktails__link[data-base="Ликёр"] { border-left-color: #ac87c4; }
-.cocktails__link[data-base="Мескаль"] { border-left-color: #879980; }
-.cocktails__link[data-base="Писко"] { border-left-color: #80aeae; }
-.cocktails__link[data-base="Кашаса"] { border-left-color: #a0b76e; }
-.cocktails__link[data-base="Агуардьенте"] { border-left-color: #b6a677; }
-.cocktails__link[data-base="Граппа"] { border-left-color: #ada4bd; }
-.cocktails__link[data-base="Без алкоголя"] { border-left-color: #80aeae; }
+.cocktails__link[data-base="Джин"] { border-left-color: var(--base-gin); }
+.cocktails__link[data-base="Виски"] { border-left-color: var(--base-whisky); }
+.cocktails__link[data-base="Ром"] { border-left-color: var(--base-rum); }
+.cocktails__link[data-base="Водка"] { border-left-color: var(--base-vodka); }
+.cocktails__link[data-base="Текила"] { border-left-color: var(--base-tequila); }
+.cocktails__link[data-base="Игристое вино"] { border-left-color: var(--base-sparkling-wine); }
+.cocktails__link[data-base="Вино"] { border-left-color: var(--base-wine); }
+.cocktails__link[data-base="Вермут"] { border-left-color: var(--base-vermouth); }
+.cocktails__link[data-base="Бренди"] { border-left-color: var(--base-brandy); }
+.cocktails__link[data-base="Биттер"] { border-left-color: var(--base-bitter); }
+.cocktails__link[data-base="Ликёр"] { border-left-color: var(--base-liqueur); }
+.cocktails__link[data-base="Мескаль"] { border-left-color: var(--base-mezcal); }
+.cocktails__link[data-base="Писко"] { border-left-color: var(--base-pisco); }
+.cocktails__link[data-base="Кашаса"] { border-left-color: var(--base-cachaca); }
+.cocktails__link[data-base="Агуардьенте"] { border-left-color: var(--base-aguardiente); }
+.cocktails__link[data-base="Граппа"] { border-left-color: var(--base-grappa); }
+.cocktails__link[data-base="Без алкоголя"] { border-left-color: var(--base-alcohol-free); }
 
 .cocktails__link strong,
 .cocktails__link .cocktails__subtitle {
@@ -145,7 +145,7 @@
 .cocktails__link .cocktails__notes {
   margin-top: auto;
   padding-top: .65rem;
-  color: #f1b6a4;
+  color: var(--cocktail-notes);
   line-height: 1.45;
 }
 
@@ -163,11 +163,12 @@
   font-weight: 600;
 }
 
-.cocktails__back-short { display: none; }
+.cocktails__back-short, .cocktails__back-compact { display: none; }
 
 @media (max-width: 760px) {
   #cocktail-card { scroll-margin-top: .75rem; }
   .page:has(#cocktail-card:not([hidden])) {
+    container: recipe-page / inline-size;
     --actions-inset: calc(.5rem + env(safe-area-inset-bottom));
     padding-bottom: calc(3.75rem + var(--actions-inset));
   }
@@ -221,6 +222,28 @@
   .cocktails__title .favorite[aria-pressed="true"]::after { content: "В избранном"; }
   .page:has(#cocktail-card:not([hidden])) .page__top {
     bottom: calc(4.25rem + var(--actions-inset));
+  }
+}
+
+/* Share the action bar with the up arrow when enlarged text leaves little room. */
+@container recipe-page (width < 20rem) {
+  .cocktails .recipe { padding-inline: .5rem; }
+  .cocktails__back {
+    left: 4%;
+    width: 44%;
+  }
+  .cocktails__back-short, .cocktails__title .favorite::after { display: none; }
+  .cocktails__back-compact { display: inline; }
+  .cocktails__title .favorite {
+    right: 28%;
+    width: 20%;
+  }
+  .page:has(#cocktail-card:not([hidden])) .page__top {
+    bottom: var(--actions-inset);
+    right: 4%;
+    width: 20%;
+    height: 2.75rem;
+    border-radius: .4rem;
   }
 }
 

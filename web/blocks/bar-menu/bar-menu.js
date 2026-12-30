@@ -11,8 +11,6 @@
   const chips = document.querySelector('.bar-menu__active');
   const show = document.querySelector('#bar-show');
   const filters = [...panel.querySelectorAll('select')];
-  const dishes = new Map([...panel.querySelector('#bar-dish').options]
-    .map(option => [option.value, Bar.searchIndex([option.textContent])]));
   const editions = document.querySelector('#bar-editions');
   const strengthInfo = document.querySelector('#bar-strength-info');
   const controls = [search, category, ...filters];
@@ -32,19 +30,11 @@
     const amount = group.querySelector('h3 span');
     const cards = [...group.querySelectorAll('.bar-menu-item')].map(card => {
       const button = card.querySelector('.bar-menu-item__card');
-      const label = button.querySelector('strong').textContent;
-      const {id, aliases} = card.dataset;
-      const key = 'bar:' + id;
+      const {id} = card.dataset;
       const data = JSON.parse(card.dataset.filters);
-      // A joint heading such as "Херес и портвейн" is not a synonym for each item.
-      const heading = / и |\//.test(group.dataset.group) ? '' : group.dataset.group;
-      const lessonText = selector => [...card.querySelector('template').content.querySelectorAll(selector)]
-        .map(node => node.textContent);
-      const index = Bar.searchIndex([section.dataset.section, heading, aliases, label, data.type,
-        ...lessonText('dd')], lessonText('[data-flavor]'));
-      const notice = JSON.parse(card.querySelector('template').content.querySelector('.bar-allergens').dataset.notice);
-      const composition = Bar.compositionIndex([notice]);
-      const entry = {card, index, key, label, data, composition, button};
+      const index = Search.indexEntry(data.search);
+      const {key, title:label} = index;
+      const entry = {card, index, key, label, data, button};
       entries.set(id, entry);
       card.append(Bar.favoriteButton(key, label, filterMenu));
       button.addEventListener('click', () => {
@@ -57,8 +47,10 @@
   });
 
   let currentCard;
+  let opening = 0;
   function dismiss() {
     if (!lesson.open) return;
+    opening++;
     lesson.close();
     if (!currentCard) return;
     const cards = [...entries.values()];
@@ -69,7 +61,103 @@
     currentCard = null;
   }
 
-  function syncLesson() {
+  const loading = body.querySelector('.bar-menu__loading');
+  const retry = loading.querySelector('button');
+  const categoryLine = body.querySelector('.bar-menu__category');
+  let lessons;
+
+  function element(tag, text) {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function sourceLink(href, year) {
+    const url = new URL(href);
+    if (url.protocol !== 'https:') throw new Error('Недопустимый адрес источника');
+    const link = element('a', year ? 'Источник' : url.hostname.replace(/^www\./, ''));
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    if (year) link.setAttribute('aria-label', 'Источник за ' + year + ' год');
+    return link;
+  }
+
+  function facts(list, rows) {
+    for (const [label, value, href] of rows) {
+      const row = element('div');
+      const detail = element('dd', value);
+      if (href) detail.append(' ', sourceLink(href, label));
+      row.append(element('dt', label), detail);
+      list.append(row);
+    }
+  }
+
+  function appendLinks(parent, links) {
+    for (const [title, key] of links) {
+      const link = element('a', title);
+      link.href = Bar.path(key);
+      parent.append(' ', link);
+    }
+  }
+
+  function renderLesson(entry, data) {
+    const content = lesson.querySelector('template').content.cloneNode(true);
+    const find = selector => content.querySelector(selector);
+    for (const node of content.querySelectorAll('[data-text]')) {
+      const value = data[node.dataset.text];
+      if (value) node.textContent = value;
+      else if (node.tagName !== 'FIGCAPTION') node.remove();
+    }
+    const photo = find('img');
+    photo.alt = 'Бутылка — ' + entry.label;
+    photo.src = '../' + data.photo;
+    facts(find('.bar-menu__profile dl'), data.facts);
+    facts(find('.bar-menu__notes .bar-menu__facts'), data.extra);
+    if (data.vintages.length) facts(find('.bar-menu__vintages dl'), data.vintages);
+    else find('.bar-menu__vintages').remove();
+    const dishes = find('.bar-menu__dishes');
+    for (const dish of data.menuPairing) dishes.append(element('li', dish));
+    const recipes = find('.bar-menu__cocktails');
+    for (const [title, links] of data.recipes) {
+      recipes.append(element('p', title));
+      if (links.length) {
+        const list = element('div');
+        list.className = 'bar-menu__recipes';
+        appendLinks(list, links);
+        recipes.append(list);
+      }
+    }
+    const prep = find('[data-preparation]');
+    if (data.preparationId) prep.href = Bar.path('prep:' + data.preparationId);
+    else prep.remove();
+    const related = find('.bar-menu__related');
+    if (data.topics.length) appendLinks(related, data.topics);
+    else related.remove();
+
+    const sources = find('.bar-allergens__sources');
+    for (const [title, href] of data.sources) {
+      const source = element('span', title);
+      if (href) source.append(' · ', sourceLink(href));
+      sources.append(source);
+    }
+    const allergens = find('.bar-allergens');
+    Bar.allergens(entry.data.search.notice, entry.data.composition, allergens);
+    const status = find('.bar-menu__status');
+    status.dataset.status = entry.data.composition;
+    status.firstElementChild.textContent = 'Аллергены · ' + data.summary;
+    status.addEventListener('click', () => {
+      allergens.focus({preventScroll: true});
+      allergens.scrollIntoView({block: 'start'});
+    });
+    categoryLine.textContent = data.type;
+    for (const price of data.prices) categoryLine.append(' · ', element('span', price));
+    loading.hidden = true;
+    body.append(content);
+    Bar.zoom(photo);
+  }
+
+  async function syncLesson() {
     const id = location.hash.slice(1);
     const entry = entries.get(id);
     const warning = document.querySelector('.missing-link');
@@ -79,22 +167,38 @@
       dismiss();
       return;
     }
+    // The same bottle can be closed and reopened while its first request is pending.
+    const request = ++opening;
     currentCard = entry;
-    const {card, key, label} = entry;
-    body.replaceChildren(card.querySelector('template').content.cloneNode(true));
-    const allergens = body.querySelector('.bar-allergens');
-    Bar.allergens(JSON.parse(allergens.dataset.notice), allergens.dataset.allergen, allergens);
-    body.querySelector('.bar-menu__status').addEventListener('click', () => {
-      allergens.focus({preventScroll: true});
-      allergens.scrollIntoView({block: 'start'});
-    });
-    body.querySelector('form').before(Bar.favoriteButton(key, label, filterMenu));
-    Bar.visit(key, label);
-    Bar.zoom(body.querySelector('img'));
+    body.querySelector('.bar-menu__scroll')?.remove();
+    body.querySelector('.favorite')?.remove();
+    body.querySelector('form').before(Bar.favoriteButton(entry.key, entry.label, filterMenu));
+    body.querySelector('h2').textContent = entry.label;
+    categoryLine.replaceChildren();
+    loading.hidden = false;
+    loading.querySelector('[role=status]').hidden = false;
+    loading.querySelector('[role=alert]').hidden = retry.hidden = true;
     if (!lesson.open) lesson.showModal();
-    body.querySelector('.bar-menu__scroll').scrollTop = 0;
+    else body.querySelector('form button').focus();
+    try {
+      lessons ??= Bar.load(lesson.dataset.source).catch(error => {
+        lessons = null;
+        throw error;
+      });
+      const rows = await lessons;
+      if (request !== opening) return;
+      const data = rows.find(row => row.id === id);
+      if (!data) throw new Error('В каталоге нет этой позиции');
+      renderLesson(entry, data);
+    } catch {
+      if (request !== opening) return;
+      lessons = null;
+      loading.querySelector('[role=status]').hidden = true;
+      loading.querySelector('[role=alert]').hidden = retry.hidden = false;
+    }
   }
 
+  retry.addEventListener('click', syncLesson);
   window.addEventListener('hashchange', syncLesson);
   // Only user actions change history. A queued close event can belong to a previous card.
   function closeLesson(event) {
@@ -200,7 +304,7 @@
       button.setAttribute('aria-label', 'Убрать фильтр «' + label + '», ' + value);
       button.addEventListener('click', () => {
         control.value = '';
-        filterMenu();
+        refreshFilters();
         (chips.children[index] || chips.lastElementChild || panel.querySelector('summary')).focus();
       });
       return button;
@@ -215,16 +319,25 @@
     panel.closest('.bar-menu__controls').scrollIntoView({block:'start'});
   });
 
-  function filterMenu() {
+  function refreshFilters() {
     const active = filters.filter(control => control.value);
     availableFilters(active);
     showFilters(active);
     for (const group of panel.querySelectorAll('fieldset')) {
       group.hidden = !group.querySelector('label:not([hidden])');
     }
-    const highlight = active.some(control => ['price','serving'].includes(control.dataset.filter));
-    const onlyFavorites = favorites.getAttribute('aria-pressed') === 'true';
     panel.querySelector('summary span').textContent = active.length ? '(' + active.length + ')' : '';
+    filterMenu();
+  }
+
+  const emptyMessage = empty.textContent;
+  function filterMenu() {
+    const active = filters.filter(control => control.value);
+    const query = Search.query(search.value);
+    const highlight = query.ml != null || active.some(control => ['price','serving'].includes(control.dataset.filter));
+    const onlyFavorites = favorites.getAttribute('aria-pressed') === 'true';
+    const excluded = query.excluded;
+    empty.textContent = excluded ? Search.exclusionWarning : emptyMessage;
     let total = 0;
     let found = 0;
     for (const section of sections) section.hidden = true;
@@ -234,17 +347,18 @@
       if (group.hidden) continue;
       total += cards.length;
       let visible = 0;
-      for (const {card, index, data, key, composition} of cards) {
-        const foundText = Bar.matches(index, search.value)
-          || data.dish.some(id => Bar.matches(index + dishes.get(id), search.value))
-          || Bar.compositionMatch(composition, search.value, index);
+      for (const {card, index, data, key, button} of cards) {
+        const foundText = Search.result(index, query);
+        const fitsServing = (serving, i) => (query.ml == null || index.volumes[i] === query.ml)
+          && active.every(control => matchesFilter(data, serving, control));
         card.hidden = (onlyFavorites && !Bar.isFavorite(key)) || !foundText
-          || !data.servings.some(serving => active.every(control => matchesFilter(data, serving, control)));
+          || !data.servings.some(fitsServing);
         if (card.hidden) continue;
+        Search.showReason(button, foundText);
         visible++;
         const prices = card.querySelector('.bar-menu-item__prices');
         data.servings.forEach((serving, i) => {
-          const fits = highlight && active.every(control => matchesFilter(data, serving, control));
+          const fits = highlight && fitsServing(serving, i);
           for (const cell of [prices.children[i*2], prices.children[i*2+1]]) {
             cell.classList.toggle('is-match', fits);
             cell.classList.toggle('is-muted', highlight && !fits);
@@ -267,13 +381,13 @@
   category.addEventListener('change', () => {
     if (!groups.filter(inCategory).some(group => group.cards.some(c => c.data.editions))) editions.checked = false;
     keepCompatibleFilters();
-    filterMenu();
+    refreshFilters();
   });
   editions.addEventListener('change', () => {
     keepCompatibleFilters();
-    filterMenu();
+    refreshFilters();
   });
-  for (const field of filters) field.addEventListener('change', filterMenu);
+  for (const field of filters) field.addEventListener('change', refreshFilters);
   panel.addEventListener('toggle', saveMenu);
   favorites.addEventListener('click', () => {
     favorites.setAttribute('aria-pressed', String(favorites.getAttribute('aria-pressed') !== 'true'));
@@ -283,13 +397,13 @@
     for (const control of controls) control.value = '';
     editions.checked = false;
     favorites.setAttribute('aria-pressed', 'false');
-    filterMenu();
+    refreshFilters();
     search.focus();
   });
   window.addEventListener('favoriteschange', filterMenu);
   window.addEventListener('pagehide', saveMenu);
   keepCompatibleFilters();
-  filterMenu();
+  refreshFilters();
   if (saved.scroll > 0) window.scrollTo(0, saved.scroll);
   syncLesson();
 })();

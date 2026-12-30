@@ -14,7 +14,7 @@
 }
 
 .favorite[aria-pressed="true"], .favorite:hover {
-  color: #ffca88;
+  color: var(--favorite-gold);
 }
 
 .favorite:hover {
@@ -43,7 +43,7 @@
 }
 
 .bar-allergens[data-allergen="declared"] [data-part="declared"] {
-  color: #ffcf96;
+  color: var(--warning-text);
 }
 
 .bar-allergens__sources a {
@@ -94,7 +94,7 @@ label.favorite-filter, button.favorite-filter {
 
 .favorite-filter:is(:has(:checked), [aria-pressed="true"]) {
   background: var(--warm);
-  color: #ffca88;
+  color: var(--favorite-gold);
   border-color: currentColor;
 }
 
@@ -107,12 +107,12 @@ label.favorite-filter, button.favorite-filter {
   background: var(--dark);
 }
 .bar-allergens[data-allergen="declared"] {
-  border-inline-start-color: #ffc286;
-  background: #34271f;
+  border-inline-start-color: var(--warning-border);
+  background: var(--warning-bg);
 }
 .bar-allergens[data-allergen="check"] {
-  border-inline-start-color: #9dc9e1;
-  background: #202a32;
+  border-inline-start-color: var(--check-border);
+  background: var(--check-bg);
 }
 .missing-link {
   border-left: .2rem solid var(--accent);
@@ -121,14 +121,36 @@ label.favorite-filter, button.favorite-filter {
 }
 .missing-link a { color: var(--accent); }
 .bar-allergens[data-allergen="priority"] {
-  border-inline-start-color: #ffca88;
-  background: #34271f;
+  border-inline-start-color: var(--status-priority);
+  background: var(--warning-bg);
 }
 .bar-allergens__sources {
-  border-top: 1px solid var(--control-line);
-  padding-top: .5rem;
-  display: grid;
   font-size: .86rem;
   color: var(--sub);
-  gap: .15rem;
+}
+.bar-allergens__sources > span { display: block; }
+
+.favorite-notice {
+  position: fixed;
+  z-index: 100;
+  inset-inline: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  margin: 0 auto;
+  max-width: 32rem;
+  font-size: .94rem;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--dark);
+  border-radius: .5rem;
+  pointer-events: none;
+}
+
+.favorite-notice:not(:empty) {
+  padding: .75rem 1rem;
+  border: 1px solid var(--control-line);
+}
+
+.favorite-notice--top {
+  top: max(1rem, env(safe-area-inset-top));
+  bottom: auto;
 }

@@ -8,6 +8,7 @@ const reset = document.querySelector('#cocktail-reset');
 const list = document.querySelector('#cocktail-list');
 const count = document.querySelector('#cocktail-count');
 const empty = document.querySelector('#cocktail-empty');
+const emptyMessage = empty.textContent;
 const catalog = document.querySelector('#catalog');
 const card = document.querySelector('#cocktail-card');
 const recipe = document.querySelector('#recipe');
@@ -27,19 +28,8 @@ let recipesById = new Map();
 let displayedId = null;
 let restoreVolume = null;
 
-function searchText(record, serving = record) {
-  return Bar.recipeIndex([
-    record.russian, record.name, ...record.aliases,
-    ...serving.ingredients.flatMap(part => [part.name, ...(part.aliases || [])]),
-    serving.glass, serving.volume, record.garnish, record.note, record.description, record.profile,
-    ...(record.highlights || []), ...(record.tastingNotes || []),
-    ...record.bases, ...record.tastes
-  ].filter(Boolean), serving.allergenNotice);
-}
-
 function selectedServing(record) {
-  return record.pitcher && !Bar.matches(record.search, state.query)
-    && Bar.matches(record.pitcherSearch, state.query) ? record.pitcher : record;
+  return record.pitcher && record.hit?.row === record.search.pitcher ? record.pitcher : record;
 }
 
 function populateOptions(select, values) {
@@ -74,6 +64,7 @@ function recipeGrid(hits) {
       const prefix = record.pitcher ? serving.volume + ' — ' : '';
       link.append(element('span', prefix + ingredients, 'cocktails__ingredients'));
     }
+    Search.showReason(link, record.hit);
     item.append(link, Bar.favoriteButton(record.key, record.russian, saved => {
       if (!saved && favorites.checked) {
         renderCatalog();
@@ -94,12 +85,16 @@ function renderCatalog() {
   reset.hidden = !state.query && state.group === 'all' && !choices.length && !state.favorites;
   if (!records.length) return;
   const selection = state.group === 'all' ? records : records.filter(r => r.group === state.group);
-  const hits = selection.filter(record =>
-    (!state.base || record.bases.includes(state.base)) &&
-    (!state.taste || record.tastes.includes(state.taste)) &&
-    (!state.favorites || Bar.isFavorite(record.key)) &&
-    (Bar.matches(record.search, state.query) || (record.pitcher && Bar.matches(record.pitcherSearch, state.query)))
-  );
+  const query = Search.query(state.query);
+  const excluded = query.excluded;
+  empty.textContent = excluded ? Search.exclusionWarning : emptyMessage;
+  const hits = selection.filter(record => {
+    if (excluded || (state.base && !record.bases.includes(state.base)) ||
+        (state.taste && !record.tastes.includes(state.taste)) ||
+        (state.favorites && !Bar.isFavorite(record.key))) return false;
+    record.hit = Search.result(record.search, query);
+    return record.hit;
+  });
   count.textContent = `${hits.length} из ${selection.length}`;
   empty.hidden = hits.length !== 0;
   if (!groups.length) {
@@ -189,11 +184,6 @@ function servingGrid(record, serving) {
   return grid;
 }
 
-function volumeMl(serving) {
-  const [amount, unit] = serving.volume.split(' ');
-  return String(Number(amount.replace(',', '.')) * (unit === 'л' ? 1000 : 1));
-}
-
 function servingOptions(record, container) {
   const sizes = element('div', '', 'catalog-filters');
   sizes.setAttribute('role', 'group');
@@ -201,7 +191,7 @@ function servingOptions(record, container) {
   const options = [record, record.pitcher];
   function show(option, push = false) {
     const url = new URL(location.href);
-    url.searchParams.set('volume', volumeMl(option));
+    url.searchParams.set('volume', Search.volumeMl(option));
     const state = {...history.state, drinkId: record.id};
     if (push) history.pushState(state, '', url);
     else history.replaceState(state, '', url);
@@ -218,7 +208,7 @@ function servingOptions(record, container) {
   }
   restoreVolume = () => {
     const volumes = new URL(location.href).searchParams.getAll('volume');
-    const option = volumes.length ? options.find(item => volumeMl(item) === volumes[0]) : selectedServing(record);
+    const option = volumes.length ? options.find(item => Search.volumeMl(item) === volumes[0]) : selectedServing(record);
     if (!option || volumes.length > 1) {
       for (const button of sizes.children) button.setAttribute('aria-pressed', 'false');
       container.replaceChildren(element('p', 'Нет такой порции. Выбери объём выше.', 'missing-link'));
@@ -315,7 +305,6 @@ function route(initial = false) {
   }
   if (!initial) rememberPosition();
   displayedId = record.id;
-  Bar.visit(record.key, record.russian);
   const title = renderRecipe(record);
   catalog.hidden = true;
   card.hidden = false;
@@ -354,6 +343,15 @@ reset.addEventListener('click', () => {
   update(defaults);
   input.focus();
 });
+document.querySelector('.directory').addEventListener('click', event => {
+  if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href*="?volume="]');
+  if (!link || link.origin !== location.origin || link.pathname !== location.pathname || link.href === location.href) return;
+  // The browser treats a link with the same query as a bare hash change.
+  event.preventDefault();
+  history.pushState({drinkId: link.hash.slice(1)}, '', link.href);
+  route();
+});
 window.addEventListener('hashchange', () => {
   if (location.hash.slice(1) !== displayedId) route();
 });
@@ -365,10 +363,14 @@ window.addEventListener('popstate', () => {
 window.addEventListener('pagehide', rememberPosition);
 renderCatalog();
 Bar.load(catalog.dataset.source).then(data => {
-  records = data.map(record => ({
-    ...record, key: kind + ':' + record.id, group: record.ibaGroup || record.menuGroup,
-    search: searchText(record), pitcherSearch: record.pitcher && searchText(record, record.pitcher)
-  })).sort((a, b) => locale.compare(a.russian, b.russian));
+  records = data.map(record => {
+    const key = kind + ':' + record.id;
+    const title = record.russian + ' / ' + record.name;
+    return {
+      ...record, key, group: record.ibaGroup || record.menuGroup,
+      search: Search.recipeIndex(key, title, record)
+    };
+  }).sort((a, b) => locale.compare(a.russian, b.russian));
   recipesById = new Map(records.map(record => [record.id, record]));
   const bases = new Set(records.flatMap(record => record.bases));
   const tastes = new Set(records.flatMap(record => record.tastes));

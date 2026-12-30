@@ -168,6 +168,10 @@ FILTER_GROUPS = {
 }
 
 
+def serving_volume(ml):
+    return f"{ml} мл" if ml else "Объём уточнить"
+
+
 def serving_name(ml):
     return {125: "Бокал", 750: "Бутылка", None: "Объём уточнить"}.get(ml, f"{ml} мл")
 
@@ -214,23 +218,21 @@ def strength_text(values):
     return "–".join(str(v).replace(".", ",") for v in bounds) + " %"
 
 
-def render_vintages(item):
-    if not item.get("vintages"):
-        return ""
+def vintage_facts(item):
     rows = []
-    for entry in sorted(item["vintages"], key=lambda v: v["year"], reverse=True):
-        year = entry["year"]
+    for entry in sorted(item.get("vintages", []), key=lambda v: v["year"], reverse=True):
         details = []
         if "strength" in entry:
             details.append(("≈ " if entry.get("approximate") else "") + strength_text([entry["strength"]]))
         if "note" in entry:
-            details.append(escape(entry["note"]))
-        rows.append(f'<div><dt>{year}</dt><dd>{" · ".join(details)} '
-                    f'<a href="{escape(entry["source"])}" target="_blank" rel="noopener noreferrer" '
-                    f'aria-label="Источник за {year} год">Источник</a></dd></div>')
-    return ('<details class="bar-menu__vintages"><summary>Характеристики по годам урожая</summary>'
-            '<p>Справочные данные. Год и крепость бутылки в баре сверь с этикеткой.</p>'
-            f'<dl>{"".join(rows)}</dl></details>')
+            details.append(entry["note"])
+        rows.append((entry["year"], " · ".join(details), entry["source"]))
+    return rows
+
+
+def age_text(years):
+    unit = "лет" if 11 <= years % 100 <= 14 else {1: "год", 2: "года", 3: "года", 4: "года"}.get(years % 10, "лет")
+    return f"{years} {unit}"
 
 
 def product_facts(item):
@@ -249,9 +251,7 @@ def product_facts(item):
             strength = "≈ " + strength
     facts.append(("Крепость", strength))
     if "age" in item:
-        years = item["age"]
-        unit = "лет" if 11 <= years % 100 <= 14 else {1: "год", 2: "года", 3: "года", 4: "года"}.get(years % 10, "лет")
-        facts.append(("Выдержка", f"{years} {unit}"))
+        facts.append(("Выдержка", age_text(item["age"])))
     elif "maturation" in item:
         extra.append(("Выдержка", item["maturation"]))
     elif wine or item["type"] in {"Ром", "Коньяк", "Бренди", "Напиток на основе рома"}:
@@ -262,10 +262,7 @@ def product_facts(item):
                       ("Категория сладости", item["sweetness"])])
         extra.extend([("Кислотность", item["acidity"]), ("Танины", item["tannins"])])
 
-    def render(fields):
-        return "\n".join(f"<div><dt>{label}</dt><dd>{escape(value)}</dd></div>"
-                         for label, value in fields)
-    return render(facts), render(extra)
+    return facts, extra
 
 
 def lesson_links(item, entries):
@@ -277,19 +274,16 @@ def lesson_links(item, entries):
         links = []
         for key in keys:
             require(key in entries, f'{item["id"]}: unknown cocktail {key}')
-            kind, slug = key.split(":")
-            path = "cocktails" if kind == "classic" else "signature-cocktails"
-            title = entries[key]["title"].split(" / ")[0]
-            links.append(f'<a href="/{path}/#{escape(slug)}">{escape(title)}</a>')
+            links.append((entries[key]["title"].split(" / ")[0], key))
         if links:
-            sections.append(f'<p>{label}</p><div class="bar-menu__recipes">{"".join(links)}</div>')
+            sections.append((label, links))
     if item.get("cocktailNote"):
-        sections.append(f'<p>{escape(item["cocktailNote"])}</p>')
+        sections.append((item["cocktailNote"], []))
     if not sections:
-        sections.append("<p>В рецептах каталога эта позиция не указана.</p>")
-    topics = "".join(f'<a href="/topics/{key.split(":")[1]}/">{escape(entries[key]["title"])}</a>'
-                     for key in related if key.startswith("topic:"))
-    return "".join(sections), f'<div class="bar-menu__related">Теория · {topics}</div>' if topics else ""
+        sections.append(("В рецептах каталога эта позиция не указана.", []))
+    topics = [(entries[key]["title"], key)
+              for key in related if key.startswith("topic:")]
+    return sections, topics
 
 
 def category_check(kind):
@@ -336,21 +330,45 @@ def bottle_notice(item):
     }
 
 
-def render_item(item, assets, block, entries):
-    prep = item.get("preparationId")
-    link = f'<a href="/tools/preparations/#{prep}">Рецепт заготовки</a>' if prep else ""
-    caption = "Пример на фото — " + escape(item["example"]) if item.get("example") else ""
-    meta = [item[k] for k in ("type", "color", "sweetness", "country") if k in item]
-    if item.get("assorted"):
-        meta.append("В ассортименте")
+def bar_lessons(groups, rows):
+    entries = {row["key"]: row for row in rows}
+    return [lesson_data(item, entries) for group in groups for item in group["items"]]
+
+
+def lesson_data(item, entries):
+    facts, extra = product_facts(item)
     recipes, topics = lesson_links(item, entries)
-    note = f'<p>{escape(item["lesson"])}</p>' if "lesson" in item else ""
     reference = item.get("strengthSource", "")
     if "strengthNote" in item or ("vintages" in item and "strength" not in item):
         reference = "Крепость дана для ориентира. Сверь её с этикеткой."
-    if reference:
-        reference = f'<p class="bar-menu__reference">{escape(reference)}</p>'
-    prices, details = [], [escape(item["type"])]
+    info = item["composition"]
+    status = info["status"]
+    summary = STATUS[status]
+    if status == "declared":
+        summary = "Подтверждено · " + ", ".join(info["declared"])
+    elif status == "check" and not info.get("check") and (info.get("risks") or info.get("riskNote")):
+        summary = "Дополнительные факторы риска"
+    sources = [(ORIGINS[kind], href) for kind, href in evidence(item)]
+    reviewed = date.fromisoformat(info["reviewed"])
+    team = " · Сверено командой" if info["teamVerified"] else ""
+    sources.append((f"Проверка источников · {reviewed:%d.%m.%Y}{team}", None))
+    fields = ("id", "type", "taste", "finish", "service", "production", "about", "lesson",
+              "menuPairing", "pairing", "preparationId")
+    return {
+        **{key: item[key] for key in fields if key in item},
+        "prices": [f'{serving_volume(s["ml"])} · {rubles(s["price"])}' for s in item["servings"]],
+        "caption": "Пример на фото — " + item["example"] if item.get("example") else "",
+        "facts": facts, "extra": extra, "reference": reference, "vintages": vintage_facts(item),
+        "summary": summary, "sources": sources, "guest": f'«{item["guest"]}»',
+        "recipes": recipes, "topics": topics,
+    }
+
+
+def render_item(item, block, entries):
+    meta = [item[k] for k in ("type", "color", "sweetness", "country") if k in item]
+    if item.get("assorted"):
+        meta.append("В ассортименте")
+    prices = []
     filters = {k: item[k] for k in FILTERS if k in item and k != "composition"}
     editions = [v for v in vintage_strengths(item) if v != item.get("strength")]
     if editions:
@@ -361,42 +379,15 @@ def render_item(item, assets, block, entries):
     for serving in item["servings"]:
         ml = serving["ml"]
         filters["servings"].append([serving_name(ml), serving["price"]])
-        volume = f"{ml} мл" if ml else "Объём уточнить"
+        volume = serving_volume(ml)
         price = rubles(serving["price"])
         prices.append(f'<span class="bar-menu-item__volume">{volume}</span><b>{price}</b>')
-        details.append(f'<span>{volume} · {price}</span>')
-    facts, extra = product_facts(item)
-    status, notice = bottle_notice(item)
-    info = item["composition"]
-    filters["composition"] = status
-    links = []
-    for kind, href in evidence(item):
-        source = ORIGINS[kind]
-        if href:
-            host = escape(urlsplit(href).hostname.removeprefix("www."))
-            source += f' · <a href="{escape(href)}" target="_blank" rel="noopener noreferrer">{host}</a>'
-        links.append(f'<span>{source}</span>')
-    reviewed = date.fromisoformat(info["reviewed"])
-    team = " · Сверено командой" if info["teamVerified"] else ""
-    links.append(f"<span>Проверка источников · {reviewed:%d.%m.%Y}{team}</span>")
-    summary = STATUS[status]
-    if status == "declared":
-        summary = "Подтверждено · " + ", ".join(info["declared"])
-    elif status == "check" and not info.get("check") and (info.get("risks") or info.get("riskNote")):
-        summary = "Дополнительные факторы риска"
-    card = block("bar-menu-item", key=item["id"], drink=escape(item["name"]), prices="".join(prices),
+    filters["composition"] = item["composition"]["status"]
+    entry = entries["bar:" + item["id"]]
+    filters["search"] = {k: v for k, v in entry.items() if k != "related"}
+    return block("bar-menu-item", key=item["id"], drink=escape(item["name"]), prices="".join(prices),
                  filters=escape(json.dumps(filters, ensure_ascii=False, separators=(",", ":"))),
-                 meta=escape(" · ".join(meta)), details=" · ".join(details), aliases=escape(item["aliases"]),
-                 image=assets["bottles/" + item["id"] + ".webp"], caption=caption, lesson=note,
-                 facts=facts, extra=extra, allergenStatus=status, allergens=escape(json.dumps(notice, ensure_ascii=False)),
-                 summary=escape(summary), allergenSource="".join(links), reference=reference, about=escape(item["about"]),
-                 recipes=recipes, topics=topics, vintages=render_vintages(item),
-                 production=escape(item["production"]), finish=escape(item["finish"]),
-                 pairing=escape(item["pairing"]), guest=escape(item["guest"]),
-                 dishes="".join(f"<li>{escape(name)}</li>" for name in item["menuPairing"]),
-                 taste=escape(item["taste"]), service=escape(item["service"]), link=link)
-    # Strip indentation repeated in every lesson, keeping whitespace between elements.
-    return "\n".join(line.lstrip() for line in card.splitlines() if line.strip())
+                 meta=escape(" · ".join(meta)))
 
 
 def bar_menu(assets, block, groups, rows, *, updated=""):
@@ -405,7 +396,7 @@ def bar_menu(assets, block, groups, rows, *, updated=""):
     for group in groups:
         section = escape(group["section"])
         title = escape(group["title"])
-        cards = [render_item(item, assets, block, entries_by_key) for item in group["items"]]
+        cards = [render_item(item, block, entries_by_key) for item in group["items"]]
         sections.setdefault(section, {})[title] = (
             f'<section class="bar-menu__group" data-group="{title}"><h3>{title} <span>{len(cards)}</span></h3>'
             f'<ul>{"".join(cards)}</ul></section>')
@@ -416,5 +407,5 @@ def bar_menu(assets, block, groups, rows, *, updated=""):
         options.append(f'<optgroup label="{name}">{choices}</optgroup>')
         panels.append(f'<section class="bar-menu__section" data-section="{name}"><h2>{name}</h2>'
                       f'{"".join(entries.values())}</section>')
-    return block("bar-menu", options="".join(options), sections="\n".join(panels), updated=updated,
+    return block("bar-menu", source=assets["bar-lessons.json"], options="".join(options), sections="\n".join(panels), updated=updated,
                  filters=render_filters(item for group in groups for item in group["items"]))

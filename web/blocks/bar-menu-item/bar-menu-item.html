@@ -1,48 +1,6 @@
-<li class="bar-menu-item" data-id="$key" data-aliases="$aliases" data-filters="$filters">
+<li class="bar-menu-item" data-id="$key" data-filters="$filters">
   <button type="button" class="bar-menu-item__card" aria-haspopup="dialog" aria-controls="bar-lesson">
     <span><strong>$drink</strong><small>$meta</small></span>
     <span class="bar-menu-item__prices">$prices</span>
   </button>
-  <template>
-    <div class="bar-menu__title">
-      <div>
-        <p class="bar-menu__category">$details</p>
-        <h2 id="bar-name">$drink</h2>
-      </div>
-      <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
-    </div>
-    <div class="bar-menu__scroll" tabindex="0" role="region" aria-label="Сведения о напитке">
-      <div class="bar-menu__profile">
-        <figure>
-          <img src="/$image" alt="Бутылка — $drink">
-          <figcaption>$caption</figcaption>
-        </figure>
-        <div>
-          <dl class="bar-menu__facts">$facts</dl>
-          $reference
-        </div>
-      </div>
-      <button class="bar-menu__status" type="button" data-status="$allergenStatus" aria-controls="bar-evidence">
-        <span>Аллергены · $summary</span><span aria-hidden="true">↓</span>
-      </button>
-      <div class="bar-menu__notes">
-        <section class="bar-menu__guest"><h3>Как рассказать гостю</h3><blockquote>«$guest»</blockquote></section>
-        $vintages
-        <section class="bar-menu__detail"><h3>Вкус и аромат</h3><p data-flavor>$taste</p></section>
-        <section class="bar-menu__detail"><h3>Послевкусие</h3><p data-flavor>$finish</p></section>
-        <section><h3>Рекомендуемая подача</h3><p>$service</p></section>
-        <section class="bar-menu__detail"><h3>Гастрономические сочетания</h3><p>$pairing</p></section>
-        <section class="bar-menu__detail"><h3>Сочетания с нашим меню</h3><ul class="bar-menu__dishes">$dishes</ul></section>
-        <section id="bar-evidence" tabindex="-1" class="bar-allergens" aria-label="Аллергены" data-allergen="$allergenStatus" data-notice="$allergens"><div class="bar-allergens__sources">$allergenSource</div></section>
-        <section class="bar-menu__cocktails"><h3>Использование в коктейлях</h3>$recipes</section>
-        <details><summary>Особенности производства</summary>
-          <p>$production</p>
-          <dl class="bar-menu__facts">$extra</dl>
-        </details>
-        <details><summary>Что запомнить</summary><p>$about</p>$lesson</details>
-        $link
-        $topics
-      </div>
-    </div>
-  </template>
 </li>

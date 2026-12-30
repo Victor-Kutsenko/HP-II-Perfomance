@@ -6,7 +6,7 @@ if (window.matchMedia('(max-width: 680px)').matches) {
 }
 
 const slug = location.pathname.split('/topics/')[1].split('/')[0];
-Bar.visit('topic:' + slug, document.querySelector('.article').getAttribute('aria-label'));
+Bar.visitTopic(slug, document.querySelector('.article').getAttribute('aria-label'));
 
 // Keep the reading area clear on the way down.
 let previousY = window.scrollY;

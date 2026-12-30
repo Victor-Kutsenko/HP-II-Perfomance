@@ -47,17 +47,9 @@
   function index() {
     if (!pending) {
       pending = Bar.load(dialog.dataset.index).then(rows => rows.map(row => {
-        const names = row.title.split(' / ');
-        const labels = [...names, ...(row.aliases || [])];
-        return {
-          ...row, kind: row.key.split(':')[0],
-          names: names.map(name => Bar.tokens(name).join(' ')),
-          labels: Bar.searchIndex(labels),
-          parts: Bar.searchIndex([row.ingredients]),
-          composition: Bar.compositionIndex(row.notices),
-          dishes: (row.dishes || []).map(name => ({name, index:Bar.searchIndex([name])})),
-          search: Bar.searchIndex([...labels, row.ingredients, row.text], row.flavors)
-        };
+        if (!row.recipe) return Search.indexEntry(row);
+        const {key, title, recipe, related} = row;
+        return {...Search.recipeIndex(key, title, recipe), related};
       })).catch(error => {
         pending = null;
         throw error;
@@ -66,28 +58,7 @@
     return pending;
   }
 
-  function result(row, query) {
-    if (!query || row.names.includes(query)) return {row, level:0};
-    if (row.names.some(name => name.startsWith(query))) return {row, level:1};
-    if (Bar.matches(row.labels, query)) return {row, level:2, reason:'Другое название · ' + query};
-    const notice = Bar.compositionMatch(row.composition, query, row.search);
-    if (notice) {
-      const priority = {declared:0, risks:1, check:2}[notice.part];
-      const label = notice.part === 'declared' && row.kind !== 'bar' ? '' : notice.label + ' · ';
-      return {row, level:4, priority, reason:label + notice.text};
-    }
-    if (Bar.matches(row.parts, query)) return {row, level:3, reason:'В составе · ' + query};
-    const direct = Bar.matches(row.search, query);
-    const dish = row.dishes.find(d => Bar.matches(d.index, query)
-      || (!direct && Bar.matches(row.search + d.index, query)));
-    if (dish) return {row, level:5, reason:'К блюду · ' + dish.name};
-    if (direct) {
-      const flavor = row.flavors?.find(value => Bar.matches(Bar.searchIndex([], [value]), query));
-      return {row, level:6, reason:flavor ? 'Во вкусе · ' + flavor : 'В описании · ' + query};
-    }
-  }
-
-  function resultGroups(matches, query, saved) {
+  function resultGroups(matches, saved) {
     if (saved) {
       return Object.entries(categories).map(([kind, label]) =>
         [label, matches.filter(({row}) => row.kind === kind)]);
@@ -113,6 +84,7 @@
   function link(row) {
     const a = element('a', row.title);
     a.href = Bar.path(row.key);
+    if (row.volume) a.search = '?volume=' + Search.volumeMl(row);
     return a;
   }
 
@@ -123,8 +95,14 @@
     let revision = 0;
     async function render() {
       const current = ++revision;
-      const query = Bar.tokens(field.value).join(' ');
-      if (!saved && !query) {
+      const query = Search.query(field.value);
+      if (!saved) list.parentElement.scrollTop = 0;
+      if (query.excluded) {
+        list.replaceChildren();
+        status.textContent = Search.exclusionWarning;
+        return;
+      }
+      if (!saved && query.empty) {
         list.replaceChildren();
         status.textContent = 'Ищите по названию, теме, ингредиенту, вкусу, блюду или аллергену.';
         return;
@@ -140,7 +118,7 @@
       }
       if (revision !== current) return;
       if (saved) rows = rows.filter(row => Bar.isFavorite(row.key));
-      const matches = rows.map(row => result(row, query)).filter(Boolean);
+      const matches = rows.map(row => Search.result(row, query)).filter(Boolean);
       status.textContent = matches.length ? 'Найдено материалов: ' + matches.length
         : rows.length ? 'Ничего не найдено. Попробуй другое название.'
         : 'Нажми звёздочку рядом с нужным материалом, чтобы сохранить его на этом устройстве.';
@@ -148,8 +126,8 @@
         status.textContent += '. Сверь состав в карточке. Отсутствие совпадений не гарантирует отсутствия аллергена.';
       }
       list.replaceChildren();
-      list.scrollTop = 0;
-      for (const [label, group] of resultGroups(matches, query, saved)) {
+
+      for (const [label, group] of resultGroups(matches, saved)) {
         if (!group.length) continue;
         const section = element('section');
         section.append(element(saved ? 'h2' : 'h3', label + ' · ' + group.length));

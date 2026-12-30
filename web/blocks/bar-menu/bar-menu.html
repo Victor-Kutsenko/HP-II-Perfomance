@@ -24,7 +24,63 @@
   <p id="bar-empty" hidden>Ничего не найдено. Измени запрос или сбрось фильтры.</p>
   $sections
   $updated
-  <dialog id="bar-lesson" class="bar-menu__lesson" aria-labelledby="bar-name">
-    <div class="bar-menu__body"></div>
+  <dialog id="bar-lesson" class="bar-menu__lesson" aria-labelledby="bar-name" data-source="/$source">
+    <div class="bar-menu__body">
+      <div class="bar-menu__title">
+        <div>
+          <p class="bar-menu__category"></p>
+          <h2 id="bar-name"></h2>
+        </div>
+        <div class="bar-menu__actions">
+          <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
+        </div>
+      </div>
+      <div class="bar-menu__loading">
+        <p role="status">Загружаем сведения о напитке…</p>
+        <p role="alert" hidden>Не удалось загрузить сведения о напитке.</p>
+        <button type="button" class="bar-menu__show" hidden>Повторить</button>
+      </div>
+    </div>
+    <template>
+      <div class="bar-menu__scroll" tabindex="0" role="region" aria-label="Сведения о напитке">
+        <div class="bar-menu__profile">
+          <figure>
+            <img alt="">
+            <figcaption data-text="caption"></figcaption>
+          </figure>
+          <div>
+            <dl class="bar-menu__facts"></dl>
+            <p class="bar-menu__reference" data-text="reference"></p>
+          </div>
+        </div>
+        <button class="bar-menu__status" type="button" aria-controls="bar-evidence">
+          <span></span><span aria-hidden="true">↓</span>
+        </button>
+        <div class="bar-menu__notes">
+          <section class="bar-menu__guest"><h3>Как рассказать гостю</h3><blockquote data-text="guest"></blockquote></section>
+          <details class="bar-menu__vintages">
+            <summary>Характеристики по годам урожая</summary>
+            <p>Справочные данные. Год и крепость бутылки в баре сверь с этикеткой.</p>
+            <dl></dl>
+          </details>
+          <section class="bar-menu__detail"><h3>Вкус и аромат</h3><p data-flavor data-text="taste"></p></section>
+          <section class="bar-menu__detail"><h3>Послевкусие</h3><p data-flavor data-text="finish"></p></section>
+          <section><h3>Рекомендуемая подача</h3><p data-text="service"></p></section>
+          <details><summary><h3>Гастрономические сочетания</h3></summary><p data-text="pairing"></p></details>
+          <section><h3>Сочетания с нашим меню</h3><ul class="bar-menu__dishes"></ul></section>
+          <section id="bar-evidence" tabindex="-1" class="bar-allergens" aria-label="Аллергены">
+            <details class="bar-allergens__sources"><summary>Источники и дата проверки</summary></details>
+          </section>
+          <details class="bar-menu__cocktails"><summary><h3>Использование в коктейлях</h3></summary></details>
+          <details><summary>Особенности производства</summary>
+            <p data-text="production"></p>
+            <dl class="bar-menu__facts"></dl>
+          </details>
+          <details><summary>Что запомнить</summary><p data-text="about"></p><p data-text="lesson"></p></details>
+          <a data-preparation>Рецепт заготовки</a>
+          <div class="bar-menu__related">Теория</div>
+        </div>
+      </div>
+    </template>
   </dialog>
 </div>

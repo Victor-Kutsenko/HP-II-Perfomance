@@ -152,8 +152,10 @@ body:has(.bar-menu__lesson[open]) {
 }
 
 .bar-menu__lesson {
+  container-type: inline-size;
   padding: 0;
   width: min(55rem, 94vw);
+  min-width: min(16rem, 94vw);
   max-height: 90dvh;
   overflow: hidden;
   background: var(--surface);
@@ -198,7 +200,7 @@ body:has(.bar-menu__lesson[open]) {
 
 .bar-menu__title {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   padding: 1rem var(--inset);
   border-bottom: 1px solid var(--line);
@@ -206,6 +208,10 @@ body:has(.bar-menu__lesson[open]) {
   max-height: 38dvh;
   overflow: auto;
 }
+
+.bar-menu__actions { display: flex; }
+
+.bar-menu__loading { padding: var(--inset); overflow: auto; }
 
 .bar-menu__scroll {
   overflow: auto;
@@ -364,6 +370,8 @@ body:has(.bar-menu__lesson[open]) {
   color: var(--accent);
   cursor: pointer;
 }
+
+.bar-menu__notes summary h3 { display: inline; font: inherit; }
 
 .bar-menu__notes p + p {
   margin-top: .5rem;
@@ -534,9 +542,9 @@ body:has(.bar-menu__lesson[open]) {
   font-size: .89rem;
   overflow-wrap: anywhere;
 }
-.bar-menu__status[data-status="declared"] { color: #ff9a9f; }
-.bar-menu__status[data-status="priority"] { color: #ffca88; }
-.bar-menu__status[data-status="check"] { color: #aad7ef; }
+.bar-menu__status[data-status="declared"] { color: var(--status-declared); }
+.bar-menu__status[data-status="priority"] { color: var(--status-priority); }
+.bar-menu__status[data-status="check"] { color: var(--status-check); }
 .bar-menu__status:hover { background: var(--warm); }
 .bar-menu__notes .bar-allergens { scroll-margin-block: .75rem; }
 @media (max-width:680px) {
@@ -546,4 +554,35 @@ body:has(.bar-menu__lesson[open]) {
 .bar-menu__controls fieldset { container-type: inline-size; }
 @container (max-width: 17rem) {
   .bar-menu__filters { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Scroll the title with the profile when there's room for only the controls. */
+@container (max-width: 18rem) {
+  .bar-menu__body {
+    --inset: .5rem;
+    overflow-y: auto;
+    scroll-padding-top: 3.25rem;
+  }
+  .bar-menu__title { display: contents; }
+  .bar-menu__title > div:first-child {
+    padding: var(--inset);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar-menu__actions {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    order: -1;
+    justify-content: flex-end;
+    background: var(--surface);
+    padding: .25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .bar-menu__scroll { overflow: visible; }
+  .bar-menu__profile, .bar-menu__facts, .bar-menu__vintages dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bar-menu__guest, .bar-menu__notes .bar-allergens, .bar-menu__status {
+    padding: .5rem;
+  }
 }

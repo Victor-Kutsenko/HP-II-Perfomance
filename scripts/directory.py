@@ -4,9 +4,9 @@ import re
 from html import unescape
 
 if __package__:
-    from .bar_catalog import bottle_notice
+    from .bar_catalog import age_text, bottle_notice, strength_text
 else:
-    from bar_catalog import bottle_notice
+    from bar_catalog import age_text, bottle_notice, strength_text
 
 BASE_TOPIC = {
     'Виски': 'whisky', 'Ром': 'rum', 'Бренди': 'brandy-pisco', 'Писко': 'brandy-pisco',
@@ -34,18 +34,28 @@ def directory(web, catalogs, bar_menu):
     rows = {}
     edges = []
 
-    def add(key, title, words, *, aliases=(), parts=()):
+    def add(key, title, words, *, aliases=()):
         if key in rows:
             raise ValueError(f'Повтор в поиске {key}')
-        rows[key] = dict(key=key, title=title, text=' '.join(str(w) for w in words if w), related=[])
+        rows[key] = dict(key=key, title=title, related=[])
+        if words:
+            rows[key]['text'] = ' '.join(str(w) for w in words if w)
         if aliases:
             rows[key]['aliases'] = aliases
-        if parts:
-            rows[key]['ingredients'] = ' '.join(dict.fromkeys(parts))
 
     def topic_link(key, slug):
         if slug:
             edges.append((key, 'topic:' + slug))
+
+    # Keep each serving independent. The directory and the local catalog
+    # pass the same fields through Search.recipeIndex.
+    def serving(data):
+        return {
+            'ingredients': [{k: p[k] for k in ('name', 'aliases') if k in p}
+                            for p in data['ingredients']],
+            'glass': data.get('glass'), 'volume': data.get('volume'),
+            'allergenNotice': data['allergenNotice'],
+        }
 
     def ingredients(parts, key):
         for part in parts:
@@ -69,12 +79,23 @@ def directory(web, catalogs, bar_menu):
             if product.get('preparationId'):
                 edges.append((key, 'prep:' + product['preparationId']))
             # A serving suggestion may mention an entirely different drink.
-            fields = ('type', 'country', 'region', 'producer', 'materials', 'appellation', 'style', 'color',
-                      'sweetness', 'strength', 'age')
-            heading = group['title'] if slug and '/' not in group['title'] and ' и ' not in group['title'] else ''
-            add(key, product['name'], [group['section'], heading, *(product.get(k) for k in fields),
-                                       *product.get('grapes', [])], aliases=[product['aliases']])
-            rows[key]['notices'] = [bottle_notice(product)[1]]
+            labels = {'country': 'Страна', 'region': 'Регион', 'producer': 'Производитель',
+                      'type': 'Категория', 'materials': 'Сырьё', 'appellation': 'Аппелласьон',
+                      'style': 'Стиль', 'color': 'Цвет', 'sweetness': 'Сладость'}
+            facts = {label: product[k] for k, label in labels.items() if product.get(k)}
+            if 'age' in product:
+                facts['Выдержка'] = age_text(product['age'])
+            if 'strength' in product:
+                facts['Крепость'] = strength_text([product['strength']])
+            if product.get('grapes'):
+                facts['Сортовой состав'] = ', '.join(product['grapes'])
+            if slug and '/' not in group['title'] and ' и ' not in group['title']:
+                facts['Группа'] = group['title']
+            facts['Раздел'] = group['section']
+            add(key, product['name'], [], aliases=[product['aliases']])
+            rows[key]['facts'] = facts
+            rows[key]['volumes'] = [s['ml'] for s in product['servings']]
+            rows[key]['notice'] = bottle_notice(product)[1]
             rows[key]['dishes'] = product['dishNames']
             rows[key]['flavors'] = [product['taste'], product['finish']]
 
@@ -105,14 +126,14 @@ def directory(web, catalogs, bar_menu):
                         edges.append((key, 'bar:' + product_id))
             if kind == 'premix':
                 edges.append((key, 'signature:' + record['cocktailId']))
-            add(key, title, [*record.get('tastingNotes', []),
-                             *record.get('bases', []), *record.get('tastes', []),
-                             record.get('glass'), record.get('group'), record.get('garnish'),
-                             record.get('profile'), record.get('description'), record.get('ibaGroup')],
-                aliases=record.get('aliases', []), parts=parts)
-            rows[key]['notices'] = [record['allergenNotice']]
+            fields = ('aliases', 'tastingNotes', 'bases', 'tastes', 'group', 'garnish',
+                      'profile', 'description', 'ibaGroup', 'note', 'highlights')
+            recipe = {k: record[k] for k in fields if k in record}
+            recipe.update(serving(record))
             if record.get('pitcher'):
-                rows[key]['notices'].append(record['pitcher']['allergenNotice'])
+                recipe['pitcher'] = serving(record['pitcher'])
+            add(key, title, [])
+            rows[key]['recipe'] = recipe
 
     for left, right in dict.fromkeys(edges):
         for source, target in ((left, right), (right, left)):

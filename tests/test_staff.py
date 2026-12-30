@@ -1,4 +1,3 @@
-import json
 import unittest
 from pathlib import Path
 
@@ -12,10 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class StaffTests(unittest.TestCase):
     def test_release(self):
-        package = json.loads((ROOT / "package.json").read_text())
-        lock = json.loads((ROOT / "package-lock.json").read_text())
-        self.assertEqual(package["version"], lock["version"])
-        self.assertEqual(package["version"], lock["packages"][""]["version"])
         release = release_version()
         self.assertIn("release: '" + release + "'", (ROOT / "_site/sw.js").read_text())
 

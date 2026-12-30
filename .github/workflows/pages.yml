@@ -11,7 +11,31 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 scripts/menu_stats.py --check
+      - run: python3 scripts/bar_sources.py --check
+      - run: python3 scripts/check_kitchen.py --local
+      - name: Report catalog coverage
+        run: |
+          python3 scripts/quality.py --report "$RUNNER_TEMP/quality.md"
+          cat "$RUNNER_TEMP/quality.md" >> "$GITHUB_STEP_SUMMARY"
+
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 scripts/quality.py --check-version
+
+  security:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,14 +54,21 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - run: python3 scripts/check_repository.py
-      - run: python3 scripts/menu_stats.py --check
-      - run: python3 scripts/bar_sources.py --check
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
       - run: python3 scripts/build_pages.py
-      - name: Check release metadata, sizes and catalog coverage
-        run: |
-          python3 scripts/quality.py --report "$RUNNER_TEMP/quality.md"
-          cat "$RUNNER_TEMP/quality.md" >> "$GITHUB_STEP_SUMMARY"
-      - run: python3 -m unittest discover -s tests
       - name: Check browser scripts
         run: |
           for script in _site/*.js; do
@@ -45,18 +76,55 @@ jobs:
           done
       - run: node --test tests/*.test.js
       - run: npm ci --ignore-scripts
-      - run: npm audit --audit-level=high
       - run: npx playwright install --with-deps --only-shell chromium firefox webkit
       - run: npm run test:browser
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 scripts/build_pages.py
+      - run: python3 scripts/quality.py
+      - run: python3 -m unittest discover -s tests
+      - run: python3 scripts/verify_pages.py
+
+  # Preserve the required branch protection status even when a check fails.
+  build:
+    needs: [data, version, security, ui, site]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require every check to pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          test -n "$RESULTS"
+          for result in $RESULTS; do
+            test "$result" = success || exit 1
+          done
+
+  package:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 scripts/build_pages.py
       - run: python3 scripts/verify_pages.py
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
           path: _site
 
   deploy:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: package
     runs-on: ubuntu-latest
     concurrency: github-pages
     outputs:

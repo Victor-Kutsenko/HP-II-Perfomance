@@ -8,12 +8,12 @@
 {
   const nav = document.querySelector('.header__nav');
   const toggle = document.querySelector('.header__toggle');
-  const mobile = matchMedia('(max-width: 760px)');
+  toggle.hidden = false;
+  let compact = toggle.offsetWidth > 0;
 
   function setMenu(open) {
-    toggle.hidden = !mobile.matches;
     toggle.setAttribute('aria-expanded', String(open));
-    nav.hidden = mobile.matches && !open;
+    nav.hidden = compact && !open;
   }
 
   function closeOutside(event) {
@@ -21,7 +21,13 @@
   }
 
   setMenu(false);
-  mobile.addEventListener('change', () => setMenu(false));
+  // Follow the CSS breakpoint even when only the user's text size changes.
+  new ResizeObserver(() => {
+    const visible = toggle.offsetWidth > 0;
+    if (visible === compact) return;
+    compact = visible;
+    setMenu(false);
+  }).observe(toggle);
   toggle.addEventListener('click', () => setMenu(nav.hidden));
   nav.addEventListener('click', event => {
     if (event.target.closest('a')) setMenu(false);
@@ -30,7 +36,7 @@
   document.addEventListener('focusin', closeOutside);
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    if (mobile.matches && !nav.hidden) {
+    if (compact && !nav.hidden) {
       setMenu(false);
       toggle.focus();
     }

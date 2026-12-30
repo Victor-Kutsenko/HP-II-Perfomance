@@ -61,9 +61,14 @@ def release_version(root=BLOCK.parents[2]):
             if match:
                 return match.group(1)
 
-    release = json.loads((root / "package.json").read_text(encoding="utf-8"))["version"]
-    if not re.fullmatch(VERSION, release):
-        raise ValueError("Invalid version")
+    return archive_version(root)
+
+
+def archive_version(root):
+    """Fallback used when the archive has no numbered Git commit."""
+    release = json.loads((root / "package.json").read_text(encoding="utf-8")).get("version")
+    if not isinstance(release, str) or not re.fullmatch(VERSION, release):
+        raise ValueError("package.json — ожидается версия X.Y.Z")
     return release
 
 

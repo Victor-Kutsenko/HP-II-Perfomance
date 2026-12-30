@@ -3,6 +3,7 @@ const buttons = [...document.querySelectorAll('[data-filter]')];
 const groups = [...document.querySelectorAll('[data-group]')];
 const status = document.querySelector('#result-count');
 const empty = document.querySelector('#no-results');
+const emptyMessage = empty.textContent;
 const recent = document.querySelector('.library__recent');
 const favoriteFilter = document.querySelector('[data-filter="favorites"]');
 const saved = Bar.read('library', {});
@@ -14,7 +15,7 @@ const topics = groups.map(group => {
   const cards = [...group.querySelectorAll('[data-card]')].map(card => {
     const key = 'topic:' + card.dataset.card;
     const label = card.querySelector('.topic-card__title').textContent;
-    const index = Bar.searchIndex([card.textContent, category, group.dataset.group === 'wine' ? 'вино' : '']);
+    const index = Search.searchIndex([card.textContent, category, group.dataset.group === 'wine' ? 'вино' : '']);
     card.append(Bar.favoriteButton(key, label, () => {
       refresh();
       if (card.hidden) favoriteFilter.focus({preventScroll: true});
@@ -27,13 +28,16 @@ const topics = groups.map(group => {
 const total = topics.reduce((sum, group) => sum + group.cards.length, 0);
 
 function refresh() {
+  const query = Search.query(field.value);
+  const excluded = query.excluded;
+  empty.textContent = excluded ? Search.exclusionWarning : emptyMessage;
   let count = 0;
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
   for (const {group, cards} of topics) {
     for (const {card, key, index} of cards) {
       const match = filter === 'all' || group.dataset.group === filter ||
         (filter === 'favorites' && Bar.isFavorite(key));
-      card.hidden = !match || !Bar.matches(index, field.value);
+      card.hidden = excluded || query.ml != null || !match || !Search.matches(index, query.terms);
       if (!card.hidden) count++;
     }
     group.hidden = cards.every(({card}) => card.hidden);
@@ -45,7 +49,7 @@ function refresh() {
 }
 
 function showRecent() {
-  const links = Bar.recent().filter(item => item.key.startsWith('topic:')).map(({key, label}) => {
+  const links = Bar.recent().map(({key, label}) => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = Bar.path(key);

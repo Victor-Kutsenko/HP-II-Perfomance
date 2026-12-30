@@ -109,7 +109,7 @@ test('premix reload keeps the selected cocktail after reordering and recalculate
     await vm.runInContext([source, bar, 'Bar.related = () => {};', script].join('\n'), context);
     const barApi = vm.runInContext('Bar', context);
     assert.equal(field('status').textContent, '');
-    assert.equal(barApi.recent()[0].key, 'premix:' + field('recipe').value);
+    assert.equal(barApi.recent().length, 0);
     Object.assign(field, {location, window});
     return field;
   }

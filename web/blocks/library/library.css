@@ -11,14 +11,21 @@
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
   gap: .75rem;
   margin: 0;
 }
 
+/* Avoid a lone second-row card when filtering leaves four visible topics. */
+@media (min-width: 851px) {
+  .library__list:has(> :nth-child(4 of :not([hidden])):nth-last-child(1 of :not([hidden]))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 850px) {
   .library__list {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(45%, 1fr));
   }
 }
 

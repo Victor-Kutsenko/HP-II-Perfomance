@@ -1,6 +1,7 @@
 const premixForm = document.querySelector('#premix-form');
 const premixFields = document.querySelector('#premix-fields');
 const premixSelect = document.querySelector('#premix-recipe');
+const premixName = document.querySelector('.premixes__name');
 const premixVolume = document.querySelector('#premix-volume');
 const premixStatus = document.querySelector('#premix-status');
 const premixResult = document.querySelector('#premix-result');
@@ -72,12 +73,20 @@ function updatePremix() {
 
 premixVolume.addEventListener('input', updatePremix);
 
-function optionLabel(recipe, selected) {
+function optionLabel(recipe) {
+  const selected = Bar.isFavorite('premix:' + recipe.cocktailId);
   return (selected ? '★ ' : '') + recipe.name.split(' / ')[0];
+}
+
+function syncPremixLabels() {
+  premixRecipes.forEach((recipe, index) => {
+    premixSelect.options[index].textContent = optionLabel(recipe);
+  });
 }
 
 function showRecipe(recipe) {
   premixSelect.value = recipe?.cocktailId || '';
+  premixName.textContent = recipe ? recipe.name.split(' / ')[0] : premixSelect.selectedOptions[0].textContent;
   premixSelect.setAttribute('aria-invalid', String(!recipe));
   premixVolume.disabled = premixUnit.disabled = !recipe;
   if (!recipe) {
@@ -91,10 +100,7 @@ function showRecipe(recipe) {
   }
   premixEnglish.textContent = recipe.name.split(' / ')[1] || '';
   const key = 'premix:' + recipe.cocktailId;
-  const option = premixSelect.selectedOptions[0];
-  const button = Bar.favoriteButton(key, recipe.name, selected => {
-    option.textContent = optionLabel(recipe, selected);
-  });
+  const button = Bar.favoriteButton(key, recipe.name, syncPremixLabels);
   premixFavorite.replaceChildren(button);
   premixReviews.replaceChildren(...(recipe.reviews || []).map(review => {
     const line = document.createElement('p');
@@ -109,7 +115,6 @@ function showRecipe(recipe) {
   const related = document.createElement('div');
   premixRelated.replaceChildren(related);
   Bar.related(key, related);
-  Bar.visit(key, recipe.name);
   updatePremix();
 }
 
@@ -137,7 +142,7 @@ async function loadPremixes() {
     premixSelect.replaceChildren(...premixRecipes.map(recipe => {
       const option = document.createElement('option');
       option.value = recipe.cocktailId;
-      option.textContent = optionLabel(recipe, Bar.isFavorite('premix:' + recipe.cocktailId));
+      option.textContent = optionLabel(recipe);
       return option;
     }));
     const placeholder = document.createElement('option');
@@ -157,6 +162,7 @@ async function loadPremixes() {
     premixUnit.addEventListener('change', updatePremix);
     premixFields.disabled = false;
     openPremix();
+    window.addEventListener('favoriteschange', syncPremixLabels);
     window.addEventListener('hashchange', openPremix);
   } catch {
     premixStatus.textContent = 'Не удалось загрузить рецептуры. Обнови страницу.';

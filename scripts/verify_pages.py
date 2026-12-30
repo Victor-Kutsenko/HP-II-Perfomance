@@ -27,8 +27,8 @@ PUBLIC_FILES = set("""
     _headers LICENSE.txt index.html 404.html style.css mark.svg
     icon-192.png icon-512.png manifest.webmanifest revision.txt sw.js
     bar.js bar-menu.js calculator.js cocktails.js directory.js header.js
-    library.js offline.js outline.js premixes.js preparations.js
-    cocktails.json directory.json signature-cocktails.json
+    library.js offline.js outline.js premixes.js preparations.js search.js
+    bar-lessons.json cocktails.json directory.json signature-cocktails.json
     premix-recipes.json preparation-recipes.json
     fonts/inter-regular.woff fonts/inter-bold.woff fonts/oswald-regular.woff
     fonts/inter-OFL.txt fonts/oswald-OFL.txt

@@ -49,6 +49,47 @@ test('search, zoom and keyboard navigation on a small display', async ({page}) =
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });
 
+test('narrow recipes keep amounts below names and actions clear of the text at double size', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 640});
+  for (const route of ['/cocktails/#negroni', '/signature-cocktails/?volume=1000#lemonade-peach-cherry']) {
+    await page.goto(route);
+    const rows = page.locator('.recipe__ingredients dl > div');
+    const first = rows.first();
+    await expect(page.getByRole('link', {name: 'К списку', exact: true})).toBeVisible();
+    expect(await first.locator('dt').evaluate(el =>
+      el.getBoundingClientRect().top === el.nextElementSibling.getBoundingClientRect().top)).toBe(true);
+    await page.evaluate(async () => {
+      document.documentElement.style.fontSize = '200%';
+      await document.fonts.ready;
+    });
+    await first.evaluate(row => row.scrollIntoView({block: 'center'}));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    for (const row of await rows.all()) {
+      const name = await row.locator('dt').boundingBox();
+      const amount = await row.locator('dd').boundingBox();
+      expect(name.width).toBeGreaterThan(200);
+      expect(amount.y).toBeGreaterThanOrEqual(name.y + name.height - 1);
+    }
+
+    const back = page.getByRole('link', {name: 'Назад', exact: true});
+    const star = page.locator('#recipe').getByRole('button', {name: /^Избранное — /});
+    const top = page.getByRole('button', {name: 'Наверх'});
+    for (const button of [back, star, top]) {
+      await expect(button).toBeInViewport({ratio: .99});
+      expect(await button.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
+    }
+    const [left, middle, right] = await Promise.all([back, star, top].map(button => button.boundingBox()));
+    expect(left.x + left.width).toBeLessThan(middle.x);
+    expect(middle.x + middle.width).toBeLessThan(right.x);
+    expect(right.y).toBeGreaterThanOrEqual(left.y);
+    await star.click();
+    await expect(star).toHaveAttribute('aria-pressed', 'true');
+    expect(await star.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+    await back.click();
+    await expect(page.locator('#catalog')).toBeVisible();
+  }
+});
+
 test('saved offline recipes, portion switch and history', async ({page,context}) => {
   await page.goto('/');
   await page.locator('.offline__controls button').first().click();

@@ -65,6 +65,7 @@ function catalog(data, {session = storage(), local = storage(), hash = '', searc
     fetch: async () => ({ok: true, json: () => data})
   });
   window.window = window;
+  vm.runInContext(fs.readFileSync(__dirname + '/../web/blocks/search/search.js', 'utf8'), window);
   const bar = vm.runInContext(barSource + '\nBar', window);
   bar.related = (key, container) => { container.dataset.related = key; };
   bar.zoom = photo => { photo.zoom = true; };
@@ -201,10 +202,9 @@ test('empty payload shows the load error instead of a zero count', async () => {
   assert.equal(field('count').textContent, '');
 });
 
-test('direct recipe links add the correct catalog and name to recent visits', async () => {
+test('direct recipe links leave recent lessons unchanged', async () => {
   const {bar} = await catalog([sample], {hash: '#sample'});
-  assert.equal(bar.recent()[0].key, 'signature:sample');
-  assert.equal(bar.recent()[0].label, 'Образец');
+  assert.equal(bar.recent().length, 0);
 });
 
 test('each card identifies its primary base in text and retains its composition', async () => {

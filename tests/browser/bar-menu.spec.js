@@ -160,16 +160,60 @@ test('group changes keep compatible filters and expose removable chips even when
   await expect(page.locator('#bar-group')).toHaveValue('Винная карта');
 });
 
+test('bottle lessons load on demand, recover from failure and reuse one download', async ({page}) => {
+  let requests = 0;
+  await page.route('**/bar-lessons.json*', route => ++requests === 1 ? route.abort() : route.continue());
+  await page.goto('/bar-menu/');
+  await page.fill('#bar-search', 'Campari');
+  expect(requests).toBe(0);
+  await page.click('[data-id="campari"] .bar-menu-item__card');
+  const dialog = page.locator('#bar-lesson');
+  await expect(dialog.getByRole('alert')).toBeVisible();
+  await dialog.getByRole('button', {name: 'Повторить'}).click();
+  await expect(dialog.locator('img')).toHaveAttribute('src', /campari\.webp/);
+  await page.goto('/bar-menu/#baileys');
+  await expect(dialog.locator('img')).toHaveAttribute('src', /baileys\.webp/);
+  expect(requests).toBe(2);
+});
+
+for (const id of ['campari', 'baileys']) {
+  test('a late lesson only renders the current bottle once — ' + id, async ({page}) => {
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route('**/bar-lessons.json*', async route => {
+      await pending;
+      await route.continue();
+    });
+    await page.goto('/bar-menu/#campari');
+    const dialog = page.locator('#bar-lesson');
+    await expect(dialog.getByRole('status')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await page.click('[data-id="' + id + '"] .bar-menu-item__card');
+    await expect(dialog).toHaveAccessibleName(id === 'baileys' ? 'Baileys' : 'Campari');
+    release();
+    await expect(dialog.locator('img')).toHaveAttribute('src', new RegExp('/' + id + '\\.webp'));
+    await expect(dialog.locator('.bar-menu__scroll')).toHaveCount(1);
+  });
+}
+
 test('all bottle lessons have a profile and serving guide, including fortified wines', async ({page}) => {
   await page.goto('/bar-menu/');
-  const lessons = await page.locator('.bar-menu-item template').evaluateAll(nodes => nodes.map(node => {
-    const labels = selector => [...node.content.querySelectorAll(selector)].map(el => el.textContent.trim());
-    return {
-      name: labels('h2')[0], facts: labels('dt'), values: labels('dd'), sections: labels('h3'), safety: JSON.parse(node.content.querySelector('.bar-allergens').dataset.notice),
-      guest: labels('blockquote')[0], drinks: labels('.bar-menu__cocktails p')[0],
-      dishes: labels('.bar-menu__dishes li')
-    };
-  }));
+  const lessons = [];
+  const dialog = page.locator('#bar-lesson');
+  for (const id of await page.locator('.bar-menu-item').evaluateAll(nodes => nodes.map(n => n.dataset.id))) {
+    await page.goto('/bar-menu/#' + id);
+    await expect(dialog.locator('img')).toHaveAttribute('src', new RegExp('/' + id + '\\.webp'));
+    lessons.push(await dialog.evaluate(node => {
+      const labels = selector => [...node.querySelectorAll(selector)].map(el => el.textContent.trim());
+      return {
+        name: labels('h2')[0], facts: labels('dt'), values: labels('dd'), sections: labels('h3'),
+        safety: [...node.querySelectorAll('.bar-allergens [data-part]')].map(el => el.dataset.part),
+        guest: labels('blockquote')[0], drinks: labels('.bar-menu__cocktails p')[0],
+        dishes: labels('.bar-menu__dishes li')
+      };
+    }));
+  }
   expect(lessons).toHaveLength(99);
   expect(lessons.filter(item => item.facts.includes('Танины'))).toHaveLength(33);
   for (const lesson of lessons) {
@@ -177,10 +221,11 @@ test('all bottle lessons have a profile and serving guide, including fortified w
       'Страна', 'Регион', 'Производитель', 'Категория', 'Крепость', 'Сырьё'
     ]));
     expect(lesson.values, lesson.name).not.toContain('');
-    expect(Object.keys(lesson.safety), lesson.name).toEqual(['declared', 'risks', 'check']);
+    expect(lesson.safety, lesson.name).toEqual(['declared', 'risks', 'check']);
     expect(lesson.sections, lesson.name).toEqual([
       'Как рассказать гостю', 'Вкус и аромат', 'Послевкусие', 'Рекомендуемая подача',
-      'Гастрономические сочетания', 'Сочетания с нашим меню', 'Использование в коктейлях'
+      'Гастрономические сочетания', 'Сочетания с нашим меню', 'Аллергены',
+      'Дополнительные факторы риска', 'Требует уточнения', 'Использование в коктейлях'
     ]);
     expect(lesson.dishes.length, lesson.name).toBeGreaterThan(0);
     expect(lesson.dishes.length, lesson.name).toBeLessThanOrEqual(3);
@@ -223,6 +268,7 @@ test('producer search and cocktail suggestions work even when the directory is o
   await page.fill('#bar-search', 'maker');
   await cards.click();
   await expect(dialog.locator('.bar-menu__cocktails')).toContainText('Подходит для приготовления');
+  await dialog.locator('.bar-menu__cocktails summary').click();
   await dialog.locator('a[href$="/cocktails/#old-fashioned"]').click();
   await expect(page.locator('#recipe')).toBeVisible();
   await page.goto('/bar-menu/#kopke-porto');

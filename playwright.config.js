@@ -20,7 +20,7 @@ module.exports = defineConfig({
     ...['webkit', 'firefox'].map(browserName => ({
       name: browserName,
       use: {browserName, launchOptions: browserName === 'firefox' ? firefoxOptions : {}},
-      testMatch: '**/engines.spec.js'
+      testMatch: ['**/engines.spec.js', '**/responsive.spec.js']
     }))
   ],
   use: {

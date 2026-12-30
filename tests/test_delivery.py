@@ -75,6 +75,30 @@ class DeliveryTests(unittest.TestCase):
         self.assertIn('id="obuchenie"', main)
         self.assertEqual(main.count('<h2 class="library__group-title">'), 5)
 
+    def test_checks_run_independently_and_gate_publication(self):
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        jobs = dict(re.findall(r"^  (\w+):\n((?:    .*\n|\n)*)", workflow.split("jobs:\n")[1], re.M))
+        for job, command in [
+            ("data", "scripts/quality.py --report"),
+            ("version", "scripts/quality.py --check-version"),
+            ("security", "npm audit --audit-level=high"),
+            ("ui", "npm run test:browser"),
+            ("site", "scripts/verify_pages.py"),
+        ]:
+            self.assertIn(command, jobs[job])
+            self.assertNotIn("needs:", jobs[job])
+        self.assertNotIn("--check-version", jobs["data"])
+        self.assertNotIn("--sync-version", workflow)
+        self.assertIn("needs: [data, version, security, ui, site]", jobs["build"])
+        self.assertIn("if: always()", jobs["build"])
+        self.assertIn("needs.*.result", jobs["build"])
+        self.assertIn('test "$result" = success || exit 1', jobs["build"])
+        for job in ("package", "deploy", "verify"):
+            self.assertIn("if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'", jobs[job])
+        self.assertIn("needs: build", jobs["package"])
+        self.assertIn("actions/upload-pages-artifact", jobs["package"])
+        self.assertIn("needs: package", jobs["deploy"])
+
     def test_ci_checks_both_suites_and_pins_actions(self):
         workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
         actions = re.findall(r'uses: (\S+)', workflow)

@@ -8,12 +8,13 @@
   font-weight: 700;
 }
 
-.calculator__fields :is(input, select) {
+.calculator__fields :where(input, select, .premixes__name) {
   display: block;
   width: 100%;
   min-width: 0;
   min-height: 2.75rem;
   margin-top: .35rem;
+  scroll-margin-block: 4rem;
   padding: .5rem .65rem;
   font: 700 1rem/1.4 var(--sans);
   color: var(--text);
@@ -22,7 +23,7 @@
   border-radius: .3rem;
 }
 
-.calculator__fields select {
+.calculator__fields :where(select, .premixes__name) {
   appearance: none;
   padding-right: 1.65rem;
   background-image:

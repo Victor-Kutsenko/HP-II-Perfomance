@@ -81,6 +81,7 @@
 
 .recipe__ingredients dl {
   margin: 0;
+  container-type: inline-size;
 }
 
 .recipe__ingredients dt {
@@ -104,6 +105,17 @@
   text-align: right;
   font-weight: 650;
   max-width: 10rem;
+}
+
+@container (max-width: 13rem) {
+  .recipe__ingredients dl > div {
+    display: block;
+  }
+
+  .recipe__ingredients dd {
+    text-align: left;
+    max-width: none;
+  }
 }
 
 .recipe__detail+.recipe__detail, .bar-allergens + .recipe__detail {

@@ -10,37 +10,41 @@ if __package__:
     from .bar_sources import CONFIRMED
     from .catalog_data import load_catalogs, resolve_catalogs, require
     from .composition import STATUS, ORIGINS, evidence
-    from .offline import cached_files, release_version
+    from .offline import archive_version, cached_files, release_version
 else:
     from bar_catalog import DATA, load_bar_menu
     from bar_sources import CONFIRMED
     from catalog_data import load_catalogs, resolve_catalogs, require
     from composition import STATUS, ORIGINS, evidence
-    from offline import cached_files, release_version
+    from offline import archive_version, cached_files, release_version
 
 ROOT = DATA.parents[1]
 SITE = ROOT / "_site"
 BASELINE = ROOT / "scripts/size-baseline.json"
 REVIEW_DAYS = 90
-BAR_LIMIT = 750_000
+BAR_LIMIT = 300_000
+LESSONS_LIMIT = 300_000
 OFFLINE_LIMIT = 15_000_000
 
 
 def check_versions(root=ROOT, sync=False):
-    version = release_version(root)
+    """Git controls the site. Only the npm files need to agree with one another."""
+    release = release_version(root)
+    version = release if sync else archive_version(root)
     for name in ("package.json", "package-lock.json"):
         path = root / name
         data = json.loads(path.read_text(encoding="utf-8"))
         entries = [data] if name == "package.json" else [data, data["packages"][""]]
-        if all(entry["version"] == version for entry in entries):
+        if all(entry.get("version") == version for entry in entries):
             continue
-        require(sync, f"{name} расходится с релизом {version}. Запусти python3 scripts/quality.py --sync-version")
+        require(sync, f"{name} расходится с версией {version} в package.json")
         for entry in entries:
             entry["version"] = version
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return release, version
 
 
-def warnings(size, baseline, bar):
+def warnings(size, baseline, bar, lessons):
     result = []
     if size * 5 > baseline * 6:
         result.append("Офлайн-копия выросла более чем на 20% относительно базового релиза.")
@@ -48,6 +52,8 @@ def warnings(size, baseline, bar):
         result.append(f"Офлайн-копия превысила {OFFLINE_LIMIT} байт.")
     if bar > BAR_LIMIT:
         result.append(f"HTML меню бара превысил {BAR_LIMIT} байт.")
+    if lessons > LESSONS_LIMIT:
+        result.append(f"Размер bar-lessons.json превысил {LESSONS_LIMIT} байт.")
     return result
 
 
@@ -96,7 +102,7 @@ def report(today):
         for entry in entries:
             name = entry.get("russian", entry["name"])
             for part in [entry] + ([entry["pitcher"]] if "pitcher" in entry else []):
-                label = name + (" · 1 л" if part is not entry else " · 350 мл" if "pitcher" in entry else "")
+                label = name + (" · " + part["volume"] if "pitcher" in entry else "")
                 if part["allergenStatus"] == "unknown":
                     gaps["Нет сведений по аллергенам"].append(label)
                 if part["allergenNotice"]["check"] or part["allergenNotice"]["risks"]:
@@ -131,24 +137,29 @@ def report(today):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sync-version", action="store_true")
-    parser.add_argument("--report", type=Path)
-    parser.add_argument("--record-size", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-version", action="store_true", help="Проверить версии без сборки")
+    mode.add_argument("--sync-version", action="store_true", help="Обновить резервную версию в файлах npm")
+    mode.add_argument("--report", type=Path, help="Сохранить отчёт по данным без сборки")
+    mode.add_argument("--record-size", action="store_true")
     args = parser.parse_args()
-    check_versions(sync=args.sync_version)
-    if args.sync_version:
+    if args.check_version or args.sync_version:
+        release, fallback = check_versions(sync=args.sync_version)
+        print(f"Сборка v{release}. Резервная версия для архива v{fallback}.")
+        return
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(report(date.today()), encoding="utf-8")
         return
     baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
     size = sum(path.stat().st_size for path in cached_files(SITE))
     bar = (SITE / "bar-menu/index.html").stat().st_size
-    print(f'Меню бара {bar} байт. Офлайн {size} байт. База v{baseline["release"]} · {baseline["bytes"]} байт.')
-    for warning in warnings(size, baseline["bytes"], bar):
+    lessons = (SITE / "bar-lessons.json").stat().st_size
+    print(f'Меню бара {bar} байт. Материалы {lessons} байт. Офлайн {size} байт. База v{baseline["release"]} · {baseline["bytes"]} байт.')
+    for warning in warnings(size, baseline["bytes"], bar, lessons):
         print("::warning::" + warning)
     if args.record_size:
         BASELINE.write_text(json.dumps({"release": release_version(), "bytes": size}) + "\n", encoding="utf-8")
-    if args.report:
-        args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(report(date.today()), encoding="utf-8")
 
 
 if __name__ == "__main__":
